@@ -1,0 +1,75 @@
+/*
+ * Five rarity frames. Colour is never the only cue: the frame carries an
+ * accessible label and title with the rarity name, and the item card repeats
+ * the rarity as text. No new image assets are introduced.
+ */
+
+.rarity-frame {
+  --rarity-edge: var(--border-strong);
+  --rarity-wash: var(--surface-alt);
+  --rarity-glow: rgba(74, 55, 30, 0.08);
+
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background:
+    linear-gradient(145deg, rgba(255, 253, 248, 0.9), transparent 60%),
+    var(--rarity-wash);
+  border: 2px solid var(--rarity-edge);
+  border-radius: 11px;
+  box-shadow:
+    inset 0 0 0 2px var(--surface),
+    0 1px 3px var(--rarity-glow);
+}
+
+.rarity-frame--common {
+  --rarity-edge: #8c8272;
+  --rarity-wash: #f2ede3;
+  --rarity-glow: rgba(94, 84, 68, 0.2);
+}
+
+.rarity-frame--uncommon {
+  --rarity-edge: #2f7a4f;
+  --rarity-wash: #e6f2e9;
+  --rarity-glow: rgba(47, 122, 79, 0.24);
+}
+
+.rarity-frame--rare {
+  --rarity-edge: #2b5f83;
+  --rarity-wash: #e4eef5;
+  --rarity-glow: rgba(43, 95, 131, 0.26);
+}
+
+.rarity-frame--very-rare {
+  --rarity-edge: #6b4a8f;
+  --rarity-wash: #efe8f7;
+  --rarity-glow: rgba(107, 74, 143, 0.26);
+}
+
+.rarity-frame--legendary {
+  --rarity-edge: #9a6414;
+  --rarity-wash: #f8edd5;
+  --rarity-glow: rgba(154, 100, 20, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rarity-frame--legendary {
+    animation: rarity-sheen 5s ease-in-out infinite;
+  }
+}
+
+@keyframes rarity-sheen {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 2px var(--surface),
+      0 1px 3px var(--rarity-glow);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--surface),
+      0 0 12px var(--rarity-glow);
+  }
+}

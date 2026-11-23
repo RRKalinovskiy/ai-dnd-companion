@@ -1,0 +1,57 @@
+.portrait {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 65%, transparent);
+  border-radius: 50%;
+  background: var(--portrait-accent, var(--accent-strong));
+  box-shadow: 0 1px 2px rgba(43, 33, 22, 0.18);
+  color: #fffaf0;
+  line-height: 1;
+  user-select: none;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait__initials {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.portrait--xs {
+  width: 26px;
+  height: 26px;
+  font-size: 0.625rem;
+}
+
+.portrait--sm {
+  width: 34px;
+  height: 34px;
+  font-size: 0.75rem;
+}
+
+.portrait--md {
+  width: 44px;
+  height: 44px;
+  font-size: 0.875rem;
+}
+
+.portrait--lg {
+  width: 64px;
+  height: 64px;
+  font-size: 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    transition: none;
+  }
+}

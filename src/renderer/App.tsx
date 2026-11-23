@@ -1,0 +1,788 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type {
+  CSSProperties,
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  ReactElement
+} from 'react'
+import type { Cell, GameIntent } from '@shared/contracts'
+
+import { useI18n } from '../i18n'
+import type { TranslationParams } from '../i18n'
+import CharacterBuilder from './components/CharacterBuilder'
+import CharacterSheet from './components/CharacterSheet'
+import { ChatPanel } from './components/ChatPanel'
+import ClassBrowser from './components/ClassBrowser'
+import CombatHost from './components/CombatHost'
+import EquipmentPanel from './components/EquipmentPanel'
+import { HeroSummary } from './components/HeroSummary'
+import { JournalPanel } from './components/JournalPanel'
+import Layout from './components/Layout'
+import type { RailView } from './components/Layout'
+import SettingsPanel from './components/SettingsPanel'
+import SpellPanel from './components/SpellPanel'
+import TradeWindow from './components/TradeWindow'
+import type { TradeCommitAction, TradeQuoteAction } from './components/TradeWindow'
+import TravelerNotes from './components/TravelerNotes'
+import { useGame } from './hooks/useGame'
+import { useGameStore } from './store/gameStore'
+
+type BuilderTab = 'create' | 'classes'
+type SheetModal = 'notes' | 'equipment' | 'spells' | 'sheet'
+type Translate = (key: string, params?: TranslationParams) => string
+
+const NARROW_LAYOUT_QUERY = '(max-width: 1120px)'
+
+const MODAL_COPY: Record<SheetModal, { titleKey: string; subtitleKey: string }> = {
+  notes: {
+    titleKey: 'notes.title',
+    subtitleKey: 'app.modal.notes.subtitle'
+  },
+  equipment: {
+    titleKey: 'equipment.title',
+    subtitleKey: 'app.modal.equipment.subtitle'
+  },
+  spells: {
+    titleKey: 'spells.title',
+    subtitleKey: 'app.modal.spells.subtitle'
+  },
+  sheet: {
+    titleKey: 'summary.fullSheet',
+    subtitleKey: 'app.modal.sheet.subtitle'
+  }
+}
+
+function formatSessionLabel(sessionId: string, t: Translate): string {
+  const numeric = /^session-(\d+)$/.exec(sessionId)
+  if (numeric !== null && numeric[1] !== undefined) {
+    return t('app.sessionLocal', { number: numeric[1] })
+  }
+  if (sessionId === 'session-phase-0') {
+    return t('app.phaseLocal', { number: 0 })
+  }
+  return t('app.sessionIdLocal', { id: sessionId })
+}
+
+function preferredScrollBehavior(): ScrollBehavior {
+  if (typeof window === 'undefined') return 'auto'
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+/** Shared `.segmented__btn` only styles `aria-pressed`; tabs need a visual state too. */
+function builderTabStyle(selected: boolean): CSSProperties | undefined {
+  if (!selected) return undefined
+  return {
+    color: 'var(--accent-strong)',
+    background: 'var(--surface)',
+    borderColor: 'var(--border)',
+    boxShadow: 'var(--shadow-sm)'
+  }
+}
+
+function modalFocusable(panel: HTMLElement): HTMLElement[] {
+  return Array.from(
+    panel.querySelectorAll<HTMLElement>(
+      'summary, button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter(
+    (element) =>
+      element.getClientRects().length > 0 &&
+      element.closest('[hidden]') === null &&
+      element.getAttribute('aria-hidden') !== 'true'
+  )
+}
+
+function D20Mark(): ReactElement {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M12 2.5 21 7.7v8.6L12 21.5 3 16.3V7.7l9-5.2Z" strokeLinejoin="round" />
+      <path d="M12 2.5v19M3 7.7l9 4.8 9-4.8" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+interface BootScreenProps {
+  loading: boolean
+  error: string | null
+  onRetry: () => void
+}
+
+function BootScreen({ loading, error, onRetry }: BootScreenProps): ReactElement {
+  const { t } = useI18n()
+  return (
+    <div className="boot">
+      <div className="panel boot__card">
+        <span className="boot__mark" aria-hidden="true">
+          <D20Mark />
+        </span>
+        <p className="eyebrow">{t('app.name')}</p>
+        <h1 className="boot__title">
+          {error === null ? t('app.loading') : t('app.loadError')}
+        </h1>
+        {error === null ? (
+          <p className="boot__text" role="status" aria-live="polite">
+            {loading ? t('app.loadingHint') : t('app.preparing')}
+          </p>
+        ) : (
+          <p className="boot__text" role="alert">
+            {error}
+          </p>
+        )}
+        {error !== null ? (
+          <div className="boot__actions">
+            <button type="button" className="btn btn--primary" onClick={onRetry}>
+              {t('action.retry')}
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+export default function App(): ReactElement {
+  const { snapshot, loading, error, reload, clearError } = useGame()
+  const dispatch = useGameStore((state) => state.dispatch)
+  const { t } = useI18n()
+
+  const [activeView, setActiveView] = useState<RailView>('adventure')
+  const [rightCollapsed, setRightCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia(NARROW_LAYOUT_QUERY).matches
+  })
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false)
+  const [combatBusy, setCombatBusy] = useState<boolean>(false)
+  const [combatOpen, setCombatOpen] = useState<boolean>(false)
+  const [tradeBusy, setTradeBusy] = useState<boolean>(false)
+  const [builderOpen, setBuilderOpen] = useState<boolean>(false)
+  const [builderTab, setBuilderTab] = useState<BuilderTab>('create')
+  const [activeModal, setActiveModal] = useState<SheetModal | null>(null)
+
+  const builderPanelRef = useRef<HTMLElement | null>(null)
+  const builderTabRef = useRef<HTMLButtonElement | null>(null)
+  const builderReturnFocusRef = useRef<HTMLElement | null>(null)
+  const builderBaselineCharacterId = useRef<string | null>(null)
+  const lastCombatKeyRef = useRef<string | null>(null)
+
+  const modalPanelRef = useRef<HTMLElement | null>(null)
+  const modalCloseRef = useRef<HTMLButtonElement | null>(null)
+  const modalReturnFocusRef = useRef<HTMLElement | null>(null)
+
+  const runIntent = useCallback(
+    async (intent: GameIntent): Promise<void> => {
+      setCombatBusy(true)
+      try {
+        await dispatch(intent)
+      } finally {
+        setCombatBusy(false)
+      }
+    },
+    [dispatch]
+  )
+
+  const combatActive = snapshot?.combat?.status === 'active'
+
+  const handleCloseCombat = useCallback((): void => {
+    // Returning from the result card only hides the window. The ended combat
+    // and its `CombatResult` stay in the snapshot: no delete, no campaign end,
+    // and an active combat is never silently replaced or hidden by history.
+    setCombatOpen(false)
+    clearError()
+  }, [clearError])
+
+  const handleBeginCombat = useCallback((): void => {
+    void runIntent({ type: 'combat.begin' })
+  }, [runIntent])
+
+  const handleMoveCombatant = useCallback(
+    (combatantId: string, to: Cell): void => {
+      void runIntent({ type: 'combat.move', combatantId, to })
+    },
+    [runIntent]
+  )
+
+  const handleAttack = useCallback(
+    (actorId: string, targetId: string): void => {
+      void runIntent({ type: 'combat.attack', actorId, targetId })
+    },
+    [runIntent]
+  )
+
+  const handleNextTurn = useCallback((): void => {
+    void runIntent({ type: 'combat.next-turn' })
+  }, [runIntent])
+
+  const handleEndCombat = useCallback((): void => {
+    void runIntent({ type: 'combat.end' })
+  }, [runIntent])
+
+  // Trade is opened by the director/test harness, never by a manual CTA. The
+  // window is mounted from the snapshot slice and dispatches host-owned quotes.
+  const runTradeIntent = useCallback(
+    async (intent: GameIntent): Promise<void> => {
+      setTradeBusy(true)
+      try {
+        await dispatch(intent)
+      } finally {
+        setTradeBusy(false)
+      }
+    },
+    [dispatch]
+  )
+
+  const handleTradeQuote = useCallback(
+    (action: TradeQuoteAction): void => {
+      void runTradeIntent({ type: 'trade.quote', ...action })
+    },
+    [runTradeIntent]
+  )
+
+  const handleTradeCommit = useCallback(
+    (action: TradeCommitAction): void => {
+      void runTradeIntent({ type: 'trade.commit', ...action })
+    },
+    [runTradeIntent]
+  )
+
+  const handleCloseTrade = useCallback((): void => {
+    void runTradeIntent({ type: 'trade.close' })
+  }, [runTradeIntent])
+
+  const handleToggleRight = useCallback((): void => {
+    setRightCollapsed((previous) => !previous)
+  }, [])
+
+  const handleCloseRight = useCallback((): void => {
+    setRightCollapsed(true)
+    window.setTimeout(() => {
+      document.querySelector<HTMLButtonElement>('.topbar__toggle')?.focus()
+    }, 0)
+  }, [])
+
+  const handleOpenSettings = useCallback((): void => {
+    setActiveModal(null)
+    setBuilderOpen(false)
+    setSettingsOpen(true)
+  }, [])
+
+  const handleCloseSettings = useCallback((): void => {
+    setSettingsOpen(false)
+  }, [])
+
+  const handleOpenBuilder = useCallback((): void => {
+    builderReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    builderBaselineCharacterId.current =
+      useGameStore.getState().snapshot?.character.id ?? null
+    setActiveModal(null)
+    setSettingsOpen(false)
+    setBuilderTab('create')
+    setBuilderOpen(true)
+  }, [])
+
+  const handleCloseBuilder = useCallback((): void => {
+    setBuilderOpen(false)
+    const target = builderReturnFocusRef.current
+    builderReturnFocusRef.current = null
+    if (target !== null) {
+      window.setTimeout(() => target.focus(), 0)
+    }
+  }, [])
+
+  const handleCloseModal = useCallback((): void => {
+    setActiveModal(null)
+    const target = modalReturnFocusRef.current
+    modalReturnFocusRef.current = null
+    if (target !== null) {
+      window.setTimeout(() => target.focus(), 0)
+    }
+  }, [])
+
+  const handleOpenModal = useCallback((modal: SheetModal): void => {
+    modalReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setSettingsOpen(false)
+    setBuilderOpen(false)
+    setActiveModal(modal)
+  }, [])
+
+  const handleOpenNotes = useCallback((): void => {
+    handleOpenModal('notes')
+  }, [handleOpenModal])
+
+  const handleOpenEquipment = useCallback((): void => {
+    handleOpenModal('equipment')
+  }, [handleOpenModal])
+
+  const handleOpenSpells = useCallback((): void => {
+    handleOpenModal('spells')
+  }, [handleOpenModal])
+
+  const handleOpenSheet = useCallback((): void => {
+    handleOpenModal('sheet')
+  }, [handleOpenModal])
+
+  const handleBuilderBackdropMouseDown = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>): void => {
+      if (event.target === event.currentTarget) {
+        handleCloseBuilder()
+      }
+    },
+    [handleCloseBuilder]
+  )
+
+  const handleBuilderKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLElement>): void => {
+      // SettingsPanel and CharacterBuilder both stop propagation; keep shortcuts
+      // owned by the background UI inside the dialog focus scope.
+      event.stopPropagation()
+
+      if (event.key === 'Escape') {
+        handleCloseBuilder()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const panel = builderPanelRef.current
+      if (panel === null) return
+
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'summary, button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(
+        (element) =>
+          !element.closest('[hidden]') &&
+          element.getAttribute('aria-hidden') !== 'true'
+      )
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (first === undefined || last === undefined) return
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    },
+    [handleCloseBuilder]
+  )
+
+  const handleModalBackdropMouseDown = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>): void => {
+      if (event.target === event.currentTarget) {
+        handleCloseModal()
+      }
+    },
+    [handleCloseModal]
+  )
+
+  const handleModalKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLElement>): void => {
+      // Keep Ctrl+J and other background shortcuts inside this dialog scope.
+      event.stopPropagation()
+
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        handleCloseModal()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const panel = modalPanelRef.current
+      if (panel === null) return
+
+      const focusable = modalFocusable(panel)
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (first === undefined || last === undefined) return
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    },
+    [handleCloseModal]
+  )
+
+  const handleNavigate = useCallback(
+    (view: RailView): void => {
+      if (view === 'heroes') {
+        handleOpenNotes()
+        return
+      }
+
+      setActiveView(view)
+    },
+    [handleOpenNotes]
+  )
+
+  const currentCharacterId = snapshot?.character.id ?? null
+  const currentCombat = snapshot?.combat ?? null
+  const combatKey =
+    currentCombat === null
+      ? null
+      : `${currentCombat.id}:${currentCombat.status === 'ended' ? 'ended' : 'live'}`
+
+  useEffect(() => {
+    // A new encounter (or its result) opens the single combat window. Closing
+    // it is local UI state; the encounter itself stays in the snapshot.
+    if (combatKey === null) {
+      setCombatOpen(false)
+    } else if (lastCombatKeyRef.current !== combatKey) {
+      setCombatOpen(true)
+    }
+    lastCombatKeyRef.current = combatKey
+  }, [combatKey])
+
+  useEffect(() => {
+    if (!builderOpen) return undefined
+    const timer = window.setTimeout(() => {
+      builderTabRef.current?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [builderOpen])
+
+  useEffect(() => {
+    if (activeModal === null) return undefined
+    const timer = window.setTimeout(() => {
+      modalCloseRef.current?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [activeModal])
+
+  useEffect(() => {
+    if (activeModal !== 'sheet') return undefined
+    // CharacterSheet owns its compact/full state. The "Полный лист" action
+    // promises the detailed view, so activate its own full-mode segment once
+    // instead of keeping a second mode flag in the shell.
+    const timer = window.setTimeout(() => {
+      const panel = modalPanelRef.current
+      if (panel === null) return
+      const modeButtons = Array.from(
+        panel.querySelectorAll<HTMLButtonElement>('.sheet__toolbar .segmented__btn')
+      )
+      // The sheet toolbar renders compact first, full second.
+      const fullButton = modeButtons[1]
+      if (fullButton !== undefined && fullButton.getAttribute('aria-pressed') !== 'true') {
+        fullButton.click()
+      }
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [activeModal])
+
+  useEffect(() => {
+    const media = window.matchMedia(NARROW_LAYOUT_QUERY)
+    const handleChange = (event: MediaQueryListEvent): void => {
+      if (!event.matches) return
+      // Capture focus ownership before the rail is hidden by the state update;
+      // hiding a focused subtree otherwise drops focus on <body>.
+      const rail = document.getElementById('right-rail')
+      const railHadFocus = rail !== null && rail.contains(document.activeElement)
+      setRightCollapsed(true)
+      if (railHadFocus) {
+        window.setTimeout(() => {
+          document.querySelector<HTMLButtonElement>('.topbar__toggle')?.focus()
+        }, 0)
+      }
+    }
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange)
+  }, [])
+
+  useEffect(() => {
+    if (!builderOpen) return
+    const baseline = builderBaselineCharacterId.current
+    if (baseline === null || currentCharacterId === null || currentCharacterId === baseline) {
+      return
+    }
+
+    // The builder dispatches character.create itself; a new sheet id is the
+    // success signal. Close the drawer, show the hero rail and return the
+    // workspace to the adventure view without disturbing an ongoing combat.
+    handleCloseBuilder()
+    setActiveView('adventure')
+    setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
+    window.setTimeout(() => {
+      document.getElementById('panel-chat')?.scrollIntoView({
+        block: 'start',
+        behavior: preferredScrollBehavior()
+      })
+    }, 0)
+  }, [builderOpen, currentCharacterId, handleCloseBuilder])
+
+  if (snapshot === null) {
+    return <BootScreen loading={loading} error={error} onRetry={() => void reload()} />
+  }
+
+  const playerCombatant =
+    snapshot.combat?.combatants.find(
+      (combatant) =>
+        combatant.id === snapshot.character.id ||
+        combatant.characterId === snapshot.character.id
+    ) ?? null
+
+  const modalCopy = activeModal === null ? null : MODAL_COPY[activeModal]
+  const modalBody =
+    activeModal === 'equipment' ? (
+      <EquipmentPanel />
+    ) : activeModal === 'spells' ? (
+      <SpellPanel headingLevel={3} />
+    ) : activeModal === 'sheet' ? (
+      <CharacterSheet sheet={snapshot.character} combatant={playerCombatant} />
+    ) : null
+
+  // TravelerNotes owns its backdrop, focus trap, Escape handling and close
+  // button; the other panels are content-only and use the shared shell below.
+  const notesModal =
+    activeModal === 'notes' ? <TravelerNotes onClose={handleCloseModal} /> : null
+
+  const appModal =
+    activeModal === null || activeModal === 'notes' || modalCopy === null ? null : (
+      <div
+        className="modal-backdrop modal-backdrop--center"
+        onMouseDown={handleModalBackdropMouseDown}
+      >
+        <section
+          className={`app-modal app-modal--${activeModal}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`app-modal-title-${activeModal}`}
+          ref={modalPanelRef}
+          onKeyDown={handleModalKeyDown}
+        >
+          <header className="app-modal__header">
+            <div className="app-modal__heading">
+              <h2 className="app-modal__title" id={`app-modal-title-${activeModal}`}>
+                {t(modalCopy.titleKey)}
+              </h2>
+              <p className="app-modal__subtitle">{t(modalCopy.subtitleKey)}</p>
+            </div>
+            <button
+              ref={modalCloseRef}
+              type="button"
+              className="icon-btn app-modal__close"
+              aria-label={t('app.modal.close', { title: t(modalCopy.titleKey) })}
+              title={t('app.closeEsc')}
+              onClick={handleCloseModal}
+            >
+              ×
+            </button>
+          </header>
+          <div className="app-modal__body">{modalBody}</div>
+        </section>
+      </div>
+    )
+
+  const rightPanel = (
+    <HeroSummary
+      sheet={snapshot.character}
+      combatant={playerCombatant}
+      onOpenNotes={handleOpenNotes}
+      onOpenSpells={handleOpenSpells}
+      onOpenEquipment={handleOpenEquipment}
+      onOpenSheet={handleOpenSheet}
+      onHide={handleCloseRight}
+    />
+  )
+
+  const center = (
+    <>
+      {error !== null ? (
+        <div className="alert alert--error" role="alert">
+          <div className="alert__body">{error}</div>
+          <div className="alert__actions">
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => {
+                void reload()
+              }}
+            >
+              {t('action.refresh')}
+            </button>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={clearError}>
+              {t('action.hide')}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {activeView === 'journal' ? (
+        <div className="center-cell center-cell--journal" id="panel-journal">
+          <JournalPanel />
+        </div>
+      ) : (
+        <div className="center-grid">
+          <div className="center-cell center-cell--chat" id="panel-chat">
+            <ChatPanel />
+          </div>
+        </div>
+      )}
+    </>
+  )
+
+  const builderDialog =
+    builderOpen ? (
+      <div
+        className="modal-backdrop modal-backdrop--center"
+        onMouseDown={handleBuilderBackdropMouseDown}
+      >
+        <section
+          className="builder-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="builder-dialog-title"
+          ref={builderPanelRef}
+          onKeyDown={handleBuilderKeyDown}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: 'min(1080px, 100%)',
+            maxHeight: '100%',
+            minHeight: 0
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flex: '0 0 auto',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--space-2)',
+              marginBottom: 'var(--space-2)',
+              padding: '6px 8px',
+              background: 'var(--surface)',
+              border: '1px solid var(--border-strong)',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--shadow-md)'
+            }}
+          >
+            <div className="segmented" role="tablist" aria-label={t('action.newCharacter')}>
+              <button
+                ref={builderTabRef}
+                type="button"
+                role="tab"
+                id="builder-tab-create"
+                className="segmented__btn"
+                aria-selected={builderTab === 'create'}
+                aria-controls="builder-panel-create"
+                style={builderTabStyle(builderTab === 'create')}
+                onClick={() => setBuilderTab('create')}
+              >
+                {t('builder.tabCreate')}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="builder-tab-classes"
+                className="segmented__btn"
+                aria-selected={builderTab === 'classes'}
+                aria-controls="builder-panel-classes"
+                style={builderTabStyle(builderTab === 'classes')}
+                onClick={() => setBuilderTab('classes')}
+              >
+                {t('builder.tabClasses')}
+              </button>
+            </div>
+            <h2 className="sr-only" id="builder-dialog-title">
+              {t('action.newCharacter')}
+            </h2>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={t('action.closeBuilder')}
+              title={t('app.closeEsc')}
+              onClick={handleCloseBuilder}
+            >
+              ×
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: 0,
+              overflowY: 'auto',
+              overscrollBehavior: 'contain',
+              paddingRight: 2
+            }}
+          >
+            {/* Both panels stay mounted so form state and catalog scroll survive tab switches. */}
+            <div
+              role="tabpanel"
+              id="builder-panel-create"
+              aria-labelledby="builder-tab-create"
+              hidden={builderTab !== 'create'}
+            >
+              <CharacterBuilder />
+            </div>
+            <div
+              role="tabpanel"
+              id="builder-panel-classes"
+              aria-labelledby="builder-tab-classes"
+              hidden={builderTab !== 'classes'}
+            >
+              <ClassBrowser />
+            </div>
+          </div>
+        </section>
+      </div>
+    ) : null
+
+  return (
+    <Layout
+      campaignName={t('app.campaignName')}
+      sessionLabel={formatSessionLabel(snapshot.sessionId, t)}
+      activeView={activeView}
+      rightCollapsed={rightCollapsed}
+      center={center}
+      right={rightPanel}
+      journalCount={snapshot.journal.length}
+      worldCount={snapshot.companions.length + snapshot.npcs.length}
+      overlays={
+        <>
+          {settingsOpen ? <SettingsPanel onClose={handleCloseSettings} /> : null}
+          {builderDialog}
+          {notesModal}
+          {appModal}
+          <CombatHost
+            combat={snapshot.combat}
+            open={combatOpen}
+            busy={combatBusy}
+            error={error}
+            onBegin={handleBeginCombat}
+            onMove={handleMoveCombatant}
+            onAttack={handleAttack}
+            onNextTurn={handleNextTurn}
+            onEnd={handleEndCombat}
+            onClose={handleCloseCombat}
+          />
+          {snapshot.trade !== null ? (
+            <TradeWindow
+              trade={snapshot.trade}
+              inventory={snapshot.character.inventory}
+              busy={tradeBusy}
+              error={error}
+              onQuote={handleTradeQuote}
+              onCommit={handleTradeCommit}
+              onClose={handleCloseTrade}
+            />
+          ) : null}
+        </>
+      }
+      onNavigate={handleNavigate}
+      onToggleRight={handleToggleRight}
+      onCloseRight={handleCloseRight}
+      onOpenSettings={handleOpenSettings}
+      onCreateCharacter={handleOpenBuilder}
+      createCharacterDisabled={combatActive}
+    />
+  )
+}

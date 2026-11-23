@@ -1,0 +1,495 @@
+/*
+ * Equipment tab / modal. Hidden from the right rail: the host opens it as a
+ * separate view, so the panel owns its scroll area and works inside a dialog
+ * at 1366×768. Light parchment palette, tokens only.
+ */
+
+.equipment-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Standalone (own header + close button) needs its own bounded scroll area. */
+.equipment-panel--standalone {
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.equipment-panel__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.98), rgba(247, 240, 227, 0.92)),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.equipment-panel__heading {
+  min-width: 0;
+}
+
+.equipment-panel__title {
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.equipment-panel__subtitle {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.equipment-panel__header-side {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.equipment-panel__ac-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 10px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid rgba(139, 94, 52, 0.28);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.equipment-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: hidden;
+}
+
+.equipment-panel--standalone > .equipment-panel__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * A3's shared sheet modal already supplies the frame, title and padding;
+ * keep the equipment content flush so there is only one header on screen.
+ */
+.app-modal__body > .equipment-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.app-modal__body > .equipment-panel > .equipment-panel__body {
+  padding: 0;
+}
+
+.equipment-panel__hint {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* AC --------------------------------------------------------------------- */
+
+.equipment-ac {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) minmax(250px, 1.25fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.equipment-ac__summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.equipment-ac__value {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.equipment-ac__summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.equipment-ac__label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.equipment-ac__state {
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.equipment-ac__breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+}
+
+.equipment-ac__part {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(185, 168, 140, 0.55);
+}
+
+.equipment-ac__part:last-child {
+  border-bottom: 0;
+}
+
+.equipment-ac__part dt {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.equipment-ac__part dd {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.equipment-ac__part--total dt,
+.equipment-ac__part--total dd {
+  color: var(--accent-strong);
+}
+
+.equipment-ac__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.equipment-ac__note--warning {
+  color: #6a4600;
+}
+
+/* Summary ---------------------------------------------------------------- */
+
+.equipment-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Slots ------------------------------------------------------------------ */
+
+.equipment-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.equipment-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 10px 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.equipment-slot__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.equipment-slot__title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.equipment-slot__hint {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.equipment-slot__empty {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  margin-top: 2px;
+  color: var(--text-faint);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Item cards ------------------------------------------------------------- */
+
+.equipment-item-list,
+.equipment-backpack__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipment-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+.equipment-item--equipped {
+  border-left-color: var(--success);
+}
+
+.equipment-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.equipment-item__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.equipment-item__name {
+  min-width: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.equipment-item__head .badge {
+  flex: 0 0 auto;
+}
+
+.equipment-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.equipment-item__tags .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.equipment-item__description {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.equipment-item__properties {
+  padding: 4px 6px;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border-radius: 5px;
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.equipment-item__properties-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.equipment-item__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.equipment-item__actions .btn {
+  min-width: 74px;
+}
+
+.equipment-item__note {
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-style: italic;
+}
+
+/* Backpack --------------------------------------------------------------- */
+
+.equipment-backpack {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.equipment-backpack__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.equipment-backpack__heading {
+  min-width: 0;
+}
+
+.equipment-backpack__title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.equipment-backpack__hint {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.equipment-backpack__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-top: var(--space-2);
+}
+
+.equipment-backpack__empty {
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Feedback --------------------------------------------------------------- */
+
+.equipment-panel__feedback {
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.equipment-panel__feedback--success {
+  color: #1f5438;
+  background: var(--success-soft);
+  border-color: rgba(44, 106, 71, 0.28);
+}
+
+.equipment-panel__feedback--error {
+  color: #6f231a;
+  background: var(--danger-soft);
+  border-color: #d8b4ac;
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .equipment-ac {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equipment-slots,
+  .equipment-backpack__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .equipment-panel__header {
+    flex-wrap: wrap;
+    padding: var(--space-3);
+  }
+
+  .equipment-panel__body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+
+  .equipment-item__head {
+    flex-wrap: wrap;
+  }
+
+  .equipment-item__actions .btn {
+    width: 100%;
+  }
+}

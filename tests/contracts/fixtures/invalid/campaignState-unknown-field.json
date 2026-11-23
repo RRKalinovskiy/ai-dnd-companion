@@ -1,0 +1,14 @@
+{
+  "status": "active",
+  "stage": "act-1",
+  "arcNumber": 1,
+  "milestones": [],
+  "deadline": {
+    "kind": "milestones",
+    "remaining": 3
+  },
+  "ending": null,
+  "startedAt": "2026-11-21T00:00:00.000Z",
+  "lastSessionId": "session-phase-0",
+  "revision": 4
+}

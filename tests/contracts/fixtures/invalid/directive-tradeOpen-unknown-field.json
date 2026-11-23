@@ -1,0 +1,7 @@
+{
+  "type": "trade.open",
+  "merchantTemplateId": "merchant-template-common",
+  "qualityTier": "common",
+  "greeting": "Мирта кивает на полки и ждёт, пока вы назовёте, что ищете.",
+  "itemIds": ["torch"]
+}

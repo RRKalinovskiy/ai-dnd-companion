@@ -1,0 +1,172 @@
+/* Successor dialog (Phase 7 W3.2) -------------------------------------- */
+
+.successor-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(720px, 100%);
+  max-height: min(92vh, 900px);
+  padding: var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.successor-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.successor-dialog__eyebrow {
+  color: var(--accent-strong);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.successor-dialog__title {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.successor-dialog__subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.successor-dialog__predecessor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.successor-dialog__card-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.successor-dialog__card-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.successor-dialog__card-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.successor-dialog__notice,
+.successor-dialog__failure,
+.successor-dialog__success {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.successor-dialog__notice {
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px dashed var(--border-strong);
+}
+
+.successor-dialog__failure {
+  color: var(--danger);
+  background: var(--surface-alt);
+  border: 1px solid var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.successor-dialog__success {
+  color: var(--success, #2f6b46);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.successor-dialog__section-title {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.successor-dialog__inheritance-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.successor-dialog__inheritance-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.successor-dialog__inheritance-row dt {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.successor-dialog__inheritance-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.successor-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.successor-dialog__gender-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.successor-dialog__gender {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.successor-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .successor-dialog__inheritance-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 7 — входящие ассеты</title>
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --paper-2: #f1e4c5;
+      --ink: #3d3227;
+      --muted: #6b5b4a;
+      --line: #c8b28c;
+      --accent: #7a5c3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+    main { max-width: 1320px; margin: 0 auto; padding: 40px 28px 64px; }
+    h1 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 38px; font-weight: 600; }
+    .sub { color: var(--muted); margin: 0 0 26px; }
+    h2 { margin: 38px 0 14px; font-family: Georgia, serif; font-size: 26px; color: var(--accent); font-weight: 600; }
+    .grid { display: grid; gap: 18px; }
+    .maps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tokens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .shop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    figure {
+      margin: 0;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    figure img { display: block; width: 100%; border-radius: 8px; background: #fff; }
+    .tokens figure img, .shop figure img { object-fit: contain; }
+    .tokens figure img { aspect-ratio: 1; }
+    .shop figure img { aspect-ratio: 1; padding: 8px; }
+    figcaption { padding-top: 10px; }
+    figcaption b { display: block; font-size: 15px; }
+    figcaption span { color: var(--muted); font-size: 13px; }
+    .note {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: #fbf4e4;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2d3b8; vertical-align: top; }
+    th { color: var(--accent); font-weight: 600; }
+    code { font-family: Consolas, monospace; font-size: 13px; }
+    a { color: var(--accent); }
+    @media (max-width: 900px) {
+      .maps, .tokens, .shop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .maps, .tokens, .shop { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Phase 7 — входящие ассеты</h1>
+  <p class="sub">Карты, токены героев и дополнительные товары. Проверено 21.11.2026.
+    Полные условия и атрибуция — <a href="LICENSES.md">LICENSES.md</a>,
+    отчёт — <a href="REPORT.md">REPORT.md</a>.</p>
+
+  <h2>Карты · 1920 × 1080</h2>
+  <div class="grid maps">
+    <figure>
+      <img src="map/forest-road.jpg" alt="Лесная дорога, вид сверху">
+      <figcaption><b>Лесная дорога</b><span>TerrainTale · CC BY 4.0 · сетка удалена, кадрирование</span></figcaption>
+    </figure>
+    <figure>
+      <img src="map/tavern.jpg" alt="Таверна, вид сверху">
+      <figcaption><b>Таверна «The Weary Traveller»</b><span>TerrainTale · CC BY 4.0 · сетка удалена, кадрирование</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>Токены героев · 512 × 512 PNG</h2>
+  <div class="grid tokens">
+    <figure>
+      <img src="tokens/elf-bard.png" alt="Лесная эльфийка-бард">
+      <figcaption><b>Лесная эльфийка-бард</b><span>Wesnoth · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="tokens/dwarf-cleric.png" alt="Дварфийская жрица">
+      <figcaption><b>Дварфийская жрица</b><span>SummerEngine · CC0 1.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="tokens/human-rogue.png" alt="Человек-плут">
+      <figcaption><b>Человек-плут</b><span>Wesnoth · CC BY-SA 4.0</span></figcaption>
+    </figure>
+    <figure>
+      <img src="tokens/boss-crown-guard.png" alt="Страж короны, босс">
+      <figcaption><b>Страж короны (босс)</b><span>Wesnoth · CC BY-SA 4.0</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>Товары · 256 × 256 PNG · Colorless Lab</h2>
+  <div class="grid shop">
+    <figure><img src="shop/rations.png" alt="Рационы"><figcaption><b>Рационы</b><span>dried meat</span></figcaption></figure>
+    <figure><img src="shop/waterskin.png" alt="Воды мех"><figcaption><b>Воды мех</b><span>waterskin</span></figcaption></figure>
+    <figure><img src="shop/lantern.png" alt="Фонарь"><figcaption><b>Фонарь</b><span>lantern</span></figcaption></figure>
+    <figure><img src="shop/oil-flask.png" alt="Масло"><figcaption><b>Масло</b><span>oil-flask · fallback</span></figcaption></figure>
+    <figure><img src="shop/bedroll.png" alt="Спальник"><figcaption><b>Спальник</b><span>bedroll</span></figcaption></figure>
+    <figure><img src="shop/tinderbox.png" alt="Трутница"><figcaption><b>Трутница</b><span>tinderbox · fallback</span></figcaption></figure>
+    <figure><img src="shop/potion-of-healing-greater.png" alt="Зелье лечения"><figcaption><b>Зелье лечения+</b><span>large healing potion</span></figcaption></figure>
+    <figure><img src="shop/scroll-of-identify.png" alt="Свиток опознания"><figcaption><b>Свиток опознания</b><span>identify scroll</span></figcaption></figure>
+  </div>
+
+  <h2>Лицензии</h2>
+  <table>
+    <thead><tr><th>Файл</th><th>Источник</th><th>Лицензия</th><th>Что требуется</th></tr></thead>
+    <tbody>
+      <tr><td><code>map/forest-road.jpg</code><br><code>map/tavern.jpg</code></td><td>TerrainTale</td><td>CC BY 4.0</td><td>Атрибуция TerrainTale + список CC BY 4.0 моделей</td></tr>
+      <tr><td><code>tokens/elf-bard.png</code><br><code>tokens/human-rogue.png</code><br><code>tokens/boss-crown-guard.png</code></td><td>The Battle for Wesnoth</td><td>CC BY-SA 4.0</td><td>Атрибуция, производные токены — под той же лицензией</td></tr>
+      <tr><td><code>tokens/dwarf-cleric.png</code></td><td>Jake Fade / SummerEngine</td><td>CC0 1.0</td><td>Ничего (кредит — по желанию)</td></tr>
+      <tr><td><code>shop/*.png</code></td><td>Colorless Lab</td><td>Colorless Lab Free Asset License 1.0</td><td>Не распространять сырые файлы пака</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">Три токена Wesnoth — CC BY-SA 4.0, а не CC0. Коммерческое использование
+    разрешено, но производные файлы токенов должны оставаться под CC BY-SA 4.0.
+    Если проект требует только CC0/CC BY — замените их; дварфийский токен уже CC0.</p>
+
+  <p class="note">Строгое расширение: 10 карт в <code>maps2/</code> (точные сцены)
+    и 8 строгих расовых токенов в <code>races/</code>. Нет активных CC BY-SA и
+    кросс-расовых fallback. Сводный лист —
+    <a href="contact-sheet-extension.png">contact-sheet-extension.png</a>,
+    отчёт — <a href="REPORT3.md">REPORT3.md</a>, лицензии — §6–§8 в
+    <a href="LICENSES.md">LICENSES.md</a>.</p>
+</main>
+</body>
+</html>

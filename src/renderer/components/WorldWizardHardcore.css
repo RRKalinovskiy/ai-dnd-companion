@@ -1,0 +1,228 @@
+/*
+ * WorldWizardHardcore — step 5 of world creation (Phase 7 W2.2).
+ *
+ * The step reuses the W2.1 shell (`.ww`), so this file only adds the hardcore
+ * toggle, the one-life warning, the consent block and the compiled preview.
+ * The hidden W2.1 instance preserves the user's form state while step 5 is
+ * visible.
+ */
+
+.ww-hardcore__wizard {
+  min-height: 100%;
+}
+
+.ww-hardcore__wizard[hidden] {
+  display: none;
+}
+
+.ww-hardcore__wizard:focus {
+  outline: none;
+}
+
+.ww-hardcore__toggle {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--space-3);
+  cursor: pointer;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ww-hardcore__toggle:hover {
+  border-color: var(--accent);
+}
+
+.ww-hardcore__toggle--on {
+  background: var(--warning-soft);
+  border-color: var(--danger);
+}
+
+.ww-hardcore__toggle input,
+.ww-hardcore__ack input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--danger);
+}
+
+.ww-hardcore__toggle-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ww-hardcore__toggle-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ww-hardcore__toggle-hint {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.ww-hardcore__warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+}
+
+.ww-hardcore__warning-title {
+  margin: 0;
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ww-hardcore__warning-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ww-hardcore__consequences {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ww-hardcore__ack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.ww-hardcore__ack-label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ww-hardcore__ack-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.ww-hardcore__ack .field__error {
+  margin: 0;
+}
+
+.ww-hardcore__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ww-hardcore__preview-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ww-hardcore__preview-hint,
+.ww-hardcore__preview-message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.ww-hardcore__preview-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--danger);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ww-hardcore__preview-error p {
+  margin: 0;
+}
+
+.ww-hardcore__details {
+  min-width: 0;
+}
+
+.ww-hardcore__details summary {
+  min-height: 32px;
+  padding: 6px 0;
+  cursor: pointer;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ww-hardcore__prompt {
+  max-height: 220px;
+  margin: 4px 0 0;
+  padding: var(--space-2) var(--space-3);
+  overflow: auto;
+  color: var(--text);
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+  .ww-hardcore__warning,
+  .ww-hardcore__ack,
+  .ww-hardcore__preview {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-hardcore__toggle {
+    transition: none;
+  }
+}

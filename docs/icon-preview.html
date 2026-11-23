@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иконки и портреты · ассеты</title>
+<style>
+  :root {
+    --ink: #3d3227;
+    --ink-soft: #5f4f3f;
+    --paper: #f8f2e6;
+    --card: #fffaf0;
+    --tile: #f3e8d3;
+    --line: #dfcfb2;
+    --muted: #7d6a55;
+    --fallback: #a4652e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 20% -10%, #fffaf0 0%, rgba(255,250,240,0) 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 44px 28px 72px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 30px; }
+  .eyebrow {
+    margin: 0 0 10px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+  .lede { max-width: 860px; margin: 0; font-size: 15px; line-height: 1.62; color: var(--ink-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,250,240,0.6); font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px; color: var(--muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(61,50,39,0.25); }
+  h2 { margin: 38px 0 4px; font-size: 21px; font-weight: 600; }
+  h3 { margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+  .hint { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid.portraits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 1px 0 rgba(61,50,39,0.04);
+  }
+  .item-top { display: flex; align-items: flex-end; gap: 16px; min-height: 112px; }
+  .hero { margin: 0; text-align: center; }
+  .hero img { display: block; width: 96px; height: 96px; }
+  .sizes { display: flex; align-items: flex-end; gap: 12px; padding-bottom: 4px; }
+  .sizes figure { margin: 0; text-align: center; }
+  .sizes img { display: block; margin: 0 auto; }
+  .sizes figcaption, .hero figcaption {
+    margin-top: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 9px; color: #947f66;
+  }
+  .meta { margin-top: 12px; padding-top: 11px; border-top: 1px solid #eee1c8; }
+  .meta code, .eq-meta code {
+    display: inline-block; padding: 2px 6px; border-radius: 5px;
+    background: var(--tile); color: #5b4833;
+    font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 10px;
+    letter-spacing: 0.01em;
+  }
+  .meta p, .eq-meta p { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  .eq-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .eq-card {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 12px 11px;
+  }
+  .eq-visual { display: flex; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
+  .eq-hero, .eq-small { margin: 0; text-align: center; }
+  .eq-hero img, .eq-small img { display: block; margin: 0 auto; }
+  .eq-hero figcaption, .eq-small figcaption {
+    margin-top: 2px; font-family: ui-monospace, Consolas, monospace; font-size: 8px; color: #947f66;
+  }
+  .eq-meta { min-width: 0; }
+  .eq-meta code { overflow-wrap: anywhere; }
+  .eq-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .tag {
+    display: inline-block; padding: 2px 6px; border-radius: 999px;
+    border: 1px solid #cfdcbd; background: #f1f6e8; color: #52663a;
+    font-family: ui-monospace, Consolas, monospace; font-size: 8px;
+  }
+  .tag--fallback { border-color: #e5c8a6; background: #fbf0e2; color: var(--fallback); }
+  .tag--muted { border-color: var(--line); background: transparent; color: #947f66; }
+  .portrait-card { text-align: center; }
+  .portrait-main img { display: block; width: 128px; height: 128px; margin: 0 auto; }
+  .portrait-sizes { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin-top: 10px; }
+  .portrait-sizes figure { margin: 0; }
+  .portrait-sizes img { display: block; margin: 0 auto; }
+  .portrait-sizes figcaption { margin-top: 3px; font-family: ui-monospace, Consolas, monospace; font-size: 9px; color: #947f66; }
+  .portrait-card .meta { text-align: left; }
+  .sheet {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;
+    padding: 18px 20px; background: rgba(255,250,240,0.55);
+    border: 1px dashed #d9c5a4; border-radius: 14px;
+  }
+  .sheet figure { margin: 0; text-align: center; width: 64px; }
+  .sheet img { display: block; margin: 0 auto; }
+  .sheet figcaption {
+    margin-top: 3px; font-family: ui-monospace, Consolas, monospace; font-size: 7px;
+    color: #8a7660; overflow-wrap: anywhere; line-height: 1.25;
+  }
+  .notes {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    margin-top: 30px; padding: 18px 20px; border: 1px solid var(--line);
+    border-radius: 14px; background: rgba(255,250,240,0.6);
+    font-size: 13px; line-height: 1.55; color: var(--ink-soft);
+  }
+  .notes h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.02em; color: var(--ink); }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes li { margin: 3px 0; }
+  details { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: rgba(255,250,240,0.55); }
+  summary { cursor: pointer; font-size: 13px; color: var(--ink-soft); }
+  .id-list { columns: 4; column-gap: 26px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .id-list li { break-inside: avoid; margin: 2px 0; font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted); }
+  footer { margin-top: 34px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 1100px) {
+    .eq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    .grid, .grid.portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .eq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .notes { grid-template-columns: 1fr; }
+    .id-list { columns: 2; }
+  }
+  @media (max-width: 620px) {
+    .page { padding: 28px 16px 48px; }
+    h1 { font-size: 26px; }
+    .grid, .grid.portraits, .eq-grid { grid-template-columns: 1fr; }
+    .item-top { justify-content: center; }
+    .id-list { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">Осколки короны · ассеты</p>
+    <h1>Иконки предметов и портреты</h1>
+    <p class="lede">
+      Шесть товаров лавки и 55 предметов снаряжения из каталога SRD.
+      Предметы — растровые PNG 256×256 с прозрачным фоном из набора Colorless Lab;
+      портреты — локальные SVG в прежнем «бумажном» стиле. Здесь же проверка
+      читаемости на 64, 48 и 32 px и полный список стабильных id.
+    </p>
+    <div class="chips">
+      <span class="chip"><i class="dot" style="background:#f3e8d3"></i>paper #F3E8D3</span>
+      <span class="chip"><i class="dot" style="background:#3d3227"></i>ink #3D3227</span>
+      <span class="chip"><i class="dot" style="background:#a74b43"></i>healing #A74B43</span>
+      <span class="chip"><i class="dot" style="background:#6f8051"></i>antitoxin #6F8051</span>
+      <span class="chip"><i class="dot" style="background:#a9c9bf"></i>glass #A9C9BF</span>
+      <span class="chip"><i class="dot" style="background:#c2a05c"></i>brass #C2A05C</span>
+      <span class="chip">PNG 256×256 · RGBA</span>
+      <span class="chip">55 снаряжения · 29 точных / 26 fallback</span>
+      <span class="chip">SVG 128×128 · портреты</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Товары · 6</h2>
+    <p class="hint">Показаны 96 / 48 / 32 px. Это прежние шесть товаров лавки; имена файлов и id не менялись, формат — PNG 256×256.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/potion-of-healing.png" width="96" height="96" alt="Зелье лечения"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/potion-of-healing.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/potion-of-healing.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>potion-of-healing</code><p>Зелье лечения · Potion of healing</p></div>
+      </article>
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/scroll-of-protection.png" width="96" height="96" alt="Свиток защиты"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/scroll-of-protection.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/scroll-of-protection.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>scroll-of-protection</code><p>Свиток защиты · Scroll of protection</p></div>
+      </article>
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/antitoxin.png" width="96" height="96" alt="Противоядие"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/antitoxin.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/antitoxin.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>antitoxin</code><p>Противоядие · Antitoxin</p></div>
+      </article>
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/torch.png" width="96" height="96" alt="Факел"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/torch.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/torch.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>torch</code><p>Факел · Torch</p></div>
+      </article>
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/hempen-rope.png" width="96" height="96" alt="Пеньковая верёвка"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/hempen-rope.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/hempen-rope.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>hempen-rope</code><p>Пеньковая верёвка · Hempen rope</p></div>
+      </article>
+      <article class="card">
+        <div class="item-top">
+          <figure class="hero"><img src="../src/renderer/assets/items/explorers-pack.png" width="96" height="96" alt="Набор путешественника"><figcaption>96</figcaption></figure>
+          <div class="sizes">
+            <figure><img src="../src/renderer/assets/items/explorers-pack.png" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../src/renderer/assets/items/explorers-pack.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div>
+        </div>
+        <div class="meta"><code>explorers-pack</code><p>Набор путешественника · Explorer's pack</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Оружие · 37</h2>
+    <p class="hint">Сетка 64 px и контроль 32 px. Бейдж «fallback» значит, что в наборе нет отдельной иконки этого предмета и выбран ближайший по смыслу предмет; это не редкость.</p>
+    <div class="eq-grid">
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/battleaxe.png" width="64" height="64" alt="Боевой топор"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/battleaxe.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>battleaxe</code>
+          <p>Боевой топор · Battleaxe</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_02_battle_axe.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/blowgun.png" width="64" height="64" alt="Духовая трубка"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/blowgun.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>blowgun</code>
+          <p>Духовая трубка · Blowgun</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C05_15_blowgun.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/club.png" width="64" height="64" alt="Дубинка"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/club.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>club</code>
+          <p>Дубинка · Club</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C02_06_smith_s_hammer.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/crossbow-hand.png" width="64" height="64" alt="Ручной арбалет"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/crossbow-hand.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>crossbow-hand</code>
+          <p>Ручной арбалет · Crossbow, hand</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C03_12_crossbow.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/crossbow-heavy.png" width="64" height="64" alt="Тяжёлый арбалет"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/crossbow-heavy.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>crossbow-heavy</code>
+          <p>Тяжёлый арбалет · Crossbow, heavy</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C03_12_crossbow.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/crossbow-light.png" width="64" height="64" alt="Лёгкий арбалет"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/crossbow-light.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>crossbow-light</code>
+          <p>Лёгкий арбалет · Crossbow, light</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C03_12_crossbow.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/dagger.png" width="64" height="64" alt="Кинжал"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/dagger.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>dagger</code>
+          <p>Кинжал · Dagger</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C05_02_dagger.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/dart.png" width="64" height="64" alt="Дротик"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/dart.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>dart</code>
+          <p>Дротик · Dart</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C05_06_throwing_knives.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/flail.png" width="64" height="64" alt="Цеп"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/flail.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>flail</code>
+          <p>Цеп · Flail</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_09_flail.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/glaive.png" width="64" height="64" alt="Глефа"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/glaive.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>glaive</code>
+          <p>Глефа · Glaive</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_05_glaive.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/greataxe.png" width="64" height="64" alt="Секира"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/greataxe.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>greataxe</code>
+          <p>Секира · Greataxe</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_05_great_axe.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/greatclub.png" width="64" height="64" alt="Палица"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/greatclub.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>greatclub</code>
+          <p>Палица · Greatclub</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C04_01_wooden_staff.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/greatsword.png" width="64" height="64" alt="Двуручный меч"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/greatsword.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>greatsword</code>
+          <p>Двуручный меч · Greatsword</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C01_06_greatsword.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/halberd.png" width="64" height="64" alt="Алебарда"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/halberd.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>halberd</code>
+          <p>Алебарда · Halberd</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_06_halberd.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/handaxe.png" width="64" height="64" alt="Ручной топор"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/handaxe.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>handaxe</code>
+          <p>Ручной топор · Handaxe</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_01_hand_axe.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/javelin.png" width="64" height="64" alt="Метательное копьё"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/javelin.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>javelin</code>
+          <p>Метательное копьё · Javelin</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_07_javelin.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/lance.png" width="64" height="64" alt="Копьё всадника"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/lance.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>lance</code>
+          <p>Копьё всадника · Lance</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_03_jousting_lance.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/light-hammer.png" width="64" height="64" alt="Лёгкий молот"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/light-hammer.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>light-hammer</code>
+          <p>Лёгкий молот · Light hammer</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C02_06_smith_s_hammer.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/longbow.png" width="64" height="64" alt="Длинный лук"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/longbow.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>longbow</code>
+          <p>Длинный лук · Longbow</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_10_longbow.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/longsword.png" width="64" height="64" alt="Длинный меч"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/longsword.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>longsword</code>
+          <p>Длинный меч · Longsword</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C01_03_steel_longsword.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/mace.png" width="64" height="64" alt="Булава"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/mace.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>mace</code>
+          <p>Булава · Mace</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_08_flanged_mace.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/maul.png" width="64" height="64" alt="Молот"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/maul.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>maul</code>
+          <p>Молот · Maul</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_10_stone_maul.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/morningstar.png" width="64" height="64" alt="Моргенштерн"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/morningstar.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>morningstar</code>
+          <p>Моргенштерн · Morningstar</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C02_08_flanged_mace.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/net.png" width="64" height="64" alt="Сеть"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/net.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>net</code>
+          <p>Сеть · Net</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C05_16_throwing_net.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/pike.png" width="64" height="64" alt="Пика"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/pike.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>pike</code>
+          <p>Пика · Pike</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C03_01_wooden_spear.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/quarterstaff.png" width="64" height="64" alt="Боевой посох"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/quarterstaff.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>quarterstaff</code>
+          <p>Боевой посох · Quarterstaff</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C04_01_wooden_staff.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/rapier.png" width="64" height="64" alt="Рапира"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/rapier.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>rapier</code>
+          <p>Рапира · Rapier</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C01_07_rapier.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/scimitar.png" width="64" height="64" alt="Скимитар"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/scimitar.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>scimitar</code>
+          <p>Скимитар · Scimitar</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C01_05_scimitar.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/shortbow.png" width="64" height="64" alt="Короткий лук"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/shortbow.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>shortbow</code>
+          <p>Короткий лук · Shortbow</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_09_short_bow.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/shortsword.png" width="64" height="64" alt="Короткий меч"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/shortsword.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>shortsword</code>
+          <p>Короткий меч · Shortsword</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C01_02_iron_sword.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/sickle.png" width="64" height="64" alt="Серп"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/sickle.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>sickle</code>
+          <p>Серп · Sickle</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C01_08_curved_single_edged_blade.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/sling.png" width="64" height="64" alt="Праща"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/sling.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>sling</code>
+          <p>Праща · Sling</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C05_12_sling.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/spear.png" width="64" height="64" alt="Копьё"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/spear.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>spear</code>
+          <p>Копьё · Spear</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_02_iron_spear.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/trident.png" width="64" height="64" alt="Трезубец"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/trident.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>trident</code>
+          <p>Трезубец · Trident</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C03_04_trident.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/war-pick.png" width="64" height="64" alt="Клевец"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/war-pick.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>war-pick</code>
+          <p>Клевец · War pick</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C20_04_pickaxe.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/warhammer.png" width="64" height="64" alt="Боевой молот"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/warhammer.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>warhammer</code>
+          <p>Боевой молот · Warhammer</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C02_07_war_hammer.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/whip.png" width="64" height="64" alt="Кнут"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/whip.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>whip</code>
+          <p>Кнут · Whip</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C20_03_coil_of_rope.png</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Доспехи · 18</h2>
+    <p class="hint">Включая щит и служебные записи «без брони» / классовые формулы — они не экипируются, но получают иконку, чтобы список не рвался. Бейдж «fallback» — тот же аудит соответствия, не редкость.</p>
+    <div class="eq-grid">
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/breastplate.png" width="64" height="64" alt="Нагрудник"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/breastplate.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>breastplate</code>
+          <p>Нагрудник · Breastplate</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C08_05_iron_breastplate.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/chain-mail.png" width="64" height="64" alt="Кольчуга"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/chain-mail.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>chain-mail</code>
+          <p>Кольчуга · Chain mail</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C08_04_chainmail.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/chain-shirt.png" width="64" height="64" alt="Кольчужная рубаха"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/chain-shirt.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>chain-shirt</code>
+          <p>Кольчужная рубаха · Chain Shirt</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_04_chainmail.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/draconic-resilience.png" width="64" height="64" alt="Драконья стойкость"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/draconic-resilience.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>draconic-resilience</code>
+          <p>Драконья стойкость · Draconic Resilience</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C17_05_dragon_scale.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/half-plate.png" width="64" height="64" alt="Полулаты"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/half-plate.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>half-plate</code>
+          <p>Полулаты · Half plate</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_05_iron_breastplate.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/hide.png" width="64" height="64" alt="Шкура"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/hide.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>hide</code>
+          <p>Шкура · Hide</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_11_fur_coat.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/leather.png" width="64" height="64" alt="Кожаная броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/leather.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>leather</code>
+          <p>Кожаная броня · Leather</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C08_03_leather_armor.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/mage-armor.png" width="64" height="64" alt="Доспех мага"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/mage-armor.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>mage-armor</code>
+          <p>Доспех мага · Mage Armor</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_07_wizard_robe.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/padded.png" width="64" height="64" alt="Стёганая броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/padded.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>padded</code>
+          <p>Стёганая броня · Padded</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_01_cloth_tunic.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/plate.png" width="64" height="64" alt="Латный доспех"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/plate.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>plate</code>
+          <p>Латный доспех · Plate</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C08_06_knight_plate_armor.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/ring-mail.png" width="64" height="64" alt="Кольчатая броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/ring-mail.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>ring-mail</code>
+          <p>Кольчатая броня · Ring mail</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_04_chainmail.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/scale-mail.png" width="64" height="64" alt="Чешуйчатая броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/scale-mail.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>scale-mail</code>
+          <p>Чешуйчатая броня · Scale mail</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_13_dragon_scale_armor.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/shield.png" width="64" height="64" alt="Щит"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/shield.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>shield</code>
+          <p>Щит · Shield</p>
+          <div class="eq-tags"><span class="tag">точное</span><span class="tag tag--muted">C06_03_round_shield.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/splint.png" width="64" height="64" alt="Наборная броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/splint.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>splint</code>
+          <p>Наборная броня · Splint</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_16_ash_armor.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/studded-leather.png" width="64" height="64" alt="Клёпаная кожаная броня"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/studded-leather.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>studded-leather</code>
+          <p>Клёпаная кожаная броня · Studded Leather</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_09_thief_garb.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/unarmored.png" width="64" height="64" alt="Без брони"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/unarmored.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>unarmored</code>
+          <p>Без брони · Unarmored</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_02_traveler_s_clothes.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/unarmored-defense-barbarian.png" width="64" height="64" alt="Без брони (варвар)"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/unarmored-defense-barbarian.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>unarmored-defense-barbarian</code>
+          <p>Без брони (варвар) · Unarmored Defense (Barbarian)</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C17_03_beast_pelt.png</span></div>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-visual">
+          <figure class="eq-hero"><img src="../src/renderer/assets/items/equipment/unarmored-defense-monk.png" width="64" height="64" alt="Без брони (монах)"><figcaption>64</figcaption></figure>
+          <figure class="eq-small"><img src="../src/renderer/assets/items/equipment/unarmored-defense-monk.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="eq-meta">
+          <code>unarmored-defense-monk</code>
+          <p>Без брони (монах) · Unarmored Defense (Monk)</p>
+          <div class="eq-tags"><span class="tag tag--fallback">fallback</span><span class="tag tag--muted">C08_08_healer_s_robe.png</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Портреты · 4</h2>
+    <p class="hint">Круглая композиция, кремовое кольцо, тот же контур. 128 px — основной размер; 64 / 48 / 32 — проверка ленты инициативы.</p>
+    <div class="grid portraits">
+      <article class="card portrait-card">
+        <div class="portrait-main"><img src="../src/renderer/assets/portraits/liel-vetrokrylaya.svg" width="128" height="128" alt="Лиэль Ветрокрылая"></div>
+        <div class="portrait-sizes">
+          <figure><img src="../src/renderer/assets/portraits/liel-vetrokrylaya.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/liel-vetrokrylaya.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/liel-vetrokrylaya.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="meta"><code>pc-liyel</code><p>Лиэль Ветрокрылая · лесная эльфийка-бард</p></div>
+      </article>
+      <article class="card portrait-card">
+        <div class="portrait-main"><img src="../src/renderer/assets/portraits/dorna-kamnever.svg" width="128" height="128" alt="Дорна Камневер"></div>
+        <div class="portrait-sizes">
+          <figure><img src="../src/renderer/assets/portraits/dorna-kamnever.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/dorna-kamnever.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/dorna-kamnever.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="meta"><code>comp-dorna</code><p>Дорна Камневер · дварфийская жрица</p></div>
+      </article>
+      <article class="card portrait-card">
+        <div class="portrait-main"><img src="../src/renderer/assets/portraits/kai-vorobey.svg" width="128" height="128" alt="Кай Воробей"></div>
+        <div class="portrait-sizes">
+          <figure><img src="../src/renderer/assets/portraits/kai-vorobey.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/kai-vorobey.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/kai-vorobey.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="meta"><code>comp-kai</code><p>Кай Воробей · плут в капюшоне</p></div>
+      </article>
+      <article class="card portrait-card">
+        <div class="portrait-main"><img src="../src/renderer/assets/portraits/crown-guard.svg" width="128" height="128" alt="Страж расколотой короны"></div>
+        <div class="portrait-sizes">
+          <figure><img src="../src/renderer/assets/portraits/crown-guard.svg" width="64" height="64" alt=""><figcaption>64</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/crown-guard.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+          <figure><img src="../src/renderer/assets/portraits/crown-guard.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        </div>
+        <div class="meta"><code>enemy-crown-guard</code><p>Страж расколотой короны · босс</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Все предметы на 32 px</h2>
+    <p class="hint">Полный контактный лист: 6 товаров + 55 единиц снаряжения. Проверка силуэта и прозрачности на минимальном размере.</p>
+    <div class="sheet">
+      <figure><img src="../src/renderer/assets/items/potion-of-healing.png" width="32" height="32" alt="Зелье лечения"><figcaption>potion-of-healing</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/scroll-of-protection.png" width="32" height="32" alt="Свиток защиты"><figcaption>scroll-of-protection</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/antitoxin.png" width="32" height="32" alt="Противоядие"><figcaption>antitoxin</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/torch.png" width="32" height="32" alt="Факел"><figcaption>torch</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/hempen-rope.png" width="32" height="32" alt="Пеньковая верёвка"><figcaption>hempen-rope</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/explorers-pack.png" width="32" height="32" alt="Набор путешественника"><figcaption>explorers-pack</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/breastplate.png" width="32" height="32" alt="Нагрудник"><figcaption>breastplate</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/chain-mail.png" width="32" height="32" alt="Кольчуга"><figcaption>chain-mail</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/chain-shirt.png" width="32" height="32" alt="Кольчужная рубаха"><figcaption>chain-shirt</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/draconic-resilience.png" width="32" height="32" alt="Драконья стойкость"><figcaption>draconic-resilience</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/half-plate.png" width="32" height="32" alt="Полулаты"><figcaption>half-plate</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/hide.png" width="32" height="32" alt="Шкура"><figcaption>hide</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/leather.png" width="32" height="32" alt="Кожаная броня"><figcaption>leather</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/mage-armor.png" width="32" height="32" alt="Доспех мага"><figcaption>mage-armor</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/padded.png" width="32" height="32" alt="Стёганая броня"><figcaption>padded</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/plate.png" width="32" height="32" alt="Латный доспех"><figcaption>plate</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/ring-mail.png" width="32" height="32" alt="Кольчатая броня"><figcaption>ring-mail</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/scale-mail.png" width="32" height="32" alt="Чешуйчатая броня"><figcaption>scale-mail</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/shield.png" width="32" height="32" alt="Щит"><figcaption>shield</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/splint.png" width="32" height="32" alt="Наборная броня"><figcaption>splint</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/studded-leather.png" width="32" height="32" alt="Клёпаная кожаная броня"><figcaption>studded-leather</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/unarmored.png" width="32" height="32" alt="Без брони"><figcaption>unarmored</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/unarmored-defense-barbarian.png" width="32" height="32" alt="Без брони (варвар)"><figcaption>unarmored-defense-barbarian</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/unarmored-defense-monk.png" width="32" height="32" alt="Без брони (монах)"><figcaption>unarmored-defense-monk</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/battleaxe.png" width="32" height="32" alt="Боевой топор"><figcaption>battleaxe</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/blowgun.png" width="32" height="32" alt="Духовая трубка"><figcaption>blowgun</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/club.png" width="32" height="32" alt="Дубинка"><figcaption>club</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/crossbow-hand.png" width="32" height="32" alt="Ручной арбалет"><figcaption>crossbow-hand</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/crossbow-heavy.png" width="32" height="32" alt="Тяжёлый арбалет"><figcaption>crossbow-heavy</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/crossbow-light.png" width="32" height="32" alt="Лёгкий арбалет"><figcaption>crossbow-light</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/dagger.png" width="32" height="32" alt="Кинжал"><figcaption>dagger</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/dart.png" width="32" height="32" alt="Дротик"><figcaption>dart</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/flail.png" width="32" height="32" alt="Цеп"><figcaption>flail</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/glaive.png" width="32" height="32" alt="Глефа"><figcaption>glaive</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/greataxe.png" width="32" height="32" alt="Секира"><figcaption>greataxe</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/greatclub.png" width="32" height="32" alt="Палица"><figcaption>greatclub</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/greatsword.png" width="32" height="32" alt="Двуручный меч"><figcaption>greatsword</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/halberd.png" width="32" height="32" alt="Алебарда"><figcaption>halberd</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/handaxe.png" width="32" height="32" alt="Ручной топор"><figcaption>handaxe</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/javelin.png" width="32" height="32" alt="Метательное копьё"><figcaption>javelin</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/lance.png" width="32" height="32" alt="Копьё всадника"><figcaption>lance</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/light-hammer.png" width="32" height="32" alt="Лёгкий молот"><figcaption>light-hammer</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/longbow.png" width="32" height="32" alt="Длинный лук"><figcaption>longbow</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/longsword.png" width="32" height="32" alt="Длинный меч"><figcaption>longsword</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/mace.png" width="32" height="32" alt="Булава"><figcaption>mace</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/maul.png" width="32" height="32" alt="Молот"><figcaption>maul</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/morningstar.png" width="32" height="32" alt="Моргенштерн"><figcaption>morningstar</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/net.png" width="32" height="32" alt="Сеть"><figcaption>net</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/pike.png" width="32" height="32" alt="Пика"><figcaption>pike</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/quarterstaff.png" width="32" height="32" alt="Боевой посох"><figcaption>quarterstaff</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/rapier.png" width="32" height="32" alt="Рапира"><figcaption>rapier</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/scimitar.png" width="32" height="32" alt="Скимитар"><figcaption>scimitar</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/shortbow.png" width="32" height="32" alt="Короткий лук"><figcaption>shortbow</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/shortsword.png" width="32" height="32" alt="Короткий меч"><figcaption>shortsword</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/sickle.png" width="32" height="32" alt="Серп"><figcaption>sickle</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/sling.png" width="32" height="32" alt="Праща"><figcaption>sling</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/spear.png" width="32" height="32" alt="Копьё"><figcaption>spear</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/trident.png" width="32" height="32" alt="Трезубец"><figcaption>trident</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/war-pick.png" width="32" height="32" alt="Клевец"><figcaption>war-pick</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/warhammer.png" width="32" height="32" alt="Боевой молот"><figcaption>warhammer</figcaption></figure>
+      <figure><img src="../src/renderer/assets/items/equipment/whip.png" width="32" height="32" alt="Кнут"><figcaption>whip</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="notes">
+    <div>
+      <h3>Что проверять</h3>
+      <ul>
+        <li>На 32 px остаётся силуэт, основной цвет и 1–2 характерные черты.</li>
+        <li>Прозрачный фон, предмет не липнет к краю кадра.</li>
+        <li>Оружие и доспехи не выглядят «вставками» рядом с товарами и портретами.</li>
+        <li>Fallback-иконки не путаются с точными: бейдж виден в карточке.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Технически</h3>
+      <ul>
+        <li>Предметы: PNG 256×256, RGBA, прозрачные углы, локальные файлы.</li>
+        <li>Портреты: SVG 128×128, без &lt;text&gt;, &lt;image&gt;, base64 и внешних href.</li>
+        <li>Имена файлов = стабильные id каталога; один id — один файл.</li>
+        <li>Registry: <code>equipmentIcons</code> + алиасы; <code>getItemIcon</code> ищет и товары, и снаряжение.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details>
+    <summary>Полный список id (61)</summary>
+    <ul class="id-list">
+      <li>potion-of-healing</li>
+      <li>scroll-of-protection</li>
+      <li>antitoxin</li>
+      <li>torch</li>
+      <li>hempen-rope</li>
+      <li>explorers-pack</li>
+      <li>breastplate</li>
+      <li>chain-mail</li>
+      <li>chain-shirt</li>
+      <li>draconic-resilience</li>
+      <li>half-plate</li>
+      <li>hide</li>
+      <li>leather</li>
+      <li>mage-armor</li>
+      <li>padded</li>
+      <li>plate</li>
+      <li>ring-mail</li>
+      <li>scale-mail</li>
+      <li>shield</li>
+      <li>splint</li>
+      <li>studded-leather</li>
+      <li>unarmored</li>
+      <li>unarmored-defense-barbarian</li>
+      <li>unarmored-defense-monk</li>
+      <li>battleaxe</li>
+      <li>blowgun</li>
+      <li>club</li>
+      <li>crossbow-hand</li>
+      <li>crossbow-heavy</li>
+      <li>crossbow-light</li>
+      <li>dagger</li>
+      <li>dart</li>
+      <li>flail</li>
+      <li>glaive</li>
+      <li>greataxe</li>
+      <li>greatclub</li>
+      <li>greatsword</li>
+      <li>halberd</li>
+      <li>handaxe</li>
+      <li>javelin</li>
+      <li>lance</li>
+      <li>light-hammer</li>
+      <li>longbow</li>
+      <li>longsword</li>
+      <li>mace</li>
+      <li>maul</li>
+      <li>morningstar</li>
+      <li>net</li>
+      <li>pike</li>
+      <li>quarterstaff</li>
+      <li>rapier</li>
+      <li>scimitar</li>
+      <li>shortbow</li>
+      <li>shortsword</li>
+      <li>sickle</li>
+      <li>sling</li>
+      <li>spear</li>
+      <li>trident</li>
+      <li>war-pick</li>
+      <li>warhammer</li>
+      <li>whip</li>
+    </ul>
+  </details>
+
+  <footer>
+    Статическое превью: откройте <code>docs/icon-preview.html</code> в браузере. Интернет не нужен.
+    Источник и лицензия — <code>docs/asset-sources.md</code>; стиль — <code>docs/icon-style-guide.md</code>;
+    карта ассетов — <code>src/renderer/assets/README.md</code>.
+  </footer>
+</div>
+</body>
+</html>

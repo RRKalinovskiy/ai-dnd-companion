@@ -1,0 +1,44 @@
+{
+  "resultId": "2c9d1a3e-5b7f-4f6a-8c2d-1e0b3a4c5d6e",
+  "combatId": "combat-000001",
+  "encounterId": "goblin-ambush",
+  "outcome": "victory",
+  "rounds": 3,
+  "partyBefore": [
+    {
+      "id": "pc-liel",
+      "name": "Лиэль Ветрокрылая",
+      "hp": 24,
+      "maxHp": 24,
+      "conditions": [],
+      "alive": true
+    }
+  ],
+  "partyAfter": [
+    {
+      "id": "pc-liel",
+      "name": "Лиэль Ветрокрылая",
+      "hp": 11,
+      "maxHp": 24,
+      "conditions": ["poisoned"],
+      "alive": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "goblin-1",
+      "name": "Гоблин",
+      "defeated": true
+    }
+  ],
+  "loot": [
+    {
+      "itemId": "torch",
+      "quantity": 2
+    }
+  ],
+  "xp": 50,
+  "objective": "complete",
+  "keyEvents": ["Гоблин-вожак пал в третьем раунде"],
+  "digest": "sha256:2f7d0e6c"
+}

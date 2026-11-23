@@ -1,0 +1,284 @@
+[
+  {
+    "id": "breastplate",
+    "name": "Breastplate",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Medium Armor. AC 14 + Dex modifier (max 2).",
+    "properties": {
+      "category": "medium",
+      "armorType": "medium",
+      "baseAc": 14,
+      "stealthDisadvantage": false,
+      "equippable": true,
+      "maxDex": 2
+    }
+  },
+  {
+    "id": "chain-mail",
+    "name": "Chain mail",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Heavy Armor. AC 16.",
+    "properties": {
+      "category": "heavy",
+      "armorType": "heavy",
+      "baseAc": 16,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 0,
+      "strength": 13
+    }
+  },
+  {
+    "id": "chain-shirt",
+    "name": "Chain Shirt",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Medium Armor. AC 13 + Dex modifier (max 2).",
+    "properties": {
+      "category": "medium",
+      "armorType": "medium",
+      "baseAc": 13,
+      "stealthDisadvantage": false,
+      "equippable": true,
+      "maxDex": 2
+    }
+  },
+  {
+    "id": "draconic-resilience",
+    "name": "Draconic Resilience",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Class Feature (not wearable). AC 13 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 13,
+      "stealthDisadvantage": false,
+      "equippable": false
+    }
+  },
+  {
+    "id": "half-plate",
+    "name": "Half plate",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Medium Armor. AC 15 + Dex modifier (max 2).",
+    "properties": {
+      "category": "medium",
+      "armorType": "medium",
+      "baseAc": 15,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 2
+    }
+  },
+  {
+    "id": "hide",
+    "name": "Hide",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Medium Armor. AC 12 + Dex modifier (max 2).",
+    "properties": {
+      "category": "medium",
+      "armorType": "medium",
+      "baseAc": 12,
+      "stealthDisadvantage": false,
+      "equippable": true,
+      "maxDex": 2
+    }
+  },
+  {
+    "id": "leather",
+    "name": "Leather",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Light Armor. AC 11 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 11,
+      "stealthDisadvantage": false,
+      "equippable": true
+    }
+  },
+  {
+    "id": "mage-armor",
+    "name": "Mage Armor",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Spell (not wearable). AC 13 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 13,
+      "stealthDisadvantage": false,
+      "equippable": false
+    }
+  },
+  {
+    "id": "padded",
+    "name": "Padded",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Light Armor. AC 11 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 11,
+      "stealthDisadvantage": true,
+      "equippable": true
+    }
+  },
+  {
+    "id": "plate",
+    "name": "Plate",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Heavy Armor. AC 18.",
+    "properties": {
+      "category": "heavy",
+      "armorType": "heavy",
+      "baseAc": 18,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 0,
+      "strength": 15
+    }
+  },
+  {
+    "id": "ring-mail",
+    "name": "Ring mail",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Heavy Armor. AC 14.",
+    "properties": {
+      "category": "heavy",
+      "armorType": "heavy",
+      "baseAc": 14,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 0
+    }
+  },
+  {
+    "id": "scale-mail",
+    "name": "Scale mail",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Medium Armor. AC 14 + Dex modifier (max 2).",
+    "properties": {
+      "category": "medium",
+      "armorType": "medium",
+      "baseAc": 14,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 2
+    }
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Shield. +2 AC.",
+    "properties": {
+      "category": "shield",
+      "armorType": "shield",
+      "baseAc": 2,
+      "stealthDisadvantage": false,
+      "equippable": true
+    }
+  },
+  {
+    "id": "splint",
+    "name": "Splint",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Heavy Armor. AC 17.",
+    "properties": {
+      "category": "heavy",
+      "armorType": "heavy",
+      "baseAc": 17,
+      "stealthDisadvantage": true,
+      "equippable": true,
+      "maxDex": 0,
+      "strength": 15
+    }
+  },
+  {
+    "id": "studded-leather",
+    "name": "Studded Leather",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Light Armor. AC 12 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 12,
+      "stealthDisadvantage": false,
+      "equippable": true
+    }
+  },
+  {
+    "id": "unarmored",
+    "name": "Unarmored",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "No Armor (not wearable). AC 10 + Dex modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 10,
+      "stealthDisadvantage": false,
+      "equippable": false
+    }
+  },
+  {
+    "id": "unarmored-defense-barbarian",
+    "name": "Unarmored Defense (Barbarian)",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Class Feature (not wearable). AC 10 + Dex modifier + Con modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 10,
+      "stealthDisadvantage": false,
+      "equippable": false
+    }
+  },
+  {
+    "id": "unarmored-defense-monk",
+    "name": "Unarmored Defense (Monk)",
+    "type": "armor",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Class Feature (not wearable). AC 10 + Dex modifier + Wis modifier.",
+    "properties": {
+      "category": "light",
+      "armorType": "light",
+      "baseAc": 10,
+      "stealthDisadvantage": false,
+      "equippable": false
+    }
+  }
+]

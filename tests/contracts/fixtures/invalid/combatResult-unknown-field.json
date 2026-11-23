@@ -1,0 +1,18 @@
+{
+  "resultId": "2c9d1a3e-5b7f-4f6a-8c2d-1e0b3a4c5d6e",
+  "combatId": "combat-000001",
+  "encounterId": "goblin-ambush",
+  "outcome": "victory",
+  "rounds": 3,
+  "partyBefore": [],
+  "partyAfter": [],
+  "enemies": [],
+  "loot": [],
+  "xp": 50,
+  "objective": "complete",
+  "keyEvents": [],
+  "digest": "sha256:2f7d0e6c",
+  "campaignEnd": {
+    "cause": "tpk"
+  }
+}

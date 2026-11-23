@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Набор путешественника">
+  <defs>
+    <radialGradient id="pack-paper" cx="38%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#fbf4e4"/>
+      <stop offset="0.62" stop-color="#f3e7d0"/>
+      <stop offset="1" stop-color="#e8d5b4"/>
+    </radialGradient>
+    <linearGradient id="pack-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6844"/>
+      <stop offset="0.55" stop-color="#845838"/>
+      <stop offset="1" stop-color="#6d472d"/>
+    </linearGradient>
+    <linearGradient id="pack-flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aa7a53"/>
+      <stop offset="1" stop-color="#8b5c3d"/>
+    </linearGradient>
+    <linearGradient id="pack-bedroll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0e1bf"/>
+      <stop offset="0.55" stop-color="#e3cfa6"/>
+      <stop offset="1" stop-color="#cdb484"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="61" height="61" rx="9" fill="url(#pack-paper)" stroke="#c8b28c" stroke-width="1.4"/>
+  <rect x="4.3" y="4.3" width="55.4" height="55.4" rx="6.6" fill="none" stroke="#fdf7e8" stroke-width="0.9" opacity="0.55"/>
+
+  <g stroke="#3d3227" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M18 24.2 C18 20.4 20.4 18 24.2 18 H39.8 C43.6 18 46 20.4 46 24.2 V47.2 C46 52.2 42 55.4 36.6 55.4 H27.4 C22 55.4 18 52.2 18 47.2 Z" fill="url(#pack-body)"/>
+
+    <path d="M16.6 15.8 C16.6 12.8 18.8 10.8 22 10.8 H42 C45.2 10.8 47.4 12.8 47.4 15.8 V17 C47.4 19.8 45.2 21.6 42 21.6 H22 C18.8 21.6 16.6 19.8 16.6 17 Z" fill="url(#pack-bedroll)"/>
+    <path d="M19.6 13.4 C25.4 12.2 38.2 12.2 44 13.4" fill="none" stroke="#fbf4e2" stroke-width="1.4" opacity="0.7"/>
+    <path d="M43.4 11.6 C41 13.6 41 19.4 43.4 21.2" fill="none" stroke="#b59a6c" stroke-width="1.3" opacity="0.8"/>
+    <path d="M22.4 11.4 C23.6 14.2 23.6 18.2 22.4 21" fill="none" stroke="#6d4a2d" stroke-width="2.2"/>
+    <path d="M40.8 11.4 C39.6 14.2 39.6 18.2 40.8 21" fill="none" stroke="#6d4a2d" stroke-width="2.2"/>
+    <path d="M21.7 14.4 H23.1 M40.1 14.4 H41.5" fill="none" stroke="#c2a05c" stroke-width="1.4"/>
+
+    <path d="M19.4 22.6 C25.6 24.8 38.4 24.8 44.6 22.6 L46.2 33.4 C46.6 35.4 45 37 43 37 H21 C19 37 17.4 35.4 17.8 33.4 Z" fill="url(#pack-flap)"/>
+    <path d="M21.6 25.2 C26.8 26.8 37.2 26.8 42.4 25.2" fill="none" stroke="#e0c79c" stroke-width="1" stroke-dasharray="2 3" opacity="0.8"/>
+    <path d="M20 35.4 C26 36.6 38 36.6 44 35.4" fill="none" stroke="#6b452c" stroke-width="1.3" opacity="0.7"/>
+
+    <path d="M23.6 33.8 H40.4 L41.2 44.2 C41.4 47.4 39 49.8 35.8 49.8 H28.2 C25 49.8 22.6 47.4 22.8 44.2 Z" fill="#9c6c48" stroke-width="2"/>
+    <path d="M25.4 35.8 C30.2 36.8 33.8 36.8 38.6 35.8" fill="none" stroke="#e2cba0" stroke-width="1" opacity="0.7"/>
+    <path d="M25.2 46.6 C30.2 47.8 34.6 47.8 39 46.6" fill="none" stroke="#67442c" stroke-width="1.2" opacity="0.65"/>
+
+    <path d="M30 34.2 H34 L35 41.8 C35.1 43.5 33.8 44.8 32 44.8 C30.2 44.8 28.9 43.5 29 41.8 Z" fill="#764b2f" stroke-width="1.6"/>
+    <rect x="29.8" y="39.4" width="4.4" height="3.4" rx="0.8" fill="#c2a05c" stroke-width="1.4"/>
+    <path d="M31.3 40.2 H32.7" fill="none" stroke="#7d6129" stroke-width="1.1"/>
+
+    <path d="M20.8 27.6 C20.2 33.4 20.4 40 21.4 45.8" fill="none" stroke="#5f4029" stroke-width="2.6"/>
+    <path d="M43.2 27.6 C43.8 33.4 43.6 40 42.6 45.8" fill="none" stroke="#5f4029" stroke-width="2.6"/>
+    <path d="M22.4 43.2 H19.2 M41.6 43.2 H45.4" fill="none" stroke="#c2a05c" stroke-width="1.6"/>
+    <path d="M24 51.4 C29 52.8 35 52.8 40 51.4" fill="none" stroke="#5e3d27" stroke-width="1.3" opacity="0.65"/>
+
+    <path d="M34.6 49.2 C35.4 50.4 35.7 51.8 35.4 53.2" fill="none" stroke="#6b472e" stroke-width="1.2"/>
+    <circle cx="35.6" cy="53.4" r="1" fill="#c2a05c" stroke-width="1"/>
+  </g>
+</svg>

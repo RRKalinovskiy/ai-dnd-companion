@@ -1,0 +1,526 @@
+{
+  "totalSpells": 319,
+  "mapped": 319,
+  "byFit": {
+    "exact": 105,
+    "strong": 154,
+    "weak": 3,
+    "gap": 57
+  },
+  "semanticCoverage": 0.8119,
+  "semanticCoveragePct": 81.2,
+  "distinctIcons": 47,
+  "availableIcons": 48,
+  "unusedIcons": [
+    "C25_09_freeze"
+  ],
+  "iconUsage": [
+    {
+      "id": "C24_12_appraise",
+      "label": "Анализ",
+      "count": 25
+    },
+    {
+      "id": "C24_13_teleport",
+      "label": "Телепорт",
+      "count": 25
+    },
+    {
+      "id": "C24_09_barrier",
+      "label": "Барьер",
+      "count": 22
+    },
+    {
+      "id": "C25_16_focus",
+      "label": "Средоточие",
+      "count": 21
+    },
+    {
+      "id": "C25_08_charm",
+      "label": "Очарование",
+      "count": 17
+    },
+    {
+      "id": "C25_14_colorless",
+      "label": "Бесцветность",
+      "count": 17
+    },
+    {
+      "id": "C23_13_dark_orb",
+      "label": "Тёмная сфера",
+      "count": 12
+    },
+    {
+      "id": "C24_05_defense_up",
+      "label": "Защита ↑",
+      "count": 11
+    },
+    {
+      "id": "C23_12_arrow_of_light",
+      "label": "Стрела света",
+      "count": 10
+    },
+    {
+      "id": "C24_08_magic_up",
+      "label": "Магия ↑",
+      "count": 10
+    },
+    {
+      "id": "C24_06_attack_up",
+      "label": "Атака ↑",
+      "count": 8
+    },
+    {
+      "id": "C24_15_blessing",
+      "label": "Благословение",
+      "count": 8
+    },
+    {
+      "id": "C23_01_fireball",
+      "label": "Огненный шар",
+      "count": 7
+    },
+    {
+      "id": "C23_15_prism_beam",
+      "label": "Призматический луч",
+      "count": 7
+    },
+    {
+      "id": "C24_03_revive",
+      "label": "Воскрешение",
+      "count": 7
+    },
+    {
+      "id": "C24_14_levitate",
+      "label": "Левитация",
+      "count": 7
+    },
+    {
+      "id": "C25_02_paralysis",
+      "label": "Паралич",
+      "count": 7
+    },
+    {
+      "id": "C25_04_confusion",
+      "label": "Замешательство",
+      "count": 7
+    },
+    {
+      "id": "C24_02_group_heal",
+      "label": "Групповое лечение",
+      "count": 6
+    },
+    {
+      "id": "C25_01_poison",
+      "label": "Яд",
+      "count": 6
+    },
+    {
+      "id": "C23_04_blizzard",
+      "label": "Метель",
+      "count": 5
+    },
+    {
+      "id": "C23_10_earth_crack",
+      "label": "Разлом земли",
+      "count": 5
+    },
+    {
+      "id": "C24_01_heal",
+      "label": "Лечение",
+      "count": 5
+    },
+    {
+      "id": "C24_07_haste",
+      "label": "Ускорение",
+      "count": 5
+    },
+    {
+      "id": "C24_11_stealth",
+      "label": "Скрытность",
+      "count": 5
+    },
+    {
+      "id": "C23_06_thundercloud",
+      "label": "Грозовая туча",
+      "count": 4
+    },
+    {
+      "id": "C23_11_water_vortex",
+      "label": "Водоворот",
+      "count": 4
+    },
+    {
+      "id": "C23_16_ash_mist",
+      "label": "Пепельный туман",
+      "count": 4
+    },
+    {
+      "id": "C24_04_cure_poison",
+      "label": "Снятие яда",
+      "count": 4
+    },
+    {
+      "id": "C23_02_pillar_of_fire",
+      "label": "Столб огня",
+      "count": 3
+    },
+    {
+      "id": "C23_05_lightning_bolt",
+      "label": "Молния",
+      "count": 3
+    },
+    {
+      "id": "C23_07_wind_blade",
+      "label": "Клинок ветра",
+      "count": 3
+    },
+    {
+      "id": "C23_09_stone_spike",
+      "label": "Каменный шип",
+      "count": 3
+    },
+    {
+      "id": "C24_10_reflect",
+      "label": "Отражение",
+      "count": 3
+    },
+    {
+      "id": "C24_16_prism_blessing",
+      "label": "Призматическое благословение",
+      "count": 3
+    },
+    {
+      "id": "C25_10_burn",
+      "label": "Горение",
+      "count": 3
+    },
+    {
+      "id": "C25_12_weaken",
+      "label": "Ослабление",
+      "count": 3
+    },
+    {
+      "id": "C25_13_fear",
+      "label": "Страх",
+      "count": 3
+    },
+    {
+      "id": "C25_03_sleep",
+      "label": "Сон",
+      "count": 2
+    },
+    {
+      "id": "C25_07_curse",
+      "label": "Проклятие",
+      "count": 2
+    },
+    {
+      "id": "C23_03_ice_lance",
+      "label": "Ледяное копьё",
+      "count": 1
+    },
+    {
+      "id": "C23_08_tornado",
+      "label": "Смерч",
+      "count": 1
+    },
+    {
+      "id": "C23_14_meteor",
+      "label": "Метеор",
+      "count": 1
+    },
+    {
+      "id": "C25_05_silence",
+      "label": "Тишина",
+      "count": 1
+    },
+    {
+      "id": "C25_06_blind",
+      "label": "Слепота",
+      "count": 1
+    },
+    {
+      "id": "C25_11_petrify",
+      "label": "Окаменение",
+      "count": 1
+    },
+    {
+      "id": "C25_15_regeneration",
+      "label": "Регенерация",
+      "count": 1
+    }
+  ],
+  "v0": {
+    "total": 13,
+    "exact": 8,
+    "strong": 5,
+    "weak": 0,
+    "gap": 0,
+    "semanticPct": 100,
+    "spells": [
+      {
+        "id": "bless",
+        "name": "Bless",
+        "iconId": "C24_15_blessing",
+        "fit": "exact"
+      },
+      {
+        "id": "cure-wounds",
+        "name": "Cure Wounds",
+        "iconId": "C24_01_heal",
+        "fit": "exact"
+      },
+      {
+        "id": "faerie-fire",
+        "name": "Faerie Fire",
+        "iconId": "C24_16_prism_blessing",
+        "fit": "strong"
+      },
+      {
+        "id": "guiding-bolt",
+        "name": "Guiding Bolt",
+        "iconId": "C23_12_arrow_of_light",
+        "fit": "exact"
+      },
+      {
+        "id": "healing-word",
+        "name": "Healing Word",
+        "iconId": "C24_01_heal",
+        "fit": "exact"
+      },
+      {
+        "id": "heat-metal",
+        "name": "Heat Metal",
+        "iconId": "C25_10_burn",
+        "fit": "exact"
+      },
+      {
+        "id": "hypnotic-pattern",
+        "name": "Hypnotic Pattern",
+        "iconId": "C25_04_confusion",
+        "fit": "strong"
+      },
+      {
+        "id": "misty-step",
+        "name": "Misty Step",
+        "iconId": "C24_13_teleport",
+        "fit": "exact"
+      },
+      {
+        "id": "revivify",
+        "name": "Revivify",
+        "iconId": "C24_03_revive",
+        "fit": "exact"
+      },
+      {
+        "id": "shatter",
+        "name": "Shatter",
+        "iconId": "C23_06_thundercloud",
+        "fit": "strong"
+      },
+      {
+        "id": "shield-of-faith",
+        "name": "Shield of Faith",
+        "iconId": "C24_05_defense_up",
+        "fit": "exact"
+      },
+      {
+        "id": "spiritual-weapon",
+        "name": "Spiritual Weapon",
+        "iconId": "C24_06_attack_up",
+        "fit": "strong"
+      },
+      {
+        "id": "vicious-mockery",
+        "name": "Vicious Mockery",
+        "iconId": "C25_04_confusion",
+        "fit": "strong"
+      }
+    ]
+  },
+  "gapsByFamily": {
+    "summon": 12,
+    "communication": 6,
+    "illusion": 6,
+    "utility space": 5,
+    "utility": 4,
+    "utility object": 4,
+    "acid": 2,
+    "summon undead": 2,
+    "creation": 2,
+    "illusion terrain": 2,
+    "utility ward": 1,
+    "summon objects": 1,
+    "illusion aura": 1,
+    "senses": 1,
+    "illusion disguise": 1,
+    "nature utility": 1,
+    "gaze": 1,
+    "terrain": 1,
+    "summon swarm": 1,
+    "summon object": 1,
+    "utility hand": 1,
+    "possession": 1,
+    "illusion communication": 1,
+    "nature terrain": 1,
+    "time": 1
+  },
+  "gapsByGroup": {
+    "Utility / space": 17,
+    "Summon": 17,
+    "Illusion": 11,
+    "Communication / senses": 7,
+    "Terrain / nature": 3,
+    "Special": 3,
+    "Damage types": 2
+  },
+  "bySchool": {
+    "Abjuration": {
+      "total": 39,
+      "exact": 13,
+      "strong": 24,
+      "weak": 0,
+      "gap": 2,
+      "semantic": 37
+    },
+    "Conjuration": {
+      "total": 52,
+      "exact": 17,
+      "strong": 15,
+      "weak": 0,
+      "gap": 20,
+      "semantic": 32
+    },
+    "Divination": {
+      "total": 29,
+      "exact": 9,
+      "strong": 18,
+      "weak": 0,
+      "gap": 2,
+      "semantic": 27
+    },
+    "Enchantment": {
+      "total": 29,
+      "exact": 11,
+      "strong": 17,
+      "weak": 0,
+      "gap": 1,
+      "semantic": 28
+    },
+    "Evocation": {
+      "total": 60,
+      "exact": 27,
+      "strong": 29,
+      "weak": 0,
+      "gap": 4,
+      "semantic": 56
+    },
+    "Illusion": {
+      "total": 27,
+      "exact": 5,
+      "strong": 9,
+      "weak": 0,
+      "gap": 13,
+      "semantic": 14
+    },
+    "Necromancy": {
+      "total": 24,
+      "exact": 13,
+      "strong": 7,
+      "weak": 0,
+      "gap": 4,
+      "semantic": 20
+    },
+    "Transmutation": {
+      "total": 59,
+      "exact": 10,
+      "strong": 35,
+      "weak": 3,
+      "gap": 11,
+      "semantic": 45
+    }
+  },
+  "byLevel": {
+    "0": {
+      "total": 24,
+      "exact": 8,
+      "strong": 8,
+      "weak": 3,
+      "gap": 5,
+      "semantic": 16
+    },
+    "1": {
+      "total": 49,
+      "exact": 12,
+      "strong": 28,
+      "weak": 0,
+      "gap": 9,
+      "semantic": 40
+    },
+    "2": {
+      "total": 54,
+      "exact": 13,
+      "strong": 33,
+      "weak": 0,
+      "gap": 8,
+      "semantic": 46
+    },
+    "3": {
+      "total": 42,
+      "exact": 15,
+      "strong": 19,
+      "weak": 0,
+      "gap": 8,
+      "semantic": 34
+    },
+    "4": {
+      "total": 31,
+      "exact": 10,
+      "strong": 14,
+      "weak": 0,
+      "gap": 7,
+      "semantic": 24
+    },
+    "5": {
+      "total": 37,
+      "exact": 12,
+      "strong": 19,
+      "weak": 0,
+      "gap": 6,
+      "semantic": 31
+    },
+    "6": {
+      "total": 31,
+      "exact": 13,
+      "strong": 10,
+      "weak": 0,
+      "gap": 8,
+      "semantic": 23
+    },
+    "7": {
+      "total": 20,
+      "exact": 9,
+      "strong": 7,
+      "weak": 0,
+      "gap": 4,
+      "semantic": 16
+    },
+    "8": {
+      "total": 16,
+      "exact": 5,
+      "strong": 10,
+      "weak": 0,
+      "gap": 1,
+      "semantic": 15
+    },
+    "9": {
+      "total": 15,
+      "exact": 8,
+      "strong": 6,
+      "weak": 0,
+      "gap": 1,
+      "semantic": 14
+    }
+  }
+}

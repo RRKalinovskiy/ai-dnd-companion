@@ -1,0 +1,209 @@
+import { createAiProvider } from '@ai/provider'
+import {
+  AiDirectorCompletionRequestSchema,
+  type AiDirectorCompletion,
+  type AiDirectorCompletionRequest,
+  type AiProvider,
+  type AiProviderFactory
+} from '@shared/ai'
+import type { ZodError } from 'zod'
+import {
+  AiConnectionTestSchema,
+  AiNarrationRequestSchema,
+  AiNarrationResponseSchema,
+  type AiConnectionTest,
+  type AiNarrationRequest,
+  type AiNarrationResponse,
+  type AiSettings
+} from '@shared/contracts'
+
+/**
+ * Main-process bridge between local AI settings and the provider package.
+ *
+ * The provider is created on demand from the current settings and the decrypted
+ * key, so changing the key or model takes effect on the next request without a
+ * restart. No secret is ever returned to the caller or included in an error.
+ */
+
+/** The only part of `SettingsService` that AI requests need. */
+export interface AiSettingsSource {
+  getSettings(): Promise<AiSettings>
+  /** Main process only. Must never be exposed through IPC. */
+  getApiKey(): Promise<string | null>
+}
+
+export type AiServiceErrorCode =
+  | 'api-key-not-set'
+  | 'invalid-request'
+  | 'invalid-response'
+  | 'provider-failed'
+
+/** Human-readable AI failure. The message never contains the API key. */
+export class AiServiceError extends Error {
+  readonly code: AiServiceErrorCode
+
+  constructor(code: AiServiceErrorCode, message: string, options?: ErrorOptions) {
+    super(message, options)
+    this.name = 'AiServiceError'
+    this.code = code
+  }
+}
+
+const MAX_ERROR_DETAIL_LENGTH = 240
+const REDACTED = '[redacted]'
+
+export class AiService {
+  constructor(
+    private readonly settingsService: AiSettingsSource,
+    private readonly providerFactory: AiProviderFactory = createAiProvider
+  ) {}
+
+  /**
+   * Tests the provider configuration.
+   *
+   * Remote failures are reported as `{ ok: false, message }` because the caller
+   * renders them in the settings UI. Local configuration problems, including a
+   * missing key, are typed errors (`api-key-not-set`).
+   */
+  async testConnection(): Promise<AiConnectionTest> {
+    const { provider, apiKey } = await this.createProvider()
+
+    try {
+      const parsed = AiConnectionTestSchema.safeParse(await provider.testConnection())
+      if (!parsed.success) {
+        return {
+          ok: false,
+          message: 'The AI provider returned an invalid connection test result.'
+        }
+      }
+      return parsed.data
+    } catch (error: unknown) {
+      return {
+        ok: false,
+        message: providerErrorMessage(error, apiKey, 'The AI connection test failed.')
+      }
+    }
+  }
+
+  /** Produces one narration. The request is validated before it leaves main. */
+  async narrate(request: AiNarrationRequest): Promise<AiNarrationResponse> {
+    const parsedRequest = AiNarrationRequestSchema.safeParse(request)
+    if (!parsedRequest.success) {
+      throw new AiServiceError(
+        'invalid-request',
+        formatIssues('Invalid narration request', parsedRequest.error),
+        { cause: parsedRequest.error }
+      )
+    }
+
+    const { provider, apiKey } = await this.createProvider()
+
+    let raw: unknown
+    try {
+      raw = await provider.narrate(parsedRequest.data)
+    } catch (error: unknown) {
+      throw new AiServiceError(
+        'provider-failed',
+        providerErrorMessage(error, apiKey, 'The AI provider request failed.')
+      )
+    }
+
+    const parsedResponse = AiNarrationResponseSchema.safeParse(raw)
+    if (!parsedResponse.success) {
+      throw new AiServiceError(
+        'invalid-response',
+        'The AI provider returned an invalid narration response.',
+        { cause: parsedResponse.error }
+      )
+    }
+
+    return parsedResponse.data
+  }
+
+  /**
+   * Raw director completion. The response is deliberately not parsed as
+   * `AiNarrationResponse`: the director validator owns the single frozen
+   * `AiDirectorResponse` envelope and usage stays host telemetry.
+   */
+  async completeDirector(
+    request: AiDirectorCompletionRequest
+  ): Promise<AiDirectorCompletion> {
+    const parsedRequest = AiDirectorCompletionRequestSchema.safeParse(request)
+    if (!parsedRequest.success) {
+      throw new AiServiceError(
+        'invalid-request',
+        formatIssues('Invalid director completion request', parsedRequest.error),
+        { cause: parsedRequest.error }
+      )
+    }
+
+    const { provider, apiKey } = await this.createProvider()
+
+    let result: AiDirectorCompletion
+    try {
+      result = await provider.completeDirector(parsedRequest.data)
+    } catch (error: unknown) {
+      throw new AiServiceError(
+        'provider-failed',
+        providerErrorMessage(error, apiKey, 'The AI provider request failed.'),
+        { cause: error }
+      )
+    }
+
+    if (typeof result.raw !== 'string' || result.raw.trim().length === 0) {
+      throw new AiServiceError(
+        'invalid-response',
+        'The AI provider returned an empty director response.'
+      )
+    }
+
+    return {
+      raw: result.raw,
+      ...(result.usage !== undefined ? { usage: { ...result.usage } } : {})
+    }
+  }
+
+  private async createProvider(): Promise<{ provider: AiProvider; apiKey: string }> {
+    const settings = await this.settingsService.getSettings()
+    const apiKey = await this.settingsService.getApiKey()
+
+    if (apiKey === null) {
+      throw new AiServiceError('api-key-not-set', 'API key is not set.')
+    }
+
+    return {
+      provider: this.providerFactory(settings, apiKey),
+      apiKey
+    }
+  }
+}
+
+function providerErrorMessage(error: unknown, apiKey: string, fallback: string): string {
+  if (!(error instanceof Error)) {
+    return fallback
+  }
+
+  const detail = redact(error.message.trim(), apiKey).slice(0, MAX_ERROR_DETAIL_LENGTH)
+  if (detail.length === 0) {
+    return fallback
+  }
+
+  return detail
+}
+
+function redact(message: string, secret: string): string {
+  if (secret.length === 0 || !message.includes(secret)) {
+    return message
+  }
+  return message.split(secret).join(REDACTED)
+}
+
+function formatIssues(context: string, error: ZodError): string {
+  const issue = error.issues[0]
+  if (issue === undefined) {
+    return `${context}.`
+  }
+
+  const path = issue.path.length > 0 ? issue.path.join('.') : '<root>'
+  return `${context}: ${path}: ${issue.message}.`
+}

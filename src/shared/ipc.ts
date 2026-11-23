@@ -1,0 +1,114 @@
+import type { AiConnectionTest, AiSettings, DirectorTurnRequest, GameIntent, GameSnapshot } from './contracts'
+import type {
+  DirectorConfirmRequest,
+  DirectorConfirmResponse,
+  DirectorTurnResponse
+} from './ai'
+import type { ChatApi } from './chat'
+import type { HeroesApi, WorldManagementApi } from './worldManagement'
+import type { WorldsApi } from './worldIpc'
+import type {
+  TestDispatchRequest,
+  TestSessionRef,
+  TestSessionState,
+  TestStartCombatRequest,
+  TestStartTradeRequest
+} from './testHarness'
+
+export const IpcChannels = {
+  gameGetSnapshot: 'game:get-snapshot',
+  gameDispatch: 'game:dispatch',
+  aiGetSettings: 'ai:get-settings',
+  aiSaveSettings: 'ai:save-settings',
+  aiHasApiKey: 'ai:has-api-key',
+  aiSetApiKey: 'ai:set-api-key',
+  aiImportOpenCodeKey: 'ai:import-opencode-key',
+  aiTestConnection: 'ai:test-connection',
+  aiDirectorTurn: 'ai:director-turn',
+  aiDirectorConfirm: 'ai:director-confirm',
+  /**
+   * World-scoped chat. Main resolves the active world itself; no channel
+   * accepts a renderer-supplied world id.
+   */
+  chatLoad: 'chat:load',
+  chatAppend: 'chat:append',
+  chatPage: 'chat:page',
+  chatRecap: 'chat:recap',
+  /**
+   * World creation. Main owns the world id, seed and activation; the renderer
+   * only sends the validated draft plus the create-time hardcore choice.
+   */
+  worldPreview: 'world:preview',
+  worldCreate: 'world:create',
+  /**
+   * World switcher and hero selection (W3.1). These calls name a world because
+   * the user is browsing the registry; main validates the id, revalidates every
+   * response and the services deny a foreign hero.
+   */
+  worldList: 'world:list',
+  worldSwitch: 'world:switch',
+  worldOverview: 'world:overview',
+  worldArchive: 'world:archive',
+  worldUnarchive: 'world:unarchive',
+  heroList: 'hero:list',
+  /** Creates a draft hero; the caller activates it with `hero:switch`. */
+  heroCreate: 'hero:create',
+  /** Creates and activates the full-transfer successor of a dead hero. */
+  successorCreate: 'successor:create',
+  heroSwitch: 'hero:switch',
+  heroArchive: 'hero:archive',
+  heroActive: 'hero:active',
+  /**
+   * Settings-only sandbox routes. Main registers these only when the
+   * compile-time `testTools` flag is on; release preload never exposes them.
+   */
+  testStartCombat: 'test:start-combat',
+  testStartTrade: 'test:start-trade',
+  testDispatch: 'test:dispatch',
+  testReset: 'test:reset',
+  testClose: 'test:close',
+  appGetVersion: 'app:get-version'
+} as const
+
+export type IpcChannel = (typeof IpcChannels)[keyof typeof IpcChannels]
+
+/** The sandbox surface exposed as `window.dnd.test` in dev/QA builds only. */
+export interface TestSessionApi {
+  startCombat(request: TestStartCombatRequest): Promise<TestSessionState>
+  startTrade(request: TestStartTradeRequest): Promise<TestSessionState>
+  dispatch(request: TestDispatchRequest): Promise<TestSessionState>
+  reset(request?: TestSessionRef): Promise<TestSessionState>
+  close(request?: TestSessionRef): Promise<TestSessionState>
+}
+
+/**
+ * The API exposed by preload via contextBridge as window.dnd.
+ * No Node, Electron, filesystem, or secret values are exposed here.
+ */
+export interface DndApi {
+  game: {
+    getSnapshot(): Promise<GameSnapshot>
+    dispatch(intent: GameIntent): Promise<GameSnapshot>
+  }
+  ai: {
+    getSettings(): Promise<AiSettings>
+    saveSettings(settings: AiSettings): Promise<AiSettings>
+    hasApiKey(): Promise<boolean>
+    setApiKey(key: string): Promise<void>
+    importOpenCodeKey(): Promise<void>
+    testConnection(): Promise<AiConnectionTest>
+    directorTurn(request: DirectorTurnRequest): Promise<DirectorTurnResponse>
+    directorConfirm(request: DirectorConfirmRequest): Promise<DirectorConfirmResponse>
+  }
+  /** World-scoped chat for the active world. */
+  chat: ChatApi
+  /** World creation, draft preview and the switcher management calls. */
+  worlds: WorldsApi & WorldManagementApi
+  /** Hero selection cards and active-hero switching for one world. */
+  heroes: HeroesApi
+  /** Present only when `FEATURE_FLAGS.testTools` is true. */
+  test?: TestSessionApi
+  app: {
+    getVersion(): Promise<string>
+  }
+}

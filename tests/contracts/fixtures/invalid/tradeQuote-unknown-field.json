@@ -1,0 +1,18 @@
+{
+  "offerId": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "merchantId": "merchant-mirta",
+  "direction": "buy",
+  "lines": [
+    {
+      "itemId": "torch",
+      "qty": 2,
+      "unitPriceCp": 1,
+      "lineTotalCp": 2
+    }
+  ],
+  "subtotalCp": 2,
+  "totalCp": 2,
+  "priceVersion": 1,
+  "expiresAt": "2026-11-21T00:10:00.000Z",
+  "aiPriceMultiplier": 0.9
+}

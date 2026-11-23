@@ -1,0 +1,42 @@
+{
+  "name": "ai-dnd-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal local-first D&D 5e app with an AI Dungeon Master and AI companions.",
+  "main": "out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run rebuild:electron && electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "npm run rebuild:electron && electron-vite preview",
+    "test": "npm run rebuild:node && vitest run",
+    "test:watch": "npm run rebuild:node && vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "check": "npm run typecheck && npm test",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "rebuild:node": "npm rebuild better-sqlite3",
+    "rebuild:electron": "electron-rebuild -f -w better-sqlite3",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "verify:native": "npm run rebuild:electron && electron scripts/verify-native.cjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

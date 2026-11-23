@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+  "name": "Осколки короны",
+  "genreId": "dark-fantasy",
+  "toneId": "grim",
+  "toneNotes": "Мрачное фэнтези с редкими проблесками надежды.",
+  "setting": {
+    "region": "Ольховый Брод",
+    "description": "Деревня на речном тракте, потерявшая храмовую реликвию."
+  },
+  "sessionLength": "campaign",
+  "goal": {
+    "kind": "preset",
+    "presetId": "return-the-sun-disc"
+  },
+  "difficulty": "balanced",
+  "hardcore": false,
+  "contentBoundaries": {
+    "lines": ["explicit sexual violence"],
+    "veils": ["graphic torture"],
+    "notes": "Смерть героя описывается сдержанно."
+  },
+  "seed": "0123456789abcdef",
+  "createdAt": "2026-11-21T00:00:00.000Z"
+}

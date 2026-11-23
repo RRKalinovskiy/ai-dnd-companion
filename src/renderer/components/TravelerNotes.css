@@ -1,0 +1,859 @@
+/*
+ * Traveler's Notes — modal book with paper pages.
+ *
+ * Everything is scoped under .traveler-notes* so the book can be mounted from
+ * either the right rail or the app shell without leaking styles into panels.
+ * Height is capped to the viewport: at 1366x768 the body scrolls inside the
+ * book while the header, tabs and footer stay in place.
+ */
+
+.modal-backdrop.traveler-notes-backdrop {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3, 12px);
+}
+
+.traveler-notes {
+  --tn-ink: var(--color-text, #26201a);
+  --tn-muted: var(--color-muted, #6b5d4c);
+  --tn-faint: var(--color-faint, #7d6f5d);
+  --tn-page: #fffdf8;
+  --tn-parchment: #f7f0e3;
+  --tn-border: #dfd2bd;
+  --tn-border-strong: #b9a88c;
+  --tn-accent: #8b5e34;
+  --tn-accent-strong: #6f4726;
+  --tn-gold: #b8863b;
+  --tn-focus: #1f5d86;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  height: min(760px, calc(100vh - 24px));
+  height: min(760px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  color: var(--tn-ink);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.9), transparent 42%),
+    linear-gradient(145deg, #fdf8ec 0%, #f8f0df 52%, #f2e7d2 100%);
+  border: 1px solid var(--tn-border-strong);
+  border-radius: 18px;
+  box-shadow:
+    0 26px 70px rgba(38, 32, 26, 0.34),
+    inset 0 0 0 5px rgba(139, 94, 52, 0.07);
+  font-family: var(--font-body, 'Segoe UI', system-ui, sans-serif);
+}
+
+.traveler-notes *,
+.traveler-notes *::before,
+.traveler-notes *::after {
+  box-sizing: border-box;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.traveler-notes__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4, 16px);
+  padding: 16px 20px 12px;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.94), rgba(247, 240, 227, 0.62));
+  border-bottom: 1px solid rgba(185, 168, 140, 0.55);
+}
+
+.traveler-notes__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.traveler-notes__seal {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  color: #fffdf8;
+  background: radial-gradient(circle at 35% 30%, #c99a55, var(--tn-accent) 64%, var(--tn-accent-strong));
+  border: 1px solid var(--tn-accent-strong);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 rgba(80, 49, 23, 0.2);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.traveler-notes__heading {
+  min-width: 0;
+}
+
+.traveler-notes__eyebrow {
+  margin: 0;
+  color: var(--tn-accent-strong);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.traveler-notes__title {
+  margin: 1px 0 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.traveler-notes__subtitle {
+  margin: 3px 0 0;
+  color: var(--tn-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.traveler-notes__tools {
+  display: flex;
+  flex: 0 1 380px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Search ---------------------------------------------------------------- */
+
+.traveler-notes__search {
+  position: relative;
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  max-width: 300px;
+  min-width: 180px;
+}
+
+.traveler-notes__search svg {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--tn-faint);
+  pointer-events: none;
+}
+
+.traveler-notes__search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 30px 0 32px;
+  color: var(--tn-ink);
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--tn-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.traveler-notes__search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.traveler-notes__search-input::placeholder {
+  color: #9c8d79;
+}
+
+.traveler-notes__search-input:focus {
+  border-color: var(--tn-gold);
+  outline: 2px solid var(--tn-focus);
+  outline-offset: 1px;
+}
+
+.traveler-notes__search-clear {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--tn-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.traveler-notes__search-clear:hover {
+  color: var(--tn-ink);
+  background: rgba(139, 94, 52, 0.1);
+}
+
+.traveler-notes__close {
+  flex: 0 0 auto;
+}
+
+/* Tabs ------------------------------------------------------------------ */
+
+.traveler-notes__tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 8px 20px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(247, 240, 227, 0.42);
+  border-bottom: 1px solid var(--tn-border);
+  scrollbar-width: none;
+}
+
+.traveler-notes__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.traveler-notes__tab {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px 8px;
+  color: var(--tn-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast, 120ms ease),
+    border-color var(--transition-fast, 120ms ease),
+    color var(--transition-fast, 120ms ease);
+}
+
+.traveler-notes__tab:hover {
+  color: var(--tn-ink);
+  background: rgba(255, 253, 248, 0.55);
+}
+
+.traveler-notes__tab[aria-selected='true'] {
+  color: var(--tn-accent-strong);
+  background: linear-gradient(180deg, var(--tn-page), #fbf6ea);
+  border-color: var(--tn-border);
+  box-shadow: inset 0 3px 0 var(--tn-gold);
+}
+
+.traveler-notes__tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: var(--tn-muted);
+  background: rgba(139, 94, 52, 0.1);
+  border: 1px solid rgba(139, 94, 52, 0.16);
+  border-radius: 999px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.traveler-notes__tab[aria-selected='true'] .traveler-notes__tab-count {
+  color: var(--tn-accent-strong);
+  background: rgba(184, 134, 59, 0.18);
+  border-color: rgba(184, 134, 59, 0.34);
+}
+
+/* Pages and scroll ------------------------------------------------------ */
+
+.traveler-notes__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 55%),
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 1px),
+      rgba(139, 94, 52, 0.14) calc(50% - 1px),
+      rgba(139, 94, 52, 0.14) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+}
+
+.traveler-notes__page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  align-content: start;
+  align-items: start;
+  animation: traveler-notes-page-in 160ms ease;
+}
+
+.traveler-notes__page[hidden] {
+  display: none;
+}
+
+.traveler-notes__page:focus-visible {
+  border-radius: 10px;
+  outline: 2px solid var(--tn-focus);
+  outline-offset: 4px;
+}
+
+@keyframes traveler-notes-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cards ----------------------------------------------------------------- */
+
+.traveler-notes__card {
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid var(--tn-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(74, 55, 30, 0.04);
+}
+
+.traveler-notes__card--note.is-important {
+  background:
+    linear-gradient(90deg, rgba(184, 134, 59, 0.08), transparent 52%),
+    rgba(255, 253, 248, 0.94);
+  border-left: 3px solid var(--tn-gold);
+}
+
+.traveler-notes__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.traveler-notes__card-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.traveler-notes__card-heading {
+  min-width: 0;
+}
+
+.traveler-notes__card-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.traveler-notes__card-title--world {
+  margin-top: 3px;
+  font-size: 16px;
+}
+
+.traveler-notes__badges {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.traveler-notes__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.traveler-notes__badge--important {
+  color: #6a4600;
+  background: var(--warning-soft, #f7edd2);
+  border: 1px solid rgba(122, 82, 0, 0.26);
+}
+
+.traveler-notes__badge--quest {
+  color: #1d4a68;
+  background: var(--info-soft, #e3edf4);
+  border: 1px solid rgba(43, 95, 131, 0.24);
+}
+
+.traveler-notes__text {
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--tn-ink);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.traveler-notes__text--muted {
+  color: var(--tn-muted);
+}
+
+.traveler-notes__text--lead {
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.traveler-notes__read-more {
+  margin-top: 6px;
+  padding: 0;
+  color: var(--tn-accent-strong);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.traveler-notes__read-more:hover {
+  color: var(--tn-accent);
+}
+
+.traveler-notes__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(185, 168, 140, 0.55);
+}
+
+.traveler-notes__date {
+  color: var(--tn-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.traveler-notes__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.traveler-notes__tags--own {
+  margin: 9px 0 0;
+}
+
+.traveler-notes__tag {
+  padding: 1px 6px;
+  color: var(--tn-accent-strong);
+  background: rgba(139, 94, 52, 0.08);
+  border: 1px solid rgba(139, 94, 52, 0.16);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.traveler-notes__tag--more {
+  color: var(--tn-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* World ----------------------------------------------------------------- */
+
+.traveler-notes__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tn-accent-strong);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.traveler-notes__kicker::before {
+  color: var(--tn-gold);
+  content: '◆';
+  font-size: 7px;
+}
+
+/* NPCs ------------------------------------------------------------------ */
+
+.traveler-notes__role {
+  margin: 1px 0 0;
+  color: var(--tn-muted);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.traveler-notes__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.traveler-notes__chip {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 1px 7px;
+  overflow-wrap: anywhere;
+  color: var(--tn-muted);
+  background: var(--tn-parchment);
+  border: 1px solid var(--tn-border);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.traveler-notes__chip--accent {
+  color: var(--tn-accent-strong);
+  background: rgba(139, 94, 52, 0.09);
+  border-color: rgba(139, 94, 52, 0.22);
+}
+
+.traveler-notes__block {
+  margin-top: 9px;
+}
+
+.traveler-notes__block-title {
+  margin: 0 0 3px;
+  color: var(--tn-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.traveler-notes__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traveler-notes__list li {
+  position: relative;
+  padding-left: 10px;
+  overflow-wrap: anywhere;
+  color: var(--tn-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.traveler-notes__list li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--tn-gold);
+  content: '◆';
+  font-size: 6px;
+}
+
+.traveler-notes__more {
+  margin: 2px 0 0;
+  color: var(--tn-muted);
+  font-size: 9.5px;
+  font-style: italic;
+}
+
+.traveler-notes__last-seen {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  color: var(--tn-muted);
+  border-top: 1px dashed rgba(185, 168, 140, 0.55);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+/* Companions ------------------------------------------------------------ */
+
+.traveler-notes__level {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--tn-accent-strong);
+  background: rgba(184, 134, 59, 0.14);
+  border: 1px solid rgba(139, 94, 52, 0.25);
+  border-radius: 50%;
+  font-family: var(--font-display, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.traveler-notes__hp {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  color: var(--tn-muted);
+  font-size: 10px;
+}
+
+.traveler-notes__hp strong {
+  color: var(--tn-ink);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.traveler-notes__hp-meter {
+  margin-top: 4px;
+}
+
+/* Empty states ---------------------------------------------------------- */
+
+.traveler-notes__empty {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 24px;
+  color: var(--tn-muted);
+  background: rgba(255, 253, 248, 0.55);
+  border: 1px dashed var(--tn-border-strong);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.traveler-notes__empty-mark {
+  color: var(--tn-gold);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.traveler-notes__empty-title {
+  margin: 0;
+  color: var(--tn-ink);
+  font-family: var(--font-display, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.traveler-notes__empty-hint {
+  max-width: 56ch;
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.traveler-notes__empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.traveler-notes__empty-actions-label {
+  color: var(--tn-muted);
+  font-size: 10.5px;
+}
+
+.traveler-notes__empty-action {
+  padding: 3px 9px;
+  color: var(--tn-accent-strong);
+  background: var(--tn-page);
+  border: 1px solid rgba(139, 94, 52, 0.28);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.traveler-notes__empty-action:hover {
+  background: var(--tn-parchment);
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+.traveler-notes__footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 20px;
+  color: var(--tn-muted);
+  background: rgba(247, 240, 227, 0.66);
+  border-top: 1px solid rgba(185, 168, 140, 0.55);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.traveler-notes__footer p {
+  margin: 0;
+}
+
+.traveler-notes__keys {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.traveler-notes__keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  color: var(--tn-ink);
+  background: var(--tn-page);
+  border: 1px solid var(--tn-border-strong);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(74, 55, 30, 0.14);
+  font-family: var(--font-body, 'Segoe UI', system-ui, sans-serif);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.traveler-notes__keys-sep {
+  color: var(--tn-faint);
+}
+
+/* Focus ---------------------------------------------------------------- */
+
+.traveler-notes button:focus-visible,
+.traveler-notes input:focus-visible {
+  outline: 2px solid var(--tn-focus);
+  outline-offset: 2px;
+}
+
+/* Responsive ----------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .modal-backdrop.traveler-notes-backdrop {
+    padding: 8px;
+  }
+
+  .traveler-notes {
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 14px;
+  }
+
+  .traveler-notes__header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 10px;
+  }
+
+  .traveler-notes__tools {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .traveler-notes__search {
+    max-width: none;
+  }
+
+  .traveler-notes__tabs {
+    padding: 6px 14px 0;
+  }
+
+  .traveler-notes__body {
+    padding: 12px 14px 14px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 55%);
+  }
+
+  .traveler-notes__page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .traveler-notes__footer {
+    flex-wrap: wrap;
+    padding: 6px 14px;
+  }
+
+  .traveler-notes__footer > p:first-child {
+    flex: 1 1 220px;
+  }
+
+  .traveler-notes__empty {
+    padding: 26px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .traveler-notes__title {
+    font-size: 19px;
+  }
+
+  .traveler-notes__subtitle {
+    display: none;
+  }
+
+  .traveler-notes__seal {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .traveler-notes__tab {
+    padding: 5px 9px 7px;
+    font-size: 11.5px;
+  }
+
+  .traveler-notes__keys {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traveler-notes__page {
+    animation: none;
+  }
+
+  .traveler-notes__tab {
+    transition: none;
+  }
+}

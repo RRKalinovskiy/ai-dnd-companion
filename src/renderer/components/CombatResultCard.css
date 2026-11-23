@@ -1,0 +1,271 @@
+/*
+ * Combat result card (E6.3).
+ *
+ * Lives inside the 348 px CombatWindow console, so every block is single
+ * column and scrolls internally. Target viewport 1366×768; actions stay 44 px.
+ */
+
+.crc {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.crc--victory {
+  border-color: rgba(46, 112, 68, 0.45);
+}
+
+.crc--defeat,
+.crc--terminal {
+  border-color: rgba(163, 58, 44, 0.45);
+}
+
+.crc--retreat,
+.crc--enemies-fled {
+  border-color: rgba(184, 134, 59, 0.5);
+}
+
+.crc__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.crc__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.crc__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.crc__lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.crc__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.crc__stats > div {
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.crc__stats dt {
+  color: var(--text-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.crc__stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.crc__ending {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 7px;
+  background: var(--danger-soft);
+  border: 1px solid rgba(163, 58, 44, 0.28);
+  border-radius: var(--radius-sm);
+}
+
+.crc__ending p,
+.crc__continues {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+.crc__ending p {
+  color: var(--text);
+}
+
+.crc__continues {
+  color: var(--text-muted);
+}
+
+.crc__block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.crc__subheading {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crc__party,
+.crc__loot,
+.crc__events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crc__party-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 3px 0 3px 6px;
+  border-bottom: 1px dashed rgba(185, 168, 140, 0.45);
+  border-left: 2px solid var(--border-strong);
+}
+
+.crc__party-row:last-child {
+  border-bottom: 0;
+}
+
+.crc__party-row--ok {
+  border-left-color: var(--success);
+}
+
+.crc__party-row--wounded {
+  border-left-color: var(--warning);
+}
+
+.crc__party-row--down,
+.crc__party-row--dead {
+  border-left-color: var(--danger);
+}
+
+.crc__party-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crc__party-hp {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crc__party-status {
+  font-size: 8.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.crc__party-row--ok .crc__party-status {
+  color: var(--success);
+}
+
+.crc__party-row--wounded .crc__party-status {
+  color: var(--warning);
+}
+
+.crc__party-row--down .crc__party-status,
+.crc__party-row--dead .crc__party-status {
+  color: var(--danger);
+}
+
+.crc__loot {
+  gap: 1px;
+}
+
+.crc__loot li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.crc__loot strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.crc__xp,
+.crc__empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.crc__events {
+  max-height: 126px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.crc__events li {
+  padding-left: 10px;
+  font-size: 9.5px;
+  line-height: 1.4;
+  text-indent: -10px;
+}
+
+.crc__events li::before {
+  content: '• ';
+  color: var(--accent-strong);
+}
+
+.crc__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crc__actions .btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .crc__title {
+    font-size: 18px;
+  }
+
+  .crc__events {
+    max-height: 100px;
+  }
+}

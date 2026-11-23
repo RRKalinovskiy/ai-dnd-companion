@@ -1,0 +1,814 @@
+[
+  {
+    "id": "battleaxe",
+    "name": "Battleaxe",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 slashing. Properties: versatile (1d10).",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "versatile (1d10)"
+      ]
+    }
+  },
+  {
+    "id": "blowgun",
+    "name": "Blowgun",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Ranged weapon. 1 piercing. Properties: ammunition (range 25/100), loading.",
+    "properties": {
+      "category": "martial-ranged",
+      "damage": "1",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": true,
+      "range": "25/100",
+      "properties": [
+        "ammunition (range 25/100)",
+        "loading"
+      ]
+    }
+  },
+  {
+    "id": "club",
+    "name": "Club",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d4 bludgeoning. Properties: light.",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "light"
+      ]
+    }
+  },
+  {
+    "id": "crossbow-hand",
+    "name": "Crossbow, hand",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Ranged weapon. 1d6 piercing. Properties: ammunition (range 30/120), light, loading.",
+    "properties": {
+      "category": "martial-ranged",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": true,
+      "twoHanded": false,
+      "ranged": true,
+      "range": "30/120",
+      "properties": [
+        "ammunition (range 30/120)",
+        "light",
+        "loading"
+      ]
+    }
+  },
+  {
+    "id": "crossbow-heavy",
+    "name": "Crossbow, heavy",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Ranged weapon. 1d10 piercing. Properties: ammunition (range 100/400), heavy, loading, two-handed.",
+    "properties": {
+      "category": "martial-ranged",
+      "damage": "1d10",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": true,
+      "range": "100/400",
+      "properties": [
+        "ammunition (range 100/400)",
+        "heavy",
+        "loading",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "crossbow-light",
+    "name": "Crossbow, light",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Ranged weapon. 1d8 piercing. Properties: ammunition (range 80/320), loading, two-handed.",
+    "properties": {
+      "category": "simple-ranged",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": true,
+      "range": "80/320",
+      "properties": [
+        "ammunition (range 80/320)",
+        "loading",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "dagger",
+    "name": "Dagger",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d4 piercing. Properties: finesse, light, thrown (range 20/60).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d4",
+      "damageType": "piercing",
+      "attackAbility": "finesse",
+      "finesse": true,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "20/60",
+      "properties": [
+        "finesse",
+        "light",
+        "thrown (range 20/60)"
+      ]
+    }
+  },
+  {
+    "id": "dart",
+    "name": "Dart",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Ranged weapon. 1d4 piercing. Properties: finesse, thrown (range 20/60).",
+    "properties": {
+      "category": "simple-ranged",
+      "damage": "1d4",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": true,
+      "light": false,
+      "twoHanded": false,
+      "ranged": true,
+      "range": "20/60",
+      "properties": [
+        "finesse",
+        "thrown (range 20/60)"
+      ]
+    }
+  },
+  {
+    "id": "flail",
+    "name": "Flail",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 bludgeoning.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false
+    }
+  },
+  {
+    "id": "glaive",
+    "name": "Glaive",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d10 slashing. Properties: heavy, reach, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d10",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "reach",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "greataxe",
+    "name": "Greataxe",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d12 slashing. Properties: heavy, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d12",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "greatclub",
+    "name": "Greatclub",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d8 bludgeoning. Properties: two-handed.",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d8",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "greatsword",
+    "name": "Greatsword",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 2d6 slashing. Properties: heavy, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "2d6",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "halberd",
+    "name": "Halberd",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d10 slashing. Properties: heavy, reach, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d10",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "reach",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "handaxe",
+    "name": "Handaxe",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d6 slashing. Properties: light, thrown (range 20/60).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d6",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "20/60",
+      "properties": [
+        "light",
+        "thrown (range 20/60)"
+      ]
+    }
+  },
+  {
+    "id": "javelin",
+    "name": "Javelin",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d6 piercing. Properties: thrown (range 30/120).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "30/120",
+      "properties": [
+        "thrown (range 30/120)"
+      ]
+    }
+  },
+  {
+    "id": "lance",
+    "name": "Lance",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d12 piercing. Properties: reach, special.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d12",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "reach",
+        "special"
+      ]
+    }
+  },
+  {
+    "id": "light-hammer",
+    "name": "Light hammer",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d4 bludgeoning. Properties: light, thrown (range 20/60).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "20/60",
+      "properties": [
+        "light",
+        "thrown (range 20/60)"
+      ]
+    }
+  },
+  {
+    "id": "longbow",
+    "name": "Longbow",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Ranged weapon. 1d8 piercing. Properties: ammunition (range 150/600), heavy, two-handed.",
+    "properties": {
+      "category": "martial-ranged",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": true,
+      "range": "150/600",
+      "properties": [
+        "ammunition (range 150/600)",
+        "heavy",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "longsword",
+    "name": "Longsword",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 slashing. Properties: versatile (1d10).",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "versatile (1d10)"
+      ]
+    }
+  },
+  {
+    "id": "mace",
+    "name": "Mace",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d6 bludgeoning.",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false
+    }
+  },
+  {
+    "id": "maul",
+    "name": "Maul",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 2d6 bludgeoning. Properties: heavy, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "2d6",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "morningstar",
+    "name": "Morningstar",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 piercing.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false
+    }
+  },
+  {
+    "id": "net",
+    "name": "Net",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Ranged weapon. No damage. Properties: special, thrown (range 5/15).",
+    "properties": {
+      "category": "martial-ranged",
+      "damage": "0",
+      "damageType": "none",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": true,
+      "range": "5/15",
+      "properties": [
+        "special",
+        "thrown (range 5/15)"
+      ]
+    }
+  },
+  {
+    "id": "pike",
+    "name": "Pike",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d10 piercing. Properties: heavy, reach, two-handed.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d10",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": false,
+      "properties": [
+        "heavy",
+        "reach",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "quarterstaff",
+    "name": "Quarterstaff",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d6 bludgeoning. Properties: versatile (1d8).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "versatile (1d8)"
+      ]
+    }
+  },
+  {
+    "id": "rapier",
+    "name": "Rapier",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 piercing. Properties: finesse.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "attackAbility": "finesse",
+      "finesse": true,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "finesse"
+      ]
+    }
+  },
+  {
+    "id": "scimitar",
+    "name": "Scimitar",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d6 slashing. Properties: finesse, light.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d6",
+      "damageType": "slashing",
+      "attackAbility": "finesse",
+      "finesse": true,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "finesse",
+        "light"
+      ]
+    }
+  },
+  {
+    "id": "shortbow",
+    "name": "Shortbow",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Ranged weapon. 1d6 piercing. Properties: ammunition (range 80/320), two-handed.",
+    "properties": {
+      "category": "simple-ranged",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": true,
+      "ranged": true,
+      "range": "80/320",
+      "properties": [
+        "ammunition (range 80/320)",
+        "two-handed"
+      ]
+    }
+  },
+  {
+    "id": "shortsword",
+    "name": "Shortsword",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d6 piercing. Properties: finesse, light.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "finesse",
+      "finesse": true,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "finesse",
+        "light"
+      ]
+    }
+  },
+  {
+    "id": "sickle",
+    "name": "Sickle",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d4 slashing. Properties: light.",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d4",
+      "damageType": "slashing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": true,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "light"
+      ]
+    }
+  },
+  {
+    "id": "sling",
+    "name": "Sling",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Ranged weapon. 1d4 bludgeoning. Properties: ammunition (range 30/120).",
+    "properties": {
+      "category": "simple-ranged",
+      "damage": "1d4",
+      "damageType": "bludgeoning",
+      "attackAbility": "dex",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": true,
+      "range": "30/120",
+      "properties": [
+        "ammunition (range 30/120)"
+      ]
+    }
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Simple Melee weapon. 1d6 piercing. Properties: thrown (range 20/60), versatile (1d8).",
+    "properties": {
+      "category": "simple-melee",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "20/60",
+      "properties": [
+        "thrown (range 20/60)",
+        "versatile (1d8)"
+      ]
+    }
+  },
+  {
+    "id": "trident",
+    "name": "Trident",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d6 piercing. Properties: thrown (range 20/60), versatile (1d8).",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d6",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "range": "20/60",
+      "properties": [
+        "thrown (range 20/60)",
+        "versatile (1d8)"
+      ]
+    }
+  },
+  {
+    "id": "war-pick",
+    "name": "War pick",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 piercing.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false
+    }
+  },
+  {
+    "id": "warhammer",
+    "name": "Warhammer",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d8 bludgeoning. Properties: versatile (1d10).",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d8",
+      "damageType": "bludgeoning",
+      "attackAbility": "str",
+      "finesse": false,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "versatile (1d10)"
+      ]
+    }
+  },
+  {
+    "id": "whip",
+    "name": "Whip",
+    "type": "weapon",
+    "quantity": 1,
+    "equipped": false,
+    "description": "Martial Melee weapon. 1d4 slashing. Properties: finesse, reach.",
+    "properties": {
+      "category": "martial-melee",
+      "damage": "1d4",
+      "damageType": "slashing",
+      "attackAbility": "finesse",
+      "finesse": true,
+      "light": false,
+      "twoHanded": false,
+      "ranged": false,
+      "properties": [
+        "finesse",
+        "reach"
+      ]
+    }
+  }
+]

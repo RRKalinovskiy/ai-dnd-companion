@@ -1,0 +1,213 @@
+/* Hero selection (Phase 7 W3.1) ------------------------------------------ */
+
+.hero-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(1040px, 100%);
+  min-width: 0;
+  padding: var(--space-5);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.hero-select__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.hero-select__heading {
+  min-width: 0;
+}
+
+.hero-select__eyebrow {
+  color: var(--accent-strong);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.hero-select__title {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.hero-select__subtitle,
+.hero-select__world-meta,
+.hero-select__active-hero {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.hero-select__active-hero {
+  font-weight: 600;
+}
+
+.hero-select__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.hero-select__world-badges,
+.hero-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.hero-select__message,
+.hero-select__empty,
+.hero-select__failure {
+  padding: var(--space-5);
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.hero-select__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-select__empty-title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.hero-select__empty-body {
+  max-width: 52ch;
+}
+
+.hero-select__failure {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.hero-select__detail {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.hero-select__failure-text {
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.hero-select__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.hero-card--active {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-card--readonly {
+  opacity: 0.9;
+}
+
+.hero-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.hero-card__identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-card__name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.hero-card__meta,
+.hero-card__classes,
+.hero-card__company {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.hero-card__classes {
+  color: var(--text);
+}
+
+.hero-card__hint {
+  padding: var(--space-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.hero-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 1100px) {
+  .hero-select__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-select {
+    padding: var(--space-4);
+  }
+
+  .hero-select__header {
+    flex-direction: column;
+  }
+
+  .hero-select__header-actions {
+    justify-content: flex-start;
+  }
+
+  .hero-select__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "phase": 7,
+  "generated": "2026-11-21",
+  "note": "Active set: generatedAssets (18 race tokens + 3 hero tokens). Third-party maps, spells and shop icons keep their licences. Full attribution: LICENSES.md section 9.",
+  "maps": [
+    {
+      "id": "forest-road",
+      "file": "map/forest-road.jpg",
+      "width": 1920,
+      "height": 1080,
+      "format": "jpg",
+      "source": "TerrainTale — Ambush on the Forest Road",
+      "sourceUrl": "https://terraintale.com/scenes/forest-road",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "removed 70 px grid",
+        "cropped",
+        "resized to 1920x1080"
+      ],
+      "attributionRequired": true
+    },
+    {
+      "id": "tavern",
+      "file": "map/tavern.jpg",
+      "width": 1920,
+      "height": 1080,
+      "format": "jpg",
+      "source": "TerrainTale — The Weary Traveller",
+      "sourceUrl": "https://terraintale.com/scenes/tavern",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "removed 70 px grid",
+        "cropped",
+        "resized to 1920x1080"
+      ],
+      "attributionRequired": true
+    }
+  ],
+  "tokens": [
+    {
+      "id": "elf-bard",
+      "role": "forest elf bard",
+      "file": "tokens/elf-bard.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "transparent": true,
+      "source": "The Battle for Wesnoth — data/core/images/portraits/elves/lady.webp",
+      "sourceUrl": "https://github.com/wesnoth/wesnoth/blob/master/data/core/images/portraits/elves/lady.webp",
+      "author": "Battle for Wesnoth contributors; elvish portrait direction: Kathrin Polikeit (Kitty)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": [
+        "bust crop",
+        "resized to 512x512"
+      ],
+      "attributionRequired": true,
+      "shareAlike": true
+    },
+    {
+      "id": "dwarf-cleric",
+      "role": "dwarf cleric (female)",
+      "file": "tokens/dwarf-cleric.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "transparent": false,
+      "source": "SummerEngine — Dwarf Cleric Female",
+      "sourceUrl": "https://www.summerengine.com/asset-store/dwarf-cleric-female-dec8ae77",
+      "author": "Jake Fade / SummerEngine",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": [
+        "cropped",
+        "brightened",
+        "resized to 512x512"
+      ],
+      "attributionRequired": false,
+      "shareAlike": false
+    },
+    {
+      "id": "human-rogue",
+      "role": "human rogue",
+      "file": "tokens/human-rogue.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "transparent": true,
+      "source": "The Battle for Wesnoth — data/core/images/portraits/humans/thief.webp",
+      "sourceUrl": "https://github.com/wesnoth/wesnoth/blob/master/data/core/images/portraits/humans/thief.webp",
+      "author": "Nicholas Kerpan (Thrawn)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": [
+        "bust crop",
+        "resized to 512x512"
+      ],
+      "attributionRequired": true,
+      "shareAlike": true
+    },
+    {
+      "id": "boss-crown-guard",
+      "role": "boss — Crown Guard",
+      "file": "tokens/boss-crown-guard.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "transparent": true,
+      "source": "The Battle for Wesnoth — data/core/images/portraits/humans/royal-guard.webp",
+      "sourceUrl": "https://github.com/wesnoth/wesnoth/blob/master/data/core/images/portraits/humans/royal-guard.webp",
+      "author": "Battle for Wesnoth contributors; loyalist portrait direction: Emilien Rotival (LordBob)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": [
+        "bust crop",
+        "resized to 512x512"
+      ],
+      "attributionRequired": true,
+      "shareAlike": true
+    }
+  ],
+  "shop": [
+    {
+      "id": "rations",
+      "name": "Rations",
+      "file": "shop/rations.png",
+      "sourcePng": "C13_13_dried_meat.png",
+      "match": "thematic",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "waterskin",
+      "name": "Waterskin",
+      "file": "shop/waterskin.png",
+      "sourcePng": "C20_10_waterskin.png",
+      "match": "exact",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern",
+      "file": "shop/lantern.png",
+      "sourcePng": "C20_02_lantern.png",
+      "match": "exact",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "oil-flask",
+      "name": "Oil flask",
+      "file": "shop/oil-flask.png",
+      "sourcePng": "C14_13_wine_bottle.png",
+      "match": "fallback",
+      "fallback": true,
+      "note": "No lamp-oil icon in the pack; corked bottle used.",
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "bedroll",
+      "name": "Bedroll",
+      "file": "shop/bedroll.png",
+      "sourcePng": "C20_08_bedroll.png",
+      "match": "exact",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "tinderbox",
+      "name": "Tinderbox",
+      "file": "shop/tinderbox.png",
+      "sourcePng": "C19_12_small_box.png",
+      "match": "fallback",
+      "fallback": true,
+      "note": "No tinderbox icon in the pack; small chest used.",
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "potion-of-healing-greater",
+      "name": "Potion of Healing (greater)",
+      "file": "shop/potion-of-healing-greater.png",
+      "sourcePng": "C11_03_large_healing_potion.png",
+      "match": "exact",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "id": "scroll-of-identify",
+      "name": "Scroll of Identify",
+      "file": "shop/scroll-of-identify.png",
+      "sourcePng": "C12_07_identify_scroll.png",
+      "match": "exact",
+      "fallback": false,
+      "license": "Colorless Lab Free Asset License 1.0",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    }
+  ],
+  "maps2": [
+    {
+      "id": "dungeon-hollowdeep-cells",
+      "scene": "dungeon",
+      "file": "maps2/dungeon-hollowdeep-cells.jpg",
+      "width": 2312,
+      "height": 1978,
+      "format": "jpg",
+      "source": "TerrainTale — Hollowdeep Cells",
+      "sourceUrl": "https://terraintale.com/scenes/dungeon",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "close",
+      "attributionRequired": true
+    },
+    {
+      "id": "ruins-crypt-pale-knight",
+      "scene": "ruins",
+      "file": "maps2/ruins-crypt-pale-knight.jpg",
+      "width": 2560,
+      "height": 2337,
+      "format": "jpg",
+      "source": "TerrainTale — Crypt of the Pale Knight",
+      "sourceUrl": "https://terraintale.com/scenes/crypt",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "close",
+      "attributionRequired": true
+    },
+    {
+      "id": "swamp-witchs-bog",
+      "scene": "swamp",
+      "file": "maps2/swamp-witchs-bog.jpg",
+      "width": 2560,
+      "height": 2327,
+      "format": "jpg",
+      "source": "TerrainTale — The Witch of Blackfen",
+      "sourceUrl": "https://terraintale.com/scenes/witchs-bog",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "close",
+      "attributionRequired": true
+    },
+    {
+      "id": "forest-camp-bandit-camp",
+      "scene": "forest camp",
+      "file": "maps2/forest-camp-bandit-camp.jpg",
+      "width": 2560,
+      "height": 2545,
+      "format": "jpg",
+      "source": "TerrainTale — Wolf's Tooth Bandit Camp",
+      "sourceUrl": "https://terraintale.com/scenes/bandit-camp",
+      "author": "TerrainTale",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "close",
+      "attributionRequired": true
+    },
+    {
+      "id": "cave-cavern-battlemap",
+      "scene": "cave",
+      "file": "maps2/cave-cavern-battlemap.jpg",
+      "width": 1920,
+      "height": 1920,
+      "format": "jpg",
+      "source": "Ferrin — Cavern Battlemap",
+      "sourceUrl": "https://opengameart.org/content/cavern-battlemap",
+      "author": "Ferrin",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact",
+      "attributionRequired": true
+    },
+    {
+      "id": "temple-sanctum",
+      "scene": "temple",
+      "file": "maps2/temple-sanctum.jpg",
+      "width": 1920,
+      "height": 3028,
+      "format": "jpg",
+      "source": "bellow — Temple",
+      "sourceUrl": "https://opengameart.org/content/temple-0",
+      "author": "bellow",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact",
+      "attributionRequired": true
+    },
+    {
+      "id": "tavern-yard-four-javelins",
+      "scene": "tavern yard",
+      "file": "maps2/tavern-yard-four-javelins.jpg",
+      "width": 2010,
+      "height": 1120,
+      "format": "jpg",
+      "source": "Dyson Logos — Four Javelins Coaching Inn, ground level",
+      "sourceUrl": "https://dysonlogos.blog/2017/08/28/release-the-kraken-on-the-four-javelins-coaching-inn/",
+      "author": "Dyson Logos",
+      "license": "Dyson Logos free commercial licence",
+      "licenseUrl": "https://dysonlogos.blog/about/copyright/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact",
+      "attributionRequired": true
+    },
+    {
+      "id": "castle-hall-windsong",
+      "scene": "castle hall",
+      "file": "maps2/castle-hall-windsong.jpg",
+      "width": 2041,
+      "height": 2560,
+      "format": "jpg",
+      "source": "Dyson Logos — Windsong Hall",
+      "sourceUrl": "https://dysonlogos.blog/2023/07/14/windsong-hall/",
+      "author": "Dyson Logos",
+      "license": "Dyson Logos free commercial licence",
+      "licenseUrl": "https://dysonlogos.blog/about/copyright/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact hall; not a literal throne room",
+      "attributionRequired": true
+    },
+    {
+      "id": "mountain-pass-the-cut",
+      "scene": "mountain pass",
+      "file": "maps2/mountain-pass-the-cut.jpg",
+      "width": 1920,
+      "height": 1080,
+      "format": "jpg",
+      "source": "Dyson Logos — The Cut, Ground Level",
+      "sourceUrl": "https://dysonlogos.blog/2026/05/12/the-cut-ground-level/",
+      "author": "Dyson Logos",
+      "license": "Dyson Logos free commercial licence",
+      "licenseUrl": "https://dysonlogos.blog/about/copyright/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact",
+      "attributionRequired": true
+    },
+    {
+      "id": "boss-chamber-valgrenas-vault",
+      "scene": "boss chamber",
+      "file": "maps2/boss-chamber-valgrenas-vault.jpg",
+      "width": 2560,
+      "height": 1969,
+      "format": "jpg",
+      "source": "Dyson Logos — Valgrena's Vault, central chamber",
+      "sourceUrl": "https://dysonlogos.blog/2026/01/09/valgrenas-vault/",
+      "author": "Dyson Logos",
+      "license": "Dyson Logos free commercial licence",
+      "licenseUrl": "https://dysonlogos.blog/about/copyright/",
+      "modifications": [
+        "cropped",
+        "resized",
+        "grid removed where present",
+        "promotional text removed where present"
+      ],
+      "match": "exact",
+      "attributionRequired": true
+    }
+  ],
+  "races": [
+    {
+      "id": "dwarf-a",
+      "race": "dwarf",
+      "variant": "A",
+      "file": "races/dwarf-a.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — dwarf_m_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "dwarf-b",
+      "race": "dwarf",
+      "variant": "B",
+      "file": "races/dwarf-b.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — dwarf_f_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "elf-a",
+      "race": "elf",
+      "variant": "A",
+      "file": "races/elf-a.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — elf_m_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "elf-b",
+      "race": "elf",
+      "variant": "B",
+      "file": "races/elf-b.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — elf_f_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "human-a",
+      "race": "human",
+      "variant": "A",
+      "file": "races/human-a.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — human_m_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "human-b",
+      "race": "human",
+      "variant": "B",
+      "file": "races/human-b.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — human_f_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "gnome-a",
+      "race": "gnome",
+      "variant": "A",
+      "file": "races/gnome-a.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "Ravenmore — gnome_m_256.png",
+      "sourceUrl": "https://opengameart.org/content/fantasy-portrait-pack-by-ravenmore",
+      "author": "Ravenmore",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    },
+    {
+      "id": "dragonborn-a",
+      "race": "dragonborn",
+      "variant": "A",
+      "file": "races/dragonborn-a.png",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "source": "hcjrArt — Dragon like character design (head crop)",
+      "sourceUrl": "https://opengameart.org/content/dragon-like-character-design",
+      "author": "hcjrArt",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "shareAlike": false,
+      "classNeutral": true,
+      "fallback": false
+    }
+  ],
+  "extension": {
+    "date": "2026-11-21",
+    "mode": "strict replacement",
+    "maps2Count": 10,
+    "racesCount": 8,
+    "racesMissing": [
+      "gnome B",
+      "half-elf A/B",
+      "half-orc A/B",
+      "tiefling A/B",
+      "halfling A/B"
+    ],
+    "notes": "10 exact-scene maps; 8 strict class-neutral race tokens. No active CC BY-SA. See LICENSES.md sections 6-8 and REPORT3.md."
+  },
+  "racesRejected": {
+    "path": "races/_rejected/",
+    "count": 12,
+    "reason": "CC BY-SA, cross-race fallback, or visible class cue; not active."
+  },
+  "activeSet": "generatedAssets",
+  "generatedAssets": {
+    "generatedAt": "2026-11-21",
+    "model": "sana",
+    "service": "https://image.pollinations.ai",
+    "note": "Painted race and hero busts generated for the demo. The free tier places a small pollinations.ai logo in the corner; it is kept as attribution and sits outside the gold ring. The older third-party race and hero sets are documented in the sections below and moved to _old-ccby / _old-ccbysa.",
+    "races": [
+      {
+        "id": "dragonborn-a",
+        "file": "races/dragonborn-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "dragonborn-b",
+        "file": "races/dragonborn-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "dwarf-a",
+        "file": "races/dwarf-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "dwarf-b",
+        "file": "races/dwarf-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "elf-a",
+        "file": "races/elf-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "elf-b",
+        "file": "races/elf-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "gnome-a",
+        "file": "races/gnome-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "gnome-b",
+        "file": "races/gnome-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "half-elf-a",
+        "file": "races/half-elf-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "half-elf-b",
+        "file": "races/half-elf-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "half-orc-a",
+        "file": "races/half-orc-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "half-orc-b",
+        "file": "races/half-orc-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "halfling-a",
+        "file": "races/halfling-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "halfling-b",
+        "file": "races/halfling-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "human-a",
+        "file": "races/human-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "human-b",
+        "file": "races/human-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "tiefling-a",
+        "file": "races/tiefling-a.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "tiefling-b",
+        "file": "races/tiefling-b.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      }
+    ],
+    "heroTokens": [
+      {
+        "id": "boss-crown-guard",
+        "file": "tokens/boss-crown-guard.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "elf-bard",
+        "file": "tokens/elf-bard.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      },
+      {
+        "id": "human-rogue",
+        "file": "tokens/human-rogue.png",
+        "width": 512,
+        "height": 512,
+        "format": "png",
+        "source": "Generated for this project with Sana via Pollinations (classic free API)",
+        "license": "Project-generated asset; Pollinations free tier",
+        "licenseUrl": "https://pollinations.ai/terms",
+        "attribution": "Small pollinations.ai logo retained in the corner (free-tier condition)",
+        "modifications": [
+          "center crop",
+          "resized to 512x512",
+          "vignette and gold ring added"
+        ]
+      }
+    ]
+  },
+  "supersededSets": {
+    "races": "races/_old-ccby — Ravenmore CC BY 3.0 and hcjrArt CC BY 4.0 (8 files)",
+    "heroTokens": "tokens/_old-ccbysa — Wesnoth CC BY-SA 4.0 (3 files)"
+  }
+}

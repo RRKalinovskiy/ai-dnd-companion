@@ -1,0 +1,335 @@
+/* Settings — AI health report, API key presence, and the network flag. */
+
+.settings__key-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-md);
+}
+
+.settings__key-alert-copy {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings__key-alert-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings__key-alert-text {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.settings__key-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.settings__key-import {
+  flex: 0 0 auto;
+}
+
+.input.settings__key-input--missing {
+  border-color: var(--accent-strong);
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.settings__health {
+  padding: var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.settings__health-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.settings__health-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings__health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.settings__health-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings__health-item--wide {
+  grid-column: 1 / -1;
+}
+
+.settings__health-item dt {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.settings__health-item dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.settings__health-error {
+  color: #7d271c;
+  font-weight: 600;
+}
+
+.settings__toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.settings__language {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.settings__toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.settings__toggle-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings__switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  cursor: pointer;
+}
+
+.settings__switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+.settings__switch-track {
+  display: block;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.settings__switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.settings__switch-input:checked + .settings__switch-track {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.settings__switch-input:checked + .settings__switch-track .settings__switch-thumb {
+  background: var(--accent);
+  transform: translateX(18px);
+}
+
+.settings__switch-input:focus-visible + .settings__switch-track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.settings__switch-input:disabled + .settings__switch-track {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.settings__switch:has(.settings__switch-input:disabled) {
+  cursor: not-allowed;
+}
+
+.settings__network-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* Settings → Тестирование (dev/QA builds only). */
+
+.settings__tests {
+  padding: var(--space-3);
+  background: var(--warning-soft);
+  border: 1px dashed var(--warning);
+  border-radius: var(--radius-md);
+}
+
+.settings__tests-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.settings__tests-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings__tests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.settings__tests-value {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settings__tests-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.settings__tests-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.settings__tests-error {
+  margin: 0;
+  color: #7d271c;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.settings__tests-session {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.settings__tests-session code {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.settings__tests-preview {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.settings__tests-preview-head {
+  margin: 0 0 2px;
+  font-size: 12px;
+}
+
+.settings__tests-goods {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings__tests-goods li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10.5px;
+}
+
+.settings__tests-goods li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.settings__tests-goods span:last-child {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings__tests-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .settings__tests-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

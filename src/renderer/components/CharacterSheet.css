@@ -1,0 +1,237 @@
+/*
+ * CharacterSheet additions: prepared-spell summary, AC breakdown and richer
+ * inventory rows. Sized for the 340–368px right rail at 1366×768.
+ */
+
+.sheet-magic .field__hint {
+  margin-top: 4px;
+}
+
+.vital--ac .vital__line {
+  flex-wrap: wrap;
+}
+
+.vital--ac .vital__sub {
+  white-space: nowrap;
+}
+
+.sheet__inventory-summary {
+  margin: 0 0 4px;
+}
+
+.sheet-gear .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* AC --------------------------------------------------------------------- */
+
+.sheet-ac__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.sheet-ac__value {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-ac__label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sheet-ac__breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.sheet-ac__part {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(185, 168, 140, 0.55);
+}
+
+.sheet-ac__part:last-child {
+  border-bottom: 0;
+}
+
+.sheet-ac__part dt {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sheet-ac__part dd {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sheet-ac__part--total dt,
+.sheet-ac__part--total dd {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.sheet-ac__note {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sheet-ac__note--warning {
+  color: #6a4600;
+}
+
+/* Inventory -------------------------------------------------------------- */
+
+.inventory-item__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.inventory-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.inventory-item__tags .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.inventory-item--equipped .inventory-item__name {
+  font-weight: 700;
+}
+
+.inventory-item__meta {
+  align-self: flex-start;
+}
+
+/* Spell list ------------------------------------------------------------- */
+
+.spell--unprepared {
+  border-style: dashed;
+}
+
+.spell--unprepared .spell__name {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.spell--unprepared > summary {
+  cursor: help;
+}
+
+@media (max-width: 380px) {
+  .inventory-item {
+    flex-wrap: wrap;
+  }
+
+  .inventory-item__meta {
+    margin-left: auto;
+  }
+}
+
+/* Collapsible sections ---------------------------------------------------- */
+
+.sheet__section--collapsible {
+  display: block;
+}
+
+.sheet__section--collapsible > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.sheet__section--collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sheet__section--collapsible > summary::after {
+  content: '▸';
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 10px;
+  transition: transform 120ms ease;
+}
+
+.sheet__section--collapsible[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.sheet__section-summary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sheet__section-summary .subheading {
+  margin-bottom: 0;
+}
+
+.sheet__section-count {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.sheet__section-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.sheet__subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet__subsection .subheading {
+  margin-bottom: 0;
+}
+
+.sheet__en-badge {
+  margin-right: 4px;
+  vertical-align: baseline;
+}
+

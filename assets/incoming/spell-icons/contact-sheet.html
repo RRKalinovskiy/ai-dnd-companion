@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spell icons — контактный лист</title>
+<style>
+  :root { color-scheme: light; --ink:#3d3227; --muted:#6b5a48; --paper:#fbf4e4; --line:#c8b28c; --accent:#8d3a35; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px; background:var(--paper); color:var(--ink); font:15px/1.5 Georgia, serif; }
+  h1 { margin:0 0 4px; font-size:30px; }
+  h2 { margin:40px 0 12px; border-bottom:2px solid var(--line); padding-bottom:6px; font-size:22px; }
+  h3 { margin:0 0 6px; font-size:17px; }
+  a { color:var(--accent); }
+  .lede { max-width:1000px; color:var(--muted); }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+  .stat { background:#f3e7d0; border:1px solid var(--line); border-radius:10px; padding:8px 14px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:12px; }
+  .icon-card { display:grid; grid-template-columns:96px 1fr; gap:10px; background:#fffaf0; border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .icon-card img { width:96px; height:96px; object-fit:contain; }
+  .icon-meta { display:flex; flex-direction:column; gap:2px; font-size:12px; min-width:0; }
+  .icon-meta code { font-size:10px; color:var(--muted); overflow-wrap:anywhere; }
+  .icon-meta strong { font-size:15px; }
+  .moves { color:var(--accent); }
+  .used { color:var(--muted); }
+  .icon-spells { grid-column:1 / -1; margin:0; font-size:12px; color:var(--muted); }
+  .gap-family { background:#fffaf0; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .gap-family .count { background:var(--accent); color:white; border-radius:999px; padding:1px 8px; font-size:13px; }
+  .spell-list { margin:6px 0 4px; color:var(--muted); font-size:13px; }
+  .families { margin:0 0 10px; color:var(--accent); font-size:11px; font-family:ui-monospace, monospace; }
+  .refs { display:flex; gap:10px; flex-wrap:wrap; }
+  .ref { margin:0; width:110px; text-align:center; font-size:10px; color:var(--muted); }
+  .ref img { width:64px; height:64px; object-fit:contain; background:#f3e7d0; border-radius:10px; padding:6px; }
+  table { border-collapse:collapse; width:100%; max-width:900px; background:#fffaf0; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th { background:#f3e7d0; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .note { background:#f3e7d0; border-left:4px solid var(--accent); padding:10px 14px; border-radius:0 8px 8px 0; }
+  @media (max-width:700px) { body { padding:16px; } .split { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<h1>Spell icons — контактный лист</h1>
+<p class="lede">Исследовательский артефакт. Не UI. База — 48 painted PNG из Colorless Lab (C23–C25, 128 px sample).
+Справочные line-иконки — game-icons.net (CC BY 3.0), только для оценки пробелов. Полный mapping: <a href="spell-icon-map.csv">spell-icon-map.csv</a>.</p>
+
+<div class="stats">
+  <div class="stat"><b>319</b><span>заклинаний SRD</span></div>
+  <div class="stat"><b>47/48</b><span>иконок задействовано</span></div>
+  <div class="stat"><b>81.2%</b><span>exact + strong</span></div>
+  <div class="stat"><b>100%</b><span>V0 pack (13 закл.)</span></div>
+  <div class="stat"><b>105</b><span>exact</span></div>
+  <div class="stat"><b>154</b><span>strong</span></div>
+  <div class="stat"><b>3</b><span>weak</span></div>
+  <div class="stat"><b>57</b><span>gap</span></div>
+</div>
+
+<div class="note">
+  <b>Как читать.</b> <code>exact</code> — иконка прямо показывает эффект; <code>strong</code> — близкий аналог;
+  <code>weak</code> — общий placeholder школы/роли; <code>gap</code> — в C23–C25 нет подходящего образа,
+  иконка оставлена только чтобы не ломать сетку. 48 иконок переиспользуются: у одного изображения может быть
+  несколько заклинаний. Это нормально для списка заклинаний, но не для «уникальная иконка на каждое».
+  V0-пакет — это 13 заклинаний из тех же 319; отдельных строк он не добавляет.
+</div>
+
+<h2>1. Painted-набор Colorless Lab: 48 иконок</h2>
+<div class="grid"><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_01_fireball.png" alt="Огненный шар" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_01_fireball</code>
+        <strong>Огненный шар</strong>
+        <span>fireball</span>
+        <span class="moves">3E · 4S · 0W · 0G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Fire Bolt · Burning Hands · Hellish Rebuke · Flaming Sphere · Scorching Ray · Fireball · Delayed Blast Fireball</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_02_pillar_of_fire.png" alt="Столб огня" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_02_pillar_of_fire</code>
+        <strong>Столб огня</strong>
+        <span>pillar of fire</span>
+        <span class="moves">3E · 0S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Wall of Fire · Flame Strike · Fire Storm</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_03_ice_lance.png" alt="Ледяное копьё" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_03_ice_lance</code>
+        <strong>Ледяное копьё</strong>
+        <span>ice lance</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Ray of Frost</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_04_blizzard.png" alt="Метель" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_04_blizzard</code>
+        <strong>Метель</strong>
+        <span>blizzard</span>
+        <span class="moves">3E · 2S · 0W · 0G</span>
+        <span class="used">5 закл.</span>
+      </div>
+      <p class="icon-spells">Sleet Storm · Ice Storm · Cone of Cold · Freezing Sphere · Wall of Ice</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_05_lightning_bolt.png" alt="Молния" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_05_lightning_bolt</code>
+        <strong>Молния</strong>
+        <span>lightning bolt</span>
+        <span class="moves">3E · 0S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Shocking Grasp · Lightning Bolt · Chain Lightning</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_06_thundercloud.png" alt="Грозовая туча" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_06_thundercloud</code>
+        <strong>Грозовая туча</strong>
+        <span>thundercloud</span>
+        <span class="moves">1E · 3S · 0W · 0G</span>
+        <span class="used">4 закл.</span>
+      </div>
+      <p class="icon-spells">Thunderwave · Shatter · Call Lightning · Storm of Vengeance</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_07_wind_blade.png" alt="Клинок ветра" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_07_wind_blade</code>
+        <strong>Клинок ветра</strong>
+        <span>wind blade</span>
+        <span class="moves">0E · 3S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Gust of Wind · Wind Wall · Blade Barrier</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_08_tornado.png" alt="Смерч" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_08_tornado</code>
+        <strong>Смерч</strong>
+        <span>tornado</span>
+        <span class="moves">0E · 1S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Control Weather</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_09_stone_spike.png" alt="Каменный шип" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_09_stone_spike</code>
+        <strong>Каменный шип</strong>
+        <span>stone spike</span>
+        <span class="moves">0E · 3S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Meld into Stone · Stone Shape · Passwall</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_10_earth_crack.png" alt="Разлом земли" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_10_earth_crack</code>
+        <strong>Разлом земли</strong>
+        <span>earth crack</span>
+        <span class="moves">2E · 2S · 0W · 1G</span>
+        <span class="used">5 закл.</span>
+      </div>
+      <p class="icon-spells">Spike Growth · Plant Growth · Move Earth · Wall of Thorns · Earthquake</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_11_water_vortex.png" alt="Водоворот" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_11_water_vortex</code>
+        <strong>Водоворот</strong>
+        <span>water vortex</span>
+        <span class="moves">1E · 3S · 0W · 0G</span>
+        <span class="used">4 закл.</span>
+      </div>
+      <p class="icon-spells">Create or Destroy Water · Water Breathing · Water Walk · Control Water</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_12_arrow_of_light.png" alt="Стрела света" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_12_arrow_of_light</code>
+        <strong>Стрела света</strong>
+        <span>arrow of light</span>
+        <span class="moves">6E · 4S · 0W · 0G</span>
+        <span class="used">10 закл.</span>
+      </div>
+      <p class="icon-spells">Dancing Lights · Light · Sacred Flame · Guiding Bolt · Branding Smite · Moonbeam · Daylight · Sunbeam · Divine Word · Sunburst</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_13_dark_orb.png" alt="Тёмная сфера" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_13_dark_orb</code>
+        <strong>Тёмная сфера</strong>
+        <span>dark orb</span>
+        <span class="moves">7E · 1S · 0W · 4G</span>
+        <span class="used">12 закл.</span>
+      </div>
+      <p class="icon-spells">Chill Touch · Inflict Wounds · Animate Dead · Vampiric Touch · Blight · Circle of Death · Create Undead · Eyebite · Harm · Magic Jar · Finger of Death · Power Word Kill</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_14_meteor.png" alt="Метеор" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_14_meteor</code>
+        <strong>Метеор</strong>
+        <span>meteor</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Meteor Swarm</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_15_prism_beam.png" alt="Призматический луч" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_15_prism_beam</code>
+        <strong>Призматический луч</strong>
+        <span>prism beam</span>
+        <span class="moves">2E · 5S · 0W · 0G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Eldritch Blast · Magic Missile · Arcane Hand · Telekinesis · Disintegrate · Prismatic Spray · Prismatic Wall</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C23_16_ash_mist.png" alt="Пепельный туман" loading="lazy">
+      <div class="icon-meta">
+        <code>C23_16_ash_mist</code>
+        <strong>Пепельный туман</strong>
+        <span>ash mist</span>
+        <span class="moves">1E · 2S · 0W · 1G</span>
+        <span class="used">4 закл.</span>
+      </div>
+      <p class="icon-spells">Fog Cloud · Darkness · Insect Plague · Incendiary Cloud</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_01_heal.png" alt="Лечение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_01_heal</code>
+        <strong>Лечение</strong>
+        <span>heal</span>
+        <span class="moves">3E · 2S · 0W · 0G</span>
+        <span class="used">5 закл.</span>
+      </div>
+      <p class="icon-spells">Cure Wounds · False Life · Goodberry · Healing Word · Heal</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_02_group_heal.png" alt="Групповое лечение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_02_group_heal</code>
+        <strong>Групповое лечение</strong>
+        <span>group heal</span>
+        <span class="moves">3E · 3S · 0W · 0G</span>
+        <span class="used">6 закл.</span>
+      </div>
+      <p class="icon-spells">Prayer of Healing · Create Food and Water · Mass Healing Word · Mass Cure Wounds · Heroes' Feast · Mass Heal</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_03_revive.png" alt="Воскрешение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_03_revive</code>
+        <strong>Воскрешение</strong>
+        <span>revive</span>
+        <span class="moves">4E · 3S · 0W · 0G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Spare the Dying · Gentle Repose · Revivify · Raise Dead · Reincarnate · Resurrection · True Resurrection</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_04_cure_poison.png" alt="Снятие яда" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_04_cure_poison</code>
+        <strong>Снятие яда</strong>
+        <span>cure poison</span>
+        <span class="moves">2E · 2S · 0W · 0G</span>
+        <span class="used">4 закл.</span>
+      </div>
+      <p class="icon-spells">Purify Food and Drink · Lesser Restoration · Protection from Poison · Greater Restoration</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_05_defense_up.png" alt="Защита ↑" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_05_defense_up</code>
+        <strong>Защита ↑</strong>
+        <span>defense up</span>
+        <span class="moves">3E · 8S · 0W · 0G</span>
+        <span class="used">11 закл.</span>
+      </div>
+      <p class="icon-spells">Resistance · Heroism · Mage Armor · Shield of Faith · Barkskin · Warding Bond · Protection from Energy · Death Ward · Fire Shield · Stoneskin · Mind Blank</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_06_attack_up.png" alt="Атака ↑" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_06_attack_up</code>
+        <strong>Атака ↑</strong>
+        <span>attack up</span>
+        <span class="moves">1E · 7S · 0W · 0G</span>
+        <span class="used">8 закл.</span>
+      </div>
+      <p class="icon-spells">Shillelagh · True Strike · Divine Favor · Hunter's Mark · Flame Blade · Magic Weapon · Spiritual Weapon · Arcane Sword</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_07_haste.png" alt="Ускорение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_07_haste</code>
+        <strong>Ускорение</strong>
+        <span>haste</span>
+        <span class="moves">1E · 3S · 0W · 1G</span>
+        <span class="used">5 закл.</span>
+      </div>
+      <p class="icon-spells">Expeditious Retreat · Longstrider · Haste · Freedom of Movement · Time Stop</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_08_magic_up.png" alt="Магия ↑" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_08_magic_up</code>
+        <strong>Магия ↑</strong>
+        <span>magic up</span>
+        <span class="moves">0E · 9S · 0W · 1G</span>
+        <span class="used">10 закл.</span>
+      </div>
+      <p class="icon-spells">Alter Self · Enhance Ability · Enlarge/Reduce · Giant Insect · Polymorph · Animate Objects · Awaken · Animal Shapes · Shapechange · True Polymorph</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_09_barrier.png" alt="Барьер" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_09_barrier</code>
+        <strong>Барьер</strong>
+        <span>barrier</span>
+        <span class="moves">3E · 15S · 0W · 4G</span>
+        <span class="used">22 закл.</span>
+      </div>
+      <p class="icon-spells">Alarm · Protection from Evil and Good · Sanctuary · Shield · Arcane Lock · Glyph of Warding · Magic Circle · Tiny Hut · Private Sanctum · Resilient Sphere · Antilife Shell · Planar Binding · Wall of Force · Wall of Stone · Forbiddance · Globe of Invulnerability · Guards and Wards · Forcecage · Magnificent Mansion · Symbol · Antimagic Field · Imprisonment</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_10_reflect.png" alt="Отражение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_10_reflect</code>
+        <strong>Отражение</strong>
+        <span>reflect</span>
+        <span class="moves">2E · 1S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Counterspell · Dispel Magic · Dispel Evil and Good</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_11_stealth.png" alt="Скрытность" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_11_stealth</code>
+        <strong>Скрытность</strong>
+        <span>stealth</span>
+        <span class="moves">3E · 1S · 0W · 1G</span>
+        <span class="used">5 закл.</span>
+      </div>
+      <p class="icon-spells">Invisibility · Pass without Trace · Nondetection · Greater Invisibility · Sequester</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_12_appraise.png" alt="Анализ" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_12_appraise</code>
+        <strong>Анализ</strong>
+        <span>appraise</span>
+        <span class="moves">9E · 16S · 0W · 0G</span>
+        <span class="used">25 закл.</span>
+      </div>
+      <p class="icon-spells">Comprehend Languages · Detect Evil and Good · Detect Magic · Detect Poison and Disease · Identify · Augury · Detect Thoughts · Find Traps · Locate Animals or Plants · Locate Object · See Invisibility · Clairvoyance · Speak with Dead · Tongues · Arcane Eye · Divination · Locate Creature · Commune · Commune with Nature · Contact Other Plane · Legend Lore · Scrying · Find the Path · True Seeing · Foresight</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_13_teleport.png" alt="Телепорт" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_13_teleport</code>
+        <strong>Телепорт</strong>
+        <span>teleport</span>
+        <span class="moves">7E · 6S · 0W · 12G</span>
+        <span class="used">25 закл.</span>
+      </div>
+      <p class="icon-spells">Find Familiar · Find Steed · Misty Step · Blink · Conjure Animals · Phantom Steed · Banishment · Conjure Minor Elementals · Conjure Woodland Beings · Dimension Door · Faithful Hound · Conjure Elemental · Teleportation Circle · Tree Stride · Conjure Fey · Instant Summons · Planar Ally · Transport via Plants · Word of Recall · Etherealness · Plane Shift · Teleport · Demiplane · Astral Projection · Gate</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_14_levitate.png" alt="Левитация" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_14_levitate</code>
+        <strong>Левитация</strong>
+        <span>levitate</span>
+        <span class="moves">3E · 4S · 0W · 0G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Feather Fall · Jump · Levitate · Spider Climb · Fly · Wind Walk · Reverse Gravity</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_15_blessing.png" alt="Благословение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_15_blessing</code>
+        <strong>Благословение</strong>
+        <span>blessing</span>
+        <span class="moves">3E · 5S · 0W · 0G</span>
+        <span class="used">8 закл.</span>
+      </div>
+      <p class="icon-spells">Guidance · Bless · Aid · Beacon of Hope · Spirit Guardians · Guardian of Faith · Hallow · Holy Aura</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C24_16_prism_blessing.png" alt="Призматическое благословение" loading="lazy">
+      <div class="icon-meta">
+        <code>C24_16_prism_blessing</code>
+        <strong>Призматическое благословение</strong>
+        <span>prism blessing</span>
+        <span class="moves">0E · 2S · 0W · 1G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Color Spray · Faerie Fire · Conjure Celestial</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_01_poison.png" alt="Яд" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_01_poison</code>
+        <strong>Яд</strong>
+        <span>poison</span>
+        <span class="moves">2E · 2S · 0W · 2G</span>
+        <span class="used">6 закл.</span>
+      </div>
+      <p class="icon-spells">Acid Splash · Poison Spray · Acid Arrow · Stinking Cloud · Cloudkill · Contagion</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_02_paralysis.png" alt="Паралич" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_02_paralysis</code>
+        <strong>Паралич</strong>
+        <span>paralysis</span>
+        <span class="moves">3E · 3S · 0W · 1G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Entangle · Grease · Hold Person · Web · Black Tentacles · Hold Monster · Power Word Stun</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_03_sleep.png" alt="Сон" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_03_sleep</code>
+        <strong>Сон</strong>
+        <span>sleep</span>
+        <span class="moves">1E · 1S · 0W · 0G</span>
+        <span class="used">2 закл.</span>
+      </div>
+      <p class="icon-spells">Sleep · Dream</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_04_confusion.png" alt="Замешательство" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_04_confusion</code>
+        <strong>Замешательство</strong>
+        <span>confusion</span>
+        <span class="moves">1E · 6S · 0W · 0G</span>
+        <span class="used">7 закл.</span>
+      </div>
+      <p class="icon-spells">Vicious Mockery · Hideous Laughter · Hypnotic Pattern · Confusion · Irresistible Dance · Feeblemind · Maze</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_05_silence.png" alt="Тишина" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_05_silence</code>
+        <strong>Тишина</strong>
+        <span>silence</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Silence</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_06_blind.png" alt="Слепота" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_06_blind</code>
+        <strong>Слепота</strong>
+        <span>blind</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Blindness/Deafness</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_07_curse.png" alt="Проклятие" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_07_curse</code>
+        <strong>Проклятие</strong>
+        <span>curse</span>
+        <span class="moves">1E · 1S · 0W · 0G</span>
+        <span class="used">2 закл.</span>
+      </div>
+      <p class="icon-spells">Bestow Curse · Remove Curse</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_08_charm.png" alt="Очарование" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_08_charm</code>
+        <strong>Очарование</strong>
+        <span>charm</span>
+        <span class="moves">5E · 11S · 0W · 1G</span>
+        <span class="used">17 закл.</span>
+      </div>
+      <p class="icon-spells">Animal Friendship · Charm Person · Command · Animal Messenger · Calm Emotions · Enthrall · Suggestion · Zone of Truth · Compulsion · Dominate Beast · Dominate Person · Geas · Modify Memory · Mass Suggestion · Antipathy/Sympathy · Dominate Monster · Glibness</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_09_freeze.png" alt="Заморозка" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_09_freeze</code>
+        <strong>Заморозка</strong>
+        <span>freeze</span>
+        <span class="moves">0E · 0S · 0W · 0G</span>
+        <span class="used">0 закл. · alternate</span>
+      </div>
+      <p class="icon-spells">Не используется в текущем mapping — alternate для холод/контроль.</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_10_burn.png" alt="Горение" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_10_burn</code>
+        <strong>Горение</strong>
+        <span>burn</span>
+        <span class="moves">3E · 0S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Produce Flame · Continual Flame · Heat Metal</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_11_petrify.png" alt="Окаменение" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_11_petrify</code>
+        <strong>Окаменение</strong>
+        <span>petrify</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Flesh to Stone</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_12_weaken.png" alt="Ослабление" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_12_weaken</code>
+        <strong>Ослабление</strong>
+        <span>weaken</span>
+        <span class="moves">1E · 2S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Bane · Ray of Enfeeblement · Slow</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_13_fear.png" alt="Страх" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_13_fear</code>
+        <strong>Страх</strong>
+        <span>fear</span>
+        <span class="moves">2E · 1S · 0W · 0G</span>
+        <span class="used">3 закл.</span>
+      </div>
+      <p class="icon-spells">Fear · Phantasmal Killer · Weird</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_14_colorless.png" alt="Бесцветность" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_14_colorless</code>
+        <strong>Бесцветность</strong>
+        <span>colorless</span>
+        <span class="moves">0E · 7S · 0W · 10G</span>
+        <span class="used">17 закл.</span>
+      </div>
+      <p class="icon-spells">Minor Illusion · Disguise Self · Illusory Script · Silent Image · Arcanist's Magic Aura · Blur · Mirror Image · Gaseous Form · Major Image · Hallucinatory Terrain · Mislead · Seeming · Programmed Illusion · Mirage Arcane · Project Image · Simulacrum · Clone</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_15_regeneration.png" alt="Регенерация" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_15_regeneration</code>
+        <strong>Регенерация</strong>
+        <span>regeneration</span>
+        <span class="moves">1E · 0S · 0W · 0G</span>
+        <span class="used">1 закл.</span>
+      </div>
+      <p class="icon-spells">Regenerate</p>
+    </article><article class="icon-card">
+      <img src="colorlesslab/c23-c25-128/C25_16_focus.png" alt="Средоточие" loading="lazy">
+      <div class="icon-meta">
+        <code>C25_16_focus</code>
+        <strong>Средоточие</strong>
+        <span>focus</span>
+        <span class="moves">1E · 0S · 3W · 17G</span>
+        <span class="used">21 закл.</span>
+      </div>
+      <p class="icon-spells">Druidcraft · Mage Hand · Mending · Message · Prestidigitation · Thaumaturgy · Floating Disk · Speak with Animals · Unseen Servant · Darkvision · Knock · Magic Mouth · Rope Trick · Sending · Speak with Plants · Fabricate · Secret Chest · Creation · Telepathic Bond · Contingency · Wish</p>
+    </article></div>
+
+<h2>2. Пробелы (60) и референсы для добора</h2>
+<p class="lede">Сгруппировано по отсутствующему визуальному понятию. Line-иконки справа — не финальный стиль,
+а доказательство, что concept существует и его можно отрисовать/заказать в painted-стиле Colorless Lab.</p>
+<section class="gap-family">
+      <h3>Utility / space <span class="count">17</span></h3>
+      <p class="spell-list"><span title="Mage Hand (0) · utility hand">Mage Hand</span> · <span title="Mending (0) · utility object">Mending</span> · <span title="Prestidigitation (0) · utility">Prestidigitation</span> · <span title="Thaumaturgy (0) · utility">Thaumaturgy</span> · <span title="Alarm (1) · utility ward">Alarm</span> · <span title="Floating Disk (1) · utility object">Floating Disk</span> · <span title="Knock (2) · utility object">Knock</span> · <span title="Rope Trick (2) · utility space">Rope Trick</span> · <span title="Tiny Hut (3) · utility space">Tiny Hut</span> · <span title="Fabricate (4) · creation">Fabricate</span> · <span title="Private Sanctum (4) · utility space">Private Sanctum</span> · <span title="Secret Chest (4) · utility object">Secret Chest</span> · <span title="Creation (5) · creation">Creation</span> · <span title="Contingency (6) · utility">Contingency</span> · <span title="Magnificent Mansion (7) · utility space">Magnificent Mansion</span> · <span title="Sequester (7) · utility">Sequester</span> · <span title="Demiplane (8) · utility space">Demiplane</span></p>
+      <p class="families">utility hand · utility object · utility · utility ward · utility space · creation</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/delapouite/hut.svg" alt=""><figcaption>delapouite/hut</figcaption></figure><figure class="ref"><img src="game-icons-sample/delapouite/chest.svg" alt=""><figcaption>delapouite/chest</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/key.svg" alt=""><figcaption>lorc/key</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/scroll-unfurled.svg" alt=""><figcaption>lorc/scroll-unfurled</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Summon <span class="count">17</span></h3>
+      <p class="spell-list"><span title="Find Familiar (1) · summon">Find Familiar</span> · <span title="Unseen Servant (1) · summon">Unseen Servant</span> · <span title="Find Steed (2) · summon">Find Steed</span> · <span title="Animate Dead (3) · summon undead">Animate Dead</span> · <span title="Conjure Animals (3) · summon">Conjure Animals</span> · <span title="Phantom Steed (3) · summon">Phantom Steed</span> · <span title="Conjure Minor Elementals (4) · summon">Conjure Minor Elementals</span> · <span title="Conjure Woodland Beings (4) · summon">Conjure Woodland Beings</span> · <span title="Faithful Hound (4) · summon">Faithful Hound</span> · <span title="Animate Objects (5) · summon objects">Animate Objects</span> · <span title="Conjure Elemental (5) · summon">Conjure Elemental</span> · <span title="Insect Plague (5) · summon swarm">Insect Plague</span> · <span title="Conjure Fey (6) · summon">Conjure Fey</span> · <span title="Create Undead (6) · summon undead">Create Undead</span> · <span title="Instant Summons (6) · summon object">Instant Summons</span> · <span title="Planar Ally (6) · summon">Planar Ally</span> · <span title="Conjure Celestial (7) · summon">Conjure Celestial</span></p>
+      <p class="families">summon · summon undead · summon objects · summon swarm · summon object</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/lorc/magic-gate.svg" alt=""><figcaption>lorc/magic-gate</figcaption></figure><figure class="ref"><img src="game-icons-sample/skoll/raise-skeleton.svg" alt=""><figcaption>skoll/raise-skeleton</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/hound.svg" alt=""><figcaption>lorc/hound</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/dragon-head.svg" alt=""><figcaption>lorc/dragon-head</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Illusion <span class="count">11</span></h3>
+      <p class="spell-list"><span title="Minor Illusion (0) · illusion">Minor Illusion</span> · <span title="Disguise Self (1) · illusion disguise">Disguise Self</span> · <span title="Illusory Script (1) · illusion">Illusory Script</span> · <span title="Silent Image (1) · illusion">Silent Image</span> · <span title="Arcanist's Magic Aura (2) · illusion aura">Arcanist's Magic Aura</span> · <span title="Magic Mouth (2) · illusion communication">Magic Mouth</span> · <span title="Major Image (3) · illusion">Major Image</span> · <span title="Hallucinatory Terrain (4) · illusion terrain">Hallucinatory Terrain</span> · <span title="Mislead (5) · illusion">Mislead</span> · <span title="Programmed Illusion (6) · illusion">Programmed Illusion</span> · <span title="Mirage Arcane (7) · illusion terrain">Mirage Arcane</span></p>
+      <p class="families">illusion · illusion disguise · illusion aura · illusion communication · illusion terrain</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/lorc/mirror-mirror.svg" alt=""><figcaption>lorc/mirror-mirror</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/double-face-mask.svg" alt=""><figcaption>lorc/double-face-mask</figcaption></figure><figure class="ref"><img src="game-icons-sample/delapouite/all-seeing-eye.svg" alt=""><figcaption>delapouite/all-seeing-eye</figcaption></figure><figure class="ref"><img src="game-icons-sample/delapouite/dream-catcher.svg" alt=""><figcaption>delapouite/dream-catcher</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Communication / senses <span class="count">7</span></h3>
+      <p class="spell-list"><span title="Message (0) · communication">Message</span> · <span title="Speak with Animals (1) · communication">Speak with Animals</span> · <span title="Animal Messenger (2) · communication">Animal Messenger</span> · <span title="Darkvision (2) · senses">Darkvision</span> · <span title="Sending (3) · communication">Sending</span> · <span title="Speak with Plants (3) · communication">Speak with Plants</span> · <span title="Telepathic Bond (5) · communication">Telepathic Bond</span></p>
+      <p class="families">communication · senses</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/lorc/telepathy.svg" alt=""><figcaption>lorc/telepathy</figcaption></figure><figure class="ref"><img src="game-icons-sample/delapouite/tongue.svg" alt=""><figcaption>delapouite/tongue</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/sonic-shout.svg" alt=""><figcaption>lorc/sonic-shout</figcaption></figure><figure class="ref"><img src="game-icons-sample/delapouite/night-vision.svg" alt=""><figcaption>delapouite/night-vision</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Terrain / nature <span class="count">3</span></h3>
+      <p class="spell-list"><span title="Druidcraft (0) · nature utility">Druidcraft</span> · <span title="Grease (1) · terrain">Grease</span> · <span title="Plant Growth (3) · nature terrain">Plant Growth</span></p>
+      <p class="families">nature utility · terrain · nature terrain</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/delapouite/growth.svg" alt=""><figcaption>delapouite/growth</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/vine-whip.svg" alt=""><figcaption>lorc/vine-whip</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/thorny-vine.svg" alt=""><figcaption>lorc/thorny-vine</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/grease-trap.svg" alt=""><figcaption>lorc/grease-trap</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Special <span class="count">3</span></h3>
+      <p class="spell-list"><span title="Eyebite (6) · gaze">Eyebite</span> · <span title="Magic Jar (6) · possession">Magic Jar</span> · <span title="Time Stop (9) · time">Time Stop</span></p>
+      <p class="families">gaze · possession · time</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/lorc/hourglass.svg" alt=""><figcaption>lorc/hourglass</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/brain.svg" alt=""><figcaption>lorc/brain</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/third-eye.svg" alt=""><figcaption>lorc/third-eye</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/sands-of-time.svg" alt=""><figcaption>lorc/sands-of-time</figcaption></figure></div>
+    </section><section class="gap-family">
+      <h3>Damage types <span class="count">2</span></h3>
+      <p class="spell-list"><span title="Acid Splash (0) · acid">Acid Splash</span> · <span title="Acid Arrow (2) · acid">Acid Arrow</span></p>
+      <p class="families">acid</p>
+      <div class="refs"><figure class="ref"><img src="game-icons-sample/sbed/acid.svg" alt=""><figcaption>sbed/acid</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/poison-gas.svg" alt=""><figcaption>lorc/poison-gas</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/cubeforce.svg" alt=""><figcaption>lorc/cubeforce</figcaption></figure><figure class="ref"><img src="game-icons-sample/lorc/psychic-waves.svg" alt=""><figcaption>lorc/psychic-waves</figcaption></figure></div>
+    </section>
+
+<h2>3. Покрытие по школам</h2>
+<table>
+<tr><th>Школа</th><th>Всего</th><th>exact</th><th>strong</th><th>weak</th><th>gap</th><th>semantic</th></tr>
+<tr><td>Abjuration</td><td>39</td><td>13</td><td>24</td><td>0</td><td>2</td><td>95%</td></tr><tr><td>Conjuration</td><td>52</td><td>17</td><td>15</td><td>0</td><td>20</td><td>62%</td></tr><tr><td>Divination</td><td>29</td><td>9</td><td>18</td><td>0</td><td>2</td><td>93%</td></tr><tr><td>Enchantment</td><td>29</td><td>11</td><td>17</td><td>0</td><td>1</td><td>97%</td></tr><tr><td>Evocation</td><td>60</td><td>27</td><td>29</td><td>0</td><td>4</td><td>93%</td></tr><tr><td>Illusion</td><td>27</td><td>5</td><td>9</td><td>0</td><td>13</td><td>52%</td></tr><tr><td>Necromancy</td><td>24</td><td>13</td><td>7</td><td>0</td><td>4</td><td>83%</td></tr><tr><td>Transmutation</td><td>59</td><td>10</td><td>35</td><td>3</td><td>11</td><td>76%</td></tr>
+</table>
+
+<h2>4. Line-набор game-icons.net: сэмпл для gap-fill</h2>
+<p class="lede">78 SVG, только для проверки семантики и как временные placeholders. В финальном UI не смешивать
+с painted-иконками без перерисовки. Лицензия CC BY 3.0, авторы: Lorc, Delapouite, Skoll, Sbed.</p>
+<div class="grid" id="line-grid"></div>
+
+<script>
+const lineIcons = [{"author":"sbed","name":"acid.svg","src":"game-icons-sample/sbed/acid.svg"},{"author":"delapouite","name":"all-seeing-eye.svg","src":"game-icons-sample/delapouite/all-seeing-eye.svg"},{"author":"delapouite","name":"barrier.svg","src":"game-icons-sample/delapouite/barrier.svg"},{"author":"lorc","name":"beast-eye.svg","src":"game-icons-sample/lorc/beast-eye.svg"},{"author":"delapouite","name":"blindfold.svg","src":"game-icons-sample/delapouite/blindfold.svg"},{"author":"lorc","name":"brain.svg","src":"game-icons-sample/lorc/brain.svg"},{"author":"lorc","name":"charm.svg","src":"game-icons-sample/lorc/charm.svg"},{"author":"delapouite","name":"chest.svg","src":"game-icons-sample/delapouite/chest.svg"},{"author":"lorc","name":"cobweb.svg","src":"game-icons-sample/lorc/cobweb.svg"},{"author":"lorc","name":"compass.svg","src":"game-icons-sample/lorc/compass.svg"},{"author":"lorc","name":"crystal-wand.svg","src":"game-icons-sample/lorc/crystal-wand.svg"},{"author":"lorc","name":"cubeforce.svg","src":"game-icons-sample/lorc/cubeforce.svg"},{"author":"lorc","name":"cursed-star.svg","src":"game-icons-sample/lorc/cursed-star.svg"},{"author":"lorc","name":"death-zone.svg","src":"game-icons-sample/lorc/death-zone.svg"},{"author":"lorc","name":"double-face-mask.svg","src":"game-icons-sample/lorc/double-face-mask.svg"},{"author":"sbed","name":"doubled.svg","src":"game-icons-sample/sbed/doubled.svg"},{"author":"lorc","name":"dragon-head.svg","src":"game-icons-sample/lorc/dragon-head.svg"},{"author":"lorc","name":"drama-masks.svg","src":"game-icons-sample/lorc/drama-masks.svg"},{"author":"delapouite","name":"dream-catcher.svg","src":"game-icons-sample/delapouite/dream-catcher.svg"},{"author":"lorc","name":"energy-shield.svg","src":"game-icons-sample/lorc/energy-shield.svg"},{"author":"lorc","name":"fireball.svg","src":"game-icons-sample/lorc/fireball.svg"},{"author":"delapouite","name":"firewall.svg","src":"game-icons-sample/delapouite/firewall.svg"},{"author":"lorc","name":"ghost-ally.svg","src":"game-icons-sample/lorc/ghost-ally.svg"},{"author":"lorc","name":"glowing-hands.svg","src":"game-icons-sample/lorc/glowing-hands.svg"},{"author":"delapouite","name":"golem-head.svg","src":"game-icons-sample/delapouite/golem-head.svg"},{"author":"lorc","name":"grease-trap.svg","src":"game-icons-sample/lorc/grease-trap.svg"},{"author":"delapouite","name":"growth.svg","src":"game-icons-sample/delapouite/growth.svg"},{"author":"delapouite","name":"healing.svg","src":"game-icons-sample/delapouite/healing.svg"},{"author":"delapouite","name":"horse-head.svg","src":"game-icons-sample/delapouite/horse-head.svg"},{"author":"lorc","name":"hound.svg","src":"game-icons-sample/lorc/hound.svg"},{"author":"lorc","name":"hourglass.svg","src":"game-icons-sample/lorc/hourglass.svg"},{"author":"delapouite","name":"house.svg","src":"game-icons-sample/delapouite/house.svg"},{"author":"delapouite","name":"hut.svg","src":"game-icons-sample/delapouite/hut.svg"},{"author":"lorc","name":"ice-bolt.svg","src":"game-icons-sample/lorc/ice-bolt.svg"},{"author":"lorc","name":"ice-shield.svg","src":"game-icons-sample/lorc/ice-shield.svg"},{"author":"lorc","name":"imprisoned.svg","src":"game-icons-sample/lorc/imprisoned.svg"},{"author":"lorc","name":"insect-jaws.svg","src":"game-icons-sample/lorc/insect-jaws.svg"},{"author":"delapouite","name":"invisible-face.svg","src":"game-icons-sample/delapouite/invisible-face.svg"},{"author":"lorc","name":"key.svg","src":"game-icons-sample/lorc/key.svg"},{"author":"delapouite","name":"lightning-dome.svg","src":"game-icons-sample/delapouite/lightning-dome.svg"},{"author":"lorc","name":"lightning-storm.svg","src":"game-icons-sample/lorc/lightning-storm.svg"},{"author":"lorc","name":"locked-chest.svg","src":"game-icons-sample/lorc/locked-chest.svg"},{"author":"lorc","name":"magic-gate.svg","src":"game-icons-sample/lorc/magic-gate.svg"},{"author":"lorc","name":"magic-portal.svg","src":"game-icons-sample/lorc/magic-portal.svg"},{"author":"lorc","name":"magic-shield.svg","src":"game-icons-sample/lorc/magic-shield.svg"},{"author":"lorc","name":"magic-swirl.svg","src":"game-icons-sample/lorc/magic-swirl.svg"},{"author":"lorc","name":"maze.svg","src":"game-icons-sample/lorc/maze.svg"},{"author":"lorc","name":"mirror-mirror.svg","src":"game-icons-sample/lorc/mirror-mirror.svg"},{"author":"delapouite","name":"night-vision.svg","src":"game-icons-sample/delapouite/night-vision.svg"},{"author":"lorc","name":"open-book.svg","src":"game-icons-sample/lorc/open-book.svg"},{"author":"delapouite","name":"plant-seed.svg","src":"game-icons-sample/delapouite/plant-seed.svg"},{"author":"lorc","name":"poison-gas.svg","src":"game-icons-sample/lorc/poison-gas.svg"},{"author":"lorc","name":"portal.svg","src":"game-icons-sample/lorc/portal.svg"},{"author":"lorc","name":"psychic-waves.svg","src":"game-icons-sample/lorc/psychic-waves.svg"},{"author":"skoll","name":"raise-skeleton.svg","src":"game-icons-sample/skoll/raise-skeleton.svg"},{"author":"skoll","name":"raise-zombie.svg","src":"game-icons-sample/skoll/raise-zombie.svg"},{"author":"delapouite","name":"ringing-alarm.svg","src":"game-icons-sample/delapouite/ringing-alarm.svg"},{"author":"lorc","name":"sands-of-time.svg","src":"game-icons-sample/lorc/sands-of-time.svg"},{"author":"lorc","name":"scroll-unfurled.svg","src":"game-icons-sample/lorc/scroll-unfurled.svg"},{"author":"delapouite","name":"shambling-zombie.svg","src":"game-icons-sample/delapouite/shambling-zombie.svg"},{"author":"lorc","name":"shield-reflect.svg","src":"game-icons-sample/lorc/shield-reflect.svg"},{"author":"lorc","name":"silence.svg","src":"game-icons-sample/lorc/silence.svg"},{"author":"skoll","name":"skeleton.svg","src":"game-icons-sample/skoll/skeleton.svg"},{"author":"lorc","name":"sleepy.svg","src":"game-icons-sample/lorc/sleepy.svg"},{"author":"lorc","name":"sonic-screech.svg","src":"game-icons-sample/lorc/sonic-screech.svg"},{"author":"lorc","name":"sonic-shout.svg","src":"game-icons-sample/lorc/sonic-shout.svg"},{"author":"delapouite","name":"spell-book.svg","src":"game-icons-sample/delapouite/spell-book.svg"},{"author":"delapouite","name":"stone-wall.svg","src":"game-icons-sample/delapouite/stone-wall.svg"},{"author":"lorc","name":"telepathy.svg","src":"game-icons-sample/lorc/telepathy.svg"},{"author":"lorc","name":"teleport.svg","src":"game-icons-sample/lorc/teleport.svg"},{"author":"lorc","name":"third-eye.svg","src":"game-icons-sample/lorc/third-eye.svg"},{"author":"lorc","name":"thorny-vine.svg","src":"game-icons-sample/lorc/thorny-vine.svg"},{"author":"lorc","name":"thunder-skull.svg","src":"game-icons-sample/lorc/thunder-skull.svg"},{"author":"lorc","name":"thunderball.svg","src":"game-icons-sample/lorc/thunderball.svg"},{"author":"delapouite","name":"tongue.svg","src":"game-icons-sample/delapouite/tongue.svg"},{"author":"lorc","name":"vine-whip.svg","src":"game-icons-sample/lorc/vine-whip.svg"},{"author":"delapouite","name":"vines.svg","src":"game-icons-sample/delapouite/vines.svg"},{"author":"lorc","name":"wolf-head.svg","src":"game-icons-sample/lorc/wolf-head.svg"}];
+document.getElementById('line-grid').innerHTML = lineIcons.map((i) =>
+  '<article class="icon-card"><img src="' + i.src + '" alt="" loading="lazy">' +
+  '<div class="icon-meta"><code>' + i.author + '</code><strong>' + i.name + '</strong>' +
+  '<span class="used">CC BY 3.0</span></div></article>'
+).join('');
+</script>
+</body>
+</html>
