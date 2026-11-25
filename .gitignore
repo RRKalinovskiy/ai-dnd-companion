@@ -10,3 +10,8 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 *.db
+
+agent-mail/.data/
+agent-mail/__pycache__/
+__pycache__/
+*.pyc
