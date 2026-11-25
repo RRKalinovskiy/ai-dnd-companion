@@ -909,35 +909,14 @@ export default function App(): ReactElement {
         onMouseDown={handleNewGameBackdropMouseDown}
       >
         <section
-          className="builder-dialog"
+          className="new-game-dialog"
           role="dialog"
           aria-modal="true"
           aria-labelledby="new-game-dialog-title"
           ref={newGamePanelRef}
           onKeyDown={handleNewGameKeyDown}
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            width: 'min(1080px, 100%)',
-            maxHeight: '100%',
-            minHeight: 0
-          }}
         >
-          <header
-            style={{
-              display: 'flex',
-              flex: '0 0 auto',
-              alignItems: 'flex-start',
-              justifyContent: 'space-between',
-              gap: 'var(--space-2)',
-              marginBottom: 'var(--space-2)',
-              padding: '10px 12px',
-              background: 'var(--surface)',
-              border: '1px solid var(--border-strong)',
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: 'var(--shadow-md)'
-            }}
-          >
+          <header className="new-game-dialog__header">
             <div>
               <p className="eyebrow">{t('newGame.eyebrow')}</p>
               <h2 className="app-modal__title" id="new-game-dialog-title">
@@ -969,17 +948,7 @@ export default function App(): ReactElement {
             </button>
           </header>
 
-          <div
-            style={{
-              display: 'flex',
-              flex: '1 1 auto',
-              flexDirection: 'column',
-              minHeight: 0,
-              overflowY: 'auto',
-              overscrollBehavior: 'contain',
-              paddingRight: 2
-            }}
-          >
+          <div className="new-game-dialog__body">
             {newGameFlow.stage === 'choice' ? (
               <NewGameMenu
                 blocked={newGameBlocked}
