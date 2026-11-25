@@ -7,6 +7,7 @@ import {
   WORLD_B,
   createCampaignServicesFixture,
   makeHeroInput,
+  makeWorldDraft,
   type CampaignServicesFixture
 } from './campaignServicesFixture'
 
@@ -41,21 +42,32 @@ describe('HeroService', () => {
     expect((await fixture.heroes.getActiveHero(WORLD_B))?.id).toBe(fixture.heroB1.id)
   })
 
-  it('requires a gender and creates a draft that is not loaded as active', async () => {
+  it('requires a gender and creates a draft only in an empty world', async () => {
     const missingGender = { name: 'Без пола' } as unknown as HeroCreateInput
     await expect(
       fixture.heroes.createHero(WORLD_A, missingGender)
     ).rejects.toMatchObject({ code: 'invalid-hero-input' })
     expect(await fixture.heroes.listHeroes(WORLD_A)).toHaveLength(2)
 
+    // A populated world never gains a second hero through `createHero`.
+    await expect(
+      fixture.heroes.createHero(WORLD_A, makeHeroInput('Новичок', 'male'))
+    ).rejects.toMatchObject({ code: 'hero-create-requires-successor' })
+    expect(await fixture.heroes.listHeroes(WORLD_A)).toHaveLength(2)
+    expect((await fixture.heroes.getActiveHero(WORLD_A))?.id).toBe(fixture.heroA1.id)
+
+    // The first hero is allowed while the roster is still empty.
+    const empty = await fixture.campaigns.createWorld(makeWorldDraft('Пустой мир'), {
+      activate: false
+    })
     const created = await fixture.heroes.createHero(
-      WORLD_A,
+      empty.world.id,
       makeHeroInput('Новичок', 'male')
     )
     expect(created.status).toBe('draft')
     expect(created.isActive).toBe(false)
     expect(created.genderDisplay).toBe('male')
-    expect((await fixture.heroes.getActiveHero(WORLD_A))?.id).toBe(fixture.heroA1.id)
+    expect(await fixture.heroes.getActiveHero(empty.world.id)).toBeNull()
   })
 
   it('switches the active hero, demotes the previous one to draft and is idempotent', async () => {
@@ -158,10 +170,16 @@ describe('HeroService', () => {
   })
 
   it('emits typed events for activation, death, archive and creation', async () => {
+    const empty = await fixture.campaigns.createWorld(makeWorldDraft('Мир В'), {
+      activate: false
+    })
     await fixture.heroes.switchActiveHero(WORLD_A, fixture.heroA2.id)
     await fixture.heroes.markHeroDead(WORLD_A, fixture.heroA2.id)
     await fixture.heroes.archiveHero(WORLD_A, fixture.heroA1.id)
-    await fixture.heroes.createHero(WORLD_A, makeHeroInput('Наследник'))
+    const created = await fixture.heroes.createHero(
+      empty.world.id,
+      makeHeroInput('Наследник')
+    )
 
     expect(fixture.heroEvents).toEqual([
       {
@@ -174,8 +192,8 @@ describe('HeroService', () => {
       { type: 'hero.archived', worldId: WORLD_A, heroId: fixture.heroA1.id },
       {
         type: 'hero.created',
-        worldId: WORLD_A,
-        heroId: expect.any(String)
+        worldId: empty.world.id,
+        heroId: created.id
       }
     ])
   })

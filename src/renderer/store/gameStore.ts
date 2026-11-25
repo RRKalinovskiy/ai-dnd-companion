@@ -64,6 +64,7 @@ export interface GameStoreActions {
   ): Promise<boolean>
   addJournal(input: JournalEntryInput): Promise<boolean>
   toggleImportant(id: string): Promise<boolean>
+  deleteJournal(id: string): Promise<boolean>
   createCharacter(build: CharacterBuildInput): Promise<boolean>
   rollDice(request: DiceRollRequest): Promise<DiceRollResult | null>
   narrate(playerIntent: string): Promise<void>
@@ -323,6 +324,11 @@ export const useGameStore = create<GameStore>((set, get) => {
       type: 'journal.toggle-important',
       id
     })
+    return snapshot !== null
+  },
+
+  deleteJournal: async (id) => {
+    const snapshot = await get().dispatch({ type: 'journal.delete', id })
     return snapshot !== null
   },
 

@@ -109,6 +109,17 @@ export function reduceGameIntent(
       return { ...snapshot, journal }
     }
 
+    case 'journal.delete': {
+      const index = snapshot.journal.findIndex((entry) => entry.id === intent.id)
+      if (index === -1) {
+        throw new Error(`Запись журнала не найдена: ${intent.id}.`)
+      }
+      return {
+        ...snapshot,
+        journal: snapshot.journal.filter((entry) => entry.id !== intent.id)
+      }
+    }
+
     case 'npc.upsert': {
       const name = normalizeNpcNameDisplay(intent.npc.name)
       if (name === '') {

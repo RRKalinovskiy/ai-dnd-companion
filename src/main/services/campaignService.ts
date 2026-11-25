@@ -24,7 +24,7 @@ import {
   StorageScopeError,
   StorageValidationError
 } from '@storage/repositories'
-import type { Storage } from '@storage/types'
+import type { DeleteWorldResult, Storage } from '@storage/types'
 
 import { projectHeroCards, type HeroCard } from './heroService'
 
@@ -94,6 +94,7 @@ export type CampaignServiceEvent =
     }
   | { type: 'world.archived'; worldId: WorldId }
   | { type: 'world.unarchived'; worldId: WorldId }
+  | { type: 'world.deleted'; worldId: WorldId }
   | { type: 'world.ending'; worldId: WorldId; cause: CampaignEnding['cause'] }
   | { type: 'world.ended'; worldId: WorldId }
   | { type: 'world.reactivated'; worldId: WorldId; heroId: HeroId }
@@ -369,6 +370,34 @@ export class CampaignService {
     )
     this.emit({ type: 'world.unarchived', worldId: entry.id })
     return summary
+  }
+
+  /**
+   * Explicit hard delete without the hardcore soft-delete/backup flow. All
+   * world-scoped rows (heroes, personal memory, chat/replies, recaps, NPCs,
+   * trade, snapshots, campaign state and the world row) are removed in one
+   * repository transaction. Legacy worlds are allowed: the UI owns the
+   * confirmation. Repeating the call after the world is gone is an idempotent
+   * `{ deleted: false }`.
+   *
+   * If the world was active, the repository moves the single active pointer to
+   * the next visible world or `null` in the same transaction; a later
+   * `getActiveWorld()` therefore never observes a dangling selection.
+   */
+  async deleteWorld(worldId: WorldId): Promise<DeleteWorldResult> {
+    const id = requireWorldId(worldId, 'deleteWorld')
+
+    let result: DeleteWorldResult
+    try {
+      result = this.storage.worlds.deleteWorld(id)
+    } catch (error: unknown) {
+      throw this.mapStorageError(error, 'Не удалось удалить мир.')
+    }
+
+    if (result.deleted) {
+      this.emit({ type: 'world.deleted', worldId: id })
+    }
+    return result
   }
 
   /**

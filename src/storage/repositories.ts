@@ -46,6 +46,8 @@ import {
   HeroProfileSchema,
   HeroSchema,
   HeroStatusSchema,
+  LEGACY_CAMPAIGN_ID,
+  LEGACY_HERO_ID,
   PersonalScopeSchema,
   WorldConfigSchema,
   WorldIdSchema,
@@ -84,8 +86,11 @@ import type {
   CompanyEnsureOptions,
   CompanyRepository,
   CompanyUpdatePatch,
+  DeleteWorldResult,
   EventRepository,
   HeroCreateRecordInput,
+  HeroDeleteCounts,
+  HeroDeleteResult,
   HeroNpcKnowledgeRecord,
   HeroNpcRevelationRecord,
   HeroRepository,
@@ -709,6 +714,7 @@ export class SqliteJournalRepository implements JournalRepository {
   private readonly selectBySession: Statement<[string], JournalRow>
   private readonly selectById: Statement<[string], JournalRow>
   private readonly updateImportant: Statement<[UpdateImportantParams]>
+  private readonly deleteById: Statement<[string]>
 
   constructor(private readonly db: Database.Database) {
     this.insert = db.prepare<[InsertJournalParams]>(`
@@ -746,6 +752,7 @@ export class SqliteJournalRepository implements JournalRepository {
       SET important = @important
       WHERE id = @id
     `)
+    this.deleteById = db.prepare<[string]>('DELETE FROM journal WHERE id = ?')
   }
 
   list(sessionId?: string): JournalEntry[] {
@@ -806,6 +813,11 @@ export class SqliteJournalRepository implements JournalRepository {
     })
 
     return toggle()
+  }
+
+  delete(id: string): boolean {
+    assertNonEmptyString(id, 'journal.delete id')
+    return this.db.transaction((): boolean => this.deleteById.run(id).changes > 0)()
   }
 
   private requireById(id: string, context: string): JournalEntry {
@@ -1232,6 +1244,25 @@ function emptyPurgeCounts(): PurgeWorldCounts {
     notifications: 0,
     campaignState: 0,
     world: 0
+  }
+}
+
+function emptyHeroDeleteCounts(): HeroDeleteCounts {
+  return {
+    journal: 0,
+    quests: 0,
+    campaignFacts: 0,
+    sessionChronicles: 0,
+    memory: 0,
+    memoryProposals: 0,
+    memoryRevisions: 0,
+    npcKnowledge: 0,
+    npcRevelations: 0,
+    companions: 0,
+    companies: 0,
+    snapshots: 0,
+    events: 0,
+    hero: 0
   }
 }
 
@@ -2063,58 +2094,85 @@ export class SqliteWorldRepository implements WorldRepository {
         )
       }
 
-      const counts = emptyPurgeCounts()
-      const deleteBy = (table: string, column: string): number =>
-        this.db
-          .prepare(`DELETE FROM ${quoteIdentifier(table)} WHERE ${quoteIdentifier(column)} = ?`)
-          .run(id).changes
-
-      // Order: revelation/knowledge rows, then companion/company/hero rows,
-      // then world-only NPC rows. Secrets reference npcs, so they go first.
-      counts.npcRevelations = this.db
-        .prepare(
-          `DELETE FROM hero_npc_revelations
-           WHERE secret_id IN (SELECT id FROM npc_secrets WHERE campaign_id = ?)`
-        )
-        .run(id).changes
-      counts.npcKnowledge = deleteBy('hero_npc_knowledge', 'world_id')
-      counts.companions = deleteBy('companions', 'world_id')
-      counts.companies = deleteBy('companies', 'world_id')
-
-      counts.journal = deleteBy('journal', 'campaign_id')
-      counts.quests = deleteBy('quests', 'campaign_id')
-      counts.campaignFacts = deleteBy('campaign_facts', 'campaign_id')
-      counts.sessionChronicles = deleteBy('session_chronicles', 'campaign_id')
-      counts.memory = deleteBy('memory_records', 'campaign_id')
-      counts.memoryProposals = deleteBy('memory_proposals', 'campaign_id')
-      counts.memoryRevisions = deleteBy('memory_revisions', 'campaign_id')
-      counts.heroes = deleteBy('heroes', 'world_id')
-
-      counts.npcSecrets = deleteBy('npc_secrets', 'campaign_id')
-      counts.npcs = deleteBy('npcs', 'campaign_id')
-
-      counts.messages = deleteBy('chat_messages', 'campaign_id')
-      counts.recaps = deleteBy('world_recaps', 'world_id')
-      counts.events = deleteBy('events', 'campaign_id')
-      counts.snapshots = deleteBy('snapshots', 'campaign_id')
-      counts.combatResults = deleteBy('combat_results', 'campaign_id')
-      counts.tradeMerchants = deleteBy('trade_merchants', 'campaign_id')
-      counts.tradeOffers = deleteBy('trade_offers', 'campaign_id')
-      counts.tradeLedger = deleteBy('trade_ledger', 'campaign_id')
-      counts.inventoryLedger = deleteBy('inventory_ledger', 'campaign_id')
-      counts.notifications = deleteBy('scheduled_notifications', 'campaign_id')
-      counts.campaignState = deleteBy('campaign_state', 'campaign_id')
-
-      this.replaceActiveWorld(id, new Date().toISOString())
-      counts.world = deleteBy('campaigns', 'id')
-
-      // The standalone FTS index must not retain purged memory tokens.
-      rebuildMemoryFtsIndex(this.db)
-
+      const counts = this.deleteWorldRows(id)
       return { worldId: id, purged: counts.world > 0, counts }
     })
 
     return purge()
+  }
+
+  deleteWorld(worldId: WorldId): DeleteWorldResult {
+    const id = requireWorldId(worldId, 'worlds.deleteWorld')
+
+    const remove = this.db.transaction((): DeleteWorldResult => {
+      const row = this.selectById.get(id)
+      if (row === undefined) {
+        return { worldId: id, deleted: false, counts: emptyPurgeCounts() }
+      }
+
+      // Any state is deletable: active/setup/ending/ended/archived/deleted.
+      // No soft-delete precondition and no backup, unlike the hardcore purge.
+      const counts = this.deleteWorldRows(id)
+      return { worldId: id, deleted: counts.world > 0, counts }
+    })
+
+    return remove()
+  }
+
+  /**
+   * Shared transactional body for both hard deletes. The caller owns the
+   * transaction and the state preconditions; this method only removes rows.
+   */
+  private deleteWorldRows(id: WorldId): PurgeWorldCounts {
+    const counts = emptyPurgeCounts()
+    const deleteBy = (table: string, column: string): number =>
+      this.db
+        .prepare(`DELETE FROM ${quoteIdentifier(table)} WHERE ${quoteIdentifier(column)} = ?`)
+        .run(id).changes
+
+    // Order: revelation/knowledge rows, then companion/company/hero rows,
+    // then world-only NPC rows. Secrets reference npcs, so they go first.
+    counts.npcRevelations = this.db
+      .prepare(
+        `DELETE FROM hero_npc_revelations
+         WHERE secret_id IN (SELECT id FROM npc_secrets WHERE campaign_id = ?)`
+      )
+      .run(id).changes
+    counts.npcKnowledge = deleteBy('hero_npc_knowledge', 'world_id')
+    counts.companions = deleteBy('companions', 'world_id')
+    counts.companies = deleteBy('companies', 'world_id')
+
+    counts.journal = deleteBy('journal', 'campaign_id')
+    counts.quests = deleteBy('quests', 'campaign_id')
+    counts.campaignFacts = deleteBy('campaign_facts', 'campaign_id')
+    counts.sessionChronicles = deleteBy('session_chronicles', 'campaign_id')
+    counts.memory = deleteBy('memory_records', 'campaign_id')
+    counts.memoryProposals = deleteBy('memory_proposals', 'campaign_id')
+    counts.memoryRevisions = deleteBy('memory_revisions', 'campaign_id')
+    counts.heroes = deleteBy('heroes', 'world_id')
+
+    counts.npcSecrets = deleteBy('npc_secrets', 'campaign_id')
+    counts.npcs = deleteBy('npcs', 'campaign_id')
+
+    counts.messages = deleteBy('chat_messages', 'campaign_id')
+    counts.recaps = deleteBy('world_recaps', 'world_id')
+    counts.events = deleteBy('events', 'campaign_id')
+    counts.snapshots = deleteBy('snapshots', 'campaign_id')
+    counts.combatResults = deleteBy('combat_results', 'campaign_id')
+    counts.tradeMerchants = deleteBy('trade_merchants', 'campaign_id')
+    counts.tradeOffers = deleteBy('trade_offers', 'campaign_id')
+    counts.tradeLedger = deleteBy('trade_ledger', 'campaign_id')
+    counts.inventoryLedger = deleteBy('inventory_ledger', 'campaign_id')
+    counts.notifications = deleteBy('scheduled_notifications', 'campaign_id')
+    counts.campaignState = deleteBy('campaign_state', 'campaign_id')
+
+    this.replaceActiveWorld(id, new Date().toISOString())
+    counts.world = deleteBy('campaigns', 'id')
+
+    // The standalone FTS index must not retain purged memory tokens.
+    rebuildMemoryFtsIndex(this.db)
+
+    return counts
   }
 
   private replaceActiveWorld(deletedWorldId: WorldId, updatedAt: string): void {
@@ -2506,6 +2564,85 @@ export class SqliteHeroRepository implements HeroRepository {
 
   archive(worldId: WorldId, heroId: HeroId): Hero {
     return this.updateStatus(worldId, heroId, 'archived')
+  }
+
+  delete(worldId: WorldId, heroId: HeroId): HeroDeleteResult {
+    const id = requireWorldId(worldId, 'heroes.delete')
+    const targetId = requireHeroId(heroId, 'heroes.delete')
+    const now = new Date().toISOString()
+
+    const remove = this.db.transaction((): HeroDeleteResult => {
+      const world = this.selectWorldActive.get(id)
+      if (world === undefined) {
+        throw new StorageScopeError(`heroes.delete: world "${id}" does not exist`)
+      }
+
+      const row = this.selectById.get(targetId)
+      if (row === undefined) {
+        // Idempotent repeat. A stale pointer must still not survive a delete.
+        if (world.active_hero_id === targetId) {
+          this.setActiveHero.run({ worldId: id, heroId: null, updatedAt: now })
+        }
+        return {
+          worldId: id,
+          heroId: targetId,
+          deleted: false,
+          counts: emptyHeroDeleteCounts()
+        }
+      }
+      if (row.world_id !== id) {
+        throw new StorageScopeError(
+          `heroes.delete: hero "${targetId}" belongs to world "${row.world_id}", not "${id}"`
+        )
+      }
+
+      const counts = emptyHeroDeleteCounts()
+      const deleteByHero = (table: string, extraColumn?: string): number =>
+        this.db
+          .prepare(
+            `DELETE FROM ${quoteIdentifier(table)}
+             WHERE hero_id = ?${extraColumn === undefined ? '' : ` AND ${quoteIdentifier(extraColumn)} = ?`}`
+          )
+          .run(...(extraColumn === undefined ? [targetId] : [targetId, id])).changes
+
+      // Companion rows reference companies, and revelations reference secrets;
+      // personal rows reference the hero. Delete children before the hero row.
+      counts.npcRevelations = deleteByHero('hero_npc_revelations')
+      counts.npcKnowledge = deleteByHero('hero_npc_knowledge', 'world_id')
+      counts.companions = deleteByHero('companions', 'world_id')
+      counts.companies = deleteByHero('companies', 'world_id')
+      counts.journal = deleteByHero('journal', 'campaign_id')
+      counts.quests = deleteByHero('quests', 'campaign_id')
+      counts.campaignFacts = deleteByHero('campaign_facts', 'campaign_id')
+      counts.sessionChronicles = deleteByHero('session_chronicles', 'campaign_id')
+      counts.memory = deleteByHero('memory_records', 'campaign_id')
+      counts.memoryProposals = deleteByHero('memory_proposals', 'campaign_id')
+      counts.memoryRevisions = deleteByHero('memory_revisions', 'campaign_id')
+
+      // Activity rows are attributed by a plain column, not a foreign key, so
+      // a hero sheet or event log cannot survive the hero. World chat is not
+      // hero-attributed and is deliberately untouched.
+      counts.snapshots = this.db
+        .prepare('DELETE FROM snapshots WHERE hero_id = ? AND campaign_id = ?')
+        .run(targetId, id).changes
+      counts.events = this.db
+        .prepare('DELETE FROM events WHERE hero_id = ? AND campaign_id = ?')
+        .run(targetId, id).changes
+
+      if (world.active_hero_id === targetId) {
+        this.setActiveHero.run({ worldId: id, heroId: null, updatedAt: now })
+      }
+      counts.hero = this.db
+        .prepare('DELETE FROM heroes WHERE id = ? AND world_id = ?')
+        .run(targetId, id).changes
+
+      // The standalone FTS index must not retain deleted hero memory tokens.
+      rebuildMemoryFtsIndex(this.db)
+
+      return { worldId: id, heroId: targetId, deleted: counts.hero > 0, counts }
+    })
+
+    return remove()
   }
 }
 
@@ -3076,6 +3213,7 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
   private readonly selectById: Statement<[string], ScopedJournalRow>
   private readonly selectByStableKey: Statement<[string, string], ScopedJournalRow>
   private readonly insertEntry: Statement<[InsertScopedJournalParams]>
+  private readonly deleteById: Statement<[string]>
 
   constructor(private readonly db: Database.Database) {
     this.selectByHero = db.prepare<[string], ScopedJournalRow>(`
@@ -3112,6 +3250,7 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
         @importance, @status, 1, '[]', 0, NULL, @updatedAt
       )
     `)
+    this.deleteById = db.prepare<[string]>('DELETE FROM journal WHERE id = ?')
   }
 
   list(
@@ -3226,6 +3365,48 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
       throw new StorageError(`personalJournal.add: entry "${id}" is missing after write`)
     }
     return scopedJournalFromRow(row)
+  }
+
+  delete(
+    scope: PersonalScopeInput,
+    entryId: string,
+    options: { allowLegacy?: boolean } = {}
+  ): boolean {
+    const parsedScope = preparePersonalScope(this.db, scope, 'personalJournal.delete')
+    const id = assertNonEmptyString(entryId, 'personalJournal.delete entryId')
+    const allowLegacy = options.allowLegacy === true
+
+    const remove = this.db.transaction((): boolean => {
+      const row = this.selectById.get(id)
+      if (row === undefined) {
+        if (allowLegacy) {
+          return false
+        }
+        throw new StorageScopeError(
+          `personalJournal.delete: entry "${id}" does not exist in hero "${parsedScope.heroId}"`
+        )
+      }
+
+      const owned =
+        row.hero_id === parsedScope.heroId && row.campaign_id === parsedScope.worldId
+      const legacyRow =
+        row.hero_id === LEGACY_HERO_ID && row.campaign_id === LEGACY_CAMPAIGN_ID
+      if (!owned && !(allowLegacy && legacyRow)) {
+        throw new StorageScopeError(
+          `personalJournal.delete: entry "${id}" belongs to hero "${row.hero_id}" in world "${row.campaign_id}"`
+        )
+      }
+
+      const changes = this.deleteById.run(id).changes
+      if (changes !== 1) {
+        throw new StorageError(
+          `personalJournal.delete: entry "${id}" was not removed`
+        )
+      }
+      return true
+    })
+
+    return remove()
   }
 }
 

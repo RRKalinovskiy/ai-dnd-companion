@@ -2011,6 +2011,15 @@ function reduceMockIntent(snapshot: GameSnapshot, intent: GameIntent): GameSnaps
       }
     }
 
+    case 'journal.delete': {
+      const found = snapshot.journal.some((entry) => entry.id === intent.id)
+      if (!found) throw new Error(`Запись журнала не найдена: ${intent.id}.`)
+      return {
+        ...snapshot,
+        journal: snapshot.journal.filter((entry) => entry.id !== intent.id)
+      }
+    }
+
     case 'npc.upsert': {
       const name = intent.npc.name.trim()
       if (name === '') throw new Error('Имя NPC не может быть пустым.')
@@ -2286,7 +2295,14 @@ function createMockApiInternal(): DndApi {
         // "no saved session" outcome so the menu disables the card.
         LoadHeroSessionRequestSchema.parse(request)
         throw new Error(NEW_GAME_SESSION_NOT_FOUND_MESSAGE)
-      }
+      },
+      successorState: async () => ({
+        canCreate: false,
+        heroId: null,
+        heroName: null,
+        hardcore: false,
+        reason: 'no-dead-hero' as const
+      })
     },
     ai: {
       getSettings: async () => cloneSettings(settings),
@@ -2474,6 +2490,23 @@ function createMockApiInternal(): DndApi {
           world.id === worldId ? restored : world
         )
         return cloneWorld(restored)
+      },
+      delete: async ({ worldId }) => {
+        const target = mockWorlds.find((world) => world.id === worldId)
+        if (target === undefined) {
+          return { deleted: false }
+        }
+        mockWorlds = mockWorlds.filter((world) => world.id !== worldId)
+        if (target.isActive) {
+          const fallback = mockWorlds.find(
+            (world) => world.status !== 'archived' && world.status !== 'deleted'
+          )
+          mockWorlds = mockWorlds.map((world) => ({
+            ...world,
+            isActive: fallback !== undefined && world.id === fallback.id
+          }))
+        }
+        return { deleted: true }
       }
     },
     heroes: {
@@ -2490,6 +2523,7 @@ function createMockApiInternal(): DndApi {
       archive: async (): Promise<never> => {
         throw new Error('Герой не найден.')
       },
+      delete: async () => ({ deleted: false }),
       active: async (): Promise<null> => null
     },
     app: {

@@ -6,7 +6,8 @@ import type { Storage } from '@storage/types'
 import {
   AiDirectorService,
   type DirectorActionPort,
-  type DirectorCompanionCompanyPort
+  type DirectorCompanionCompanyPort,
+  type DirectorSuccessorPort
 } from '../aiDirector/directorService'
 import {
   companionTemplates,
@@ -143,7 +144,8 @@ export interface AppServices {
 export function createDirectorService(
   ai: AiService,
   game: GameService,
-  companies?: DirectorCompanionCompanyPort
+  companies?: DirectorCompanionCompanyPort,
+  successors?: DirectorSuccessorPort
 ): AiDirectorService {
   const appliedDirectives = new Set<string>()
 
@@ -184,7 +186,8 @@ export function createDirectorService(
             templates: companionTemplates,
             npcIds: directorNpcIds
           }
-        })
+        }),
+    ...(successors === undefined ? {} : { successor: successors })
   })
 }
 
@@ -284,7 +287,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
     now: options.now
   })
   const ai = createAiService(settings, options.providerFactory)
-  const director = createDirectorService(ai, game, companies)
+  const director = createDirectorService(ai, game, companies, death)
   const testSession = new TestSessionService(game, options.testSession)
 
   return {
@@ -363,7 +366,8 @@ export type {
   DeathStorage,
   DefeatOutcome,
   SuccessorCancellation,
-  SuccessorConfirmation
+  SuccessorConfirmation,
+  SuccessorState
 } from './deathService'
 export {
   HARDCORE_DELETE_PHRASE,

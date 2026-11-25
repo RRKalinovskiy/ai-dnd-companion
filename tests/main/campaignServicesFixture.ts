@@ -105,11 +105,16 @@ export async function createCampaignServicesFixture(): Promise<CampaignServicesF
   await campaigns.createWorld(makeWorldDraft('Мир Б'), { activate: false })
 
   const heroA1Draft = await heroes.createHero(WORLD_A, makeHeroInput('Аэлита'))
-  const heroA2Draft = await heroes.createHero(WORLD_A, makeHeroInput('Бран', 'male'))
+  // The product guard allows `HeroService.createHero` only in an empty world.
+  // The fixture's additional roster rows are therefore authored directly by
+  // the repository, exactly like old worlds migrated with several heroes.
+  const heroA2Row = storage.heroes.create(WORLD_A, makeHeroInput('Бран', 'male'))
+  const heroA2Draft = await heroes.getHero(WORLD_A, heroA2Row.id)
   await heroes.switchActiveHero(WORLD_A, heroA1Draft.id)
 
   const heroB1Draft = await heroes.createHero(WORLD_B, makeHeroInput('Вейла'))
-  const heroB2Draft = await heroes.createHero(WORLD_B, makeHeroInput('Грим', 'male'))
+  const heroB2Row = storage.heroes.create(WORLD_B, makeHeroInput('Грим', 'male'))
+  const heroB2Draft = await heroes.getHero(WORLD_B, heroB2Row.id)
   await heroes.switchActiveHero(WORLD_B, heroB1Draft.id)
 
   const heroA1 = await heroes.getHero(WORLD_A, heroA1Draft.id)

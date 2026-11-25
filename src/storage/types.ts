@@ -91,6 +91,12 @@ export interface JournalRepository {
   /** Inserts or updates a full entry by id, preserving seeded ids. */
   upsert(entry: JournalEntry): JournalEntry
   toggleImportant(id: string): JournalEntry | null
+  /**
+   * Deletes one legacy/global journal row by id. Scoped deletions go through
+   * `PersonalJournalRepository.delete`; this method never bypasses that scope
+   * on its own and is used only for rows the caller already owns.
+   */
+  delete(id: string): boolean
 }
 
 export interface NpcRepository {
@@ -177,6 +183,14 @@ export interface PurgeWorldResult {
   counts: PurgeWorldCounts
 }
 
+/** Result of an explicit hard delete without a soft-delete/backup step. */
+export interface DeleteWorldResult {
+  worldId: WorldId
+  /** `false` means the world was already gone; the call is a safe repeat. */
+  deleted: boolean
+  counts: PurgeWorldCounts
+}
+
 export interface WorldRepository {
   list(options?: WorldListOptions): World[]
   get(worldId: WorldId): World | null
@@ -228,6 +242,15 @@ export interface WorldRepository {
    * that is not soft-deleted is rejected.
    */
   purgeWorld(worldId: WorldId): PurgeWorldResult
+  /**
+   * Hard-deletes one world in any state (active, setup, ending, ended,
+   * archived or already soft-deleted) and every world-scoped row in one
+   * transaction. No backup is written and no soft-delete step is required.
+   * Repeating the call after the row is gone is a no-op. If the removed world
+   * was active, the single active pointer moves to the next visible world or
+   * `null` in the same transaction.
+   */
+  deleteWorld(worldId: WorldId): DeleteWorldResult
 }
 
 // ---------------------------------------------------------------------------
@@ -237,6 +260,32 @@ export interface WorldRepository {
 /** New heroes always need a concrete `male|female`; legacy rows may be NULL. */
 export type HeroCreateRecordInput = HeroCreateInput & {
   predecessorHeroId?: HeroId | null
+}
+
+/** Rows removed by one transactional hero cascade. `hero` is the row itself. */
+export interface HeroDeleteCounts {
+  journal: number
+  quests: number
+  campaignFacts: number
+  sessionChronicles: number
+  memory: number
+  memoryProposals: number
+  memoryRevisions: number
+  npcKnowledge: number
+  npcRevelations: number
+  companions: number
+  companies: number
+  snapshots: number
+  events: number
+  hero: number
+}
+
+export interface HeroDeleteResult {
+  worldId: WorldId
+  heroId: HeroId
+  /** `false` means the hero was already gone; the call is a safe repeat. */
+  deleted: boolean
+  counts: HeroDeleteCounts
 }
 
 export interface HeroRepository {
@@ -255,6 +304,16 @@ export interface HeroRepository {
   updateStatus(worldId: WorldId, heroId: HeroId, status: HeroStatus): Hero
   markDead(worldId: WorldId, heroId: HeroId): Hero
   archive(worldId: WorldId, heroId: HeroId): Hero
+  /**
+   * Hard-deletes one hero and every hero-scoped row in one transaction:
+   * snapshots, hero-attributed events, company/companions, journal, quests,
+   * campaign facts, session chronicles, memory records/proposals/revisions,
+   * NPC knowledge and revelations. World chat, NPC secrets and world recaps
+   * are untouched. A missing hero is an idempotent no-op; a hero owned by
+   * another world is a scope error. If the hero was active, the world pointer
+   * is cleared in the same transaction.
+   */
+  delete(worldId: WorldId, heroId: HeroId): HeroDeleteResult
 }
 
 // ---------------------------------------------------------------------------
@@ -351,6 +410,21 @@ export interface PersonalJournalRepository {
   list(scope: PersonalScopeInput, options?: PersonalJournalListOptions): ScopedJournalEntry[]
   get(scope: PersonalScopeInput, entryId: string): ScopedJournalEntry | null
   add(scope: PersonalScopeInput, input: PersonalJournalInput): ScopedJournalEntry
+  /**
+   * Deletes one entry owned by the scope. A missing row and a row owned by
+   * another hero/world both throw `StorageScopeError`; the repository never
+   * falls back to an unscoped delete. One transaction per call.
+   *
+   * `allowLegacy` is for the game journal mirror: it tolerates a missing row
+   * (`false`) and removes a legacy-attributed row (`campaign-legacy` /
+   * `hero-legacy`), but a live foreign scope is still a `StorageScopeError`.
+   * Returns `true` when a row was removed.
+   */
+  delete(
+    scope: PersonalScopeInput,
+    entryId: string,
+    options?: { allowLegacy?: boolean }
+  ): boolean
 }
 
 export interface QuestRecord {

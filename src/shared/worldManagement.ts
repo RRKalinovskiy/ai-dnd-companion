@@ -332,6 +332,14 @@ export type HeroTargetRequest = z.infer<typeof HeroTargetRequestSchema>
 export type HeroSwitchRequest = HeroTargetRequest
 export type HeroArchiveRequest = HeroTargetRequest
 
+/** `world:delete` / `hero:delete` share one strict acknowledgement envelope. */
+export const DeleteResultSchema = z.object({ deleted: z.boolean() }).strict()
+export type DeleteResultView = z.infer<typeof DeleteResultSchema>
+export type WorldDeleteRequest = WorldIdRequest
+export type WorldDeleteResult = DeleteResultView
+export type HeroDeleteRequest = HeroTargetRequest
+export type HeroDeleteResult = DeleteResultView
+
 // ---------------------------------------------------------------------------
 // Preload surface
 // ---------------------------------------------------------------------------
@@ -348,6 +356,11 @@ export interface WorldManagementApi {
   archive(request: WorldArchiveRequest): Promise<WorldSummaryView>
   /** Restores an archived world. Repeating the call is a no-op. */
   unarchive(request: WorldUnarchiveRequest): Promise<WorldSummaryView>
+  /**
+   * Hard-deletes a world in any state without a backup. Main moves the active
+   * pointer when needed; repeating the call reports `{ deleted: false }`.
+   */
+  delete(request: WorldDeleteRequest): Promise<WorldDeleteResult>
 }
 
 /** `window.dnd.heroes` selection methods for one world. */
@@ -371,6 +384,11 @@ export interface HeroesApi {
   archive(request: HeroArchiveRequest): Promise<HeroCardView>
   /** The active hero of the world, or `null` when none is selected. */
   active(request: HeroActiveRequest): Promise<HeroCardView | null>
+  /**
+   * Hard-deletes a hero and every hero-scoped aggregate. The world chat and
+   * world-level NPC secrets stay. Repeating the call reports `{ deleted: false }`.
+   */
+  delete(request: HeroDeleteRequest): Promise<HeroDeleteResult>
 }
 
 // ---------------------------------------------------------------------------
@@ -395,6 +413,7 @@ export type WorldsHeroesIpcErrorCode =
   | 'world-service-unavailable'
   | 'hero-not-found'
   | 'hero-cross-world'
+  | 'hero-create-requires-successor'
   | 'hero-unavailable'
   | 'hero-active-archive'
   | 'hero-dead-archive'
@@ -406,11 +425,13 @@ export type WorldsHeroesIpcErrorCode =
   | 'world-overview-failed'
   | 'world-archive-failed'
   | 'world-unarchive-failed'
+  | 'world-delete-failed'
   | 'hero-list-failed'
   | 'hero-create-failed'
   | 'hero-switch-failed'
   | 'hero-archive-failed'
   | 'hero-active-failed'
+  | 'hero-delete-failed'
   | 'successor-create-failed'
   | 'successor-predecessor-not-dead'
   | 'successor-hardcore-forbidden'

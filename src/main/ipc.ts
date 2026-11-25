@@ -38,6 +38,7 @@ import {
   type WorldRecap
 } from '../shared/world'
 import {
+  DeleteResultSchema,
   HeroActiveResponseSchema,
   HeroCardListSchema,
   HeroCardSchema,
@@ -47,6 +48,7 @@ import {
   WorldOverviewResponseSchema,
   WorldSummaryListSchema,
   WorldsHeroesIpcError,
+  type DeleteResultView,
   type HeroCardView,
   type WorldOverviewView,
   type WorldsHeroesIpcErrorCode
@@ -81,6 +83,11 @@ import {
   DirectorConfirmRequestSchema,
   DirectorConfirmResponseSchema
 } from '../shared/ai'
+import {
+  SuccessorStateRequestSchema,
+  SuccessorStateSchema,
+  type SuccessorStateView
+} from '../shared/successor'
 import {
   AiModelListResultSchema,
   type AiModelListResult
@@ -211,6 +218,7 @@ export interface WorldManagementServicePort {
   getOverview(worldId: WorldId): Promise<unknown>
   archiveWorld(worldId: WorldId): Promise<unknown>
   unarchiveWorld(worldId: WorldId): Promise<unknown>
+  deleteWorld(worldId: WorldId): Promise<unknown>
 }
 
 /** Hero selection boundary for one world (W3.1), plus W3.2 draft creation. */
@@ -220,6 +228,7 @@ export interface HeroManagementServicePort {
   switchActiveHero(worldId: WorldId, heroId: HeroId): Promise<unknown>
   archiveHero(worldId: WorldId, heroId: HeroId): Promise<unknown>
   getActiveHero(worldId: WorldId): Promise<unknown | null>
+  deleteHero(worldId: WorldId, heroId: HeroId): Promise<unknown>
 }
 
 /**
@@ -233,6 +242,8 @@ export interface SuccessorLifecycleServicePort {
     predecessorHeroId: HeroId,
     input: SuccessorInput
   ): Promise<unknown>
+  /** Renderer-safe availability for the active world (W6.3). */
+  getSuccessorState?(worldId: WorldId): Promise<unknown>
 }
 
 /**
@@ -1096,6 +1107,7 @@ const HERO_MANAGEMENT_ERROR_CODES: Record<
   'invalid-world-id': 'invalid-world-input',
   'hero-not-found': 'hero-not-found',
   'hero-cross-world': 'hero-cross-world',
+  'hero-create-requires-successor': 'hero-create-requires-successor',
   'hero-active-archive': 'hero-active-archive',
   'hero-dead-archive': 'hero-dead-archive',
   'hero-unavailable': 'hero-unavailable',
@@ -1242,7 +1254,8 @@ function requireWorldManagement(
     service.switchWorld === undefined ||
     service.getOverview === undefined ||
     service.archiveWorld === undefined ||
-    service.unarchiveWorld === undefined
+    service.unarchiveWorld === undefined ||
+    service.deleteWorld === undefined
   ) {
     throw new WorldsHeroesIpcError(
       'world-service-unavailable',
@@ -1255,7 +1268,8 @@ function requireWorldManagement(
     switchWorld: service.switchWorld.bind(service),
     getOverview: service.getOverview.bind(service),
     archiveWorld: service.archiveWorld.bind(service),
-    unarchiveWorld: service.unarchiveWorld.bind(service)
+    unarchiveWorld: service.unarchiveWorld.bind(service),
+    deleteWorld: service.deleteWorld.bind(service)
   }
 }
 
@@ -1268,7 +1282,8 @@ function requireHeroManagement(
     service.createHero === undefined ||
     service.switchActiveHero === undefined ||
     service.archiveHero === undefined ||
-    service.getActiveHero === undefined
+    service.getActiveHero === undefined ||
+    service.deleteHero === undefined
   ) {
     throw new WorldsHeroesIpcError(
       'hero-service-unavailable',
@@ -1281,7 +1296,8 @@ function requireHeroManagement(
     createHero: service.createHero.bind(service),
     switchActiveHero: service.switchActiveHero.bind(service),
     archiveHero: service.archiveHero.bind(service),
-    getActiveHero: service.getActiveHero.bind(service)
+    getActiveHero: service.getActiveHero.bind(service),
+    deleteHero: service.deleteHero.bind(service)
   }
 }
 
@@ -1394,6 +1410,27 @@ function assertHeroCard(
     )
   }
   return hero
+}
+
+/**
+ * Normalizes the service delete result. Only the acknowledgement crosses the
+ * bridge; per-table counts and internal ids stay in main.
+ */
+function assertDeleteResult(value: unknown, label: string): DeleteResultView {
+  if (typeof value !== 'object' || value === null) {
+    throw new WorldsHeroesIpcError(
+      'invalid-world-response',
+      `Сервис вернул некорректный результат (${label}).`
+    )
+  }
+  const deleted = (value as { deleted?: unknown }).deleted
+  if (typeof deleted !== 'boolean') {
+    throw new WorldsHeroesIpcError(
+      'invalid-world-response',
+      `Сервис вернул некорректный результат (${label}).`
+    )
+  }
+  return DeleteResultSchema.parse({ deleted })
 }
 
 /**
@@ -1512,6 +1549,21 @@ function registerWorldManagementHandlers(
       return summary
     }
   )
+
+  registerWorldsHeroesHandler(
+    ipc,
+    IpcChannels.worldDelete,
+    'world-delete-failed',
+    'invalid-world-input',
+    async (payload) => {
+      const request = WorldIdRequestSchema.parse(payload)
+      const service = requireWorldManagement(campaignService)
+      return assertDeleteResult(
+        await service.deleteWorld(request.worldId),
+        'удаление мира'
+      )
+    }
+  )
 }
 
 /**
@@ -1590,6 +1642,21 @@ function registerHeroManagementHandlers(
       return assertHeroCard(parsed.data, request.worldId, 'active')
     }
   )
+
+  registerWorldsHeroesHandler(
+    ipc,
+    IpcChannels.heroDelete,
+    'hero-delete-failed',
+    'invalid-hero-input',
+    async (payload) => {
+      const request = HeroTargetRequestSchema.parse(payload)
+      const service = requireHeroManagement(heroService)
+      return assertDeleteResult(
+        await service.deleteHero(request.worldId, request.heroId),
+        'удаление героя'
+      )
+    }
+  )
 }
 
 /**
@@ -1647,10 +1714,68 @@ function assertSuccessorConfirmation(
 }
 
 /**
- * Hero creation (W3.2). `hero:create` only creates a draft and never switches;
- * the caller follows with `hero:switch`, so there is exactly one activation
- * path. `successor:create` delegates the full transfer and activation to the
- * W6.1 death lifecycle and exposes only the active successor card.
+ * `game:successor-state`. Main resolves the active world and returns only the
+ * public availability projection. A fresh install without an active world is a
+ * safe `no-dead-hero`, not an error dialog.
+ */
+function registerSuccessorStateHandler(
+  ipc: IpcRegistrar,
+  campaignService: CampaignServicePort | undefined,
+  deathService: SuccessorLifecycleServicePort | undefined
+): void {
+  registerWorldsHeroesHandler(
+    ipc,
+    IpcChannels.gameSuccessorState,
+    'hero-service-unavailable',
+    'invalid-hero-input',
+    async (payload) => {
+      SuccessorStateRequestSchema.parse(payload ?? {})
+      if (
+        campaignService === undefined ||
+        campaignService.getActiveWorld === undefined ||
+        deathService === undefined ||
+        deathService.getSuccessorState === undefined
+      ) {
+        throw new WorldsHeroesIpcError(
+          'hero-service-unavailable',
+          'Состояние наследника недоступно.'
+        )
+      }
+
+      const active = await campaignService.getActiveWorld()
+      if (active === null) {
+        return assertSuccessorState({
+          canCreate: false,
+          heroId: null,
+          heroName: null,
+          hardcore: false,
+          reason: 'no-dead-hero'
+        })
+      }
+
+      return assertSuccessorState(
+        await deathService.getSuccessorState(active.id)
+      )
+    }
+  )
+}
+
+function assertSuccessorState(value: unknown): SuccessorStateView {
+  const parsed = SuccessorStateSchema.safeParse(value)
+  if (!parsed.success) {
+    throw new WorldsHeroesIpcError(
+      'successor-state-invalid',
+      'Сервис вернул некорректное состояние наследника.'
+    )
+  }
+  return parsed.data
+}
+
+/**
+ * Hero creation (W3.2). `hero:create` only creates the first hero of an empty
+ * world and never switches; a populated world is a typed
+ * `hero-create-requires-successor`. `successor:create` delegates the full
+ * transfer and activation to the W6.1 death lifecycle.
  */
 function registerHeroCreationHandlers(
   ipc: IpcRegistrar,
@@ -1793,6 +1918,7 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   registerWorldManagementHandlers(deps.ipc, deps.campaignService)
   registerHeroManagementHandlers(deps.ipc, deps.heroService)
   registerHeroCreationHandlers(deps.ipc, deps.heroService, deps.deathService)
+  registerSuccessorStateHandler(deps.ipc, deps.campaignService, deps.deathService)
 
   // No section and no IPC in a release build: the channels are simply not
   // registered, so a stolen renderer cannot reach the sandbox at all.

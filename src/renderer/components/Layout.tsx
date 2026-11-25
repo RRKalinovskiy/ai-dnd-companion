@@ -20,6 +20,10 @@ interface LayoutProps {
   onOpenSettings: () => void
   onCreateCharacter: () => void
   createCharacterDisabled?: boolean
+  /** Session-aware topbar copy; defaults keep the legacy new-character label. */
+  createCharacterLabel?: string
+  createCharacterHint?: string
+  createCharacterAriaLabel?: string
 }
 
 interface RailItem {
@@ -112,9 +116,19 @@ export default function Layout({
   onCloseRight,
   onOpenSettings,
   onCreateCharacter,
-  createCharacterDisabled = false
+  createCharacterDisabled = false,
+  createCharacterLabel,
+  createCharacterHint,
+  createCharacterAriaLabel
 }: LayoutProps): ReactElement {
   const { t } = useI18n()
+  const newGameLabel = createCharacterLabel ?? t('action.newCharacter')
+  const newGameHint =
+    createCharacterHint ??
+    (createCharacterDisabled
+      ? t('app.createCharacterBlocked')
+      : t('app.createCharacterHint'))
+  const newGameAriaLabel = createCharacterAriaLabel ?? newGameLabel
   const railItems: readonly RailItem[] = [
     { id: 'adventure', label: t('nav.adventure'), icon: <AdventureIcon /> },
     { id: 'journal', label: t('nav.journal'), icon: <JournalIcon />, badge: journalCount },
@@ -145,17 +159,14 @@ export default function Layout({
           <button
             type="button"
             className="btn btn--primary"
-            aria-label={t('action.newCharacter')}
-            title={
-              createCharacterDisabled
-                ? t('app.createCharacterBlocked')
-                : t('app.createCharacterHint')
-            }
+            aria-label={newGameAriaLabel}
+            aria-haspopup="dialog"
+            title={newGameHint}
             disabled={createCharacterDisabled}
             onClick={onCreateCharacter}
           >
             <span aria-hidden="true">+</span>
-            <span className="topbar__create-text">{t('action.newCharacter')}</span>
+            <span className="topbar__create-text">{newGameLabel}</span>
           </button>
           <button
             type="button"

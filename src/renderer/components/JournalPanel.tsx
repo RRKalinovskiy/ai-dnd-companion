@@ -7,6 +7,13 @@ import type {
 import type { JournalEntry, JournalEntryInput } from '@shared/contracts'
 import { useI18n } from '../../i18n'
 import { useJournal } from '../hooks/useGame'
+import {
+  JOURNAL_DELETE_IDLE,
+  beginJournalDelete,
+  cancelJournalDelete,
+  isJournalDeleteConfirming,
+  type JournalDeleteConfirmState
+} from './journalDeleteModel'
 import './JournalPanel.css'
 
 function formatDate(value: string): string {
@@ -40,7 +47,15 @@ function sortNewestFirst(entries: readonly JournalEntry[]): JournalEntry[] {
 }
 
 export function JournalPanel(): ReactElement {
-  const { entries, loading, error, addJournal, toggleImportant, clearError } = useJournal()
+  const {
+    entries,
+    loading,
+    error,
+    addJournal,
+    toggleImportant,
+    deleteJournal,
+    clearError
+  } = useJournal()
   const { t } = useI18n()
 
   const [title, setTitle] = useState<string>('')
@@ -50,9 +65,20 @@ export function JournalPanel(): ReactElement {
   const [search, setSearch] = useState<string>('')
   const [importantOnly, setImportantOnly] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [confirming, setConfirming] = useState<JournalDeleteConfirmState>(
+    JOURNAL_DELETE_IDLE
+  )
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
   const titleRef = useRef<HTMLInputElement | null>(null)
+  const confirmDeleteRef = useRef<HTMLButtonElement | null>(null)
   const submitLockRef = useRef<boolean>(false)
+
+  // The second step is a real button, so keyboard users land on it directly.
+  useEffect(() => {
+    if (confirming.entryId === null) return
+    confirmDeleteRef.current?.focus()
+  }, [confirming.entryId])
 
   // Ctrl+J is registered by the panel so the shortcut works even when focus is
   // elsewhere in the window; it only moves focus and never alters entries.
@@ -126,6 +152,29 @@ export function JournalPanel(): ReactElement {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault()
       void submitEntry()
+    }
+  }
+
+  async function confirmDelete(entry: JournalEntry): Promise<void> {
+    if (pendingDeleteId !== null) return
+    setPendingDeleteId(entry.id)
+    try {
+      const deleted = await deleteJournal(entry.id)
+      if (deleted) {
+        setConfirming(cancelJournalDelete())
+      }
+    } finally {
+      setPendingDeleteId(null)
+    }
+  }
+
+  function handleConfirmKeyDown(
+    event: ReactKeyboardEvent<HTMLDivElement>
+  ): void {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      setConfirming(cancelJournalDelete())
     }
   }
 
@@ -266,26 +315,76 @@ export function JournalPanel(): ReactElement {
               >
                 <div className="journal-entry__head">
                   <h3 className="journal-entry__title">{entry.title}</h3>
-                  <button
-                    type="button"
-                    className="journal-entry__star"
-                    aria-pressed={entry.important}
-                    aria-label={
-                      entry.important
-                        ? t('journal.unmarkImportantAria', { title: entry.title })
-                        : t('journal.markImportantAria', { title: entry.title })
-                    }
-                    title={
-                      entry.important
-                        ? t('journal.unmarkImportant')
-                        : t('journal.markImportant')
-                    }
-                    onClick={() => {
-                      void toggleImportant(entry.id)
-                    }}
-                  >
-                    {entry.important ? '★' : '☆'}
-                  </button>
+                  <div className="journal-entry__actions">
+                    {isJournalDeleteConfirming(confirming, entry.id) ? (
+                      <div
+                        className="journal-entry__confirm"
+                        role="group"
+                        aria-label={t('journal.deleteConfirmAria', {
+                          title: entry.title
+                        })}
+                        onKeyDown={handleConfirmKeyDown}
+                      >
+                        <span className="journal-entry__confirm-text">
+                          {t('journal.deleteConfirm')}
+                        </span>
+                        <button
+                          ref={confirmDeleteRef}
+                          type="button"
+                          className="journal-entry__confirm-yes"
+                          disabled={pendingDeleteId === entry.id}
+                          onClick={() => {
+                            void confirmDelete(entry)
+                          }}
+                        >
+                          {pendingDeleteId === entry.id
+                            ? t('journal.deletePending')
+                            : t('journal.deleteConfirmYes')}
+                        </button>
+                        <button
+                          type="button"
+                          className="journal-entry__confirm-no"
+                          disabled={pendingDeleteId === entry.id}
+                          onClick={() => setConfirming(cancelJournalDelete())}
+                        >
+                          {t('journal.deleteCancel')}
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="journal-entry__delete"
+                        aria-label={t('journal.deleteAria', {
+                          title: entry.title
+                        })}
+                        title={t('journal.delete')}
+                        disabled={pendingDeleteId !== null}
+                        onClick={() => setConfirming(beginJournalDelete(entry.id))}
+                      >
+                        ×
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="journal-entry__star"
+                      aria-pressed={entry.important}
+                      aria-label={
+                        entry.important
+                          ? t('journal.unmarkImportantAria', { title: entry.title })
+                          : t('journal.markImportantAria', { title: entry.title })
+                      }
+                      title={
+                        entry.important
+                          ? t('journal.unmarkImportant')
+                          : t('journal.markImportant')
+                      }
+                      onClick={() => {
+                        void toggleImportant(entry.id)
+                      }}
+                    >
+                      {entry.important ? '★' : '☆'}
+                    </button>
+                  </div>
                 </div>
 
                 {entry.body.length > 0 ? (

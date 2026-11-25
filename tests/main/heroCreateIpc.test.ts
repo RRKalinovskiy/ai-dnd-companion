@@ -188,33 +188,47 @@ describe('hero/successor creation IPC', () => {
     expect(harness.handlers.has(IpcChannels.successorCreate)).toBe(true)
   })
 
-  it('creates a draft hero and leaves activation to hero:switch', async () => {
+  it('creates the first draft hero only in an empty world and leaves activation to hero:switch', async () => {
+    const empty = await harness.fixture.campaigns.createWorld(
+      makeWorldDraft('Мир без героев'),
+      { activate: false }
+    )
     const input: HeroCreateInput = makeHeroInput('Новый герой', 'male')
-    const request = HeroCreateRequestSchema.parse({ worldId: WORLD_A, input })
+    const request = HeroCreateRequestSchema.parse({ worldId: empty.world.id, input })
 
     const draft = (await harness.call(IpcChannels.heroCreate, request)) as HeroCardView
 
-    expect(draft.worldId).toBe(WORLD_A)
+    expect(draft.worldId).toBe(empty.world.id)
     expect(draft.name).toBe('Новый герой')
     expect(draft.gender).toBe('male')
     expect(draft.genderDisplay).toBe('male')
     expect(draft.status).toBe('draft')
     expect(draft.isActive).toBe(false)
-    expect(harness.fixture.storage.worlds.get(WORLD_A)?.activeHeroId).toBe(
-      harness.fixture.heroA1.id
-    )
+    expect(harness.fixture.storage.worlds.get(empty.world.id)?.activeHeroId).toBeNull()
 
     const active = (await harness.call(IpcChannels.heroSwitch, {
-      worldId: WORLD_A,
+      worldId: empty.world.id,
       heroId: draft.id
     })) as HeroCardView
 
     expect(active.id).toBe(draft.id)
     expect(active.status).toBe('active')
     expect(active.isActive).toBe(true)
-    expect(harness.fixture.storage.worlds.get(WORLD_A)?.activeHeroId).toBe(draft.id)
-    expect(harness.fixture.storage.heroes.get(WORLD_A, harness.fixture.heroA1.id)?.status).toBe(
-      'draft'
+    expect(harness.fixture.storage.worlds.get(empty.world.id)?.activeHeroId).toBe(draft.id)
+    expect(harness.fixture.storage.heroes.list(empty.world.id)).toHaveLength(1)
+  })
+
+  it('rejects a second hero in a populated world with the successor requirement', async () => {
+    const input: HeroCreateInput = makeHeroInput('Второй герой', 'female')
+    const request = HeroCreateRequestSchema.parse({ worldId: WORLD_A, input })
+
+    await expect(
+      harness.call(IpcChannels.heroCreate, request)
+    ).rejects.toMatchObject({ code: 'hero-create-requires-successor' })
+
+    expect(harness.fixture.storage.heroes.list(WORLD_A)).toHaveLength(2)
+    expect(harness.fixture.storage.worlds.get(WORLD_A)?.activeHeroId).toBe(
+      harness.fixture.heroA1.id
     )
   })
 

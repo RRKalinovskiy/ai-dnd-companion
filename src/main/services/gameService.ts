@@ -58,8 +58,25 @@ import { TradeService } from './tradeService'
 
 export type GameStorage = Pick<
   Storage,
-  'db' | 'events' | 'snapshots' | 'journal' | 'npcs'
+  'db' | 'events' | 'snapshots' | 'journal' | 'personalJournal' | 'npcs'
 >
+
+/** A scope conflict while mirroring a journal delete; no note content leaks. */
+function journalDeleteScopeFailure(): GameServiceError {
+  return new GameServiceError(
+    'intent-rejected',
+    'Заметка принадлежит другому герою или миру: удаление отменено.'
+  )
+}
+
+/**
+ * Structural check for `StorageScopeError`. Kept name-based so `GameService`
+ * does not import the SQLite repository graph: sandbox/combat tests use an
+ * in-memory `GameStorage` without the native binding.
+ */
+function isStorageScopeError(error: unknown): boolean {
+  return error instanceof Error && error.name === 'StorageScopeError'
+}
 
 export interface GameServiceOptions {
   /** Injected for deterministic replays and tests. Production uses Math.random. */
@@ -656,6 +673,11 @@ export class GameService {
       return this.syncAddedJournalEntry(snapshot, intent)
     }
 
+    if (intent.type === 'journal.delete') {
+      this.deleteJournalMirror(snapshot, intent.id)
+      return snapshot
+    }
+
     if (intent.type === 'journal.toggle-important') {
       const persisted = this.storage.journal.toggleImportant(intent.id)
       if (persisted !== null) {
@@ -688,6 +710,34 @@ export class GameService {
     }
 
     return snapshot
+  }
+
+  /**
+   * Mirrors `journal.delete` into storage. A scoped row is removed through
+   * `personalJournal.delete` so another hero/world can never be touched. The
+   * same call also removes a legacy-attributed row that `journal.add` wrote
+   * before the scoped journal existed. Without a world/hero snapshot scope,
+   * the legacy repository is used directly.
+   */
+  private deleteJournalMirror(snapshot: GameSnapshot, entryId: string): void {
+    const worldId = readWorldId(snapshot.worldId ?? snapshot.world.id)
+    const heroId = readHeroId(snapshot.heroId)
+
+    if (worldId !== undefined && heroId !== undefined) {
+      try {
+        this.storage.personalJournal.delete({ worldId, heroId }, entryId, {
+          allowLegacy: true
+        })
+      } catch (error: unknown) {
+        if (isStorageScopeError(error)) {
+          throw journalDeleteScopeFailure()
+        }
+        throw error
+      }
+      return
+    }
+
+    this.storage.journal.delete(entryId)
   }
 
   private syncAddedJournalEntry(
@@ -873,6 +923,8 @@ function eventPayload(
         id: intent.id,
         result: snapshot.journal.find((entry) => entry.id === intent.id)
       }
+    case 'journal.delete':
+      return { id: intent.id }
     case 'combat.start':
       return {
         encounterId: intent.encounterId,

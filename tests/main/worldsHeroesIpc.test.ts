@@ -269,14 +269,15 @@ describe('world/hero management IPC', () => {
     expect(archived.status).toBe('archived')
     expect(archived.isActive).toBe(false)
 
-    // A newly created draft can also be archived.
-    const draft = await harness.fixture.heroes.createHero(
+    // A draft row authored directly by the repository (like a migrated
+    // multi-hero roster) can also be archived.
+    const draftRow = harness.fixture.storage.heroes.create(
       WORLD_A,
       makeHeroInput('Новый черновик', 'male')
     )
     const archivedDraft = (await harness.call(IpcChannels.heroArchive, {
       worldId: WORLD_A,
-      heroId: draft.id
+      heroId: draftRow.id
     })) as HeroCardView
     expect(archivedDraft.status).toBe('archived')
 

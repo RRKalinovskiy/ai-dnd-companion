@@ -39,6 +39,7 @@ export interface UseGameResult {
   castSpell: GameStore['castSpell']
   addJournal: GameStore['addJournal']
   toggleImportant: GameStore['toggleImportant']
+  deleteJournal: GameStore['deleteJournal']
   createCharacter: GameStore['createCharacter']
   rollDice: GameStore['rollDice']
   narrate: GameStore['narrate']
@@ -59,6 +60,7 @@ export function useGame(): UseGameResult {
   const castSpell = useGameStore((state) => state.castSpell)
   const addJournal = useGameStore((state) => state.addJournal)
   const toggleImportant = useGameStore((state) => state.toggleImportant)
+  const deleteJournal = useGameStore((state) => state.deleteJournal)
   const createCharacter = useGameStore((state) => state.createCharacter)
   const rollDice = useGameStore((state) => state.rollDice)
   const narrate = useGameStore((state) => state.narrate)
@@ -74,6 +76,7 @@ export function useGame(): UseGameResult {
     castSpell,
     addJournal,
     toggleImportant,
+    deleteJournal,
     createCharacter,
     rollDice,
     narrate,
@@ -111,6 +114,7 @@ export interface UseJournalResult {
   error: string | null
   addJournal: GameStore['addJournal']
   toggleImportant: GameStore['toggleImportant']
+  deleteJournal: GameStore['deleteJournal']
   clearError: GameStore['clearError']
 }
 
@@ -121,9 +125,18 @@ export function useJournal(): UseJournalResult {
   const error = useGameStore((state) => state.error)
   const addJournal = useGameStore((state) => state.addJournal)
   const toggleImportant = useGameStore((state) => state.toggleImportant)
+  const deleteJournal = useGameStore((state) => state.deleteJournal)
   const clearError = useGameStore((state) => state.clearError)
 
-  return { entries, loading, error, addJournal, toggleImportant, clearError }
+  return {
+    entries,
+    loading,
+    error,
+    addJournal,
+    toggleImportant,
+    deleteJournal,
+    clearError
+  }
 }
 
 export interface UseChatResult {

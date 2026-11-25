@@ -11,6 +11,7 @@ import type {
   GameIntent,
   GameSnapshot
 } from '@shared/contracts'
+import type { HeroCardView } from '@shared/worldManagement'
 import type { WorldSummaryView } from '@shared/worldIpc'
 
 import { useI18n } from '../i18n'
@@ -28,6 +29,7 @@ import Layout from './components/Layout'
 import type { RailView } from './components/Layout'
 import { NewGameMenu } from './components/NewGameMenu'
 import { buildPresetWorldWizardDraft } from './components/newGameMenuModel'
+import { buildTopbarNewGameAction } from './components/topbarAction'
 import {
   chooseNewGameMode,
   createNewGameFlow,
@@ -39,6 +41,16 @@ import {
 } from './components/newGameFlow'
 import SettingsPanel from './components/SettingsPanel'
 import SpellPanel from './components/SpellPanel'
+import { SuccessorDialog } from './components/SuccessorDialog'
+import {
+  closeSuccessorDialog,
+  createSuccessorAutoOpenState,
+  finishSuccessorCreation,
+  loadSuccessorPromptTarget,
+  openSuccessorFromProposal,
+  syncSuccessorAutoOpen,
+  type SuccessorPromptTarget
+} from './components/successorAutoOpenModel'
 import TradeWindow from './components/TradeWindow'
 import type { TradeCommitAction, TradeQuoteAction } from './components/TradeWindow'
 import TravelerNotes from './components/TravelerNotes'
@@ -184,6 +196,8 @@ export default function App(): ReactElement {
   const [builderTab, setBuilderTab] = useState<BuilderTab>('create')
   const [newGameFlow, setNewGameFlow] = useState<NewGameFlowState | null>(null)
   const [activeModal, setActiveModal] = useState<SheetModal | null>(null)
+  const [successorTarget, setSuccessorTarget] = useState<SuccessorPromptTarget | null>(null)
+  const [successorRequestTick, setSuccessorRequestTick] = useState<number>(0)
 
   const builderPanelRef = useRef<HTMLElement | null>(null)
   const builderTabRef = useRef<HTMLButtonElement | null>(null)
@@ -198,6 +212,9 @@ export default function App(): ReactElement {
   const modalPanelRef = useRef<HTMLElement | null>(null)
   const modalCloseRef = useRef<HTMLButtonElement | null>(null)
   const modalReturnFocusRef = useRef<HTMLElement | null>(null)
+
+  const successorAutoOpenRef = useRef(createSuccessorAutoOpenState())
+  const successorExplicitRef = useRef(false)
 
   const runIntent = useCallback(
     async (intent: GameIntent): Promise<void> => {
@@ -214,6 +231,12 @@ export default function App(): ReactElement {
   // A finished combat keeps its result in the snapshot, but it no longer owns
   // the world/hero selection: only a live encounter blocks a new game.
   const newGameBlocked = isNewGameBlocked(snapshot?.combat ?? null)
+  // With a live character the topbar action is the world/hero menu, not a
+  // second character in the same world.
+  const topbarNewGame = buildTopbarNewGameAction(
+    snapshot?.character !== null && snapshot?.character !== undefined,
+    newGameBlocked
+  )
 
   const handleCloseCombat = useCallback((): void => {
     // Returning from the result card only hides the window. The ended combat
@@ -580,7 +603,50 @@ export default function App(): ReactElement {
     [handleOpenNotes]
   )
 
+  const handleCloseSuccessor = useCallback((): void => {
+    // Cancel is a no-op in main. Locally it dismisses this hero for the session
+    // so the automatic prompt does not fight the player's choice.
+    successorAutoOpenRef.current = closeSuccessorDialog(
+      successorAutoOpenRef.current,
+      successorTarget?.predecessor.id ?? null
+    )
+    setSuccessorTarget(null)
+  }, [successorTarget])
+
+  const handleOpenSuccessorFromProposal = useCallback((): void => {
+    if (successorTarget !== null) return
+    successorExplicitRef.current = true
+    setSuccessorRequestTick((value) => value + 1)
+  }, [successorTarget])
+
+  const handleSuccessorCreated = useCallback((_hero: HeroCardView): void => {
+    void (async () => {
+      const proposal = useGameStore.getState().proposal
+      if (proposal?.kind === 'successor') {
+        // The card only opened the dialog; settle it in main without creating
+        // a second hero. Failure is harmless and the UI clears it locally.
+        void resolveDndApi()
+          .ai.directorConfirm({ proposalId: proposal.proposalId, decision: 'decline' })
+          .catch(() => undefined)
+      }
+      const next = await finishSuccessorCreation(
+        successorAutoOpenRef.current,
+        async () => {
+          useGameStore.setState({ proposal: null, proposalError: null })
+          await useGameStore.getState().load()
+        }
+      )
+      successorAutoOpenRef.current = next
+      setSuccessorTarget(null)
+      setActiveView('adventure')
+    })()
+  }, [])
+
   const currentCharacterId = snapshot?.character.id ?? null
+  const successorSnapshotKey =
+    snapshot === null
+      ? null
+      : `${snapshot.worldId ?? snapshot.world.id}:${snapshot.heroId ?? ''}:${snapshot.revision}`
   const currentCombat = snapshot?.combat ?? null
   const combatKey =
     currentCombat === null
@@ -597,6 +663,44 @@ export default function App(): ReactElement {
     }
     lastCombatKeyRef.current = combatKey
   }, [combatKey])
+
+  useEffect(() => {
+    if (successorSnapshotKey === null) return undefined
+
+    let cancelled = false
+    const explicit = successorExplicitRef.current
+    successorExplicitRef.current = false
+
+    const run = async (): Promise<void> => {
+      let target: SuccessorPromptTarget | null
+      try {
+        target = await loadSuccessorPromptTarget(resolveDndApi())
+      } catch {
+        // A host without the successor route (old build/test double) is silent.
+        return
+      }
+      if (cancelled || target === null) return
+
+      const heroId = target.predecessor.id
+      const result = explicit
+        ? openSuccessorFromProposal(successorAutoOpenRef.current, heroId)
+        : syncSuccessorAutoOpen(successorAutoOpenRef.current, {
+            heroId,
+            canCreate: target.state.canCreate
+          })
+      successorAutoOpenRef.current = result.state
+      if (!result.open) return
+
+      setSuccessorTarget(target)
+      // The death notice is written by main, not by the renderer transcript.
+      void useGameStore.getState().reloadChat()
+    }
+
+    void run()
+    return () => {
+      cancelled = true
+    }
+  }, [successorSnapshotKey, successorRequestTick])
 
   useEffect(() => {
     if (!builderOpen) return undefined
@@ -786,7 +890,7 @@ export default function App(): ReactElement {
       ) : (
         <div className="center-grid">
           <div className="center-cell center-cell--chat" id="panel-chat">
-            <ChatPanel />
+            <ChatPanel onOpenSuccessor={handleOpenSuccessorFromProposal} />
           </div>
         </div>
       )}
@@ -954,6 +1058,7 @@ export default function App(): ReactElement {
                 blocked={newGameBlocked}
                 onCreateWorld={handleChooseNewWorld}
                 onHeroLoaded={handleNewGameHeroLoaded}
+                onSessionInvalidated={reload}
               />
             ) : newGameFlow.stage === 'world' ? (
               <WorldWizardHardcore
@@ -990,6 +1095,14 @@ export default function App(): ReactElement {
           {newGameDialog}
           {notesModal}
           {appModal}
+          {successorTarget === null ? null : (
+            <SuccessorDialog
+              world={successorTarget.world}
+              predecessor={successorTarget.predecessor}
+              onCreated={handleSuccessorCreated}
+              onCancel={handleCloseSuccessor}
+            />
+          )}
           <CombatHost
             combat={snapshot.combat}
             open={combatOpen}
@@ -1021,6 +1134,9 @@ export default function App(): ReactElement {
       onOpenSettings={handleOpenSettings}
       onCreateCharacter={handleOpenNewGame}
       createCharacterDisabled={newGameBlocked}
+      createCharacterLabel={t(topbarNewGame.labelKey)}
+      createCharacterHint={t(topbarNewGame.hintKey)}
+      createCharacterAriaLabel={t(topbarNewGame.ariaLabelKey)}
     />
   )
 }

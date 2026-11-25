@@ -280,6 +280,35 @@ export const AiQuestUpsertDirectiveSchema = z
   .strict()
 export type AiQuestUpsertDirective = z.infer<typeof AiQuestUpsertDirectiveSchema>
 
+/**
+ * The AI master may only ask the player to choose a successor after the active
+ * hero has died in a non-hardcore world. The directive carries no name, gender
+ * or sheet: the dialog collects those and `successor:create` owns the transfer.
+ */
+export const AiSuccessorCreateDirectiveSchema = z
+  .object({
+    type: z.literal('successor.create'),
+    reason: plainText(1, 200)
+  })
+  .strict()
+export type AiSuccessorCreateDirective = z.infer<
+  typeof AiSuccessorCreateDirectiveSchema
+>
+
+/**
+ * Host-owned availability projection for `successor.create`. It is built from
+ * the active world/hero and is never accepted from the renderer or the model.
+ */
+export const DirectorSuccessorStateSchema = z
+  .object({
+    heroDead: z.boolean(),
+    worldEnding: z.boolean(),
+    hardcore: z.boolean(),
+    canCreate: z.boolean()
+  })
+  .strict()
+export type DirectorSuccessorState = z.infer<typeof DirectorSuccessorStateSchema>
+
 export const AiCampaignFactUpsertDirectiveSchema = z
   .object({
     type: z.literal('campaign.fact.upsert'),
@@ -313,7 +342,8 @@ const AiDirectiveUnionSchema = z.discriminatedUnion('type', [
   AiJournalUpsertDirectiveSchema,
   AiNpcUpsertDirectiveSchema,
   AiQuestUpsertDirectiveSchema,
-  AiCampaignFactUpsertDirectiveSchema
+  AiCampaignFactUpsertDirectiveSchema,
+  AiSuccessorCreateDirectiveSchema
 ])
 type AiDirectiveUnion = z.infer<typeof AiDirectiveUnionSchema>
 
@@ -368,7 +398,8 @@ const DOMAIN_DIRECTIVES: ReadonlySet<string> = new Set([
   'trade.offer',
   'trade.priceAdjust',
   'notification.push',
-  'quest.timer'
+  'quest.timer',
+  'successor.create'
 ])
 
 const DESTRUCTIVE_DIRECTIVES: ReadonlySet<string> = new Set([
@@ -451,7 +482,8 @@ export const AiDirectorResponseSchema = z
       'trade.offer',
       'trade.priceAdjust',
       'notification.push',
-      'quest.timer'
+      'quest.timer',
+      'successor.create'
     ] as const) {
       if (count(type) > 1) {
         ctx.addIssue({
@@ -483,6 +515,14 @@ export const AiDirectorResponseSchema = z
         code: z.ZodIssueCode.custom,
         path: ['directives'],
         message: 'trade.priceAdjust должен быть единственной директивой ответа.'
+      })
+    }
+
+    if (count('successor.create') > 0 && response.directives.length > 1) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['directives'],
+        message: 'successor.create должен быть единственной директивой ответа.'
       })
     }
 

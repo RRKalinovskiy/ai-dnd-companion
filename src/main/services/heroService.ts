@@ -19,7 +19,7 @@ import {
   StorageScopeError,
   StorageValidationError
 } from '@storage/repositories'
-import type { Storage } from '@storage/types'
+import type { HeroDeleteResult, Storage } from '@storage/types'
 
 /**
  * Hero registry for one world.
@@ -82,6 +82,7 @@ export type HeroServiceEvent =
       previousHeroId: HeroId | null
     }
   | { type: 'hero.archived'; worldId: WorldId; heroId: HeroId }
+  | { type: 'hero.deleted'; worldId: WorldId; heroId: HeroId }
   | { type: 'hero.died'; worldId: WorldId; heroId: HeroId }
 
 export interface HeroServiceOptions {
@@ -95,6 +96,7 @@ export type HeroServiceErrorCode =
   | 'invalid-world-id'
   | 'hero-not-found'
   | 'hero-cross-world'
+  | 'hero-create-requires-successor'
   | 'hero-active-archive'
   | 'hero-dead-archive'
   | 'hero-unavailable'
@@ -164,9 +166,9 @@ export class HeroService {
   }
 
   /**
-   * Creates a `draft` hero plus its empty company. Gender is mandatory. A new
-   * hero is not selected implicitly; `switchActiveHero` is the only activation
-   * path, so a draft can never be loaded as the active hero by mistake.
+   * Creates the first `draft` hero plus its empty company. Existing worlds
+   * never gain a second hero here: a new hero in a populated world is only a
+   * successor of a dead hero and goes through `successor:create`.
    */
   async createHero(worldId: WorldId, input: HeroCreateInput): Promise<HeroCard> {
     const world = this.assertWritableWorld(worldId)
@@ -176,6 +178,14 @@ export class HeroService {
         'invalid-hero-input',
         formatIssues('Некорректные данные героя', parsed.error),
         { cause: parsed.error }
+      )
+    }
+
+    const existing = this.readHeroes(world.id)
+    if (existing.length > 0) {
+      throw new HeroServiceError(
+        'hero-create-requires-successor',
+        'В этом мире уже есть герой: новый герой создаётся только как наследник погибшего.'
       )
     }
 
@@ -355,6 +365,33 @@ export class HeroService {
     const card = this.projectOne(refreshed, dead)
     this.emit({ type: 'hero.died', worldId: refreshed.id, heroId: card.id })
     return card
+  }
+
+  /**
+   * Hard-deletes a hero and every hero-scoped aggregate (sheet snapshots,
+   * hero-attributed events, company/companions, journal, quests, facts,
+   * chronicles, memory, NPC knowledge/revelations). World chat, world recaps
+   * and world-level NPC secrets stay. Repeating the call after the hero is
+   * gone is an idempotent `{ deleted: false }`.
+   *
+   * No world-state precondition: cleanup must also work for an ended or
+   * archived world. Only a deleted/unknown world is rejected.
+   */
+  async deleteHero(worldId: WorldId, heroId: HeroId): Promise<HeroDeleteResult> {
+    const world = this.readWorld(worldId)
+    const targetId = requireHeroId(heroId, 'deleteHero')
+
+    let result: HeroDeleteResult
+    try {
+      result = this.storage.heroes.delete(world.id, targetId)
+    } catch (error: unknown) {
+      throw this.mapStorageError(error, 'Не удалось удалить героя.')
+    }
+
+    if (result.deleted) {
+      this.emit({ type: 'hero.deleted', worldId: world.id, heroId: targetId })
+    }
+    return result
   }
 
   private readWorld(worldId: WorldId): World {

@@ -151,6 +151,17 @@ describe('DeathService', () => {
     expect(outcome.recap?.throughSeq).toBe(2)
     expect(outcome.recap?.text).toContain('Я иду в бой.')
 
+    // The non-hardcore death adds one assistant notice without rewriting history.
+    const chatAfterDeath = fixture.storage.chat.list(WORLD_A)
+    expect(chatAfterDeath).toHaveLength(3)
+    expect(chatAfterDeath[0]?.text).toBe('Я иду в бой.')
+    expect(chatAfterDeath[1]?.text).toBe('Гоблин замахивается.')
+    expect(chatAfterDeath[2]).toMatchObject({
+      id: `death-successor-${fixture.heroA1.id}`,
+      role: 'assistant',
+      text: expect.stringContaining(fixture.heroA1.name)
+    })
+
     const hero = fixture.storage.heroes.get(WORLD_A, fixture.heroA1.id)
     expect(hero?.status).toBe('dead')
     expect(hero?.diedAt).not.toBeNull()
@@ -182,11 +193,16 @@ describe('DeathService', () => {
     const { chat, death } = makeServices(fixture, events)
     await chat.appendPlayer(WORLD_A, 'Один ход.')
     const snapshot = makeSnapshot(fixture, WORLD_A, fixture.heroA1.id)
+    const noticeId = `death-successor-${fixture.heroA1.id}`
 
     const first = await death.handleDefeat(WORLD_A, fixture.heroA1.id, 'character-death', {
       snapshot,
       seq: 1
     })
+    const chatAfterFirst = fixture.storage.chat.list(WORLD_A)
+    // The non-hardcore death posts exactly one deterministic assistant notice.
+    expect(chatAfterFirst.filter((message) => message.id === noticeId)).toHaveLength(1)
+
     const heroUpdatedAt = fixture.storage.heroes.get(WORLD_A, fixture.heroA1.id)?.updatedAt
     const worldUpdatedAt = fixture.storage.worlds.get(WORLD_A)?.updatedAt
     const sheetSeq = fixture.storage.snapshots.latestByHero(WORLD_A, fixture.heroA1.id)?.seq
@@ -203,6 +219,8 @@ describe('DeathService', () => {
     expect(second.snapshotSaved).toBe(false)
     expect(second.world).toEqual(first.world)
     expect(second.predecessor.updatedAt).toBe(first.predecessor.updatedAt)
+    // A repeated call must not append a second notice with the same id.
+    expect(fixture.storage.chat.list(WORLD_A)).toEqual(chatAfterFirst)
     expect(fixture.storage.heroes.get(WORLD_A, fixture.heroA1.id)?.updatedAt).toBe(
       heroUpdatedAt
     )
@@ -437,7 +455,7 @@ describe('DeathService', () => {
     expect(fixture.storage.heroes.get(WORLD_A, fixture.heroA1.id)?.status).toBe('dead')
   })
 
-  it('does not copy or remove chat and preserves an earlier recap', async () => {
+  it('does not copy or remove chat, posts one successor notice and preserves an earlier recap', async () => {
     const { chat, death } = makeServices(fixture)
     await chat.appendPlayer(WORLD_A, 'Первый ход.')
     await chat.appendAssistant(WORLD_A, 'Ответ мастера.')
@@ -450,7 +468,18 @@ describe('DeathService', () => {
     const snapshot = makeSnapshot(fixture, WORLD_A, fixture.heroA1.id)
     await death.handleDefeat(WORLD_A, fixture.heroA1.id, 'character-death', { snapshot })
 
-    expect(fixture.storage.chat.list(WORLD_A)).toEqual(messagesBefore)
+    // Only one assistant notice is appended; the existing history is untouched.
+    const messagesAfterDeath = fixture.storage.chat.list(WORLD_A)
+    expect(messagesAfterDeath).toHaveLength(messagesBefore.length + 1)
+    expect(messagesAfterDeath.slice(0, messagesBefore.length)).toEqual(messagesBefore)
+    const notice = messagesAfterDeath[messagesBefore.length]
+    expect(notice).toMatchObject({
+      id: `death-successor-${fixture.heroA1.id}`,
+      role: 'assistant',
+      worldId: WORLD_A
+    })
+    expect(notice?.text).toContain(fixture.heroA1.name)
+
     expect(
       fixture.storage.worldRecaps.list(WORLD_A).find((recap) => recap.throughSeq === 1)
     ).toEqual(oldRecap)
@@ -460,7 +489,7 @@ describe('DeathService', () => {
       name: 'Бран',
       gender: 'male'
     })
-    expect(fixture.storage.chat.list(WORLD_A)).toEqual(messagesBefore)
+    expect(fixture.storage.chat.list(WORLD_A)).toEqual(messagesAfterDeath)
     expect(fixture.storage.worldRecaps.latest(WORLD_A)?.throughSeq).toBe(2)
     expect(fixture.storage.chat.list(WORLD_B)).toEqual([])
   })

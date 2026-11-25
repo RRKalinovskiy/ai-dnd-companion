@@ -6,6 +6,7 @@ import type {
   DirectorTurnResponse
 } from './ai'
 import type { ChatApi } from './chat'
+import type { SuccessorStateView } from './successor'
 import type {
   LoadHeroSessionRequest,
   LoadHeroSessionResult,
@@ -29,6 +30,8 @@ export const IpcChannels = {
   gameStartHero: 'game:start-hero',
   /** Existing hero -> latest v3 session, activated world + hero. */
   gameLoadHeroSession: 'game:load-hero-session',
+  /** Active world's dead-hero successor availability; no renderer world id. */
+  gameSuccessorState: 'game:successor-state',
   aiGetSettings: 'ai:get-settings',
   aiSaveSettings: 'ai:save-settings',
   aiHasApiKey: 'ai:has-api-key',
@@ -66,6 +69,8 @@ export const IpcChannels = {
   worldOverview: 'world:overview',
   worldArchive: 'world:archive',
   worldUnarchive: 'world:unarchive',
+  /** Explicit hard delete without the hardcore soft-delete/backup step. */
+  worldDelete: 'world:delete',
   heroList: 'hero:list',
   /** Creates a draft hero; the caller activates it with `hero:switch`. */
   heroCreate: 'hero:create',
@@ -73,6 +78,8 @@ export const IpcChannels = {
   successorCreate: 'successor:create',
   heroSwitch: 'hero:switch',
   heroArchive: 'hero:archive',
+  /** Deletes a hero and every hero-scoped aggregate; world chat stays. */
+  heroDelete: 'hero:delete',
   heroActive: 'hero:active',
   /**
    * Settings-only sandbox routes. Main registers these only when the
@@ -109,6 +116,11 @@ export interface DndApi {
     startHero(request: StartHeroRequest): Promise<StartHeroResult>
     /** Continue an existing hero from its latest persisted v3 session. */
     loadHeroSession(request: LoadHeroSessionRequest): Promise<LoadHeroSessionResult>
+    /**
+     * Dead-hero successor availability for the active world. The renderer sends
+     * an empty request; main owns world/hero resolution.
+     */
+    successorState(): Promise<SuccessorStateView>
   }
   ai: {
     getSettings(): Promise<AiSettings>

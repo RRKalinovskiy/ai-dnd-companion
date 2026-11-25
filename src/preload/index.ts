@@ -36,9 +36,13 @@ import type {
   HeroActiveRequest,
   HeroArchiveRequest,
   HeroCardView,
+  HeroDeleteRequest,
+  HeroDeleteResult,
   HeroListRequest,
   HeroSwitchRequest,
   WorldArchiveRequest,
+  WorldDeleteRequest,
+  WorldDeleteResult,
   WorldIdRequest,
   WorldOverviewView,
   WorldSwitchRequest,
@@ -54,6 +58,7 @@ import type {
   StartHeroRequest,
   StartHeroResult
 } from '../shared/newGame'
+import type { SuccessorStateView } from '../shared/successor'
 import type {
   TestDispatchRequest,
   TestSessionRef,
@@ -73,7 +78,9 @@ const baseApi: Omit<DndApi, 'test'> = {
     startHero: (request: StartHeroRequest) =>
       invoke<StartHeroResult>(IpcChannels.gameStartHero, request),
     loadHeroSession: (request: LoadHeroSessionRequest) =>
-      invoke<LoadHeroSessionResult>(IpcChannels.gameLoadHeroSession, request)
+      invoke<LoadHeroSessionResult>(IpcChannels.gameLoadHeroSession, request),
+    successorState: () =>
+      invoke<SuccessorStateView>(IpcChannels.gameSuccessorState, {})
   },
   ai: {
     getSettings: () => invoke<AiSettings>(IpcChannels.aiGetSettings),
@@ -112,7 +119,9 @@ const baseApi: Omit<DndApi, 'test'> = {
     archive: (request: WorldArchiveRequest) =>
       invoke<WorldSummaryView>(IpcChannels.worldArchive, request),
     unarchive: (request: WorldUnarchiveRequest) =>
-      invoke<WorldSummaryView>(IpcChannels.worldUnarchive, request)
+      invoke<WorldSummaryView>(IpcChannels.worldUnarchive, request),
+    delete: (request: WorldDeleteRequest) =>
+      invoke<WorldDeleteResult>(IpcChannels.worldDelete, request)
   },
   heroes: {
     list: (request: HeroListRequest) =>
@@ -125,6 +134,8 @@ const baseApi: Omit<DndApi, 'test'> = {
       invoke<HeroCardView>(IpcChannels.heroSwitch, request),
     archive: (request: HeroArchiveRequest) =>
       invoke<HeroCardView>(IpcChannels.heroArchive, request),
+    delete: (request: HeroDeleteRequest) =>
+      invoke<HeroDeleteResult>(IpcChannels.heroDelete, request),
     active: (request: HeroActiveRequest) =>
       invoke<HeroCardView | null>(IpcChannels.heroActive, request)
   },

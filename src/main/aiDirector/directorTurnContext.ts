@@ -9,7 +9,7 @@ import {
   type DirectorTurnRequest,
   type GameSnapshot
 } from '@shared/contracts'
-import { TurnIdSchema, type TurnId } from '@shared/director'
+import { TurnIdSchema, type DirectorSuccessorState, type TurnId } from '@shared/director'
 import type { FactKind } from '@shared/phase6'
 import {
   createLegacyCampaignState,
@@ -218,6 +218,8 @@ export interface DirectorUserContext {
   policy: DirectorPolicies
   limits: DirectorLimits
   playerIntent: string
+  /** Host-owned successor availability; the model may not invent it. */
+  successor: DirectorSuccessorState
 }
 
 export interface DirectorContextBudgets {
@@ -269,6 +271,8 @@ export interface DirectorTurnContext {
 export interface DirectorTurnContextOptions {
   policy?: Partial<DirectorPolicies>
   allow?: Partial<DirectorAllowlist>
+  /** Authoritative successor availability from main; defaults from the snapshot. */
+  successor?: DirectorSuccessorState
 }
 
 /**
@@ -372,6 +376,24 @@ function directorMode(snapshot: GameSnapshot): DirectorMode {
     return 'aftermath'
   }
   return 'combat'
+}
+
+/**
+ * Snapshot-only fallback for successor availability. A dead hero is the death
+ * trigger, so it also marks the ending state; the authoritative world/hero
+ * status and the existing-successor check are supplied by main when available.
+ */
+function deriveSuccessorState(snapshot: GameSnapshot): DirectorSuccessorState {
+  const heroDead =
+    snapshot.character.hp.current <= 0 || snapshot.character.conditions.includes('dead')
+  const worldEnding = snapshot.campaign.status === 'ending' || heroDead
+  const hardcore = snapshot.world.hardcore
+  return {
+    heroDead,
+    worldEnding,
+    hardcore,
+    canCreate: heroDead && worldEnding && !hardcore
+  }
 }
 
 /**
@@ -547,6 +569,7 @@ function buildUserContext(args: {
   allow: DirectorPromptAllowlist
   policy: DirectorPolicies
   playerIntent: string
+  successor: DirectorSuccessorState
 }): DirectorUserContext {
   return {
     turn: { turnId: args.turnId, seq: args.seq },
@@ -560,7 +583,8 @@ function buildUserContext(args: {
     allow: args.allow,
     policy: { ...args.policy },
     limits: { ...DIRECTOR_LIMITS },
-    playerIntent: args.playerIntent
+    playerIntent: args.playerIntent,
+    successor: { ...args.successor }
   }
 }
 
@@ -832,6 +856,7 @@ export function buildDirectorTurnContext(
   )
   const worldPrompt = compileWorldPrompt(snapshot.world, snapshot.campaign)
   const memory = createEmptyDirectorMemory()
+  const successor = options.successor ?? deriveSuccessorState(snapshot)
 
   const playerIntent = clipText(
     redactPromptText(request.playerIntent).trim(),
@@ -853,7 +878,8 @@ export function buildDirectorTurnContext(
     npcs: buildNpcViews(snapshot),
     allow: buildPromptAllowlist(allow),
     policy,
-    playerIntent
+    playerIntent,
+    successor
   })
 
   fitUserContext(userContext)
@@ -876,7 +902,7 @@ export function buildDirectorTurnContext(
     party: party.map((member) => member.name),
     allow,
     policy,
-    state: { combatActive: mode === 'combat' },
+    state: { combatActive: mode === 'combat', successor },
     worldPrompt,
     memory,
     userContext,
@@ -1069,6 +1095,11 @@ export interface ScopedDirectorContextInput {
    * produced the world/hero scope. Omitted means "no combat".
    */
   combatActive?: boolean
+  /**
+   * Host-owned successor availability. Omitted means the pure builder derives
+   * it from the active hero/world status (fail closed for a living hero).
+   */
+  successor?: DirectorSuccessorState
   userMessage: string
   /** Mandatory compare-and-swap guard against a stale active selection. */
   expectedScope: ScopedDirectorScope
@@ -1145,6 +1176,8 @@ export interface ScopedDirectorUserContext {
   memory: ScopedMemoryBlock
   hero: ScopedHeroView
   company: ScopedCompanyView | null
+  /** Availability only; the validator owns the full director state. */
+  successor: DirectorSuccessorState
 }
 
 export interface ScopedDirectorContextBudgets {
@@ -1936,6 +1969,15 @@ function buildScopedDirectorState(
   const activeCompanions = (input.companions ?? []).filter(
     (companion) => companion.status === undefined || companion.status === 'active'
   )
+  const successor: DirectorSuccessorState = input.successor ?? {
+    heroDead: input.hero.status === 'dead',
+    worldEnding: input.world.status === 'ending',
+    hardcore: input.world.config.hardcore,
+    canCreate:
+      input.hero.status === 'dead' &&
+      !input.world.config.hardcore &&
+      (input.world.status === 'ending' || input.world.status === 'active')
+  }
 
   const activeTemplateIds: string[] = []
   for (const companion of activeCompanions) {
@@ -1950,6 +1992,7 @@ function buildScopedDirectorState(
 
   return {
     combatActive: input.combatActive === true,
+    successor,
     companion: {
       heroActive: input.hero.status === 'active',
       ...(company === null
@@ -1994,12 +2037,21 @@ export function buildScopedDirectorTurnContext(
   const chat = buildScopedChatBlock(input, events, trimmed)
   const memory = buildScopedMemoryBlock(input, events, trimmed)
   const heroCompany = buildScopedHeroCompanyBlock(input, events, trimmed)
+  const directorState = buildScopedDirectorState(input)
 
   const userContext: ScopedDirectorUserContext = {
     chat: chat.block,
     memory: memory.block,
     hero: heroCompany.block.hero,
-    company: heroCompany.block.company
+    company: heroCompany.block.company,
+    successor:
+      directorState.successor ??
+      {
+        heroDead: input.hero.status === 'dead',
+        worldEnding: input.world.status === 'ending',
+        hardcore: input.world.config.hardcore,
+        canCreate: false
+      }
   }
 
   const userTokens = fitScopedUserBudget(userContext, events, trimmed)
@@ -2028,7 +2080,7 @@ export function buildScopedDirectorTurnContext(
       company: userContext.company
     },
     userContext,
-    directorState: buildScopedDirectorState(input),
+    directorState,
     userPrompt,
     budgets: {
       worldChars: worldPrompt.worldChars,

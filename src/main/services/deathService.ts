@@ -9,8 +9,10 @@ import {
   type WorldId,
   type WorldRecap
 } from '@shared/world'
+import type { DirectorSuccessorState } from '@shared/director'
 import type { GameSnapshot } from '@shared/contracts'
 import type { CombatOutcome } from '@shared/phase6'
+import type { SuccessorStateReason } from '@shared/successor'
 import {
   StorageConflictError,
   StorageCorruptionError,
@@ -107,6 +109,15 @@ export interface SuccessorCancellation {
   cancelled: false
 }
 
+/** Renderer-safe answer for `game:successor-state`. */
+export interface SuccessorState {
+  canCreate: boolean
+  heroId: HeroId | null
+  heroName: string | null
+  hardcore: boolean
+  reason: SuccessorStateReason
+}
+
 export type DeathServiceEvent =
   | {
       type: 'hero.died'
@@ -129,7 +140,8 @@ export interface DeathServiceOptions {
     'getWorld' | 'beginEnding' | 'finishEnded' | 'activateSuccessor'
   >
   /** World chat and the canonical deterministic `RecapBuilder`. */
-  chat: Pick<ChatService, 'buildRecap'>
+  chat: Pick<ChatService, 'buildRecap'> &
+    Partial<Pick<ChatService, 'appendAssistant'>>
   /** Existing full-transfer successor service. */
   successors: Pick<SuccessorService, 'createSuccessor'>
   /** Injected for deterministic ending timestamps in tests. */
@@ -303,6 +315,9 @@ export class DeathService {
     }
 
     let summary = await this.summary(world.id)
+    if (!world.hardcore) {
+      await this.announceSuccessorNeeded(world.id, predecessor)
+    }
     if (world.status !== 'ending') {
       summary = await this.beginEnding(world, hero, source)
     }
@@ -473,6 +488,160 @@ export class DeathService {
       predecessor: this.projectCard(world.id, predecessor),
       successor: successor === null ? null : this.projectCard(world.id, successor),
       cancelled: false
+    }
+  }
+
+  /**
+   * Renderer/UI availability probe for the active world. Main resolves the
+   * world; this method only reports whether the dead-hero successor flow can
+   * start and which hero it belongs to.
+   */
+  async getSuccessorState(worldId: WorldId): Promise<SuccessorState> {
+    const worldKey = requireWorldId(worldId, 'deathService.getSuccessorState')
+    const world = this.readWorld(worldKey)
+    const heroes = this.readHeroes(world.id)
+    const hardcore = world.hardcore
+
+    // A living active hero means this world is in normal play; a dead
+    // predecessor with a successor is history, not a pending choice.
+    const active = heroes.find(
+      (hero) => hero.status === 'active' && hero.id === world.activeHeroId
+    )
+    if (active !== undefined) {
+      return {
+        canCreate: false,
+        heroId: null,
+        heroName: null,
+        hardcore,
+        reason: 'no-dead-hero'
+      }
+    }
+
+    const dead = heroes
+      .filter((hero) => hero.status === 'dead')
+      .sort((left, right) => (right.diedAt ?? '').localeCompare(left.diedAt ?? ''))
+
+    let predecessor: Hero | undefined
+    let hasSuccessor = false
+    for (const hero of dead) {
+      if (this.findSuccessor(world.id, hero.id) === null) {
+        predecessor = hero
+        break
+      }
+    }
+    if (predecessor === undefined) {
+      predecessor = dead[0]
+      hasSuccessor = predecessor !== undefined
+    }
+
+    if (predecessor === undefined) {
+      return {
+        canCreate: false,
+        heroId: null,
+        heroName: null,
+        hardcore,
+        reason: 'no-dead-hero'
+      }
+    }
+
+    const candidate = {
+      heroId: predecessor.id,
+      heroName: predecessor.profile.name
+    }
+
+    if (hardcore) {
+      return { canCreate: false, ...candidate, hardcore, reason: 'hardcore' }
+    }
+    if (hasSuccessor || this.findSuccessor(world.id, predecessor.id) !== null) {
+      return {
+        canCreate: false,
+        ...candidate,
+        hardcore,
+        reason: 'successor-exists'
+      }
+    }
+    if (world.status !== 'ending' && world.status !== 'active') {
+      return {
+        canCreate: false,
+        ...candidate,
+        hardcore,
+        reason: world.status === 'ended' ? 'world-unavailable' : 'world-not-ending'
+      }
+    }
+
+    return { canCreate: true, ...candidate, hardcore, reason: 'ready' }
+  }
+
+  /**
+   * Authoritative validator projection for `successor.create`. The director
+   * service calls this before building its prompt, so an AI turn cannot offer a
+   * successor for a living hero, a hardcore world or an already-used predecessor.
+   */
+  async getDirectorSuccessorState(
+    worldId: WorldId,
+    heroId: HeroId
+  ): Promise<DirectorSuccessorState> {
+    const worldKey = requireWorldId(
+      worldId,
+      'deathService.getDirectorSuccessorState'
+    )
+    const heroKey = requireHeroId(heroId, 'deathService.getDirectorSuccessorState')
+    const world = this.readWorld(worldKey)
+    const hero = this.readHero(world.id, heroKey)
+
+    const heroDead = hero.status === 'dead'
+    const worldEnding = world.status === 'ending'
+    const hasSuccessor = heroDead
+      ? this.findSuccessor(world.id, hero.id) !== null
+      : false
+    const worldPlayable = world.status === 'active' || world.status === 'ending'
+
+    return {
+      heroDead,
+      worldEnding: worldEnding || heroDead,
+      hardcore: world.hardcore,
+      canCreate:
+        heroDead && worldPlayable && !world.hardcore && !hasSuccessor
+    }
+  }
+
+  /**
+   * Assistant notice written when a non-hardcore hero dies. It contains no
+   * mechanics or secrets; a chat failure must never roll back the death.
+   * The deterministic id makes a retry after a crash an idempotent append.
+   */
+  private async announceSuccessorNeeded(
+    worldId: WorldId,
+    hero: Hero
+  ): Promise<void> {
+    const append = this.chat.appendAssistant
+    if (typeof append !== 'function') {
+      return
+    }
+
+    const text = `Герой «${hero.profile.name}» погиб. История мира продолжается: пора выбрать наследника. Имя и пол нового героя выбирает игрок.`
+    try {
+      await append.call(this.chat, worldId, text, {
+        id: `death-successor-${hero.id}`
+      })
+    } catch {
+      // Chat is a notification surface, not part of the death transaction.
+    }
+  }
+
+  private findSuccessor(worldId: WorldId, heroId: HeroId): Hero | null {
+    try {
+      return this.storage.successors.findByPredecessor(worldId, heroId)
+    } catch (error: unknown) {
+      throw this.mapStorageError(error, 'Не удалось проверить наследника.')
+    }
+  }
+
+  private readHeroes(worldId: WorldId): Hero[] {
+    try {
+      return this.storage.heroes.list(worldId)
+    } catch (error: unknown) {
+      throw this.mapStorageError(error, 'Не удалось прочитать героев мира.')
     }
   }
 

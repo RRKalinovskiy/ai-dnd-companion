@@ -214,7 +214,12 @@ function DiceDialog({ onClose }: DiceDialogProps): ReactElement {
   )
 }
 
-export function ChatPanel(): ReactElement {
+export interface ChatPanelProps {
+  /** Explicit successor card action: opens the player-owned dialog, never creates. */
+  readonly onOpenSuccessor?: () => void
+}
+
+export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElement {
   const { t, locale } = useI18n()
   const {
     messages,
@@ -351,13 +356,21 @@ export function ChatPanel(): ReactElement {
             <p className="chat-proposal__kind">
               {proposal.kind === 'encounter'
                 ? t('chat.proposalEncounter')
-                : t('chat.proposalTrade')}
+                : proposal.kind === 'trade'
+                  ? t('chat.proposalTrade')
+                  : t('chat.proposalSuccessor')}
             </p>
-            <p className="chat-proposal__title">{proposal.title}</p>
+            <p className="chat-proposal__title">
+              {proposal.kind === 'successor'
+                ? t('chat.proposalSuccessorTitle')
+                : proposal.title}
+            </p>
             <p className="chat-proposal__hint">
-              {t('chat.proposalUntil', {
-                time: formatTime(proposal.expiresAt, locale)
-              })}
+              {proposal.kind === 'successor'
+                ? t('chat.proposalSuccessorHint')
+                : t('chat.proposalUntil', {
+                    time: formatTime(proposal.expiresAt, locale)
+                  })}
             </p>
           </div>
           <div className="chat-proposal__actions">
@@ -366,10 +379,18 @@ export function ChatPanel(): ReactElement {
               className="chat-proposal__confirm"
               disabled={isResolvingProposal}
               onClick={() => {
+                if (proposal.kind === 'successor') {
+                  onOpenSuccessor?.()
+                  return
+                }
                 void resolveProposal('confirm')
               }}
             >
-              {isResolvingProposal ? t('chat.applying') : t('action.confirm')}
+              {isResolvingProposal
+                ? t('chat.applying')
+                : proposal.kind === 'successor'
+                  ? t('successor.open')
+                  : t('action.confirm')}
             </button>
             <button
               type="button"

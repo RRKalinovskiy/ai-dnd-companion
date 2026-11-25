@@ -48,8 +48,16 @@ export interface AiDirectorCompletion {
   usage?: AiUsage
 }
 
-export const DirectorProposalKindSchema = z.enum(['encounter', 'trade'])
+export const DirectorProposalKindSchema = z.enum(['encounter', 'trade', 'successor'])
 export type DirectorProposalKind = z.infer<typeof DirectorProposalKindSchema>
+
+/** The successor card opens the player-owned dialog; it never creates a hero. */
+export const DirectorProposalActionSchema = z
+  .object({
+    type: z.literal('successor')
+  })
+  .strict()
+export type DirectorProposalAction = z.infer<typeof DirectorProposalActionSchema>
 
 /**
  * Safe renderer projection of a pending proposal. Receipts, policies, seq and
@@ -62,6 +70,7 @@ export const DirectorProposalViewSchema = z
     title: z.string().min(1).max(200),
     encounterId: z.string().min(1).max(100).optional(),
     merchantId: z.string().min(1).max(100).optional(),
+    action: DirectorProposalActionSchema.optional(),
     expiresAt: z.string().datetime()
   })
   .strict()

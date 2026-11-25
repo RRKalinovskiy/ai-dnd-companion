@@ -4,6 +4,7 @@ import {
   AiDirectorResponseSchema,
   type AiDirective,
   type AiDirectorResponse,
+  type DirectorSuccessorState,
   type TurnId
 } from '@shared/director'
 import type { QualityTier, QuestStatus, RelatedEntityKind } from '@shared/phase6'
@@ -85,6 +86,7 @@ export type ProposalDomain =
   | 'notification'
   | 'destructive'
   | 'memory'
+  | 'successor'
 
 export type DirectorBatchClass = 'domain' | 'destructive' | 'memory' | 'none'
 
@@ -209,6 +211,11 @@ export interface DirectorCompanionState {
 export interface DirectorState {
   combatActive: boolean
   companion?: DirectorCompanionState
+  /**
+   * Main-owned successor availability. Absent means "cannot prove": the
+   * validator then rejects `successor.create` instead of trusting narration.
+   */
+  successor?: DirectorSuccessorState
   ownedItems?: readonly DirectorOwnedItem[]
   walletCp?: number
   trade?: DirectorTradeState
@@ -423,6 +430,8 @@ export function directiveDomainOf(type: AiDirective['type']): ProposalDomain {
     case 'notification.push':
     case 'quest.timer':
       return 'notification'
+    case 'successor.create':
+      return 'successor'
     case 'inventory.break':
     case 'inventory.confiscate':
     case 'currency.take':
@@ -454,7 +463,8 @@ const DOMAIN_DIRECTIVES: ReadonlySet<AiDirective['type']> = new Set([
   'trade.offer',
   'trade.priceAdjust',
   'notification.push',
-  'quest.timer'
+  'quest.timer',
+  'successor.create'
 ])
 
 const DESTRUCTIVE_DIRECTIVES: ReadonlySet<AiDirective['type']> = new Set([
@@ -835,6 +845,31 @@ function validateOne(
       )
     }
 
+    /**
+     * Successor hand-off is player-owned: the directive only opens the dialog,
+     * so it is always a confirm card and never creates a hero by itself.
+     * Fail closed when the host could not prove the full predicate.
+     */
+    case 'successor.create': {
+      const successor = context.state.successor
+      if (successor === undefined) {
+        return denyOutcome(directive, directiveId, 'policy-denied', entityId)
+      }
+      if (successor.heroDead !== true) {
+        return denyOutcome(directive, directiveId, 'no-active-hero', entityId)
+      }
+      if (successor.hardcore === true) {
+        return denyOutcome(directive, directiveId, 'policy-denied', entityId)
+      }
+      if (successor.worldEnding !== true) {
+        return denyOutcome(directive, directiveId, 'stale-state', entityId)
+      }
+      if (successor.canCreate !== true) {
+        return denyOutcome(directive, directiveId, 'conflict', entityId)
+      }
+      return acceptOutcome(directive, directiveId, 'confirm', entityId)
+    }
+
     case 'inventory.break':
     case 'inventory.confiscate':
     case 'currency.take': {
@@ -960,7 +995,8 @@ function validateBatchRules(response: AiDirectorResponse): DirectorErrorCode | u
     'trade.offer',
     'trade.priceAdjust',
     'notification.push',
-    'quest.timer'
+    'quest.timer',
+    'successor.create'
   ] as const) {
     if (count(type) > 1) {
       return 'invalid-schema'
@@ -974,6 +1010,9 @@ function validateBatchRules(response: AiDirectorResponse): DirectorErrorCode | u
     return 'invalid-schema'
   }
   if (count('trade.priceAdjust') > 0 && directives.length > 1) {
+    return 'invalid-schema'
+  }
+  if (count('successor.create') > 0 && directives.length > 1) {
     return 'invalid-schema'
   }
   if (
@@ -1087,6 +1126,8 @@ function entityIdOf(directive: AiDirective): string | undefined {
       return directive.dedupeKey
     case 'quest.timer':
       return directive.timerId
+    case 'successor.create':
+      return undefined
     case 'inventory.break':
     case 'inventory.confiscate':
       return directive.itemId

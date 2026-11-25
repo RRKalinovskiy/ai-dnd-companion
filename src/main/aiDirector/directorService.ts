@@ -3,7 +3,7 @@ import type {
   DirectorTurnRequest,
   GameSnapshot
 } from '@shared/contracts'
-import type { AiDirectorResponse } from '@shared/director'
+import type { AiDirectorResponse, DirectorSuccessorState } from '@shared/director'
 import type { CompanyStatus, HeroId, WorldId } from '@shared/world'
 import { findMerchant } from '@content/merchants'
 
@@ -180,6 +180,17 @@ export interface DirectorCompanionCompanyPort {
 }
 
 /**
+ * Authoritative successor gate for `successor.create` (W6.3). The director
+ * never reads the hero/world tables itself; `DeathService` owns the predicate.
+ */
+export interface DirectorSuccessorPort {
+  getDirectorSuccessorState(
+    worldId: WorldId,
+    heroId: HeroId
+  ): Promise<DirectorSuccessorState>
+}
+
+/**
  * W5.2 companion wiring: the company port, the authored template registry and
  * the content NPC allowlist. All three are main-owned; none is renderer input.
  */
@@ -203,6 +214,8 @@ export interface AiDirectorServiceOptions {
   allow?: Partial<DirectorAllowlist>
   /** Companion registry/company port; absent means `companion.add` is denied. */
   companion?: DirectorCompanionRuntime
+  /** World/hero successor predicate; absent means the snapshot fallback is used. */
+  successor?: DirectorSuccessorPort
   /** Injected clock for deterministic TTL/anti-spam tests. */
   now?: () => number
 }
@@ -275,6 +288,7 @@ export class AiDirectorService {
   private readonly policy: Partial<DirectorPolicies> | undefined
   private readonly allow: Partial<DirectorAllowlist> | undefined
   private readonly companion: DirectorCompanionRuntime | undefined
+  private readonly successor: DirectorSuccessorPort | undefined
   private readonly now: () => number
 
   /** Full results by turnId so a replay is narration-idempotent too. */
@@ -289,6 +303,7 @@ export class AiDirectorService {
     this.store = options.store ?? new ProposalStore({ now: this.now })
     this.policy = options.policy
     this.companion = options.companion
+    this.successor = options.successor
     this.allow = mergeAllow(options.companion, options.allow)
   }
 
@@ -300,9 +315,11 @@ export class AiDirectorService {
     request: DirectorTurnRequest,
     snapshot: GameSnapshot
   ): Promise<DirectorTurnResult> {
+    const successorState = await this.loadSuccessorState(snapshot)
     const context = buildDirectorTurnContext(snapshot, request, {
       ...(this.policy !== undefined ? { policy: this.policy } : {}),
-      ...(this.allow !== undefined ? { allow: this.allow } : {})
+      ...(this.allow !== undefined ? { allow: this.allow } : {}),
+      ...(successorState !== undefined ? { successor: successorState } : {})
     })
 
     if (this.companion !== undefined && context.scope !== null) {
@@ -549,6 +566,33 @@ export class AiDirectorService {
       proposal: updated,
       receipts: updated.receipts,
       ...(error !== undefined ? { error } : {})
+    }
+  }
+
+  /**
+   * Loads the authoritative successor predicate before the prompt is built, so
+   * the model receives the real `canCreate` value and cannot be tricked by a
+   * stale dead-hero snapshot. A failed read falls back to the builder default,
+   * whose `canCreate` is true only for a dead hero in a non-hardcore snapshot.
+   */
+  private async loadSuccessorState(
+    snapshot: GameSnapshot
+  ): Promise<DirectorSuccessorState | undefined> {
+    if (this.successor === undefined) {
+      return undefined
+    }
+    const scope = scopeOfSnapshot(snapshot)
+    if (scope === null) {
+      return undefined
+    }
+
+    try {
+      return await this.successor.getDirectorSuccessorState(
+        scope.worldId,
+        scope.heroId
+      )
+    } catch {
+      return undefined
     }
   }
 

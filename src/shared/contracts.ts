@@ -813,6 +813,8 @@ export const GameIntentSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('dice.roll'), request: DiceRollRequestSchema }),
   z.object({ type: z.literal('journal.add'), entry: JournalEntryInputSchema }),
   z.object({ type: z.literal('journal.toggle-important'), id: z.string() }),
+  /** Removes one owned journal entry from the snapshot and storage mirror. */
+  z.object({ type: z.literal('journal.delete'), id: z.string().min(1).max(100) }),
   /** Confirms a `setup` combat: rolls initiative and opens round 1. */
   z.object({ type: z.literal('combat.begin') }),
   z.object({
