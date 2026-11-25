@@ -207,14 +207,6 @@ export function NewGameMenu({
           </span>
         </label>
 
-        <ol className="ng-menu__steps" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((step) => (
-            <li className="ng-menu__step" key={step}>
-              <span className="ng-menu__dot" />
-            </li>
-          ))}
-        </ol>
-
         <hr className="ng-menu__divider" />
 
         <p className="ng-menu__description">{t('newGame.menu.description')}</p>

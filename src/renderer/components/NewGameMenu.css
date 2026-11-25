@@ -82,7 +82,18 @@
   background: var(--surface-alt);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  cursor: default;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.ng-menu__preset:hover,
+.ng-menu__preset:focus-within {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .ng-menu__preset input {
@@ -109,30 +120,6 @@
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.4;
-}
-
-/* Five decorative wizard dots. */
-.ng-menu__steps {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin: 0;
-  padding: 0 0 0 4px;
-  list-style: none;
-}
-
-.ng-menu__step {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.ng-menu__dot {
-  width: 8px;
-  height: 8px;
-  background: var(--border-strong);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--surface-sunken);
 }
 
 .ng-menu__divider {

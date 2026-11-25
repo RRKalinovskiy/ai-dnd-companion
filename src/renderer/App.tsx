@@ -972,6 +972,7 @@ export default function App(): ReactElement {
           <div
             style={{
               display: 'flex',
+              flex: '1 1 auto',
               flexDirection: 'column',
               minHeight: 0,
               overflowY: 'auto',

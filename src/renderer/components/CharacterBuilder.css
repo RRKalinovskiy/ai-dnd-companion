@@ -22,6 +22,9 @@
 .character-builder--inline {
   width: 100%;
   max-height: none;
+  min-height: auto;
+  flex-shrink: 0;
+  overflow: visible;
   margin: 0 auto;
   box-shadow: var(--shadow-panel);
 }
@@ -82,11 +85,9 @@
 }
 
 .character-builder--inline .character-builder__footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
+  position: static;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  box-shadow: 0 -6px 14px rgba(74, 55, 30, 0.1);
+  box-shadow: none;
 }
 
 .character-builder__form-stack {
