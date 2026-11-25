@@ -22,6 +22,7 @@ export const en: Record<TranslationKey, string> = {
   'app.sessionLocal': 'Session {number} · local game',
   'app.phaseLocal': 'Phase {number} · local game',
   'app.sessionIdLocal': '{id} · local game',
+  'app.sessionWorld': 'World session: {world}',
   'app.createCharacterBlocked': 'Finish the current combat to create a character',
   'app.createCharacterHint': 'Create a new character',
   'app.showRightPanel': 'Show the right panel',
@@ -1938,6 +1939,32 @@ export const en: Record<TranslationKey, string> = {
   'successor.error.genderRequired': 'Choose the successor gender.',
   'successor.error.alreadyConfirmed': 'The successor was already created.',
   'successor.error.failed': 'Could not create the successor.',
+
+  // New game flow (W7) ------------------------------------------------------
+  'newGame.eyebrow': 'New game',
+  'newGame.title': 'New character',
+  'newGame.subtitle': 'Choose where the hero’s story begins.',
+  'newGame.currentWorld.title': 'In the current world',
+  'newGame.currentWorld.description':
+    'Build a hero for the active world and continue its history.',
+  'newGame.newWorld.title': 'Create a new world',
+  'newGame.newWorld.description':
+    'World wizard, then the hero — and the new session starts right away.',
+  'newGame.worldStep.title': 'New world',
+  'newGame.worldStep.subtitle': 'First the world, then its first hero.',
+  'newGame.heroStep.title': 'The world’s first hero',
+  'newGame.heroStep.subtitle':
+    'The world “{world}” is ready. Build a hero to open the session.',
+  'newGame.close': 'Close new game creation',
+  'newGame.createHero': 'Create hero and start',
+  'newGame.creating': 'Creating the hero…',
+  'newGame.created': 'Hero “{name}” created. The session is open.',
+  'newGame.blockedCombat': 'You cannot change the hero or world until combat is closed.',
+  'newGame.error.worldMissing': 'Create the world first, then the hero.',
+  'newGame.error.failed':
+    'Could not start the new game. Your hero data is kept in the form — try again.',
+  'newGame.error.reload':
+    'The session was created, but the interface did not reload. Refresh the state.',
 
   // Errors ------------------------------------------------------------------
   'errors.generic': 'Something went wrong. Try again.',

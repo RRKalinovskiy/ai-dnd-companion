@@ -20,6 +20,7 @@ import {
 } from '@core/trade'
 import {
   GameIntentSchema,
+  GameSnapshotSchema,
   type GameEvent,
   type GameIntent,
   type GameSnapshot
@@ -144,6 +145,49 @@ export class GameService {
   /** Returns a defensive copy so callers cannot mutate authoritative state. */
   async getSnapshot(): Promise<GameSnapshot> {
     return this.enqueue(() => structuredClone(this.current))
+  }
+
+  /**
+   * Replaces the authoritative session with a validated snapshot.
+   *
+   * This is the only entry used by the new-game flow after the snapshot was
+   * persisted. It runs inside the dispatch queue, so an in-flight intent can
+   * never write into the previous session after the swap. Runtime state that
+   * belongs to the previous session is reset:
+   * - `lastSeq` is dropped and re-read from the new session's storage row;
+   * - the trade merchant service/cart is discarded (a trade slice on the new
+   *   snapshot is rebuilt from that snapshot, never carried over);
+   * - the in-memory defeat guard is cleared so a result id from another hero
+   *   cannot suppress this session's death handling.
+   *
+   * The snapshot is validated before the queue is touched: an invalid value
+   * leaves the current session running.
+   */
+  async loadSession(snapshot: GameSnapshot): Promise<GameSnapshot> {
+    const parsed = GameSnapshotSchema.safeParse(snapshot)
+    if (!parsed.success) {
+      throw new GameServiceError(
+        'invalid-initial-snapshot',
+        formatIssues('The new game snapshot is invalid', parsed.error),
+        { cause: parsed.error }
+      )
+    }
+
+    return this.enqueue(() => {
+      this.current = this.restoreCombatResult(parsed.data)
+      this.lastSeq = null
+      this.tradeService = null
+      this.tradeMerchantId = null
+      this.handledDefeats.clear()
+
+      // A persisted snapshot may still have an open shop. Rebuild it from the
+      // new snapshot; the previous session's runtime was just discarded.
+      if (this.current.trade !== null) {
+        this.restoreTradeSession(this.current)
+      }
+
+      return structuredClone(this.current)
+    })
   }
 
   /**

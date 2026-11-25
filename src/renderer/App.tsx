@@ -5,11 +5,18 @@ import type {
   MouseEvent as ReactMouseEvent,
   ReactElement
 } from 'react'
-import type { Cell, GameIntent } from '@shared/contracts'
+import type {
+  Cell,
+  CharacterBuildInput,
+  GameIntent,
+  GameSnapshot
+} from '@shared/contracts'
+import type { WorldSummaryView } from '@shared/worldIpc'
 
 import { useI18n } from '../i18n'
 import type { TranslationParams } from '../i18n'
 import CharacterBuilder from './components/CharacterBuilder'
+import type { CharacterBuilderSubmitResult } from './components/CharacterBuilder'
 import CharacterSheet from './components/CharacterSheet'
 import { ChatPanel } from './components/ChatPanel'
 import ClassBrowser from './components/ClassBrowser'
@@ -19,12 +26,23 @@ import { HeroSummary } from './components/HeroSummary'
 import { JournalPanel } from './components/JournalPanel'
 import Layout from './components/Layout'
 import type { RailView } from './components/Layout'
+import {
+  chooseNewGameMode,
+  createNewGameFlow,
+  describeNewGameFailure,
+  isNewGameBlocked,
+  newGameWorldCreated,
+  submitNewWorldHero,
+  type NewGameFlowState
+} from './components/newGameFlow'
 import SettingsPanel from './components/SettingsPanel'
 import SpellPanel from './components/SpellPanel'
 import TradeWindow from './components/TradeWindow'
 import type { TradeCommitAction, TradeQuoteAction } from './components/TradeWindow'
 import TravelerNotes from './components/TravelerNotes'
+import { WorldWizardHardcore } from './components/WorldWizardHardcore'
 import { useGame } from './hooks/useGame'
+import { resolveDndApi } from './mock/mockApi'
 import { useGameStore } from './store/gameStore'
 
 type BuilderTab = 'create' | 'classes'
@@ -52,15 +70,21 @@ const MODAL_COPY: Record<SheetModal, { titleKey: string; subtitleKey: string }> 
   }
 }
 
-function formatSessionLabel(sessionId: string, t: Translate): string {
-  const numeric = /^session-(\d+)$/.exec(sessionId)
+function formatSessionLabel(snapshot: GameSnapshot, t: Translate): string {
+  // v3 snapshots are world/hero scoped. The session label names the world the
+  // session belongs to instead of parsing a renderer-visible session string.
+  if (snapshot.worldId !== undefined) {
+    return t('app.sessionWorld', { world: snapshot.world.name })
+  }
+
+  const numeric = /^session-(\d+)$/.exec(snapshot.sessionId)
   if (numeric !== null && numeric[1] !== undefined) {
     return t('app.sessionLocal', { number: numeric[1] })
   }
-  if (sessionId === 'session-phase-0') {
+  if (snapshot.sessionId === 'session-phase-0') {
     return t('app.phaseLocal', { number: 0 })
   }
-  return t('app.sessionIdLocal', { id: sessionId })
+  return t('app.sessionIdLocal', { id: snapshot.sessionId })
 }
 
 function preferredScrollBehavior(): ScrollBehavior {
@@ -156,6 +180,7 @@ export default function App(): ReactElement {
   const [tradeBusy, setTradeBusy] = useState<boolean>(false)
   const [builderOpen, setBuilderOpen] = useState<boolean>(false)
   const [builderTab, setBuilderTab] = useState<BuilderTab>('create')
+  const [newGameFlow, setNewGameFlow] = useState<NewGameFlowState | null>(null)
   const [activeModal, setActiveModal] = useState<SheetModal | null>(null)
 
   const builderPanelRef = useRef<HTMLElement | null>(null)
@@ -163,6 +188,10 @@ export default function App(): ReactElement {
   const builderReturnFocusRef = useRef<HTMLElement | null>(null)
   const builderBaselineCharacterId = useRef<string | null>(null)
   const lastCombatKeyRef = useRef<string | null>(null)
+
+  const newGamePanelRef = useRef<HTMLElement | null>(null)
+  const newGameCloseRef = useRef<HTMLButtonElement | null>(null)
+  const newGameReturnFocusRef = useRef<HTMLElement | null>(null)
 
   const modalPanelRef = useRef<HTMLElement | null>(null)
   const modalCloseRef = useRef<HTMLButtonElement | null>(null)
@@ -271,14 +300,85 @@ export default function App(): ReactElement {
 
   const handleOpenBuilder = useCallback((): void => {
     builderReturnFocusRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
+      newGameReturnFocusRef.current ??
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null)
     builderBaselineCharacterId.current =
       useGameStore.getState().snapshot?.character.id ?? null
+    setNewGameFlow(null)
     setActiveModal(null)
     setSettingsOpen(false)
     setBuilderTab('create')
     setBuilderOpen(true)
   }, [])
+
+  const handleOpenNewGame = useCallback((): void => {
+    if (combatActive) {
+      return
+    }
+    newGameReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setActiveModal(null)
+    setSettingsOpen(false)
+    setBuilderOpen(false)
+    setNewGameFlow(createNewGameFlow())
+  }, [combatActive])
+
+  const handleCloseNewGame = useCallback((): void => {
+    setNewGameFlow(null)
+    const target = newGameReturnFocusRef.current
+    newGameReturnFocusRef.current = null
+    if (target !== null) {
+      window.setTimeout(() => target.focus(), 0)
+    }
+  }, [])
+
+  const handleChooseCurrentWorld = useCallback((): void => {
+    setNewGameFlow(null)
+    handleOpenBuilder()
+  }, [handleOpenBuilder])
+
+  const handleChooseNewWorld = useCallback((): void => {
+    setNewGameFlow(chooseNewGameMode('new-world'))
+  }, [])
+
+  const handleNewGameWorldCreated = useCallback((world: WorldSummaryView): void => {
+    setNewGameFlow((current) =>
+      current === null ? null : newGameWorldCreated(current, world)
+    )
+  }, [])
+
+  const handleStartNewGameHero = useCallback(
+    async (build: CharacterBuildInput): Promise<CharacterBuilderSubmitResult> => {
+      const world = newGameFlow?.world
+      if (world === null || world === undefined) {
+        return { ok: false, message: t('newGame.error.worldMissing') }
+      }
+
+      const result = await submitNewWorldHero({
+        api: resolveDndApi(),
+        reload,
+        worldId: world.id,
+        build,
+        combat: snapshot?.combat ?? null
+      })
+
+      if (!result.ok) {
+        return { ok: false, message: describeNewGameFailure(result, t) }
+      }
+
+      handleCloseNewGame()
+      setActiveView('adventure')
+      setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
+      window.setTimeout(() => {
+        document.getElementById('panel-chat')?.scrollIntoView({
+          block: 'start',
+          behavior: preferredScrollBehavior()
+        })
+      }, 0)
+      return { ok: true, message: t('newGame.created', { name: build.name }) }
+    },
+    [handleCloseNewGame, newGameFlow, reload, snapshot, t]
+  )
 
   const handleCloseBuilder = useCallback((): void => {
     setBuilderOpen(false)
@@ -370,6 +470,45 @@ export default function App(): ReactElement {
     [handleCloseBuilder]
   )
 
+  const handleNewGameKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLElement>): void => {
+      event.stopPropagation()
+
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        handleCloseNewGame()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const panel = newGamePanelRef.current
+      if (panel === null) return
+
+      const focusable = modalFocusable(panel)
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (first === undefined || last === undefined) return
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    },
+    [handleCloseNewGame]
+  )
+
+  const handleNewGameBackdropMouseDown = useCallback(
+    (event: ReactMouseEvent<HTMLDivElement>): void => {
+      if (event.target === event.currentTarget) {
+        handleCloseNewGame()
+      }
+    },
+    [handleCloseNewGame]
+  )
+
   const handleModalBackdropMouseDown = useCallback(
     (event: ReactMouseEvent<HTMLDivElement>): void => {
       if (event.target === event.currentTarget) {
@@ -447,6 +586,14 @@ export default function App(): ReactElement {
     }, 0)
     return () => window.clearTimeout(timer)
   }, [builderOpen])
+
+  useEffect(() => {
+    if (newGameFlow === null) return undefined
+    const timer = window.setTimeout(() => {
+      newGameCloseRef.current?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [newGameFlow === null, newGameFlow?.stage])
 
   useEffect(() => {
     if (activeModal === null) return undefined
@@ -736,10 +883,150 @@ export default function App(): ReactElement {
       </div>
     ) : null
 
+  const newGameDialog =
+    newGameFlow === null ? null : (
+      <div
+        className="modal-backdrop modal-backdrop--center"
+        onMouseDown={handleNewGameBackdropMouseDown}
+      >
+        <section
+          className="builder-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="new-game-dialog-title"
+          ref={newGamePanelRef}
+          onKeyDown={handleNewGameKeyDown}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: 'min(1080px, 100%)',
+            maxHeight: '100%',
+            minHeight: 0
+          }}
+        >
+          <header
+            style={{
+              display: 'flex',
+              flex: '0 0 auto',
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              gap: 'var(--space-2)',
+              marginBottom: 'var(--space-2)',
+              padding: '10px 12px',
+              background: 'var(--surface)',
+              border: '1px solid var(--border-strong)',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--shadow-md)'
+            }}
+          >
+            <div>
+              <p className="eyebrow">{t('newGame.eyebrow')}</p>
+              <h2 className="app-modal__title" id="new-game-dialog-title">
+                {newGameFlow.stage === 'choice'
+                  ? t('newGame.title')
+                  : newGameFlow.stage === 'world'
+                    ? t('newGame.worldStep.title')
+                    : t('newGame.heroStep.title')}
+              </h2>
+              <p className="app-modal__subtitle">
+                {newGameFlow.stage === 'choice'
+                  ? t('newGame.subtitle')
+                  : newGameFlow.stage === 'world'
+                    ? t('newGame.worldStep.subtitle')
+                    : t('newGame.heroStep.subtitle', {
+                        world: newGameFlow.world?.name ?? ''
+                      })}
+              </p>
+            </div>
+            <button
+              ref={newGameCloseRef}
+              type="button"
+              className="icon-btn"
+              aria-label={t('newGame.close')}
+              title={t('app.closeEsc')}
+              onClick={handleCloseNewGame}
+            >
+              ×
+            </button>
+          </header>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: 0,
+              overflowY: 'auto',
+              overscrollBehavior: 'contain',
+              paddingRight: 2
+            }}
+          >
+            {newGameFlow.stage === 'choice' ? (
+              <div
+                style={{
+                  display: 'grid',
+                  gap: 'var(--space-3)',
+                  padding: 'var(--space-2)'
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn"
+                  style={{
+                    display: 'grid',
+                    gap: 4,
+                    textAlign: 'left',
+                    padding: 'var(--space-3)'
+                  }}
+                  onClick={handleChooseCurrentWorld}
+                >
+                  <strong>{t('newGame.currentWorld.title')}</strong>
+                  <span>{t('newGame.currentWorld.description')}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={isNewGameBlocked(snapshot.combat)}
+                  title={
+                    isNewGameBlocked(snapshot.combat)
+                      ? t('newGame.blockedCombat')
+                      : t('newGame.newWorld.title')
+                  }
+                  style={{
+                    display: 'grid',
+                    gap: 4,
+                    textAlign: 'left',
+                    padding: 'var(--space-3)'
+                  }}
+                  onClick={handleChooseNewWorld}
+                >
+                  <strong>{t('newGame.newWorld.title')}</strong>
+                  <span>{t('newGame.newWorld.description')}</span>
+                </button>
+                {isNewGameBlocked(snapshot.combat) ? (
+                  <p className="field__hint" role="note">
+                    {t('newGame.blockedCombat')}
+                  </p>
+                ) : null}
+              </div>
+            ) : newGameFlow.stage === 'world' ? (
+              <WorldWizardHardcore onCreated={handleNewGameWorldCreated} />
+            ) : newGameFlow.world !== null ? (
+              <CharacterBuilder
+                onSubmit={handleStartNewGameHero}
+                submitLabel={t('newGame.createHero')}
+              />
+            ) : null}
+          </div>
+        </section>
+      </div>
+    )
+
   return (
     <Layout
-      campaignName={t('app.campaignName')}
-      sessionLabel={formatSessionLabel(snapshot.sessionId, t)}
+      campaignName={
+        snapshot.worldId === undefined ? t('app.campaignName') : snapshot.world.name
+      }
+      sessionLabel={formatSessionLabel(snapshot, t)}
       activeView={activeView}
       rightCollapsed={rightCollapsed}
       center={center}
@@ -750,6 +1037,7 @@ export default function App(): ReactElement {
         <>
           {settingsOpen ? <SettingsPanel onClose={handleCloseSettings} /> : null}
           {builderDialog}
+          {newGameDialog}
           {notesModal}
           {appModal}
           <CombatHost
@@ -781,7 +1069,7 @@ export default function App(): ReactElement {
       onToggleRight={handleToggleRight}
       onCloseRight={handleCloseRight}
       onOpenSettings={handleOpenSettings}
-      onCreateCharacter={handleOpenBuilder}
+      onCreateCharacter={handleOpenNewGame}
       createCharacterDisabled={combatActive}
     />
   )

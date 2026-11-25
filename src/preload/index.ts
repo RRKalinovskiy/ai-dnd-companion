@@ -48,6 +48,10 @@ import type {
   SuccessorCreateRequest
 } from '../shared/heroCreation'
 import type {
+  StartHeroRequest,
+  StartHeroResult
+} from '../shared/newGame'
+import type {
   TestDispatchRequest,
   TestSessionRef,
   TestSessionState,
@@ -62,7 +66,9 @@ function invoke<TResult>(channel: IpcChannel, ...args: unknown[]): Promise<TResu
 const baseApi: Omit<DndApi, 'test'> = {
   game: {
     getSnapshot: () => invoke<GameSnapshot>(IpcChannels.gameGetSnapshot),
-    dispatch: (intent: GameIntent) => invoke<GameSnapshot>(IpcChannels.gameDispatch, intent)
+    dispatch: (intent: GameIntent) => invoke<GameSnapshot>(IpcChannels.gameDispatch, intent),
+    startHero: (request: StartHeroRequest) =>
+      invoke<StartHeroResult>(IpcChannels.gameStartHero, request)
   },
   ai: {
     getSettings: () => invoke<AiSettings>(IpcChannels.aiGetSettings),

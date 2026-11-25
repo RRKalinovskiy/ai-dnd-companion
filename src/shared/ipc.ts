@@ -5,6 +5,7 @@ import type {
   DirectorTurnResponse
 } from './ai'
 import type { ChatApi } from './chat'
+import type { StartHeroRequest, StartHeroResult } from './newGame'
 import type { HeroesApi, WorldManagementApi } from './worldManagement'
 import type { WorldsApi } from './worldIpc'
 import type {
@@ -18,6 +19,8 @@ import type {
 export const IpcChannels = {
   gameGetSnapshot: 'game:get-snapshot',
   gameDispatch: 'game:dispatch',
+  /** World + builder -> hero + persisted v3 session, loaded in main. */
+  gameStartHero: 'game:start-hero',
   aiGetSettings: 'ai:get-settings',
   aiSaveSettings: 'ai:save-settings',
   aiHasApiKey: 'ai:has-api-key',
@@ -89,6 +92,8 @@ export interface DndApi {
   game: {
     getSnapshot(): Promise<GameSnapshot>
     dispatch(intent: GameIntent): Promise<GameSnapshot>
+    /** New-game flow: one world + one build -> one persisted v3 session. */
+    startHero(request: StartHeroRequest): Promise<StartHeroResult>
   }
   ai: {
     getSettings(): Promise<AiSettings>

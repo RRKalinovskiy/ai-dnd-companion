@@ -37,6 +37,10 @@ import {
   type HeroServiceOptions
 } from './heroService'
 import {
+  NewGameService,
+  createNewGameService
+} from './newGameService'
+import {
   HardcoreService,
   createHardcoreService,
   type HardcoreServiceOptions
@@ -118,6 +122,8 @@ export interface AppServices {
   readonly chat: ChatService
   /** Hero selection for a world (W1.2). */
   readonly heroes: HeroService
+  /** New-game flow: world + built character -> persisted v3 session (W7). */
+  readonly newGame: NewGameService
   /** Per-hero company/companions (W1.2). */
   readonly companies: CompanyService
   /** Full-transfer successor creation (W1.3). */
@@ -271,6 +277,12 @@ export function createServices(options: CreateServicesOptions): AppServices {
     rng: options.rng,
     death
   })
+  const newGame = createNewGameService({
+    storage: options.storage,
+    heroes,
+    game,
+    now: options.now
+  })
   const ai = createAiService(settings, options.providerFactory)
   const director = createDirectorService(ai, game, companies)
   const testSession = new TestSessionService(game, options.testSession)
@@ -284,6 +296,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
     campaigns,
     chat,
     heroes,
+    newGame,
     companies,
     successors,
     death,
@@ -383,6 +396,16 @@ export type {
   HeroServiceOptions,
   HeroStorage
 } from './heroService'
+export {
+  NewGameService,
+  NewGameServiceError,
+  createNewGameService
+} from './newGameService'
+export type {
+  NewGameServiceErrorCode,
+  NewGameServiceOptions,
+  NewGameStorage
+} from './newGameService'
 export { SettingsService, SettingsServiceError } from './settingsService'
 export type {
   SafeStorageAdapter,

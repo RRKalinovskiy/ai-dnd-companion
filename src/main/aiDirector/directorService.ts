@@ -3,6 +3,7 @@ import type {
   DirectorTurnRequest,
   GameSnapshot
 } from '@shared/contracts'
+import type { AiDirectorResponse } from '@shared/director'
 import type { CompanyStatus, HeroId, WorldId } from '@shared/world'
 import { findMerchant } from '@content/merchants'
 
@@ -17,6 +18,14 @@ import {
   type DirectorTurnContext,
   type DirectorTurnScope
 } from './directorTurnContext'
+import {
+  analyzeNarrationStyle,
+  buildNarrationRewritePrompt,
+  isNarrationStyleValid,
+  reportNarrationStyleRewrite,
+  shouldRewriteStyle,
+  type NarrationStyleAnalysis
+} from './narrationStyle'
 import { ProposalStore, type ProposalRecord } from './proposalStore'
 import {
   V0_DIRECTOR_POLICIES,
@@ -26,6 +35,7 @@ import {
   type DirectorErrorCode,
   type DirectorPolicies,
   type DirectorReceipt,
+  type DirectorValidationSuccess,
   type ValidatedDirectorDirective
 } from './validator'
 
@@ -796,10 +806,12 @@ export class AiDirectorService {
       )
     }
 
+    const narration = await this.applyStyleRewrite(context, validation)
+
     const base: DirectorTurnResult = {
       turnId: context.turnId,
       seq: context.seq,
-      narration: validation.response.narration,
+      narration,
       addressed: [...validation.response.addressed],
       suggestions: [...validation.response.suggestions],
       receipts: validation.receipts.map(cloneReceipt),
@@ -861,6 +873,82 @@ export class AiDirectorService {
 
     this.turnCache.set(context.turnId, { seq: context.seq, result })
     return result
+  }
+
+  /**
+   * At most one editorial pass per turn.
+   *
+   * The rewrite reuses the same turn context and asks the provider for the same
+   * JSON envelope. It is accepted only when the narration stays within
+   * 80–1800 characters, contains no markdown, scores strictly better and leaves
+   * `addressed`, `suggestions` and `directives` untouched. Any failure keeps the
+   * already validated original: there is no retry loop.
+   */
+  private async applyStyleRewrite(
+    context: DirectorTurnContext,
+    validation: DirectorValidationSuccess
+  ): Promise<string> {
+    const original = validation.response.narration
+    const before = analyzeNarrationStyle(original)
+    if (!shouldRewriteStyle(before)) {
+      return original
+    }
+
+    const keep = (
+      outcome: 'kept' | 'provider-error' | 'invalid-output',
+      after?: NarrationStyleAnalysis
+    ): string => {
+      reportNarrationStyleRewrite({
+        turnId: context.turnId,
+        outcome,
+        scoreBefore: before.score,
+        ...(after !== undefined ? { scoreAfter: after.score } : {}),
+        tells: before.tells.map((entry) => entry.code)
+      })
+      return original
+    }
+
+    let output: DirectorProviderOutput
+    try {
+      output = await this.provider.complete({
+        ...context,
+        userPrompt: buildNarrationRewritePrompt(context.userPrompt, original)
+      })
+    } catch {
+      return keep('provider-error')
+    }
+
+    if (!isProviderOutput(output)) {
+      return keep('invalid-output')
+    }
+
+    const rewritten = validateDirectorResponse(output.raw, context, {
+      nowMs: this.now()
+    })
+    if (!rewritten.ok) {
+      return keep('invalid-output')
+    }
+
+    if (!sameNarrationEnvelope(validation.response, rewritten.response)) {
+      return keep('invalid-output')
+    }
+
+    const after = analyzeNarrationStyle(rewritten.response.narration)
+    if (
+      !isNarrationStyleValid(rewritten.response.narration) ||
+      after.score >= before.score
+    ) {
+      return keep('kept', after)
+    }
+
+    reportNarrationStyleRewrite({
+      turnId: context.turnId,
+      outcome: 'applied',
+      scoreBefore: before.score,
+      scoreAfter: after.score,
+      tells: before.tells.map((entry) => entry.code)
+    })
+    return rewritten.response.narration
   }
 
   /**
@@ -1119,6 +1207,36 @@ function isProviderOutput(value: unknown): value is DirectorProviderOutput {
     return false
   }
   return Object.prototype.hasOwnProperty.call(value, 'raw')
+}
+
+/**
+ * The style pass may replace only `narration`. Directive key order can differ
+ * between two JSON parses, so compare a canonical form instead of raw text.
+ */
+function sameNarrationEnvelope(
+  before: AiDirectorResponse,
+  after: AiDirectorResponse
+): boolean {
+  return (
+    canonicalJson(before.addressed) === canonicalJson(after.addressed) &&
+    canonicalJson(before.suggestions) === canonicalJson(after.suggestions) &&
+    canonicalJson(before.directives) === canonicalJson(after.directives)
+  )
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map((entry) => canonicalJson(entry)).join(',')}]`
+  }
+  if (value !== null && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>).sort(
+      ([left], [right]) => left.localeCompare(right)
+    )
+    return `{${entries
+      .map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`)
+      .join(',')}}`
+  }
+  return JSON.stringify(value) ?? 'null'
 }
 
 function providerCodeOf(error: unknown): DirectorProviderErrorCode {

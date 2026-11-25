@@ -11,6 +11,7 @@ import {
   type AiNarrationRequest,
   type AiNarrationResponse,
   type AiSettings,
+  type CharacterBuildInput,
   type GameIntent,
   type GameSnapshot
 } from '../shared/contracts'
@@ -67,6 +68,13 @@ import {
   type WorldSummaryView
 } from '../shared/worldIpc'
 import {
+  StartHeroRequestSchema,
+  StartHeroResultSchema,
+  NewGameIpcError,
+  type NewGameIpcErrorCode,
+  type StartHeroResult
+} from '../shared/newGame'
+import {
   DirectorConfirmRequestSchema,
   DirectorConfirmResponseSchema
 } from '../shared/ai'
@@ -104,6 +112,10 @@ import {
   type HeroServiceErrorCode
 } from './services/heroService'
 import {
+  NewGameServiceError,
+  type NewGameServiceErrorCode
+} from './services/newGameService'
+import {
   DeathServiceError,
   type DeathServiceErrorCode
 } from './services/deathService'
@@ -121,6 +133,15 @@ import { compileWorldDraftPreview } from './ai/worldPreview'
 export interface GameService {
   getSnapshot(): Promise<GameSnapshot>
   dispatch(intent: GameIntent): Promise<GameSnapshot>
+}
+
+/**
+ * New-game boundary: build + world -> persisted and loaded v3 session. The
+ * service is `unknown`-returning at the IPC edge, so the route revalidates the
+ * snapshot before it can cross the bridge.
+ */
+export interface NewGameServicePort {
+  startHeroSession(worldId: WorldId, build: CharacterBuildInput): Promise<unknown>
 }
 
 export interface SettingsService {
@@ -250,6 +271,8 @@ export interface IpcHandlerDependencies {
   campaignService?: CampaignServicePort
   /** Hero selection for the switcher screen; absent in chat-only tests. */
   heroService?: HeroManagementServicePort
+  /** New-game flow (`game:start-hero`); absent in older test harnesses. */
+  newGameService?: NewGameServicePort
   /** Successor creation through the W6.1 death lifecycle; optional in tests. */
   deathService?: SuccessorLifecycleServicePort
   /** Company reads for W3.2; W3.1 channels never write a company. */
@@ -497,6 +520,134 @@ function registerGameHandlers(ipc: IpcRegistrar, gameService: GameService): void
       return assertResponse(GameSnapshotSchema, snapshot, 'снимок игры')
     }
   )
+}
+
+const NEW_GAME_ERROR_CODES: Record<
+  NewGameServiceErrorCode,
+  NewGameIpcErrorCode
+> = {
+  'invalid-world-id': 'invalid-new-game-input',
+  'invalid-build': 'invalid-new-game-input',
+  'world-not-found': 'world-not-found',
+  'world-archived': 'world-archived',
+  'world-ending': 'world-ending',
+  'world-ended': 'world-ended',
+  'hero-name-conflict': 'hero-name-conflict',
+  'hero-unavailable': 'hero-unavailable',
+  'session-failed': 'session-failed',
+  'storage-failed': 'storage-failed'
+}
+
+function toNewGameIpcError(error: unknown): NewGameIpcError {
+  if (error instanceof NewGameIpcError) {
+    return error
+  }
+  if (error instanceof NewGameServiceError) {
+    return new NewGameIpcError(
+      NEW_GAME_ERROR_CODES[error.code],
+      error.message,
+      { cause: error }
+    )
+  }
+  if (error instanceof HeroServiceError) {
+    const mapped: NewGameIpcErrorCode =
+      error.code === 'world-not-found'
+        ? 'world-not-found'
+        : error.code === 'world-archived'
+          ? 'world-archived'
+          : error.code === 'world-ending'
+            ? 'world-ending'
+            : error.code === 'world-ended'
+              ? 'world-ended'
+              : error.code === 'invalid-hero-input'
+                ? 'invalid-new-game-input'
+                : error.code === 'hero-unavailable' ||
+                    error.code === 'hero-not-found'
+                  ? 'hero-unavailable'
+                  : error.code === 'storage-failed'
+                    ? 'storage-failed'
+                    : 'session-failed'
+    return new NewGameIpcError(mapped, error.message, { cause: error })
+  }
+  if (error instanceof z.ZodError) {
+    return new NewGameIpcError(
+      'invalid-new-game-input',
+      formatValidationError(error),
+      { cause: error }
+    )
+  }
+  return new NewGameIpcError(
+    'session-failed',
+    'Не удалось начать новую игру.',
+    { cause: error }
+  )
+}
+
+/** Log only the channel and typed code: never builds, sheets or seeds. */
+function logNewGameFailure(channel: IpcChannel, error: NewGameIpcError): void {
+  console.error(`[ipc] ${channel}: ${error.code}`)
+}
+
+function registerNewGameHandler(
+  ipc: IpcRegistrar,
+  channel: IpcChannel,
+  handler: (...args: unknown[]) => unknown | Promise<unknown>
+): void {
+  ipc.handle(channel, async (_event: IpcMainInvokeEvent, ...args: unknown[]): Promise<unknown> => {
+    try {
+      return await handler(...args)
+    } catch (error) {
+      const failure = toNewGameIpcError(error)
+      logNewGameFailure(channel, failure)
+      throw failure
+    }
+  })
+}
+
+/**
+ * `game:start-hero` route. The request is strict and the snapshot is proven to
+ * be v3 and attributed to the requested world before it reaches the renderer.
+ * The service is the only component that builds a sheet, creates a hero or
+ * saves a snapshot.
+ */
+function registerNewGameHandlers(
+  ipc: IpcRegistrar,
+  newGameService: NewGameServicePort | undefined
+): void {
+  registerNewGameHandler(ipc, IpcChannels.gameStartHero, async (payload) => {
+    const request = StartHeroRequestSchema.parse(payload)
+
+    if (
+      newGameService === undefined ||
+      typeof newGameService.startHeroSession !== 'function'
+    ) {
+      throw new NewGameIpcError(
+        'new-game-unavailable',
+        'Новая игра недоступна в этом хосте.'
+      )
+    }
+
+    const snapshot = assertResponse(
+      GameSnapshotSchema,
+      await newGameService.startHeroSession(request.worldId, request.build),
+      'снимок новой игры'
+    )
+
+    if (
+      snapshot.schemaVersion !== 3 ||
+      snapshot.worldId !== request.worldId ||
+      snapshot.world.id !== request.worldId ||
+      snapshot.heroId === undefined
+    ) {
+      throw new NewGameIpcError(
+        'invalid-new-game-response',
+        'Хост вернул сессию другого мира или героя.'
+      )
+    }
+
+    const result: StartHeroResult = { snapshot }
+    return assertResponse(StartHeroResultSchema, result, 'новая игра')
+  })
 }
 
 function registerSettingsHandlers(ipc: IpcRegistrar, settingsService: SettingsService): void {
@@ -1538,6 +1689,7 @@ function registerAppHandlers(ipc: IpcRegistrar, getVersion: () => string): void 
  */
 export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   registerGameHandlers(deps.ipc, deps.gameService)
+  registerNewGameHandlers(deps.ipc, deps.newGameService)
   registerSettingsHandlers(deps.ipc, deps.settingsService)
   registerAiHandlers(deps.ipc, deps.gameService, deps.aiService, deps.directorService)
 

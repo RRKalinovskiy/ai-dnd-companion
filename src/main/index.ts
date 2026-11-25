@@ -47,6 +47,7 @@ async function startApplication(): Promise<void> {
     chatService: services.chat,
     campaignService: services.campaigns,
     heroService: services.heroes,
+    newGameService: services.newGame,
     deathService: services.death,
     companyService: services.companies,
     testSessionService: services.testSession,

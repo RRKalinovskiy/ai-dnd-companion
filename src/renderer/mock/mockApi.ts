@@ -48,6 +48,12 @@ import {
   type WorldPreviewRequest,
   type WorldSummaryView
 } from '@shared/worldIpc'
+import {
+  StartHeroRequestSchema,
+  StartHeroResultSchema,
+  type StartHeroRequest,
+  type StartHeroResult
+} from '@shared/newGame'
 import type { WorldOverviewView } from '@shared/worldManagement'
 import { compileWorldDraftPreview } from '../../main/ai/worldPreview'
 import { buildCharacter } from '../../core/characterBuilder'
@@ -2181,6 +2187,92 @@ function createMockApiInternal(): DndApi {
         // Mirror the host: revision grows only after a successful dispatch.
         snapshot = { ...reduced, revision: snapshot.revision + 1 }
         return cloneSnapshot(snapshot)
+      },
+      startHero: async (request: StartHeroRequest): Promise<StartHeroResult> => {
+        const parsed = StartHeroRequestSchema.parse(request)
+        const world = mockWorlds.find((candidate) => candidate.id === parsed.worldId)
+        if (world === undefined) {
+          throw new Error('Мир не найден.')
+        }
+        if (
+          world.status === 'archived' ||
+          world.status === 'ending' ||
+          world.status === 'ended' ||
+          world.status === 'deleted'
+        ) {
+          throw new Error('Мир недоступен для новой сессии.')
+        }
+
+        const sheet = buildCharacter(parsed.build)
+        const heroId = crypto.randomUUID()
+        const sessionId = `session-${world.id}-${heroId}`
+        const config = {
+          ...createLegacyWorldConfig(),
+          id: world.id,
+          name: world.name,
+          genreId: world.genreId,
+          ...(world.customGenre === undefined
+            ? {}
+            : { customGenre: world.customGenre }),
+          toneId: world.toneId,
+          sessionLength: world.sessionLength,
+          difficulty: world.difficulty,
+          hardcore: world.hardcore,
+          createdAt: world.createdAt
+        }
+        const startedAt = new Date().toISOString()
+
+        snapshot = GameSnapshotSchema.parse({
+          schemaVersion: 3,
+          sessionId,
+          revision: 0,
+          world: config,
+          worldId: world.id,
+          heroId,
+          heroProfile: {
+            name: sheet.name,
+            species: sheet.species,
+            background: sheet.background,
+            level: sheet.classes.reduce((total, entry) => total + entry.level, 0),
+            classes: sheet.classes,
+            bio: ''
+          },
+          companyId: `company-${heroId}`,
+          campaign: {
+            ...createLegacyCampaignState(sessionId),
+            status: 'active',
+            stage: 'prologue',
+            arcNumber: 1,
+            milestones: [],
+            deadline: { kind: 'milestones', remaining: 0 },
+            ending: null,
+            startedAt,
+            lastSessionId: sessionId
+          },
+          character: { ...sheet, id: heroId },
+          companions: [],
+          combat: null,
+          trade: null,
+          journal: [],
+          npcs: [],
+          diceHistory: []
+        })
+
+        mockWorlds = mockWorlds.map((candidate) =>
+          candidate.id === world.id
+            ? {
+                ...candidate,
+                activeHeroId: heroId,
+                heroCount: candidate.heroCount + 1,
+                updatedAt: startedAt,
+                lastPlayedAt: startedAt
+              }
+            : candidate
+        )
+        chatMessages.length = 0
+        chatSeq = 0
+
+        return StartHeroResultSchema.parse({ snapshot: cloneSnapshot(snapshot) })
       }
     },
     ai: {

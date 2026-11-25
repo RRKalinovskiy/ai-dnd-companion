@@ -23,6 +23,7 @@ export const ru = {
   'app.sessionLocal': 'Сессия {number} · локальная игра',
   'app.phaseLocal': 'Фаза {number} · локальная игра',
   'app.sessionIdLocal': '{id} · локальная игра',
+  'app.sessionWorld': 'Сессия мира «{world}»',
   'app.createCharacterBlocked': 'Завершите текущий бой, чтобы создать персонажа',
   'app.createCharacterHint': 'Создать нового персонажа',
   'app.showRightPanel': 'Показать правую панель',
@@ -1934,6 +1935,32 @@ export const ru = {
   'successor.error.genderRequired': 'Выберите пол наследника.',
   'successor.error.alreadyConfirmed': 'Наследник уже создан.',
   'successor.error.failed': 'Не удалось создать наследника.',
+
+  // New game flow (W7) ------------------------------------------------------
+  'newGame.eyebrow': 'Новая игра',
+  'newGame.title': 'Новый персонаж',
+  'newGame.subtitle': 'Выберите, где начнётся история героя.',
+  'newGame.currentWorld.title': 'В текущем мире',
+  'newGame.currentWorld.description':
+    'Собрать героя для активного мира и продолжить его историю.',
+  'newGame.newWorld.title': 'Создать новый мир',
+  'newGame.newWorld.description':
+    'Мастер миров, затем герой — и новая сессия начнётся сразу.',
+  'newGame.worldStep.title': 'Новый мир',
+  'newGame.worldStep.subtitle': 'Сначала мир, затем его первый герой.',
+  'newGame.heroStep.title': 'Первый герой мира',
+  'newGame.heroStep.subtitle':
+    'Мир «{world}» создан. Соберите героя, чтобы открыть сессию.',
+  'newGame.close': 'Закрыть создание новой игры',
+  'newGame.createHero': 'Создать героя и начать',
+  'newGame.creating': 'Создаю героя…',
+  'newGame.created': 'Герой «{name}» создан. Сессия открыта.',
+  'newGame.blockedCombat': 'Нельзя менять героя или мир, пока бой не закрыт.',
+  'newGame.error.worldMissing': 'Сначала создайте мир, затем героя.',
+  'newGame.error.failed':
+    'Не удалось начать новую игру. Данные героя сохранены в форме — попробуйте ещё раз.',
+  'newGame.error.reload':
+    'Сессия создана, но интерфейс не перезагрузился. Обновите состояние.',
 
   // Errors ------------------------------------------------------------------
   'errors.generic': 'Что-то пошло не так. Попробуйте ещё раз.',

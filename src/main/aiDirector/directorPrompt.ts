@@ -1,7 +1,8 @@
 import type { DirectorTurnContext } from './directorTurnContext'
+import { NARRATION_STYLE_RULES } from './narrationStyle'
 
 /**
- * Static response contract appended to the compiled world/campaign prefix.
+ * Static response contract placed after the compiled prefix and style block.
  *
  * The prefix (E4.1) describes the world, campaign and narrative rules; it does
  * not describe the machine envelope. This block supplies exactly one response
@@ -35,9 +36,14 @@ export const DIRECTOR_RESPONSE_RULES = [
   'Если продолжение сцены не требует механики, верни пустой массив directives.'
 ].join('\n')
 
-/** Builds the complete system message for one director turn. */
+/**
+ * Builds the complete system message for one director turn.
+ *
+ * The style block sits before the response contract so the contract stays the
+ * last thing the model reads, and it never adds fields to the JSON envelope.
+ */
 export function buildDirectorSystemPrompt(
   context: Pick<DirectorTurnContext, 'worldPrompt' | 'turnId' | 'seq'>
 ): string {
-  return `${context.worldPrompt.systemPrefix}\n\n${DIRECTOR_RESPONSE_RULES}`
+  return `${context.worldPrompt.systemPrefix}\n\n${NARRATION_STYLE_RULES}\n\n${DIRECTOR_RESPONSE_RULES}`
 }
