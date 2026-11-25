@@ -53,6 +53,7 @@ function makeCharacter(): CharacterSheet {
       { classId: 'bard', subclassId: 'college-of-swords', level: 6 },
       { classId: 'fighter', subclassId: 'battle-master', level: 3 }
     ],
+    experience: 48_000,
     abilities: { str: 8, dex: 18, con: 14, int: 10, wis: 12, cha: 16 },
     proficiencyBonus: 4,
     hp: { current: 52, max: 52, temp: 0 },

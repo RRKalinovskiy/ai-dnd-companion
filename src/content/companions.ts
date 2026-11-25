@@ -23,6 +23,7 @@ export const lifeCleric: Companion = {
     background: 'Acolyte',
     gender: 'female',
     classes: [{ classId: 'cleric', subclassId: 'life-domain', level: 9 }],
+    experience: 48_000,
     abilities: {
       str: 13,
       dex: 10,
@@ -222,6 +223,7 @@ export const thiefRogue: Companion = {
     background: 'Urchin',
     gender: 'male',
     classes: [{ classId: 'rogue', subclassId: 'thief', level: 9 }],
+    experience: 48_000,
     abilities: {
       str: 8,
       dex: 18,

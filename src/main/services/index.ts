@@ -31,7 +31,7 @@ import {
   createDeathService,
   type DeathServiceOptions
 } from './deathService'
-import { GameService, type GameStorage } from './gameService'
+import { GameService, type GameChatPort, type GameStorage } from './gameService'
 import {
   HeroService,
   createHeroService,
@@ -57,6 +57,7 @@ import {
   type SuccessorServiceOptions
 } from './successorService'
 import { TestSessionService, type TestSessionServiceOptions } from './testSessionService'
+import { createWorldIntroService } from './worldIntroService'
 
 /**
  * Service assembly for the Electron main process.
@@ -82,6 +83,8 @@ export interface CreateGameServiceOptions {
   newId?: () => string
   /** Wired by `createServices`; standalone games have no death side effect. */
   death?: Pick<DeathService, 'handleDefeat'>
+  /** Wired by `createServices`; standalone games have no chat notification. */
+  chat?: GameChatPort
 }
 
 export interface CreateServicesOptions extends Omit<CreateGameServiceOptions, 'death'> {
@@ -208,7 +211,8 @@ export function createGameService(options: CreateGameServiceOptions): GameServic
     rng: options.rng,
     now: options.now,
     newId: options.newId,
-    ...(options.death === undefined ? {} : { death: options.death })
+    ...(options.death === undefined ? {} : { death: options.death }),
+    ...(options.chat === undefined ? {} : { chat: options.chat })
   })
 }
 
@@ -278,15 +282,20 @@ export function createServices(options: CreateServicesOptions): AppServices {
     storage: options.storage,
     initialSnapshot: options.initialSnapshot,
     rng: options.rng,
-    death
+    death,
+    chat
   })
+  // The intro uses a plain-text completion, never the director envelope, and
+  // is generated in main after the new session is live.
+  const ai = createAiService(settings, options.providerFactory)
+  const worldIntro = createWorldIntroService({ chat, ai })
   const newGame = createNewGameService({
     storage: options.storage,
     heroes,
     game,
+    intro: worldIntro,
     now: options.now
   })
-  const ai = createAiService(settings, options.providerFactory)
   const director = createDirectorService(ai, game, companies, death)
   const testSession = new TestSessionService(game, options.testSession)
 
@@ -390,7 +399,12 @@ export type {
   HardcoreWorldView
 } from './hardcoreService'
 export { GameService, GameServiceError } from './gameService'
-export type { GameServiceErrorCode, GameServiceOptions, GameStorage } from './gameService'
+export type {
+  GameChatPort,
+  GameServiceErrorCode,
+  GameServiceOptions,
+  GameStorage
+} from './gameService'
 export { HeroService, HeroServiceError, createHeroService } from './heroService'
 export type {
   HeroCard,
@@ -436,3 +450,23 @@ export type {
   TestSessionServiceOptions,
   TestSessionSnapshotSource
 } from './testSessionService'
+export {
+  INTRO_ID_PREFIX,
+  INTRO_MAX_CHARS,
+  INTRO_MIN_CHARS,
+  INTRO_TIMEOUT_MS,
+  WorldIntroService,
+  buildFallbackIntro,
+  buildIntroCompletionRequest,
+  buildIntroContext,
+  createWorldIntroService,
+  normalizeIntroText,
+  worldIntroMessageId
+} from './worldIntroService'
+export type {
+  WorldIntroAiPort,
+  WorldIntroChatPort,
+  WorldIntroContext,
+  WorldIntroServiceOptions,
+  WorldIntroServicePort
+} from './worldIntroService'

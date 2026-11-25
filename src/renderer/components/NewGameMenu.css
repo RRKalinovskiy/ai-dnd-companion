@@ -425,6 +425,33 @@
   font-weight: 600;
 }
 
+.ng-menu__create-link {
+  padding: 0;
+  color: var(--accent-strong);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ng-menu__create-link:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.ng-menu__create-link:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.ng-menu__create-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .ng-menu__scroller {
   flex: 1 1 auto;
   min-height: 140px;

@@ -101,9 +101,13 @@ function formatSessionLabel(snapshot: GameSnapshot, t: Translate): string {
   return t('app.sessionIdLocal', { id: snapshot.sessionId })
 }
 
-function preferredScrollBehavior(): ScrollBehavior {
-  if (typeof window === 'undefined') return 'auto'
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+/**
+ * The chat view keeps the workspace fixed and scrolls only `.chat-feed`.
+ * `scrollIntoView` would programmatically scroll the hidden workspace and clip
+ * the chat header, so new-game transitions reset the workspace offset instead.
+ */
+function resetWorkspaceScroll(): void {
+  document.getElementById('workspace')?.scrollTo({ top: 0, left: 0 })
 }
 
 /** Shared `.segmented__btn` only styles `aria-pressed`; tabs need a visual state too. */
@@ -396,12 +400,7 @@ export default function App(): ReactElement {
       handleCloseNewGame()
       setActiveView('adventure')
       setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
-      window.setTimeout(() => {
-        document.getElementById('panel-chat')?.scrollIntoView({
-          block: 'start',
-          behavior: preferredScrollBehavior()
-        })
-      }, 0)
+      window.setTimeout(resetWorkspaceScroll, 0)
       return { ok: true, message: t('newGame.created', { name: build.name }) }
     },
     [handleCloseNewGame, newGameFlow, reload, snapshot, t]
@@ -414,12 +413,7 @@ export default function App(): ReactElement {
     handleCloseNewGame()
     setActiveView('adventure')
     setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
-    window.setTimeout(() => {
-      document.getElementById('panel-chat')?.scrollIntoView({
-        block: 'start',
-        behavior: preferredScrollBehavior()
-      })
-    }, 0)
+    window.setTimeout(resetWorkspaceScroll, 0)
   }, [handleCloseNewGame, reload])
 
   const handleCloseBuilder = useCallback((): void => {
@@ -778,12 +772,7 @@ export default function App(): ReactElement {
     handleCloseBuilder()
     setActiveView('adventure')
     setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
-    window.setTimeout(() => {
-      document.getElementById('panel-chat')?.scrollIntoView({
-        block: 'start',
-        behavior: preferredScrollBehavior()
-      })
-    }, 0)
+    window.setTimeout(resetWorkspaceScroll, 0)
   }, [builderOpen, currentCharacterId, handleCloseBuilder])
 
   if (snapshot === null) {
@@ -1088,6 +1077,7 @@ export default function App(): ReactElement {
       right={rightPanel}
       journalCount={snapshot.journal.length}
       worldCount={snapshot.companions.length + snapshot.npcs.length}
+      gold={snapshot.character.currency.gp}
       overlays={
         <>
           {settingsOpen ? <SettingsPanel onClose={handleCloseSettings} /> : null}

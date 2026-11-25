@@ -4,7 +4,9 @@ import { z } from 'zod'
 import type {
   AiDirectorCompletion,
   AiDirectorCompletionRequest,
-  AiProvider
+  AiProvider,
+  AiTextCompletion,
+  AiTextCompletionRequest
 } from '../shared/ai'
 import type {
   AiConnectionTest,
@@ -426,6 +428,35 @@ export function createAiProvider(settings: AiSettings, apiKey: string): AiProvid
 
       return {
         raw: stripMarkdownFence(content),
+        usage: usageFrom(completion)
+      }
+    },
+
+    /**
+     * Plain-text completion: the host owns both messages, so the model is not
+     * asked for the narration or director JSON envelope.
+     */
+    async completeText(request: AiTextCompletionRequest): Promise<AiTextCompletion> {
+      const completion = await requestChatCompletion(
+        config,
+        apiKey,
+        [
+          { role: 'system', content: request.systemPrompt },
+          { role: 'user', content: request.userPrompt }
+        ],
+        {
+          maxTokens: request.maxOutputTokens ?? 800,
+          temperature: request.temperature ?? 0.7
+        }
+      )
+      const content = completion.choices[0]?.message.content
+
+      if (typeof content !== 'string' || content.trim().length === 0) {
+        throw new AiProviderError('AI-провайдер вернул пустой ответ.', 'invalid-response')
+      }
+
+      return {
+        text: content.trim(),
         usage: usageFrom(completion)
       }
     }

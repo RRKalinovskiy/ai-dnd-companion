@@ -1,10 +1,13 @@
 import { createAiProvider } from '@ai/provider'
 import {
   AiDirectorCompletionRequestSchema,
+  AiTextCompletionRequestSchema,
   type AiDirectorCompletion,
   type AiDirectorCompletionRequest,
   type AiProvider,
-  type AiProviderFactory
+  type AiProviderFactory,
+  type AiTextCompletion,
+  type AiTextCompletionRequest
 } from '@shared/ai'
 import type { ZodError } from 'zod'
 import {
@@ -72,6 +75,9 @@ const REDACTED = '[redacted]'
  */
 export const DIRECTOR_MIN_OUTPUT_TOKENS = 1600
 export const DIRECTOR_MAX_OUTPUT_TOKENS = 4000
+
+/** Floor for short host-owned prose such as a world introduction. */
+export const TEXT_MIN_OUTPUT_TOKENS = 600
 
 export class AiService {
   private readonly modelCatalog: ModelCatalog
@@ -211,6 +217,68 @@ export class AiService {
 
     return {
       raw: result.raw,
+      ...(result.usage !== undefined ? { usage: { ...result.usage } } : {})
+    }
+  }
+
+  /**
+   * Plain-text completion for short host-owned prose. The system/user prompts
+   * are built in main; the response is returned untouched so the caller owns
+   * its own sanitization and length policy.
+   */
+  async completeText(request: AiTextCompletionRequest): Promise<AiTextCompletion> {
+    const parsedRequest = AiTextCompletionRequestSchema.safeParse(request)
+    if (!parsedRequest.success) {
+      throw new AiServiceError(
+        'invalid-request',
+        formatIssues('Invalid text completion request', parsedRequest.error),
+        { cause: parsedRequest.error }
+      )
+    }
+
+    const { provider, apiKey, settings } = await this.createProvider()
+    if (typeof provider.completeText !== 'function') {
+      throw new AiServiceError(
+        'provider-failed',
+        'The AI provider does not support plain-text completions.'
+      )
+    }
+
+    // A short intro still needs a few hundred Russian characters; a low saved
+    // maxTokens would truncate it mid-sentence. The request may only raise the
+    // floor, and the saved setting is never rewritten.
+    const maxOutputTokens = Math.min(
+      2000,
+      Math.max(
+        settings.maxTokens,
+        parsedRequest.data.maxOutputTokens ?? 0,
+        TEXT_MIN_OUTPUT_TOKENS
+      )
+    )
+
+    let result: AiTextCompletion
+    try {
+      result = await provider.completeText({
+        ...parsedRequest.data,
+        maxOutputTokens
+      })
+    } catch (error: unknown) {
+      throw new AiServiceError(
+        'provider-failed',
+        providerErrorMessage(error, apiKey, 'The AI provider request failed.'),
+        { cause: error }
+      )
+    }
+
+    if (typeof result.text !== 'string' || result.text.trim().length === 0) {
+      throw new AiServiceError(
+        'invalid-response',
+        'The AI provider returned an empty text response.'
+      )
+    }
+
+    return {
+      text: result.text,
       ...(result.usage !== undefined ? { usage: { ...result.usage } } : {})
     }
   }

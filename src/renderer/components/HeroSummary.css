@@ -143,6 +143,46 @@
   height: 7px;
 }
 
+.hero-summary__xp {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 1px;
+}
+
+.hero-summary__xp-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hero-summary__xp-value {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero-summary__xp-value strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-summary__xp-meter {
+  height: 4px;
+}
+
+.hero-summary__xp-meta {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: right;
+}
+
 .hero-summary__vitals {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -21,6 +21,8 @@ export const bardSwordsFighter: CharacterSheet = {
     { classId: 'bard', subclassId: 'college-of-swords', level: 6 },
     { classId: 'fighter', subclassId: 'battle-master', level: 3 }
   ],
+  // Minimum XP for level 9, so the demo hero's XP bar matches its level.
+  experience: 48_000,
   abilities: {
     str: 8,
     dex: 16,

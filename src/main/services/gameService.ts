@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import type { ZodError } from 'zod'
 
+import { combatExperienceFor } from '@content/encounters'
 import { findMerchant } from '@content/merchants'
 import { findMerchantTemplate } from '@content/merchantTemplates'
+import { getSrdClass } from '@content/srd'
 import { findTradeGood, type TradeGood } from '@content/tradeGoods'
 import {
   buildCombatResult,
@@ -10,6 +12,11 @@ import {
   resolveCombatOutcome
 } from '@core/combatResult'
 import { reduceGameIntent } from '@core/engine'
+import {
+  applyExperience,
+  type ClassProgressionInfo,
+  type ExperienceAward
+} from '@core/experience'
 import {
   buyUnitPrice,
   createAuthoredMerchantRuntime,
@@ -91,6 +98,16 @@ export interface GameServiceOptions {
    * Only `character-death`/`tpk` combat results reach it.
    */
   death?: Pick<DeathService, 'handleDefeat'>
+  /**
+   * Narrow chat port for the level-up system message. Absent in standalone
+   * games/tests; a failed append is swallowed so XP is never rolled back.
+   */
+  chat?: GameChatPort
+}
+
+/** The only chat capability the game host needs: one system message. */
+export interface GameChatPort {
+  appendSystem(worldId: WorldId, text: string): Promise<unknown>
 }
 
 export type GameServiceErrorCode =
@@ -122,6 +139,7 @@ export class GameService {
   private readonly now: () => Date
   private readonly newId: () => string
   private readonly death: Pick<DeathService, 'handleDefeat'> | undefined
+  private readonly chat: GameChatPort | undefined
   private current: GameSnapshot
   private lastSeq: number | null = null
   private queue: Promise<void> = Promise.resolve()
@@ -140,6 +158,7 @@ export class GameService {
     this.now = options.now ?? (() => new Date())
     this.newId = options.newId ?? randomUUID
     this.death = options.death
+    this.chat = options.chat
 
     const parsed = GameSnapshotV2Schema.safeParse(initialSnapshot)
     if (!parsed.success) {
@@ -254,8 +273,15 @@ export class GameService {
       this.reduce(intent),
       intent.type === 'combat.end' ? intent.outcome : undefined
     )
+    // XP is applied before persistence, so the snapshot, the combat result and
+    // the level-up land in one transaction. `this.current` still holds the
+    // previous state: a result already stored there must never be awarded twice.
+    const award = this.awardNewVictory(reduced)
     const validated = this.validateState(
-      { ...reduced, revision: this.current.revision + 1 },
+      {
+        ...(award === null ? reduced : award.snapshot),
+        revision: this.current.revision + 1
+      },
       'The rules engine produced an invalid game state. The action was rolled back.'
     )
 
@@ -291,6 +317,10 @@ export class GameService {
     this.current = outcome.snapshot
     this.lastSeq = outcome.seq
 
+    if (award !== null && award.message !== null) {
+      await this.appendLevelUpMessage(outcome.snapshot, award.message)
+    }
+
     // Combat is already persisted before death is applied. `DeathService` is
     // idempotent, and this in-memory guard keeps one call per result id while
     // the process lives. A failed death write is retryable by repeating the
@@ -298,6 +328,61 @@ export class GameService {
     await this.applyCombatDefeat(outcome.snapshot)
 
     return structuredClone(outcome.snapshot)
+  }
+
+  /**
+   * Awards the victory XP to the active hero once per freshly built result.
+   * A stored result (`this.current.combat.result`) means the award already
+   * happened (or the game was restored), so it is never repeated.
+   */
+  private awardNewVictory(
+    snapshot: GameSnapshot
+  ): { snapshot: GameSnapshot; message: string | null } | null {
+    const result = snapshot.combat?.result
+    if (result === undefined || result === null || result.outcome !== 'victory') {
+      return null
+    }
+    if (
+      this.current.combat?.result !== undefined &&
+      this.current.combat?.result !== null
+    ) {
+      return null
+    }
+    if (result.xp <= 0) {
+      return null
+    }
+
+    const award = applyExperience(
+      snapshot.character,
+      result.xp,
+      classProgressionInfo
+    )
+    return {
+      snapshot: { ...snapshot, character: award.sheet },
+      message: award.levelsGained > 0 ? buildLevelUpMessage(award) : null
+    }
+  }
+
+  /**
+   * Best-effort system message. The hero sheet is already persisted when this
+   * runs, so a closed/archived world or a storage failure never rolls XP back.
+   */
+  private async appendLevelUpMessage(
+    snapshot: GameSnapshot,
+    text: string
+  ): Promise<void> {
+    if (this.chat === undefined) {
+      return
+    }
+    const worldId = readWorldId(snapshot.worldId ?? snapshot.world.id)
+    if (worldId === undefined) {
+      return
+    }
+    try {
+      await this.chat.appendSystem(worldId, text)
+    } catch {
+      // Chat is a notification, not part of the XP transaction.
+    }
   }
 
   /**
@@ -628,7 +713,9 @@ export class GameService {
         combat,
         before: combat.beforeCombatants ?? combat.combatants,
         v0Only,
-        ...(outcome === undefined ? {} : { outcome })
+        ...(outcome === undefined ? {} : { outcome }),
+        // Only a win pays out; defeat/retreat/fled leave the XP result at 0.
+        xp: resolved === 'victory' ? combatExperienceFor(combat) : 0
       })
       return { ...snapshot, combat: { ...combat, result } }
     } catch (error: unknown) {
@@ -1016,6 +1103,25 @@ function eventPayload(
 
 function assertNever(value: never): never {
   throw new Error(`Unsupported game intent: ${JSON.stringify(value)}.`)
+}
+
+function classProgressionInfo(classId: string): ClassProgressionInfo | undefined {
+  const definition = getSrdClass(classId)
+  if (definition === undefined) {
+    return undefined
+  }
+  return {
+    hitDie: definition.hitDie,
+    progression: definition.spellcasting?.progression ?? 'none'
+  }
+}
+
+function buildLevelUpMessage(award: ExperienceAward): string {
+  const classes = [...new Set(award.leveledClassIds)]
+    .map((classId) => getSrdClass(classId)?.name ?? classId)
+    .join(', ')
+  const suffix = classes.length > 0 ? ` (${classes})` : ''
+  return `Новый уровень! ${award.sheet.name}: ${award.fromLevel} → ${award.toLevel} ур.${suffix}`
 }
 
 function readWorldId(value: unknown): WorldId | undefined {

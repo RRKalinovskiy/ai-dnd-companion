@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { ReactNode, ReactElement } from 'react'
 
 import { useI18n } from '../../i18n'
@@ -14,6 +15,8 @@ interface LayoutProps {
   overlays: ReactNode
   journalCount?: number
   worldCount?: number
+  /** Hero gold pieces shown in the topbar; omit or `undefined` to hide. */
+  gold?: number
   onNavigate: (view: RailView) => void
   onToggleRight: () => void
   onCloseRight: () => void
@@ -101,6 +104,15 @@ function ChevronLeftIcon(): ReactElement {
   )
 }
 
+function CoinIcon(): ReactElement {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.2" />
+      <circle cx="12" cy="12" r="4.6" strokeDasharray="1.7 2.1" />
+    </svg>
+  )
+}
+
 export default function Layout({
   campaignName,
   sessionLabel,
@@ -111,6 +123,7 @@ export default function Layout({
   overlays,
   journalCount = 0,
   worldCount = 0,
+  gold,
   onNavigate,
   onToggleRight,
   onCloseRight,
@@ -121,7 +134,18 @@ export default function Layout({
   createCharacterHint,
   createCharacterAriaLabel
 }: LayoutProps): ReactElement {
-  const { t } = useI18n()
+  const { t, formatNumber } = useI18n()
+  const workspaceRef = useRef<HTMLElement | null>(null)
+
+  // Journal scroll must not survive into the fixed-height chat view: the
+  // workspace is no longer a scroller there, so a stale offset would clip the
+  // chat header. Reset it whenever the chat view becomes active.
+  useEffect(() => {
+    if (activeView === 'adventure') {
+      workspaceRef.current?.scrollTo({ top: 0, left: 0 })
+    }
+  }, [activeView])
+
   const newGameLabel = createCharacterLabel ?? t('action.newCharacter')
   const newGameHint =
     createCharacterHint ??
@@ -152,6 +176,19 @@ export default function Layout({
         </div>
 
         <div className="topbar__actions">
+          {gold !== undefined ? (
+            <span
+              className="topbar__gold"
+              title={t('app.goldTitle', { gold })}
+              aria-label={t('app.goldTitle', { gold })}
+            >
+              <span className="topbar__gold-coin" aria-hidden="true">
+                <CoinIcon />
+              </span>
+              <strong className="topbar__gold-value">{formatNumber(gold)}</strong>
+              <span className="topbar__gold-unit">{t('sheet.currency.gpShort')}</span>
+            </span>
+          ) : null}
           <span className="topbar__status" title={t('app.localSessionTitle')}>
             <span className="topbar__status-dot" aria-hidden="true" />
             {t('app.localGameLabel')}
@@ -228,7 +265,13 @@ export default function Layout({
           </div>
         </nav>
 
-        <main className="workspace" id="workspace" tabIndex={-1}>
+        <main
+          className="workspace"
+          id="workspace"
+          data-view={activeView}
+          ref={workspaceRef}
+          tabIndex={-1}
+        >
           <div className="workspace__inner">{center}</div>
         </main>
 

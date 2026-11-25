@@ -380,6 +380,12 @@ export const CharacterSheetSchema = z.object({
    */
   gender: GenderSchema.optional(),
   classes: z.array(ClassLevelSchema),
+  /**
+   * Total earned experience. Older sheets and snapshots omit it; the default
+   * keeps them readable without a migration. `classes[].level` remains the
+   * authoritative level for rules and UI until the next level-up.
+   */
+  experience: z.number().int().min(0).default(0),
   abilities: AbilityScoresSchema,
   proficiencyBonus: z.number().int().min(2).max(9),
   hp: HitPointsSchema,

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
+import { combatExperienceFor } from '@content/encounters'
 import { findMerchant } from '@content/merchants'
 import {
   buildCombatResult,
@@ -392,7 +393,10 @@ export class TestSessionService {
         combat,
         before: combat.beforeCombatants ?? combat.combatants,
         v0Only,
-        ...(outcome === undefined ? {} : { outcome })
+        ...(outcome === undefined ? {} : { outcome }),
+        // The sandbox shows potential XP on the result card but never awards
+        // it: no sheet write, storage, or chat exists in this service.
+        xp: resolved === 'victory' ? combatExperienceFor(combat) : 0
       })
       return { ...snapshot, combat: { ...combat, result } }
     } catch (error: unknown) {

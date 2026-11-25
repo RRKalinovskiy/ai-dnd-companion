@@ -263,6 +263,47 @@ a {
   box-shadow: 0 0 0 2px rgba(44, 106, 71, 0.16);
 }
 
+.topbar__gold {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  color: #6d4b0f;
+  background: linear-gradient(180deg, #fff7dd, #f6e7b5);
+  border: 1px solid rgba(156, 112, 24, 0.34);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.topbar__gold-coin {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: #9a6b11;
+}
+
+.topbar__gold-coin svg {
+  width: 14px;
+  height: 14px;
+}
+
+.topbar__gold-value {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.topbar__gold-unit {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .topbar__toggle {
   width: 32px;
   height: 32px;
@@ -422,6 +463,39 @@ a {
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
+}
+
+/*
+ * Adventure/chat view owns a fixed viewport height: the workspace never grows
+ * with the transcript, and only `.chat-feed` scrolls. Journal and other views
+ * keep the normal workspace scroll because these rules are scoped by data-view.
+ */
+.workspace[data-view='adventure'] {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.workspace[data-view='adventure'] .workspace__inner {
+  height: 100%;
+  min-height: 0;
+}
+
+.workspace[data-view='adventure'] .center-grid,
+.workspace[data-view='adventure'] .center-cell--chat {
+  min-height: 0;
+}
+
+.workspace[data-view='adventure'] .chat-panel {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace[data-view='adventure'] .chat-panel > .chat-error,
+.workspace[data-view='adventure'] .chat-panel > .chat-proposal,
+.workspace[data-view='adventure'] .chat-panel > .chat-composer,
+.workspace[data-view='adventure'] .chat-panel > .chat-composer__note {
+  flex: 0 0 auto;
 }
 
 .workspace__inner {
@@ -2454,6 +2528,15 @@ a {
   }
 
   .topbar__status {
+    display: none;
+  }
+
+  .topbar__gold {
+    gap: 3px;
+    padding: 3px 7px;
+  }
+
+  .topbar__gold-unit {
     display: none;
   }
 

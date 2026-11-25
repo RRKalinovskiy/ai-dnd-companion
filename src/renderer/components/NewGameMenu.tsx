@@ -20,7 +20,6 @@ import { localizedName } from '../../i18n/contentRu'
 import { resolveDndApi } from '../mock/mockApi'
 import { formatClassId } from './heroSelectModel'
 import {
-  NEW_GAME_MENU_PRESET,
   buildNewGameMenuModel,
   buildNewGameMenuWorldList,
   deleteHeroInMenu,
@@ -97,7 +96,6 @@ export function NewGameMenu({
   const { t, locale } = useI18n()
   const baseId = useId()
   const titleId = `${baseId}-title`
-  const worldsTitleId = `${baseId}-worlds-title`
   const listTitleId = `${baseId}-list-title`
 
   const apiAdapter = useMemo<NewGameMenuApi>(
@@ -365,62 +363,11 @@ export function NewGameMenu({
 
   return (
     <div className="ng-menu" aria-labelledby={titleId}>
-      <section className="ng-menu__card ng-menu__new-world">
-        <header className="ng-menu__header">
-          <h3 className="ng-menu__title" id={titleId}>
-            {t('newGame.menu.newWorld.title')}
-          </h3>
-          <p className="ng-menu__subtitle">
-            {t('newGame.menu.newWorld.subtitle')}
-          </p>
-        </header>
-
-        <label className="ng-menu__preset">
-          <input
-            type="radio"
-            name={`${baseId}-preset`}
-            checked
-            onChange={() => undefined}
-          />
-          <span className="ng-menu__preset-body">
-            <strong className="ng-menu__preset-label">
-              {t(NEW_GAME_MENU_PRESET.labelKey)}
-            </strong>
-            <span className="ng-menu__preset-description">
-              {t(NEW_GAME_MENU_PRESET.descriptionKey)}
-            </span>
-          </span>
-        </label>
-
-        <hr className="ng-menu__divider" />
-
-        <p className="ng-menu__description">{t('newGame.menu.description')}</p>
-
-        <div className="ng-menu__actions">
-          <button
-            type="button"
-            className="btn btn--primary ng-menu__create"
-            disabled={blocked}
-            title={
-              blocked ? t('newGame.blockedCombat') : t('newGame.menu.createWorld')
-            }
-            onClick={onCreateWorld}
-          >
-            {t('newGame.menu.createWorld')}
-          </button>
-          {blocked ? (
-            <p className="field__hint" role="note">
-              {t('newGame.blockedCombat')}
-            </p>
-          ) : null}
-        </div>
-
-        <hr className="ng-menu__divider" />
-
-        <section className="ng-menu__worlds" aria-labelledby={worldsTitleId}>
+      <section className="ng-menu__card ng-menu__worlds-card">
+        <section className="ng-menu__worlds" aria-labelledby={titleId}>
           <header className="ng-menu__worlds-header">
             <div>
-              <h3 className="ng-menu__title" id={worldsTitleId}>
+              <h3 className="ng-menu__title" id={titleId}>
                 {t('newGame.menu.worlds.title')}
               </h3>
               <p className="ng-menu__subtitle">
@@ -449,12 +396,17 @@ export function NewGameMenu({
               <p>{t('newGame.menu.worlds.empty')}</p>
               <button
                 type="button"
-                className="btn btn--sm btn--primary"
+                className="ng-menu__create-link"
                 disabled={blocked}
                 onClick={onCreateWorld}
               >
-                {t('newGame.menu.createWorld')}
+                {t('newGame.menu.worlds.emptyCta')}
               </button>
+              {blocked ? (
+                <p className="field__hint" role="note">
+                  {t('newGame.blockedCombat')}
+                </p>
+              ) : null}
             </div>
           ) : (
             <ul
@@ -641,14 +593,6 @@ export function NewGameMenu({
           <div className="ng-menu__message ng-menu__empty">
             <p className="ng-menu__empty-title">{t('newGame.menu.heroes.empty.title')}</p>
             <p>{t('newGame.menu.heroes.empty.body')}</p>
-            <button
-              type="button"
-              className="btn btn--sm btn--primary"
-              disabled={blocked}
-              onClick={onCreateWorld}
-            >
-              {t('newGame.menu.createWorld')}
-            </button>
           </div>
         ) : model.noMatches ? (
           <p className="ng-menu__message" role="status">

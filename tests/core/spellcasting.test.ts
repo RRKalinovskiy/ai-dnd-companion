@@ -61,6 +61,7 @@ function makeSheet(
     species: 'Human',
     background: 'Acolyte',
     classes: [{ classId: 'bard', level: 6 }],
+    experience: 14_000,
     abilities: { str: 8, dex: 16, con: 14, int: 10, wis: 12, cha: 18 },
     proficiencyBonus: 4,
     hp: { current: 40, max: 40, temp: 0 },

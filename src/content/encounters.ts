@@ -173,6 +173,28 @@ export function createEnemyCombatants(encounterId: string): CombatantSeed[] {
 }
 
 /**
+ * XP for every defeated enemy in a finished combat. Defeated means 0 HP or
+ * the explicit `dead` condition, matching `buildCombatResult`. Unknown
+ * archetypes contribute 0 rather than throwing: a legacy or custom combatant
+ * must not make the result unreachable.
+ */
+export function combatExperienceFor(combat: CombatState): number {
+  let total = 0
+  for (const combatant of combat.combatants) {
+    if (combatant.kind !== 'enemy' || combatant.archetypeId === undefined) {
+      continue
+    }
+    const defeated =
+      combatant.hp.current <= 0 || combatant.conditions.includes('dead')
+    if (!defeated) {
+      continue
+    }
+    total += getEnemyArchetype(combatant.archetypeId)?.xp ?? 0
+  }
+  return total
+}
+
+/**
  * Assembles a core `StartCombatInput`: party seeds plus authored enemies, map,
  * spawn zones, objective, and boss config. The core validates every reference
  * and auto-places tokens deterministically.

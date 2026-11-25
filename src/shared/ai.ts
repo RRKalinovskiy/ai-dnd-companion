@@ -22,6 +22,12 @@ export interface AiProvider {
    * `AiDirectorResponse` exactly once.
    */
   completeDirector(request: AiDirectorCompletionRequest): Promise<AiDirectorCompletion>
+  /**
+   * Plain-text completion for short host-owned prose (for example a world
+   * introduction). Optional so existing test doubles and older providers stay
+   * valid; callers must fall back when it is absent.
+   */
+  completeText?(request: AiTextCompletionRequest): Promise<AiTextCompletion>
 }
 
 export type AiProviderFactory = (settings: AiSettings, apiKey: string) => AiProvider
@@ -45,6 +51,27 @@ export type AiDirectorCompletionRequest = z.infer<typeof AiDirectorCompletionReq
 export interface AiDirectorCompletion {
   /** Raw assistant content, still unvalidated by the director validator. */
   raw: string
+  usage?: AiUsage
+}
+
+/**
+ * Host-built plain-text completion request. Like the director request, every
+ * prompt field is compiled in main: the renderer never supplies a system
+ * prompt and never receives the raw provider response.
+ */
+export const AiTextCompletionRequestSchema = z
+  .object({
+    systemPrompt: z.string().min(1).max(8000),
+    userPrompt: z.string().min(1).max(30_000),
+    maxOutputTokens: z.number().int().min(1).max(4000).optional(),
+    temperature: z.number().min(0).max(2).optional()
+  })
+  .strict()
+export type AiTextCompletionRequest = z.infer<typeof AiTextCompletionRequestSchema>
+
+export interface AiTextCompletion {
+  /** Assistant content without a JSON envelope or markdown fences. */
+  text: string
   usage?: AiUsage
 }
 

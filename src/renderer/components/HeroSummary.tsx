@@ -5,6 +5,13 @@ import type {
   Combatant,
   Skill
 } from '@shared/contracts'
+import {
+  levelForExperience,
+  MAX_LEVEL,
+  progressPercent,
+  xpThresholdForLevel,
+  xpToNextLevel
+} from '@core/experience'
 import { useI18n } from '../../i18n'
 import type { Locale, TranslationParams } from '../../i18n'
 import { localizedName } from '../../i18n/contentRu'
@@ -145,7 +152,7 @@ export function HeroSummary({
   onOpenSheet,
   onHide
 }: HeroSummaryProps): ReactElement {
-  const { t, locale } = useI18n()
+  const { t, locale, formatNumber } = useI18n()
   const level = sheet.classes.reduce((sum, entry) => sum + entry.level, 0)
   const speciesKey = SPECIES_LABEL_KEYS[sheet.species]
   const species = speciesKey === undefined ? sheet.species : t(speciesKey)
@@ -162,6 +169,15 @@ export function HeroSummary({
   const conditionTimers = combatant?.conditionTimers ?? {}
   const hpMax = Math.max(1, hp.max)
   const hpPercent = Math.max(0, Math.min(100, Math.round((hp.current / hpMax) * 100)))
+
+  const experience = Math.max(0, Math.floor(sheet.experience ?? 0))
+  const xpLevel = levelForExperience(experience)
+  const atMaxLevel = xpLevel >= MAX_LEVEL
+  const nextLevelThreshold = atMaxLevel
+    ? experience
+    : xpThresholdForLevel(xpLevel + 1)
+  const xpPercent = progressPercent(experience)
+  const xpRemaining = xpToNextLevel(experience)
 
   const rawConcentrationId = combatant?.concentrationSpellId
   const concentrationId =
@@ -285,6 +301,46 @@ export function HeroSummary({
           >
             <span className={hpFillClass(hpPercent)} style={{ width: `${hpPercent}%` }} />
           </div>
+        </div>
+
+        <div className="hero-summary__xp">
+          <div className="hero-summary__xp-line">
+            <span className="hero-summary__label">{t('summary.experience')}</span>
+            <span className="hero-summary__xp-value">
+              {atMaxLevel ? (
+                <strong>{t('summary.xpMax')}</strong>
+              ) : (
+                <>
+                  <strong>{formatNumber(experience)}</strong>
+                  <span> / {formatNumber(nextLevelThreshold)}</span>
+                </>
+              )}
+            </span>
+          </div>
+          <div
+            className="meter hero-summary__xp-meter"
+            role="progressbar"
+            aria-label={t('summary.xpAria', {
+              current: formatNumber(experience),
+              next: formatNumber(nextLevelThreshold)
+            })}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={xpPercent}
+          >
+            <span
+              className="meter__fill meter__fill--accent"
+              style={{ width: `${xpPercent}%` }}
+            />
+          </div>
+          <p className="hero-summary__xp-meta">
+            {atMaxLevel
+              ? t('summary.xpMaxHint')
+              : `${t('summary.xpPercent', { percent: xpPercent })} · ${t(
+                  'summary.xpToNext',
+                  { level: xpLevel + 1, xp: formatNumber(xpRemaining) }
+                )}`}
+          </p>
         </div>
 
         <dl className="hero-summary__vitals" aria-label={t('summary.vitals')}>

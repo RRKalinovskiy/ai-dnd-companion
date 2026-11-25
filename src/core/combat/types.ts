@@ -51,6 +51,8 @@ export interface EnemyArchetype {
   behavior: EnemyBehavior
   ac: number
   maxHp: number
+  /** XP awarded when this enemy is defeated (DMG 2014 challenge rating table). */
+  xp: number
   speed: number
   initiativeBonus: number
   dexterity: number

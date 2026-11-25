@@ -17,6 +17,7 @@ const EMPTY_CHARACTER: CharacterSheet = {
   species: 'Human',
   background: 'Folk Hero',
   classes: [{ classId: 'fighter', level: 1 }],
+  experience: 0,
   abilities: {
     str: 10,
     dex: 10,

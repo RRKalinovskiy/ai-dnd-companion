@@ -1066,6 +1066,7 @@ export function CharacterBuilder({
                 : { subclassId: selectedSubclass.id })
             }
           ],
+    experience: 0,
     abilities,
     proficiencyBonus,
     hp: { current: 1, max: 1, temp: 0 },

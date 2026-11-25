@@ -192,7 +192,7 @@ describe('new game menu deletion', () => {
     expect(source).not.toContain('heroes.create')
     expect(source).not.toContain('onCreateHero')
     expect(source).not.toContain('newGame.menu.createHero')
-    expect(source).toContain("t('newGame.menu.createWorld')")
+    expect(source).toContain("t('newGame.menu.worlds.emptyCta')")
     expect(source).toContain("t('newGame.menu.world.deleteAria'")
     expect(source).toContain("t('newGame.menu.hero.deleteAria'")
     expect(source).toContain("'newGame.menu.sessionDeleted.hero'")

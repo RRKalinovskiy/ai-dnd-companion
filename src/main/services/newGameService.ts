@@ -27,6 +27,7 @@ import type { Storage } from '@storage/types'
 
 import { GameServiceError, type GameService } from './gameService'
 import { HeroServiceError, type HeroCard, type HeroService } from './heroService'
+import type { WorldIntroServicePort } from './worldIntroService'
 
 /**
  * New-game orchestration: one world + one built character = one persisted v3
@@ -64,6 +65,11 @@ export interface NewGameServiceOptions {
     'listHeroes' | 'getHero' | 'createHero' | 'switchActiveHero'
   >
   game: Pick<GameService, 'loadSession'>
+  /**
+   * Optional world opening written to world chat after the session is live.
+   * The intro is auxiliary: its failure never fails hero creation.
+   */
+  intro?: WorldIntroServicePort
   /** Injected for deterministic `campaign.startedAt` in tests. */
   now?: () => Date
 }
@@ -108,6 +114,7 @@ export class NewGameService {
   private readonly storage: NewGameStorage
   private readonly heroes: NewGameServiceOptions['heroes']
   private readonly game: NewGameServiceOptions['game']
+  private readonly intro: WorldIntroServicePort | undefined
   private readonly now: () => Date
   /**
    * Serializes starts. Two rapid submits for the same world therefore see the
@@ -120,6 +127,7 @@ export class NewGameService {
     this.storage = options.storage
     this.heroes = options.heroes
     this.game = options.game
+    this.intro = options.intro
     this.now = options.now ?? (() => new Date())
   }
 
@@ -239,7 +247,9 @@ export class NewGameService {
     try {
       const persisted = this.readReusableSnapshot(world.id, hero.id, sessionId)
       if (persisted !== null) {
-        return await this.loadSnapshot(persisted)
+        const snapshot = await this.loadSnapshot(persisted)
+        await this.writeIntro(world, sheet)
+        return snapshot
       }
 
       const company = this.storage.companies.get({
@@ -270,7 +280,9 @@ export class NewGameService {
       }
 
       this.storage.snapshots.saveForHero(world.id, hero.id, validated.data, 0)
-      return await this.loadSnapshot(validated.data)
+      const loaded = await this.loadSnapshot(validated.data)
+      await this.writeIntro(world, sheet)
+      return loaded
     } catch (error: unknown) {
       // There must be no active hero without a session. Restore the previous
       // selection; a retry then reuses the surviving draft hero.
@@ -592,6 +604,21 @@ export class NewGameService {
         'Не удалось открыть сессию героя.',
         { cause: error }
       )
+    }
+  }
+
+  /**
+   * Best-effort opening message. The intro runs after the session is loaded so
+   * chat is world-scoped, and every failure is swallowed: a broken provider or
+   * chat write must never make a created hero look like a failed creation.
+   */
+  private async writeIntro(world: World, sheet: CharacterSheet): Promise<void> {
+    if (this.intro === undefined) return
+    try {
+      await this.intro.ensureIntro(world, sheet)
+    } catch (error: unknown) {
+      const name = error instanceof Error ? error.name : 'unknown'
+      console.error(`[new-game] world intro skipped: ${name}`)
     }
   }
 

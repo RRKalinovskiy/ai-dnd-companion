@@ -25,6 +25,7 @@ import {
 import { srd2014Pack } from '../content/srd'
 import { abilityModifier } from './abilities'
 import { computeArmorClass } from './equipment'
+import { xpThresholdForLevel } from './experience'
 import { resolveStartingLoadout } from './startingLoadout'
 import {
   featuresForLevel,
@@ -183,6 +184,8 @@ export function buildCharacter(input: CharacterBuildInput, pack?: ContentPack): 
         level
       }
     ],
+    // A character built directly at level N starts at that level's floor.
+    experience: xpThresholdForLevel(level),
     abilities: { ...parsed.abilities },
     proficiencyBonus: proficiencyBonusForLevel(level),
     hp: { current: maxHp, max: maxHp, temp: 0 },
