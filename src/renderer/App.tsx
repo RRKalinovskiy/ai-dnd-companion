@@ -26,6 +26,8 @@ import { HeroSummary } from './components/HeroSummary'
 import { JournalPanel } from './components/JournalPanel'
 import Layout from './components/Layout'
 import type { RailView } from './components/Layout'
+import { NewGameMenu } from './components/NewGameMenu'
+import { buildPresetWorldWizardDraft } from './components/newGameMenuModel'
 import {
   chooseNewGameMode,
   createNewGameFlow,
@@ -209,7 +211,9 @@ export default function App(): ReactElement {
     [dispatch]
   )
 
-  const combatActive = snapshot?.combat?.status === 'active'
+  // A finished combat keeps its result in the snapshot, but it no longer owns
+  // the world/hero selection: only a live encounter blocks a new game.
+  const newGameBlocked = isNewGameBlocked(snapshot?.combat ?? null)
 
   const handleCloseCombat = useCallback((): void => {
     // Returning from the result card only hides the window. The ended combat
@@ -312,7 +316,7 @@ export default function App(): ReactElement {
   }, [])
 
   const handleOpenNewGame = useCallback((): void => {
-    if (combatActive) {
+    if (newGameBlocked) {
       return
     }
     newGameReturnFocusRef.current =
@@ -321,7 +325,7 @@ export default function App(): ReactElement {
     setSettingsOpen(false)
     setBuilderOpen(false)
     setNewGameFlow(createNewGameFlow())
-  }, [combatActive])
+  }, [newGameBlocked])
 
   const handleCloseNewGame = useCallback((): void => {
     setNewGameFlow(null)
@@ -379,6 +383,21 @@ export default function App(): ReactElement {
     },
     [handleCloseNewGame, newGameFlow, reload, snapshot, t]
   )
+
+  const handleNewGameHeroLoaded = useCallback((): void => {
+    // The host already swapped the session; reload the renderer projection and
+    // chat, then return focus/scroll to the adventure without a page reload.
+    void reload()
+    handleCloseNewGame()
+    setActiveView('adventure')
+    setRightCollapsed(window.matchMedia(NARROW_LAYOUT_QUERY).matches)
+    window.setTimeout(() => {
+      document.getElementById('panel-chat')?.scrollIntoView({
+        block: 'start',
+        behavior: preferredScrollBehavior()
+      })
+    }, 0)
+  }, [handleCloseNewGame, reload])
 
   const handleCloseBuilder = useCallback((): void => {
     setBuilderOpen(false)
@@ -923,14 +942,14 @@ export default function App(): ReactElement {
               <p className="eyebrow">{t('newGame.eyebrow')}</p>
               <h2 className="app-modal__title" id="new-game-dialog-title">
                 {newGameFlow.stage === 'choice'
-                  ? t('newGame.title')
+                  ? t('newGame.menu.title')
                   : newGameFlow.stage === 'world'
                     ? t('newGame.worldStep.title')
                     : t('newGame.heroStep.title')}
               </h2>
               <p className="app-modal__subtitle">
                 {newGameFlow.stage === 'choice'
-                  ? t('newGame.subtitle')
+                  ? t('newGame.menu.subtitle')
                   : newGameFlow.stage === 'world'
                     ? t('newGame.worldStep.subtitle')
                     : t('newGame.heroStep.subtitle', {
@@ -961,55 +980,16 @@ export default function App(): ReactElement {
             }}
           >
             {newGameFlow.stage === 'choice' ? (
-              <div
-                style={{
-                  display: 'grid',
-                  gap: 'var(--space-3)',
-                  padding: 'var(--space-2)'
-                }}
-              >
-                <button
-                  type="button"
-                  className="btn"
-                  style={{
-                    display: 'grid',
-                    gap: 4,
-                    textAlign: 'left',
-                    padding: 'var(--space-3)'
-                  }}
-                  onClick={handleChooseCurrentWorld}
-                >
-                  <strong>{t('newGame.currentWorld.title')}</strong>
-                  <span>{t('newGame.currentWorld.description')}</span>
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  disabled={isNewGameBlocked(snapshot.combat)}
-                  title={
-                    isNewGameBlocked(snapshot.combat)
-                      ? t('newGame.blockedCombat')
-                      : t('newGame.newWorld.title')
-                  }
-                  style={{
-                    display: 'grid',
-                    gap: 4,
-                    textAlign: 'left',
-                    padding: 'var(--space-3)'
-                  }}
-                  onClick={handleChooseNewWorld}
-                >
-                  <strong>{t('newGame.newWorld.title')}</strong>
-                  <span>{t('newGame.newWorld.description')}</span>
-                </button>
-                {isNewGameBlocked(snapshot.combat) ? (
-                  <p className="field__hint" role="note">
-                    {t('newGame.blockedCombat')}
-                  </p>
-                ) : null}
-              </div>
+              <NewGameMenu
+                blocked={newGameBlocked}
+                onCreateWorld={handleChooseNewWorld}
+                onHeroLoaded={handleNewGameHeroLoaded}
+              />
             ) : newGameFlow.stage === 'world' ? (
-              <WorldWizardHardcore onCreated={handleNewGameWorldCreated} />
+              <WorldWizardHardcore
+                initialDraft={buildPresetWorldWizardDraft()}
+                onCreated={handleNewGameWorldCreated}
+              />
             ) : newGameFlow.world !== null ? (
               <CharacterBuilder
                 onSubmit={handleStartNewGameHero}
@@ -1070,7 +1050,7 @@ export default function App(): ReactElement {
       onCloseRight={handleCloseRight}
       onOpenSettings={handleOpenSettings}
       onCreateCharacter={handleOpenNewGame}
-      createCharacterDisabled={combatActive}
+      createCharacterDisabled={newGameBlocked}
     />
   )
 }

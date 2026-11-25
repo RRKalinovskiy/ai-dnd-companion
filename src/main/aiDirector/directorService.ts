@@ -12,6 +12,7 @@ import {
   buildCompanionAddInput,
   type CompanionTemplate
 } from './companionTemplates'
+import { buildDirectorJsonRepairPrompt } from './directorPrompt'
 import {
   buildDirectorTurnContext,
   directorSceneKey,
@@ -81,6 +82,15 @@ export type DirectorServiceErrorCode =
   | DirectorProviderErrorCode
   | 'internal'
 
+/**
+ * One repair retry is allowed after `invalid-json`: same context, stricter
+ * instruction, lower temperature and a floor that fits a full 1800-character
+ * narration envelope. A second parse failure returns the original error.
+ */
+export const DIRECTOR_REPAIR_TEMPERATURE = 0.2
+export const DIRECTOR_REPAIR_MAX_OUTPUT_TOKENS = 1600
+export const INVALID_JSON_LOG_TEXT_LENGTH = 80
+
 /** Safe provider failure. The message is shown to the player only if needed. */
 export class DirectorProviderError extends Error {
   readonly code: DirectorProviderErrorCode
@@ -102,11 +112,23 @@ export interface DirectorProviderOutput {
 }
 
 /**
+ * Optional per-call provider overrides. Used only by the JSON repair retry;
+ * a normal turn leaves both fields unset.
+ */
+export interface DirectorProviderCompletionOptions {
+  maxOutputTokens?: number
+  temperature?: number
+}
+
+/**
  * Injected provider boundary. A real adapter sends `context.worldPrompt` and
  * `context.userPrompt` and returns the raw `AiDirectorResponse` JSON.
  */
 export interface DirectorProviderPort {
-  complete(context: DirectorTurnContext): Promise<DirectorProviderOutput>
+  complete(
+    context: DirectorTurnContext,
+    options?: DirectorProviderCompletionOptions
+  ): Promise<DirectorProviderOutput>
 }
 
 /**
@@ -791,9 +813,23 @@ export class AiDirectorService {
       )
     }
 
-    const validation = validateDirectorResponse(output.raw, context, {
-      nowMs: this.now()
+    const nowMs = this.now()
+    let validation = validateDirectorResponse(output.raw, context, {
+      nowMs
     })
+
+    if (!validation.ok && validation.code === 'invalid-json') {
+      logInvalidDirectorJson(output.raw)
+
+      // Exactly one repair attempt. A successful parse (and schema validation)
+      // replaces the broken output; any second failure keeps the original
+      // `invalid-json` result, so this can never loop.
+      const repaired = await this.repairInvalidJson(context, nowMs)
+      if (repaired !== null) {
+        output = repaired.output
+        validation = repaired.validation
+      }
+    }
 
     if (!validation.ok) {
       return this.failureResult(
@@ -873,6 +909,53 @@ export class AiDirectorService {
 
     this.turnCache.set(context.turnId, { seq: context.seq, result })
     return result
+  }
+
+  /**
+   * One JSON repair retry (never more).
+   *
+   * The same turn context is used, with the repair instruction appended to the
+   * user prompt, `temperature: 0.2` and at least 1600 output tokens. A reply
+   * that still cannot be parsed is logged and dropped; the caller keeps the
+   * original `invalid-json` failure.
+   */
+  private async repairInvalidJson(
+    context: DirectorTurnContext,
+    nowMs: number
+  ): Promise<{
+    output: DirectorProviderOutput
+    validation: DirectorValidationSuccess
+  } | null> {
+    let output: DirectorProviderOutput
+
+    try {
+      output = await this.provider.complete(
+        {
+          ...context,
+          userPrompt: buildDirectorJsonRepairPrompt(context.userPrompt)
+        },
+        {
+          temperature: DIRECTOR_REPAIR_TEMPERATURE,
+          maxOutputTokens: DIRECTOR_REPAIR_MAX_OUTPUT_TOKENS
+        }
+      )
+    } catch {
+      return null
+    }
+
+    if (!isProviderOutput(output)) {
+      return null
+    }
+
+    const validation = validateDirectorResponse(output.raw, context, { nowMs })
+    if (!validation.ok) {
+      if (validation.code === 'invalid-json') {
+        logInvalidDirectorJson(output.raw)
+      }
+      return null
+    }
+
+    return { output, validation }
   }
 
   /**
@@ -1239,6 +1322,23 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(value) ?? 'null'
 }
 
+/**
+ * Safe `invalid-json` diagnostic: only length plus 80 characters from each end.
+ * The full provider body, headers and API keys never reach the log.
+ */
+function logInvalidDirectorJson(raw: unknown): void {
+  const text = typeof raw === 'string' ? raw : ''
+  const head = text.slice(0, INVALID_JSON_LOG_TEXT_LENGTH)
+  const tail =
+    text.length > INVALID_JSON_LOG_TEXT_LENGTH
+      ? text.slice(-INVALID_JSON_LOG_TEXT_LENGTH)
+      : ''
+
+  console.warn(
+    `[ai] director invalid-json rawLength=${text.length} head=${JSON.stringify(head)} tail=${JSON.stringify(tail)}`
+  )
+}
+
 function providerCodeOf(error: unknown): DirectorProviderErrorCode {
   if (error instanceof DirectorProviderError) {
     return error.code
@@ -1458,3 +1558,6 @@ function cloneResult(result: DirectorTurnResult, deduplicated = result.deduplica
 
 /** Re-exported for callers that need the V0 policy table next to the service. */
 export { V0_DIRECTOR_POLICIES }
+
+/** Tolerant director JSON helpers live next to the service they protect. */
+export { extractJsonObject, parseDirectorJson } from './jsonExtract'

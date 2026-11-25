@@ -1540,6 +1540,31 @@ export const en: Record<TranslationKey, string> = {
   'settings.networkOffNote':
     'AI works through the key in settings; networking is disabled by the flag.',
 
+  // Model catalogue ---------------------------------------------------------
+  'settings.models.refresh': 'Refresh list',
+  'settings.models.refreshing': 'Refreshing…',
+  'settings.models.manual': 'Enter manually',
+  'settings.models.manualHint': 'Enter the model identifier; it is saved verbatim.',
+  'settings.models.current': 'current',
+  'settings.models.loading': 'Loading the model list…',
+  'settings.models.loaded':
+    'Models: {count}. The list was fetched with the saved settings.',
+  'settings.models.empty': 'The provider returned no models. Enter the model name manually.',
+  'settings.models.unavailable': 'The model list is unavailable. Enter the model name manually.',
+  'settings.models.errorKey': 'Save an API key first.',
+  'settings.models.errorAuth': 'The provider rejected the key (HTTP 401/403). Check the key.',
+  'settings.models.errorNotFound':
+    'The endpoint does not support /models. Enter the model name manually.',
+  'settings.models.errorTimeout':
+    'The provider did not answer in time. Enter the model name manually.',
+  'settings.models.errorNetwork':
+    'Could not reach the provider. Check the base URL and the network.',
+  'settings.models.errorResponse': 'The provider returned an invalid model list.',
+  'settings.models.errorOther': 'The provider rejected the model list request.',
+  'settings.models.errorSettings': 'Could not read the AI settings.',
+  'settings.models.errorNotSupported':
+    'This host does not support a model list. Enter the model name manually.',
+
   // Test tools (dev/QA sandbox) --------------------------------------------
   'testTools.title': 'Testing',
   'testTools.statusIdle': 'No test scene is open.',
@@ -1965,6 +1990,45 @@ export const en: Record<TranslationKey, string> = {
     'Could not start the new game. Your hero data is kept in the form — try again.',
   'newGame.error.reload':
     'The session was created, but the interface did not reload. Refresh the state.',
+
+  // New game menu (W7.2) ----------------------------------------------------
+  'newGame.menu.title': 'World and hero',
+  'newGame.menu.subtitle': 'Create a new world or continue a saved hero.',
+  'newGame.menu.newWorld.title': 'New world',
+  'newGame.menu.newWorld.subtitle': 'Settings for the new world',
+  'newGame.menu.preset.standard': 'Standard (Basic Fantasy)',
+  'newGame.menu.preset.standard.description':
+    'Heroic fantasy, hopeful tone, long campaign, balanced encounters.',
+  'newGame.menu.description':
+    'Base description: a heroic adventure in classic fantasy — old ruins, border towns and a road from the first rumour to a greater threat.',
+  'newGame.menu.createWorld': 'Create a new world',
+  'newGame.menu.heroes.title': 'Created heroes',
+  'newGame.menu.heroes.subtitle': 'Pick a hero to continue its session.',
+  'newGame.menu.heroes.count': 'Heroes: {count}',
+  'newGame.menu.heroes.search': 'Search heroes',
+  'newGame.menu.heroes.searchPlaceholder': 'Name, class, species or world',
+  'newGame.menu.heroes.listLabel': 'Created heroes',
+  'newGame.menu.heroes.loading': 'Loading heroes…',
+  'newGame.menu.heroes.empty.title': 'No heroes yet',
+  'newGame.menu.heroes.empty.body':
+    'Create a new world — its first hero appears right after the build.',
+  'newGame.menu.heroes.noMatches': 'No heroes match “{query}”.',
+  'newGame.menu.heroes.error': 'Could not load the heroes.',
+  'newGame.menu.heroes.retry': 'Retry',
+  'newGame.menu.hero.classes.none': 'No class',
+  'newGame.menu.hero.active': 'Active',
+  'newGame.menu.hero.noSession':
+    'No saved session — this hero cannot be continued.',
+  'newGame.menu.hero.deadHint': 'A dead hero cannot be selected to continue.',
+  'newGame.menu.hero.archivedHint': 'An archived hero cannot be selected to continue.',
+  'newGame.menu.hero.error': 'Could not open the hero session.',
+  'newGame.menu.hero.status.draft': 'Draft',
+  'newGame.menu.hero.status.active': 'Active',
+  'newGame.menu.hero.status.dead': 'Dead',
+  'newGame.menu.hero.status.archived': 'Archived',
+  'newGame.menu.hero.gender.male': 'Male',
+  'newGame.menu.hero.gender.female': 'Female',
+  'newGame.menu.hero.gender.unspecified': 'Gender not specified',
 
   // Errors ------------------------------------------------------------------
   'errors.generic': 'Something went wrong. Try again.',

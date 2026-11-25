@@ -1,11 +1,17 @@
 import type { AiConnectionTest, AiSettings, DirectorTurnRequest, GameIntent, GameSnapshot } from './contracts'
+import type { AiModelListResult } from './models'
 import type {
   DirectorConfirmRequest,
   DirectorConfirmResponse,
   DirectorTurnResponse
 } from './ai'
 import type { ChatApi } from './chat'
-import type { StartHeroRequest, StartHeroResult } from './newGame'
+import type {
+  LoadHeroSessionRequest,
+  LoadHeroSessionResult,
+  StartHeroRequest,
+  StartHeroResult
+} from './newGame'
 import type { HeroesApi, WorldManagementApi } from './worldManagement'
 import type { WorldsApi } from './worldIpc'
 import type {
@@ -21,12 +27,19 @@ export const IpcChannels = {
   gameDispatch: 'game:dispatch',
   /** World + builder -> hero + persisted v3 session, loaded in main. */
   gameStartHero: 'game:start-hero',
+  /** Existing hero -> latest v3 session, activated world + hero. */
+  gameLoadHeroSession: 'game:load-hero-session',
   aiGetSettings: 'ai:get-settings',
   aiSaveSettings: 'ai:save-settings',
   aiHasApiKey: 'ai:has-api-key',
   aiSetApiKey: 'ai:set-api-key',
   aiImportOpenCodeKey: 'ai:import-opencode-key',
   aiTestConnection: 'ai:test-connection',
+  /**
+   * Model discovery for the settings form. Strictly argument-free: the saved
+   * provider, base URL, headers and encrypted key are resolved in main.
+   */
+  settingsListModels: 'settings:list-models',
   aiDirectorTurn: 'ai:director-turn',
   aiDirectorConfirm: 'ai:director-confirm',
   /**
@@ -94,6 +107,8 @@ export interface DndApi {
     dispatch(intent: GameIntent): Promise<GameSnapshot>
     /** New-game flow: one world + one build -> one persisted v3 session. */
     startHero(request: StartHeroRequest): Promise<StartHeroResult>
+    /** Continue an existing hero from its latest persisted v3 session. */
+    loadHeroSession(request: LoadHeroSessionRequest): Promise<LoadHeroSessionResult>
   }
   ai: {
     getSettings(): Promise<AiSettings>
@@ -104,6 +119,10 @@ export interface DndApi {
     testConnection(): Promise<AiConnectionTest>
     directorTurn(request: DirectorTurnRequest): Promise<DirectorTurnResponse>
     directorConfirm(request: DirectorConfirmRequest): Promise<DirectorConfirmResponse>
+  }
+  /** Host-owned settings discovery. Never returns the key or header values. */
+  settings: {
+    listModels(): Promise<AiModelListResult>
   }
   /** World-scoped chat for the active world. */
   chat: ChatApi

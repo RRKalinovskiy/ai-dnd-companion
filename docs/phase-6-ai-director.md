@@ -175,7 +175,7 @@ AI НЕ МОЖЕТ:
 ### 2.4 Pipeline разбора
 
 1. Ограничить сырой ответ 24 КБ; больше — `invalid-json`/`unsafe-content`, без парсинга.
-2. Попробовать три кандидата: как есть, без одного Markdown-забора, срез от первой `{` до последней `}`.
+2. `JSON.parse` подрезанного текста как есть; если не вышло — снять BOM и Markdown-забор, затем взять срез от первой `{` до последней `}` (границы ищутся вне JSON-строк) и разобрать его. Других кандидатов нет: непрошитый JSON остаётся `invalid-json`.
 3. `JSON.parse`; принимать только объект, не массив и не скаляр.
 4. Проверить envelope по схеме; `v === 1`.
 5. Сверить `turnId` и `seq` с запросом.
@@ -206,8 +206,8 @@ AI НЕ МОЖЕТ:
   - `paths`: `["directives[0].encounterId"]`;
   - `allowed`: до 20 допустимых id;
   - `instruction`: «Верни полный исправленный JSON. Не добавляй новых id. Не объясняй.»
-- `temperature: 0.2`, `maxTokens: 1000`;
-- тот же `turnId`, `attempt: 1`;
+- `temperature: 0.2`, `maxTokens: ≥1600` (полный конверт с narration 1800 символов);
+- тот же `turnId`, один повтор без циклов: второй `invalid-json` возвращает исходную ошибку;
 - если первый ответ не применил ни одной директивы, повторная попытка не создаёт дублей.
 
 **Repair не делается**, если директива уже применена, если ошибка `policy-denied`, `stale-state`, `budget`, `provider-auth`, или если истёк общий бюджет времени.
@@ -1307,7 +1307,7 @@ Hardcore — это режим последствий, а не разрешен�
 - System prompt: ~2.5k токенов (вырос из-за memory/hardcore-правил).
 - Контекст: ≤3k токенов.
 - `memory` + релевантные `quests`/`npcs`: ≤1200 токенов.
-- Ответ: ≤1k токенов.
+- Ответ: floor 1600, потолок 4000 output-токенов (конверт с narration 80–1800 символов).
 - Итого: ≤6.5k на запрос.
 
 При переполнении хост урезает в порядке: старые `facts`, старые `worldFacts`, `lastSession`, менее релевантные `npcs`, лишние items у торговцев, лишние encounters, `revealedSecrets` вне сцены. Поля `turn`, `world`, `campaign`, `policy`, `limits`, `party`, `scene`, `mode` не урезаются.
@@ -1753,7 +1753,7 @@ Narration показывается, даже если все директивы 
 
 - 1 ход директора на сообщение игрока; очередь, а не параллельные запросы.
 - ≤2 запроса к провайдеру; 20 с на попытку; общий бюджет 40–45 с.
-- `maxTokens` для директора: 1000–1200 (не 600: narration + 3 директивы не влезают).
+- `maxTokens` для директора: `max(settings.maxTokens, 1600)` с потолком 4000 по схеме запроса. Сохранённое значение пользователя не меняется; narration-запросы продолжают использовать его как есть. 600 токенов обрезают конверт с narration 80–1800 символов посреди строки.
 - `temperature`: 0.6–0.8 для narration; 0.2 для repair.
 - Бюджет сессии: `budgetUsd`; проверка до запроса; при исчерпании — меню без вызова.
 - Memory batch: ≤3 записи, не смешивается с domain batch; `quest.upsert` со сменой статуса — всегда confirm.
@@ -3363,7 +3363,7 @@ tests/ai/director/fixtures/
 | Нет item `condition`/destructive audit | `inventory.break`/confiscate нельзя безопасно применить | `ItemSchema.condition`, `destructive_events`, audit before/after. |
 | Нет Inventory/Wallet destructive limits | Можно потерять последний предмет/всё золото | `destructivePolicy`, 1/сцену, 3/сессию, protected-item, confirm. |
 | Нет `systemPrompt` в `AiSettings` | Нельзя вставить промпт как настройку | Версионированная константа или optional addendum. |
-| `maxTokens` 600 и timeout 60 с | Не хватает на narration + 3 директивы; p95 >8 с | Director: 1000–1200 токенов, 20 с/попытка. |
+| `maxTokens` 600 и timeout 60 с | Конверт с narration 80–1800 символов обрезается, валидатор видит `invalid-json` | Director: `max(settings.maxTokens, 1600)`, потолок 4000; один repair-retry; 20 с/попытка. |
 | Провайдер недоступен в этом окружении | Живые тесты невозможны | Record/replay fixtures; live — вручную. |
 
 ### 12.4 Acceptance criteria

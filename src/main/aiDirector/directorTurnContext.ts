@@ -70,6 +70,12 @@ export const MAX_USER_CONTEXT_TOKENS = 3000
 export const MAX_MEMORY_TOKENS = 1200
 export const MAX_MEMORY_AND_NPCS_TOKENS = 1200
 export const MAX_TOTAL_REQUEST_TOKENS = 6500
+/**
+ * Requested director output budget hint. `AiService.completeDirector` raises
+ * it to at least `DIRECTOR_MIN_OUTPUT_TOKENS` (1600) using the saved settings,
+ * because 600–1000 tokens truncate an 1800-character narration envelope. The
+ * adapter itself has no access to user settings.
+ */
 export const MAX_OUTPUT_TOKENS = 1000
 
 const MAX_PARTY_MEMBERS = 8

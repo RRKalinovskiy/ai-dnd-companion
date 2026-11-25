@@ -37,6 +37,24 @@ export const DIRECTOR_RESPONSE_RULES = [
 ].join('\n')
 
 /**
+ * One-shot repair instruction appended to the same user prompt after the
+ * first reply could not be parsed as JSON. The system prompt, schema, turnId
+ * and seq stay unchanged; only the output shape is restated more strictly.
+ */
+export const DIRECTOR_JSON_REPAIR_RULES = [
+  '[ИСПРАВЛЕНИЕ JSON]',
+  'Предыдущий ответ не удалось разобрать как JSON.',
+  'Верни только один валидный JSON-объект строго по схеме выше.',
+  'Без markdown, без ```, без пояснений и без текста до или после JSON.',
+  'Сохрани turnId и seq из запроса; не добавляй новых полей.'
+].join('\n')
+
+/** Appends the repair instruction to the original turn user prompt. */
+export function buildDirectorJsonRepairPrompt(userPrompt: string): string {
+  return `${userPrompt}\n\n${DIRECTOR_JSON_REPAIR_RULES}`
+}
+
+/**
  * Builds the complete system message for one director turn.
  *
  * The style block sits before the response contract so the contract stays the

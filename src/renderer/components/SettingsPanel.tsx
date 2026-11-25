@@ -7,10 +7,20 @@ import type {
 } from 'react'
 import { AiSettingsSchema } from '@shared/contracts'
 import type { AiConnectionTest, AiSettings } from '@shared/contracts'
+import type { AiModelListErrorCode } from '@shared/models'
 import { FEATURE_FLAGS } from '@shared/features'
 import { useI18n } from '../../i18n'
-import type { TranslationParams } from '../../i18n'
+import type { TranslationKey, TranslationParams } from '../../i18n'
 import { resolveDndApi } from '../mock/mockApi'
+import {
+  INITIAL_MODEL_LIST_STATE,
+  MANUAL_MODEL_OPTION,
+  buildModelPickerView,
+  reduceModelList,
+  selectModelOption,
+  type ModelListState,
+  type ModelPickerMode
+} from './settingsModels'
 import { TestToolsSection } from './TestToolsSection'
 import './SettingsPanel.css'
 
@@ -54,6 +64,18 @@ type ParseResult =
   | { ok: false; error: string }
 
 const DEFAULT_SETTINGS: AiSettings = AiSettingsSchema.parse({})
+
+const MODEL_LIST_ERROR_KEYS: Record<AiModelListErrorCode, TranslationKey> = {
+  'api-key-not-set': 'settings.models.errorKey',
+  unauthorized: 'settings.models.errorAuth',
+  'not-found': 'settings.models.errorNotFound',
+  timeout: 'settings.models.errorTimeout',
+  network: 'settings.models.errorNetwork',
+  'invalid-response': 'settings.models.errorResponse',
+  http: 'settings.models.errorOther',
+  'settings-unavailable': 'settings.models.errorSettings',
+  'not-supported': 'settings.models.errorNotSupported'
+}
 
 const FORBIDDEN_HEADER_NAMES = new Set([
   'authorization',
@@ -219,6 +241,8 @@ export default function SettingsPanel({ onClose }: SettingsPanelProps): ReactEle
   const [health, setHealth] = useState<HealthReport | null>(null)
   const [headersTouched, setHeadersTouched] = useState<boolean>(false)
   const [networkEnabled, setNetworkEnabled] = useState<boolean>(false)
+  const [modelList, setModelList] = useState<ModelListState>(INITIAL_MODEL_LIST_STATE)
+  const [modelMode, setModelMode] = useState<ModelPickerMode>('list')
 
   // The network transport is not implemented yet. The flag is compiled in so
   // enabling it later makes the toggle usable without touching this component.
@@ -328,8 +352,51 @@ export default function SettingsPanel({ onClose }: SettingsPanelProps): ReactEle
     }
   }, [busy])
 
+  /**
+   * Discovery runs independently of saving. A failure only swaps the picker to
+   * manual input; the form stays editable and Save still stores every field.
+   */
+  async function refreshModels(): Promise<void> {
+    setModelList((previous) => reduceModelList(previous, { type: 'refresh-start' }))
+
+    try {
+      const result = await api.settings.listModels()
+      setModelList((previous) =>
+        result.source === 'remote'
+          ? reduceModelList(previous, { type: 'refresh-success', models: result.models })
+          : reduceModelList(previous, { type: 'refresh-failure', code: result.code })
+      )
+    } catch {
+      setModelList((previous) =>
+        reduceModelList(previous, { type: 'refresh-failure', code: 'network' })
+      )
+    }
+  }
+
+  useEffect(() => {
+    void refreshModels()
+    // `api` is stable for the panel lifetime; the catalogue is host-owned.
+  }, [api])
+
   const headersResult = parseHeaders(form.headersText, t)
   const headersError = headersTouched && !headersResult.ok ? headersResult.error : null
+  const modelView = buildModelPickerView({
+    state: modelList,
+    selectedModel: form.model,
+    mode: modelMode
+  })
+  const modelListMessage =
+    modelList.status === 'unavailable'
+      ? t('settings.models.unavailable')
+      : modelList.status === 'ready' && modelList.models.length === 0
+        ? t('settings.models.empty')
+        : modelList.status === 'ready'
+          ? t('settings.models.loaded', { count: modelList.models.length })
+          : t('settings.models.loading')
+  const modelListError =
+    modelView.errorCode === null
+      ? null
+      : t(MODEL_LIST_ERROR_KEYS[modelView.errorCode])
 
   function updateForm<K extends keyof FormState>(key: K, value: string): void {
     setForm((previous) => ({ ...previous, [key]: value }))
@@ -396,6 +463,9 @@ export default function SettingsPanel({ onClose }: SettingsPanelProps): ReactEle
       setApiKey('')
       setProviderId(saved.providerId)
       setForm(toForm(saved))
+      if (key.length > 0) {
+        void refreshModels()
+      }
       return saved
     } catch (error) {
       setStatus({
@@ -488,6 +558,7 @@ export default function SettingsPanel({ onClose }: SettingsPanelProps): ReactEle
       setHasKey(true)
       setApiKey('')
       setHealth(null)
+      void refreshModels()
       setStatus({
         tone: 'success',
         text: t('settings.imported')
@@ -629,18 +700,80 @@ export default function SettingsPanel({ onClose }: SettingsPanelProps): ReactEle
                 </div>
 
                 <div className="field field--full">
-                  <label className="field__label" htmlFor="settings-model">
-                    {t('settings.model')}
-                  </label>
-                  <input
-                    id="settings-model"
-                    className="input"
-                    type="text"
-                    value={form.model}
-                    onChange={(event) => updateForm('model', event.target.value)}
-                    placeholder={t('settings.modelPlaceholder')}
-                    spellCheck={false}
-                  />
+                  <div className="settings__key-head">
+                    <label
+                      className="field__label"
+                      htmlFor={
+                        modelView.showSelect ? 'settings-model-select' : 'settings-model-manual'
+                      }
+                    >
+                      {t('settings.model')}
+                    </label>
+                    <button
+                      type="button"
+                      className="btn btn--sm"
+                      disabled={modelView.isRefreshing}
+                      aria-busy={modelView.isRefreshing}
+                      onClick={() => {
+                        void refreshModels()
+                      }}
+                    >
+                      {modelView.isRefreshing
+                        ? t('settings.models.refreshing')
+                        : t('settings.models.refresh')}
+                    </button>
+                  </div>
+
+                  {modelView.showSelect ? (
+                    <select
+                      id="settings-model-select"
+                      className="select"
+                      value={modelView.selectValue}
+                      onChange={(event) => {
+                        const selection = selectModelOption(event.target.value, form.model)
+                        setModelMode(selection.mode)
+                        updateForm('model', selection.model)
+                      }}
+                      aria-describedby="settings-model-status settings-model-error"
+                    >
+                      {modelView.options.map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {option.isCurrent && !option.fromRemote
+                            ? `${option.label} (${t('settings.models.current')})`
+                            : option.label}
+                        </option>
+                      ))}
+                      <option value={MANUAL_MODEL_OPTION}>
+                        {t('settings.models.manual')}
+                      </option>
+                    </select>
+                  ) : null}
+
+                  {modelView.showManualInput ? (
+                    <input
+                      id="settings-model-manual"
+                      className="input"
+                      type="text"
+                      value={form.model}
+                      onChange={(event) => {
+                        setModelMode('manual')
+                        updateForm('model', event.target.value)
+                      }}
+                      placeholder={t('settings.modelPlaceholder')}
+                      spellCheck={false}
+                      aria-label={t('settings.models.manual')}
+                      aria-describedby="settings-model-status settings-model-error"
+                    />
+                  ) : null}
+
+                  <p className="field__hint" id="settings-model-status">
+                    {modelView.mode === 'manual'
+                      ? `${modelListMessage} ${t('settings.models.manualHint')}`
+                      : modelListMessage}
+                  </p>
+                  <p className="field__error" id="settings-model-error" role="alert">
+                    {modelListError ?? ''}
+                  </p>
                 </div>
 
                 <div className="field field--full">

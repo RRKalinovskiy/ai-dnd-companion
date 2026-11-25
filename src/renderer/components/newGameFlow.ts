@@ -11,7 +11,7 @@ import type { TranslationKey } from '../../i18n'
  * The topbar action first asks where the character belongs: the current world
  * (the existing builder path) or a brand-new world (world wizard -> builder ->
  * `game:start-hero`). Keeping the state transitions pure makes the guard
- * (`combat !== null`) and the IPC handoff testable without mounting React.
+ * (live combat only) and the IPC handoff testable without mounting React.
  */
 
 export type NewGameMode = 'current-world' | 'new-world'
@@ -71,13 +71,15 @@ export function newGameWorldCreated(
 }
 
 /**
- * A character/hero switch must never happen while a combat object exists,
- * including a just-ended combat that is still shown in its result window.
+ * A character/hero switch must never happen while a live combat exists. A
+ * finished encounter (`status === 'ended'`) keeps its result in the snapshot
+ * for the result window, but it no longer owns the session selection: blocking
+ * on it would make a new world impossible forever after the first fight.
  */
 export function isNewGameBlocked(
   combat: GameSnapshot['combat'] | null | undefined
 ): boolean {
-  return combat !== null && combat !== undefined
+  return combat !== null && combat !== undefined && combat.status !== 'ended'
 }
 
 export interface SubmitNewWorldHeroOptions {

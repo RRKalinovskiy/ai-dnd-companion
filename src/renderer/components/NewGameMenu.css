@@ -1,0 +1,349 @@
+/*
+ * Two-column new-game menu.
+ *
+ * The dialog shell owns the viewport height; this component owns only its own
+ * grid. Both columns can shrink to zero, so the menu never causes horizontal
+ * scrolling at 1366 px or on a narrow window.
+ */
+
+.ng-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2);
+}
+
+.ng-menu > * {
+  min-width: 0;
+}
+
+.ng-menu__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.ng-menu__header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ng-menu__header--row {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ng-menu__header--row > div {
+  min-width: 0;
+}
+
+.ng-menu__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.ng-menu__subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.ng-menu__count {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+/* Preset ------------------------------------------------------------------ */
+
+.ng-menu__preset {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: default;
+}
+
+.ng-menu__preset input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.ng-menu__preset-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ng-menu__preset-label {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.ng-menu__preset-description {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Five decorative wizard dots. */
+.ng-menu__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.ng-menu__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ng-menu__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--border-strong);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--surface-sunken);
+}
+
+.ng-menu__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.ng-menu__description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ng-menu__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+}
+
+.ng-menu__create {
+  width: 100%;
+}
+
+/* Hero list --------------------------------------------------------------- */
+
+.ng-menu__heroes {
+  min-height: 0;
+}
+
+.ng-menu__search {
+  display: block;
+}
+
+.ng-menu__message {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.ng-menu__message--error {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.ng-menu__message--error p {
+  margin: 0;
+}
+
+.ng-menu__detail {
+  max-width: 100%;
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ng-menu__empty {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+.ng-menu__empty-title {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ng-menu__scroller {
+  min-height: 0;
+  max-height: clamp(220px, 48vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: var(--space-1);
+}
+
+.ng-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ng-menu__hero-item {
+  min-width: 0;
+}
+
+.ng-menu__hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  color: var(--text);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ng-menu__hero:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+.ng-menu__hero:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ng-menu__hero--active {
+  border-color: var(--border-strong);
+}
+
+.ng-menu__hero--selected {
+  background: var(--surface-sunken);
+  border-color: var(--border-strong);
+}
+
+.ng-menu__hero:disabled {
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.ng-menu__hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ng-menu__hero-name {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ng-menu__hero-classes {
+  color: var(--accent-strong);
+  font-size: 13px;
+}
+
+.ng-menu__hero-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ng-menu__hero-badges {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  max-width: 45%;
+}
+
+.ng-menu__hero-badges .badge {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ng-menu__hero-hint {
+  margin: 4px 0 0;
+  padding: 0 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.ng-menu__action-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .ng-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-menu__scroller {
+    max-height: none;
+  }
+}

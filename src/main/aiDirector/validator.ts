@@ -8,11 +8,14 @@ import {
 } from '@shared/director'
 import type { QualityTier, QuestStatus, RelatedEntityKind } from '@shared/phase6'
 
+import { parseDirectorJson } from './jsonExtract'
+
 /**
  * The single AI director validator (freeze §2.4).
  *
- * Pipeline: raw size/depth -> JSON parse -> strict envelope -> turnId/seq ->
- * text safety -> batch rules -> allowlist -> policy/state -> receipts.
+ * Pipeline: raw size/depth -> strict parse or fence/prose extraction -> strict
+ * envelope -> turnId/seq -> text safety -> batch rules -> allowlist ->
+ * policy/state -> receipts.
  *
  * This module is pure: it never writes state, calls a provider or touches the
  * database. Accepted directives are returned as `pending` receipts with a
@@ -486,11 +489,15 @@ function parseEnvelope(raw: unknown): EnvelopeParseResult {
     if (byteLength(raw) > MAX_RAW_RESPONSE_BYTES) {
       return { ok: false, code: 'invalid-json' }
     }
-    try {
-      candidate = JSON.parse(raw) as unknown
-    } catch {
-      return { ok: false, code: 'invalid-json' }
+
+    // Strict parse first, then the first `{` .. last `}` slice. Fenced JSON,
+    // a BOM or prose around the object is accepted; a broken envelope still
+    // fails here as typed `invalid-json` for the repair retry.
+    const parsed = parseDirectorJson(raw)
+    if (!parsed.ok) {
+      return { ok: false, code: parsed.code }
     }
+    candidate = parsed.value
   } else {
     const serialized = tryStringify(raw)
     if (serialized === undefined) {

@@ -6,6 +6,7 @@ import type {
   GameIntent,
   GameSnapshot
 } from '../shared/contracts'
+import type { AiModelListResult } from '../shared/models'
 import type {
   DirectorConfirmRequest,
   DirectorConfirmResponse,
@@ -48,6 +49,8 @@ import type {
   SuccessorCreateRequest
 } from '../shared/heroCreation'
 import type {
+  LoadHeroSessionRequest,
+  LoadHeroSessionResult,
   StartHeroRequest,
   StartHeroResult
 } from '../shared/newGame'
@@ -68,7 +71,9 @@ const baseApi: Omit<DndApi, 'test'> = {
     getSnapshot: () => invoke<GameSnapshot>(IpcChannels.gameGetSnapshot),
     dispatch: (intent: GameIntent) => invoke<GameSnapshot>(IpcChannels.gameDispatch, intent),
     startHero: (request: StartHeroRequest) =>
-      invoke<StartHeroResult>(IpcChannels.gameStartHero, request)
+      invoke<StartHeroResult>(IpcChannels.gameStartHero, request),
+    loadHeroSession: (request: LoadHeroSessionRequest) =>
+      invoke<LoadHeroSessionResult>(IpcChannels.gameLoadHeroSession, request)
   },
   ai: {
     getSettings: () => invoke<AiSettings>(IpcChannels.aiGetSettings),
@@ -81,6 +86,9 @@ const baseApi: Omit<DndApi, 'test'> = {
       invoke<DirectorTurnResponse>(IpcChannels.aiDirectorTurn, request),
     directorConfirm: (request: DirectorConfirmRequest) =>
       invoke<DirectorConfirmResponse>(IpcChannels.aiDirectorConfirm, request)
+  },
+  settings: {
+    listModels: () => invoke<AiModelListResult>(IpcChannels.settingsListModels)
   },
   chat: {
     load: (request: ChatLoadRequest = {}) =>

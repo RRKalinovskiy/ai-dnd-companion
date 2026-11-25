@@ -35,7 +35,9 @@ export const AiDirectorCompletionRequestSchema = z
   .object({
     systemPrompt: z.string().min(1).max(8000),
     userPrompt: z.string().min(1).max(30_000),
-    maxOutputTokens: z.number().int().min(1).max(4000).optional()
+    maxOutputTokens: z.number().int().min(1).max(4000).optional(),
+    /** Host-only sampling override; used by the single JSON repair retry. */
+    temperature: z.number().min(0).max(2).optional()
   })
   .strict()
 export type AiDirectorCompletionRequest = z.infer<typeof AiDirectorCompletionRequestSchema>

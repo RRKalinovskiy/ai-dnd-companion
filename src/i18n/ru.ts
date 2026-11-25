@@ -1536,6 +1536,28 @@ export const ru = {
   'settings.networkOffNote':
     'AI работает через ключ в настройках; сеть отключена флагом.',
 
+  // Model catalogue ---------------------------------------------------------
+  'settings.models.refresh': 'Обновить список',
+  'settings.models.refreshing': 'Обновляю…',
+  'settings.models.manual': 'Ввести вручную',
+  'settings.models.manualHint': 'Введите идентификатор модели — он сохранится как есть.',
+  'settings.models.current': 'текущая',
+  'settings.models.loading': 'Загружаю список моделей…',
+  'settings.models.loaded':
+    'Моделей: {count}. Список получен по сохранённым настройкам.',
+  'settings.models.empty': 'Провайдер не вернул моделей. Введите имя модели вручную.',
+  'settings.models.unavailable': 'Список моделей недоступен. Введите имя модели вручную.',
+  'settings.models.errorKey': 'Сначала сохраните API-ключ.',
+  'settings.models.errorAuth': 'Провайдер отклонил ключ (HTTP 401/403). Проверьте ключ.',
+  'settings.models.errorNotFound': 'Endpoint не поддерживает /models. Введите имя модели вручную.',
+  'settings.models.errorTimeout': 'Провайдер не ответил вовремя. Введите имя модели вручную.',
+  'settings.models.errorNetwork': 'Не удалось связаться с провайдером. Проверьте baseUrl и сеть.',
+  'settings.models.errorResponse': 'Провайдер вернул некорректный список моделей.',
+  'settings.models.errorOther': 'Провайдер отклонил запрос списка моделей.',
+  'settings.models.errorSettings': 'Не удалось прочитать настройки AI.',
+  'settings.models.errorNotSupported':
+    'Этот хост не поддерживает список моделей. Введите имя модели вручную.',
+
   // Test tools (dev/QA sandbox) --------------------------------------------
   'testTools.title': 'Тестирование',
   'testTools.statusIdle': 'Тестовая сцена не открыта.',
@@ -1961,6 +1983,45 @@ export const ru = {
     'Не удалось начать новую игру. Данные героя сохранены в форме — попробуйте ещё раз.',
   'newGame.error.reload':
     'Сессия создана, но интерфейс не перезагрузился. Обновите состояние.',
+
+  // New game menu (W7.2) ----------------------------------------------------
+  'newGame.menu.title': 'Выбор мира и героя',
+  'newGame.menu.subtitle': 'Создайте новый мир или продолжите сохранённого героя.',
+  'newGame.menu.newWorld.title': 'Новый мир',
+  'newGame.menu.newWorld.subtitle': 'Настройки нового мира',
+  'newGame.menu.preset.standard': 'Стандарт (Базовое Фэнтези)',
+  'newGame.menu.preset.standard.description':
+    'Героическое фэнтези, светлая надежда, длинная кампания, сбалансированные бои.',
+  'newGame.menu.description':
+    'Базовое описание: героическое приключение в классическом фэнтези — древние руины, пограничные города и путь от первого слуха до большой угрозы.',
+  'newGame.menu.createWorld': 'Создать новый мир',
+  'newGame.menu.heroes.title': 'Список созданных героев',
+  'newGame.menu.heroes.subtitle': 'Выберите героя, чтобы продолжить его сессию.',
+  'newGame.menu.heroes.count': 'Героев: {count}',
+  'newGame.menu.heroes.search': 'Поиск героя',
+  'newGame.menu.heroes.searchPlaceholder': 'Имя, класс, народ или мир',
+  'newGame.menu.heroes.listLabel': 'Созданные герои',
+  'newGame.menu.heroes.loading': 'Загружаю героев…',
+  'newGame.menu.heroes.empty.title': 'Героев пока нет',
+  'newGame.menu.heroes.empty.body':
+    'Создайте новый мир — первый герой появится сразу после его сборки.',
+  'newGame.menu.heroes.noMatches': 'По запросу «{query}» никого не найдено.',
+  'newGame.menu.heroes.error': 'Не удалось загрузить героев.',
+  'newGame.menu.heroes.retry': 'Повторить',
+  'newGame.menu.hero.classes.none': 'Без класса',
+  'newGame.menu.hero.active': 'Активный',
+  'newGame.menu.hero.noSession':
+    'Нет сохранённой сессии — этого героя нельзя продолжить.',
+  'newGame.menu.hero.deadHint': 'Погибшего героя нельзя выбрать для продолжения.',
+  'newGame.menu.hero.archivedHint': 'Архивного героя нельзя выбрать для продолжения.',
+  'newGame.menu.hero.error': 'Не удалось открыть сессию героя.',
+  'newGame.menu.hero.status.draft': 'Черновик',
+  'newGame.menu.hero.status.active': 'Активный',
+  'newGame.menu.hero.status.dead': 'Погиб',
+  'newGame.menu.hero.status.archived': 'Архив',
+  'newGame.menu.hero.gender.male': 'Мужской',
+  'newGame.menu.hero.gender.female': 'Женский',
+  'newGame.menu.hero.gender.unspecified': 'Пол не указан',
 
   // Errors ------------------------------------------------------------------
   'errors.generic': 'Что-то пошло не так. Попробуйте ещё раз.',

@@ -27,6 +27,7 @@ import type {
   SpellEffect
 } from '@shared/contracts'
 import type { DndApi } from '@shared/ipc'
+import type { AiModelListResult } from '@shared/models'
 import type {
   DirectorConfirmRequest,
   DirectorConfirmResponse,
@@ -49,8 +50,12 @@ import {
   type WorldSummaryView
 } from '@shared/worldIpc'
 import {
+  LoadHeroSessionRequestSchema,
+  NEW_GAME_SESSION_NOT_FOUND_MESSAGE,
   StartHeroRequestSchema,
   StartHeroResultSchema,
+  type LoadHeroSessionRequest,
+  type LoadHeroSessionResult,
   type StartHeroRequest,
   type StartHeroResult
 } from '@shared/newGame'
@@ -2273,6 +2278,14 @@ function createMockApiInternal(): DndApi {
         chatSeq = 0
 
         return StartHeroResultSchema.parse({ snapshot: cloneSnapshot(snapshot) })
+      },
+      loadHeroSession: async (
+        request: LoadHeroSessionRequest
+      ): Promise<LoadHeroSessionResult> => {
+        // The browser host has no persisted hero rows; mirror the host's typed
+        // "no saved session" outcome so the menu disables the card.
+        LoadHeroSessionRequestSchema.parse(request)
+        throw new Error(NEW_GAME_SESSION_NOT_FOUND_MESSAGE)
       }
     },
     ai: {
@@ -2327,6 +2340,15 @@ function createMockApiInternal(): DndApi {
           message: 'В демо-режиме предложения мастера недоступны.'
         }
       }
+    },
+    settings: {
+      // The browser demo has no provider connection, so it reports the
+      // endpoint as unsupported instead of inventing a model catalogue.
+      listModels: async (): Promise<AiModelListResult> => ({
+        models: [],
+        source: 'unavailable',
+        code: 'not-supported'
+      })
     },
     chat: {
       load: async (request = {}) => {

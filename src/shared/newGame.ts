@@ -6,7 +6,12 @@ import {
   type CharacterBuildInput,
   type GameSnapshot
 } from './contracts'
-import { WorldIdSchema, type HeroId, type WorldId } from './world'
+import {
+  HeroIdSchema,
+  WorldIdSchema,
+  type HeroId,
+  type WorldId
+} from './world'
 
 /**
  * `game:start-hero` contract (Phase 7 W7).
@@ -37,9 +42,34 @@ export const StartHeroResultSchema = z
   .strict()
 export type StartHeroResult = z.infer<typeof StartHeroResultSchema>
 
-/** Renderer-facing method exposed as `window.dnd.game.startHero`. */
+/**
+ * `game:load-hero-session` contract (W7.2).
+ *
+ * The renderer names one hero of one world. Main verifies the pair,
+ * reads the latest hero-scoped snapshot and activates both pointers before the
+ * session is swapped. A hero without a persisted session is a typed
+ * `session-not-found`, never an empty or foreign session.
+ */
+export const LoadHeroSessionRequestSchema = z
+  .object({
+    worldId: WorldIdSchema,
+    heroId: HeroIdSchema
+  })
+  .strict()
+export type LoadHeroSessionRequest = z.infer<typeof LoadHeroSessionRequestSchema>
+
+/** `game:load-hero-session` response: the persisted v3 snapshot. */
+export const LoadHeroSessionResultSchema = z
+  .object({
+    snapshot: GameSnapshotSchema
+  })
+  .strict()
+export type LoadHeroSessionResult = z.infer<typeof LoadHeroSessionResultSchema>
+
+/** Renderer-facing methods exposed as `window.dnd.game`. */
 export interface StartHeroApi {
   startHero(request: StartHeroRequest): Promise<StartHeroResult>
+  loadHeroSession(request: LoadHeroSessionRequest): Promise<LoadHeroSessionResult>
 }
 
 /**
@@ -55,9 +85,33 @@ export type NewGameIpcErrorCode =
   | 'world-ending'
   | 'world-ended'
   | 'hero-name-conflict'
+  | 'hero-not-found'
+  | 'hero-cross-world'
   | 'hero-unavailable'
+  | 'session-not-found'
+  | 'session-invalid'
   | 'session-failed'
   | 'storage-failed'
+
+/**
+ * Stable message for a hero without a persisted session.
+ *
+ * Electron serializes a rejected handler as an `Error` that keeps only the
+ * message, so the renderer classifies this expected outcome by this constant
+ * instead of a non-serializable `code` property.
+ */
+export const NEW_GAME_SESSION_NOT_FOUND_MESSAGE = 'У героя нет сохранённой сессии.'
+
+/** True when a bridge rejection is the expected "no saved session" result. */
+export function isSessionNotFoundFailure(error: unknown): boolean {
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string'
+        ? error
+        : ''
+  return message.includes(NEW_GAME_SESSION_NOT_FOUND_MESSAGE)
+}
 
 /** Typed main-side new-game failure. */
 export class NewGameIpcError extends Error {

@@ -6,9 +6,13 @@ import {
   type GameSnapshot
 } from '@shared/contracts'
 import { GameSnapshotV3Schema } from '@shared/phase6'
-import { newGameSessionId } from '@shared/newGame'
+import {
+  NEW_GAME_SESSION_NOT_FOUND_MESSAGE,
+  newGameSessionId
+} from '@shared/newGame'
 import {
   HeroCreateInputSchema,
+  HeroIdSchema,
   WorldIdSchema,
   legacyCampaignStateDefault,
   type Hero,
@@ -18,10 +22,11 @@ import {
   type World,
   type WorldId
 } from '@shared/world'
+import { StorageScopeError } from '@storage/repositories'
 import type { Storage } from '@storage/types'
 
 import { GameServiceError, type GameService } from './gameService'
-import { HeroServiceError, type HeroService } from './heroService'
+import { HeroServiceError, type HeroCard, type HeroService } from './heroService'
 
 /**
  * New-game orchestration: one world + one built character = one persisted v3
@@ -54,7 +59,10 @@ export type NewGameStorage = Pick<
 
 export interface NewGameServiceOptions {
   storage: NewGameStorage
-  heroes: Pick<HeroService, 'listHeroes' | 'createHero' | 'switchActiveHero'>
+  heroes: Pick<
+    HeroService,
+    'listHeroes' | 'getHero' | 'createHero' | 'switchActiveHero'
+  >
   game: Pick<GameService, 'loadSession'>
   /** Injected for deterministic `campaign.startedAt` in tests. */
   now?: () => Date
@@ -62,13 +70,18 @@ export interface NewGameServiceOptions {
 
 export type NewGameServiceErrorCode =
   | 'invalid-world-id'
+  | 'invalid-hero-id'
   | 'invalid-build'
   | 'world-not-found'
   | 'world-archived'
   | 'world-ending'
   | 'world-ended'
   | 'hero-name-conflict'
+  | 'hero-not-found'
+  | 'hero-cross-world'
   | 'hero-unavailable'
+  | 'session-not-found'
+  | 'session-invalid'
   | 'session-failed'
   | 'storage-failed'
 
@@ -122,6 +135,92 @@ export class NewGameService {
     build: CharacterBuildInput
   ): Promise<GameSnapshot> {
     return this.enqueue(() => this.startHeroSessionInner(worldId, build))
+  }
+
+  /**
+   * Continues an existing hero from its latest persisted session (W7.2).
+   *
+   * Unlike `startHeroSession`, nothing is created: the hero and the snapshot
+   * must both already exist. The snapshot is validated and attributed to the
+   * named world/hero before any pointer changes, so a missing, foreign or
+   * legacy session leaves the current game untouched.
+   */
+  async loadHeroSession(worldId: WorldId, heroId: HeroId): Promise<GameSnapshot> {
+    return this.enqueue(() => this.loadHeroSessionInner(worldId, heroId))
+  }
+
+  private async loadHeroSessionInner(
+    worldId: WorldId,
+    heroId: HeroId
+  ): Promise<GameSnapshot> {
+    const world = this.readWorld(worldId)
+
+    const parsedHeroId = HeroIdSchema.safeParse(heroId)
+    if (!parsedHeroId.success) {
+      throw new NewGameServiceError(
+        'invalid-hero-id',
+        'Некорректный идентификатор героя.'
+      )
+    }
+
+    let card: HeroCard
+    try {
+      card = await this.heroes.getHero(world.id, parsedHeroId.data)
+    } catch (error: unknown) {
+      throw this.mapFailure(error)
+    }
+    if (card.status === 'dead' || card.status === 'archived') {
+      throw new NewGameServiceError(
+        'hero-unavailable',
+        'Этот герой не может продолжить сессию.'
+      )
+    }
+
+    let record
+    try {
+      record = this.storage.snapshots.latestByHero(world.id, card.id)
+    } catch (error: unknown) {
+      if (error instanceof StorageScopeError) {
+        throw new NewGameServiceError(
+          'hero-cross-world',
+          'Герой принадлежит другому миру.',
+          { cause: error }
+        )
+      }
+      throw new NewGameServiceError(
+        'storage-failed',
+        'Не удалось прочитать сессию героя.',
+        { cause: error }
+      )
+    }
+    if (record === null) {
+      throw new NewGameServiceError(
+        'session-not-found',
+        NEW_GAME_SESSION_NOT_FOUND_MESSAGE
+      )
+    }
+
+    const snapshot = record.snapshot
+    if (
+      snapshot.schemaVersion !== 3 ||
+      snapshot.worldId !== world.id ||
+      snapshot.heroId !== card.id
+    ) {
+      throw new NewGameServiceError(
+        'session-invalid',
+        'Сохранённая сессия героя повреждена.'
+      )
+    }
+
+    try {
+      this.activateWorld(world)
+      await this.heroes.switchActiveHero(world.id, card.id)
+      return await this.loadSnapshot(snapshot)
+    } catch (error: unknown) {
+      // A pointer without a loaded session would be a broken continuation.
+      await this.rollbackActiveHero(world, card.id)
+      throw this.mapFailure(error)
+    }
   }
 
   private async startHeroSessionInner(
@@ -547,12 +646,14 @@ export class NewGameService {
                 ? 'world-ended'
                 : error.code === 'invalid-hero-input'
                   ? 'invalid-build'
-                  : error.code === 'hero-unavailable' ||
-                      error.code === 'hero-not-found'
-                    ? 'hero-unavailable'
-                    : error.code === 'storage-failed'
-                      ? 'storage-failed'
-                      : 'session-failed'
+                  : error.code === 'hero-cross-world'
+                    ? 'hero-cross-world'
+                    : error.code === 'hero-unavailable' ||
+                        error.code === 'hero-not-found'
+                      ? 'hero-unavailable'
+                      : error.code === 'storage-failed'
+                        ? 'storage-failed'
+                        : 'session-failed'
       return new NewGameServiceError(mapped, error.message, { cause: error })
     }
     if (error instanceof GameServiceError) {

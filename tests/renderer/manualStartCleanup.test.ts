@@ -30,6 +30,15 @@ describe('V0 manual-start cleanup', () => {
     expect(app).toContain('<CombatHost')
   })
 
+  it('wires the topbar and new-game menu to the live-combat guard', () => {
+    const app = source('src/renderer/App.tsx')
+
+    expect(app).toContain('const newGameBlocked = isNewGameBlocked(snapshot?.combat ?? null)')
+    expect(app).toContain('createCharacterDisabled={newGameBlocked}')
+    expect(app).not.toContain('createCharacterDisabled={combatActive}')
+    expect(app).toContain('<NewGameMenu')
+  })
+
   it('does not expose combat.start through preload or the renderer intent schema', () => {
     const preload = source('src/preload/index.ts')
     expect(preload).not.toContain('combat.start')

@@ -112,7 +112,15 @@ const FORBIDDEN_HEADER_NAMES = new Set([
   'set-cookie'
 ])
 
-function buildHeaders(settings: AiSettings, apiKey: string): Record<string, string> {
+/**
+ * Builds the exact headers used for chat and catalogue requests. Exported so
+ * the model list in main authenticates the same way as a completion, including
+ * the OpenCode session header, without duplicating the key policy.
+ */
+export function buildProviderHeaders(
+  settings: AiSettings,
+  apiKey: string
+): Record<string, string> {
   const headers: Record<string, string> = {}
 
   for (const [key, value] of Object.entries(settings.headers)) {
@@ -230,7 +238,7 @@ async function requestChatCompletion(
   return withTimeout(async (signal) => {
     const response = await fetch(joinUrl(settings.baseUrl, 'chat/completions'), {
       method: 'POST',
-      headers: buildHeaders(settings, apiKey),
+      headers: buildProviderHeaders(settings, apiKey),
       body: JSON.stringify({
         model: settings.model,
         messages,
@@ -314,7 +322,7 @@ export function createAiProvider(settings: AiSettings, apiKey: string): AiProvid
           async (signal) => {
             const response = await fetch(joinUrl(config.baseUrl, 'models'), {
               method: 'GET',
-              headers: buildHeaders(config, apiKey),
+              headers: buildProviderHeaders(config, apiKey),
               signal
             })
 
@@ -407,7 +415,7 @@ export function createAiProvider(settings: AiSettings, apiKey: string): AiProvid
         ],
         {
           maxTokens: request.maxOutputTokens ?? 1000,
-          temperature: 0.3
+          temperature: request.temperature ?? 0.3
         }
       )
       const content = completion.choices[0]?.message.content

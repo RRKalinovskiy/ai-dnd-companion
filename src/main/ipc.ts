@@ -68,16 +68,23 @@ import {
   type WorldSummaryView
 } from '../shared/worldIpc'
 import {
+  LoadHeroSessionRequestSchema,
+  LoadHeroSessionResultSchema,
   StartHeroRequestSchema,
   StartHeroResultSchema,
   NewGameIpcError,
   type NewGameIpcErrorCode,
+  type LoadHeroSessionResult,
   type StartHeroResult
 } from '../shared/newGame'
 import {
   DirectorConfirmRequestSchema,
   DirectorConfirmResponseSchema
 } from '../shared/ai'
+import {
+  AiModelListResultSchema,
+  type AiModelListResult
+} from '../shared/models'
 import { isFeatureEnabled } from '../shared/features'
 import { IpcChannels, type IpcChannel } from '../shared/ipc'
 import {
@@ -142,6 +149,8 @@ export interface GameService {
  */
 export interface NewGameServicePort {
   startHeroSession(worldId: WorldId, build: CharacterBuildInput): Promise<unknown>
+  /** Continues an existing hero from its latest persisted v3 snapshot. */
+  loadHeroSession?(worldId: WorldId, heroId: HeroId): Promise<unknown>
 }
 
 export interface SettingsService {
@@ -155,6 +164,8 @@ export interface SettingsService {
 export interface AiService {
   testConnection(): Promise<AiConnectionTest>
   narrate(request: AiNarrationRequest): Promise<AiNarrationResponse>
+  /** Settings-only discovery; optional so chat-only test doubles stay valid. */
+  listModels?(): Promise<AiModelListResult>
 }
 
 /**
@@ -300,6 +311,9 @@ const ApiKeySchema = z
   .trim()
   .min(1, 'API-ключ не может быть пустым.')
   .max(4096, 'API-ключ слишком длинный.')
+
+/** Channels that must receive no payload at all, not even `{}`. */
+const NoArgumentsSchema = z.tuple([])
 
 function policy(fallbackMessage: string, exposeServiceError = false): HandlerPolicy {
   return { fallbackMessage, exposeServiceError }
@@ -527,13 +541,18 @@ const NEW_GAME_ERROR_CODES: Record<
   NewGameIpcErrorCode
 > = {
   'invalid-world-id': 'invalid-new-game-input',
+  'invalid-hero-id': 'invalid-new-game-input',
   'invalid-build': 'invalid-new-game-input',
   'world-not-found': 'world-not-found',
   'world-archived': 'world-archived',
   'world-ending': 'world-ending',
   'world-ended': 'world-ended',
   'hero-name-conflict': 'hero-name-conflict',
+  'hero-not-found': 'hero-not-found',
+  'hero-cross-world': 'hero-cross-world',
   'hero-unavailable': 'hero-unavailable',
+  'session-not-found': 'session-not-found',
+  'session-invalid': 'session-invalid',
   'session-failed': 'session-failed',
   'storage-failed': 'storage-failed'
 }
@@ -648,9 +667,48 @@ function registerNewGameHandlers(
     const result: StartHeroResult = { snapshot }
     return assertResponse(StartHeroResultSchema, result, 'новая игра')
   })
+
+  registerNewGameHandler(ipc, IpcChannels.gameLoadHeroSession, async (payload) => {
+    const request = LoadHeroSessionRequestSchema.parse(payload)
+
+    if (
+      newGameService === undefined ||
+      typeof newGameService.loadHeroSession !== 'function'
+    ) {
+      throw new NewGameIpcError(
+        'new-game-unavailable',
+        'Продолжение героя недоступно в этом хосте.'
+      )
+    }
+
+    const snapshot = assertResponse(
+      GameSnapshotSchema,
+      await newGameService.loadHeroSession(request.worldId, request.heroId),
+      'сессия героя'
+    )
+
+    if (
+      snapshot.schemaVersion !== 3 ||
+      snapshot.worldId !== request.worldId ||
+      snapshot.world.id !== request.worldId ||
+      snapshot.heroId !== request.heroId
+    ) {
+      throw new NewGameIpcError(
+        'invalid-new-game-response',
+        'Хост вернул сессию другого мира или героя.'
+      )
+    }
+
+    const result: LoadHeroSessionResult = { snapshot }
+    return assertResponse(LoadHeroSessionResultSchema, result, 'сессия героя')
+  })
 }
 
-function registerSettingsHandlers(ipc: IpcRegistrar, settingsService: SettingsService): void {
+function registerSettingsHandlers(
+  ipc: IpcRegistrar,
+  settingsService: SettingsService,
+  aiService?: Pick<AiService, 'listModels'>
+): void {
   registerHandler(
     ipc,
     IpcChannels.aiGetSettings,
@@ -695,6 +753,34 @@ function registerSettingsHandlers(ipc: IpcRegistrar, settingsService: SettingsSe
     policy('Не удалось импортировать ключ из OpenCode.', true),
     async () => {
       await settingsService.importOpenCodeKey()
+    }
+  )
+
+  /**
+   * Model discovery. The saved provider configuration and key are resolved in
+   * main; the renderer cannot aim this request at another endpoint. A host
+   * without a catalogue returns `not-supported` instead of invented models.
+   */
+  registerHandler(
+    ipc,
+    IpcChannels.settingsListModels,
+    policy('Не удалось получить список моделей AI.', true),
+    async (...args: unknown[]) => {
+      NoArgumentsSchema.parse(args)
+      const listModels = aiService?.listModels
+      if (listModels === undefined) {
+        return {
+          models: [],
+          source: 'unavailable',
+          code: 'not-supported'
+        } satisfies AiModelListResult
+      }
+
+      return assertResponse(
+        AiModelListResultSchema,
+        await listModels.call(aiService),
+        'список моделей'
+      )
     }
   )
 }
@@ -1690,7 +1776,7 @@ function registerAppHandlers(ipc: IpcRegistrar, getVersion: () => string): void 
 export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   registerGameHandlers(deps.ipc, deps.gameService)
   registerNewGameHandlers(deps.ipc, deps.newGameService)
-  registerSettingsHandlers(deps.ipc, deps.settingsService)
+  registerSettingsHandlers(deps.ipc, deps.settingsService, deps.aiService)
   registerAiHandlers(deps.ipc, deps.gameService, deps.aiService, deps.directorService)
 
   // Chat always reads the main-owned active world. Without both ports there is

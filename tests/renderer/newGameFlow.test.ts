@@ -92,10 +92,14 @@ describe('new game flow model', () => {
     expect(newGameWorldCreated(current, makeWorld())).toBe(current)
   })
 
-  it('blocks every hero/world switch while a combat object exists', () => {
+  it('blocks every hero/world switch while a combat object is live', () => {
     expect(isNewGameBlocked(null)).toBe(false)
     expect(isNewGameBlocked(undefined)).toBe(false)
     expect(isNewGameBlocked({} as GameSnapshot['combat'])).toBe(true)
+    expect(isNewGameBlocked({ status: 'setup' } as GameSnapshot['combat'])).toBe(true)
+    expect(isNewGameBlocked({ status: 'active' } as GameSnapshot['combat'])).toBe(true)
+    // A finished encounter keeps its result but must not lock a new world.
+    expect(isNewGameBlocked({ status: 'ended' } as GameSnapshot['combat'])).toBe(false)
   })
 })
 
@@ -141,6 +145,23 @@ describe('submitNewWorldHero', () => {
     expect(result).toEqual({ ok: false, reason: 'combat' })
     expect(startHero).not.toHaveBeenCalled()
     expect(reload).not.toHaveBeenCalled()
+  })
+
+  it('submits after an ended combat', async () => {
+    const startHero = vi.fn(async () => makeResult())
+    const reload = vi.fn(async () => undefined)
+
+    const result = await submitNewWorldHero({
+      api: makeApi(startHero),
+      reload,
+      worldId: WORLD_ID,
+      build: makeBuild(),
+      combat: { status: 'ended' } as GameSnapshot['combat']
+    })
+
+    expect(result).toEqual({ ok: true })
+    expect(startHero).toHaveBeenCalledTimes(1)
+    expect(reload).toHaveBeenCalledTimes(1)
   })
 
   it('keeps the builder and does not reload when the host rejects', async () => {

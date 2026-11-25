@@ -8,6 +8,7 @@ import { AiServiceError } from '../services/aiService'
 import { buildDirectorSystemPrompt } from './directorPrompt'
 import {
   DirectorProviderError,
+  type DirectorProviderCompletionOptions,
   type DirectorProviderOutput,
   type DirectorProviderPort
 } from './directorService'
@@ -29,14 +30,20 @@ export function createDirectorProviderAdapter(
   source: DirectorCompletionSource
 ): DirectorProviderPort {
   return {
-    async complete(context: DirectorTurnContext): Promise<DirectorProviderOutput> {
+    async complete(
+      context: DirectorTurnContext,
+      options: DirectorProviderCompletionOptions = {}
+    ): Promise<DirectorProviderOutput> {
       let completion: AiDirectorCompletion
 
       try {
         completion = await source.completeDirector({
           systemPrompt: buildDirectorSystemPrompt(context),
           userPrompt: context.userPrompt,
-          maxOutputTokens: MAX_OUTPUT_TOKENS
+          maxOutputTokens: options.maxOutputTokens ?? MAX_OUTPUT_TOKENS,
+          ...(options.temperature !== undefined
+            ? { temperature: options.temperature }
+            : {})
         })
       } catch (error: unknown) {
         throw mapProviderError(error)
