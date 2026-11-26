@@ -19,6 +19,7 @@ assets/
   portraits/          character, companion and enemy busts (128×128 SVG)
   items/              six shop goods (256×256 PNG)
   items/equipment/    armor and weapons (256×256 PNG, file name = catalog id)
+  spells/             47 combat spell icons (128×128 PNG, C23–C25)
   registry.ts         id → asset map + name aliases + fallback helpers
 ```
 
@@ -78,6 +79,14 @@ assets/
 5. Update [docs/asset-sources.md](../../../docs/asset-sources.md) and
    [docs/icon-preview.html](../../../docs/icon-preview.html).
 6. Check the new icon at 64/48/32 px next to the rest of the set.
+
+## Spell icons
+
+- Only the 47 PNGs referenced by `assets/incoming/spell-icons/spell-icon-map.json`
+  are copied to `spells/`; `C25_09_freeze.png` is unused and stays out.
+- `src/renderer/components/spellIcons.ts` maps the 319 SRD spell ids to those
+  files and returns `null` for homebrew ids, which render a neutral rune.
+- Do not add the whole Colorless Lab archive, contact sheets or preview images.
 
 ## Licensing
 

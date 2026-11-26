@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type {
   CSSProperties,
   KeyboardEvent as ReactKeyboardEvent,
@@ -11,6 +11,10 @@ import { useI18n } from '../../i18n'
 import { Portrait } from './Portrait'
 import { CombatSetup } from './CombatSetup'
 import { CombatResultCard } from './CombatResultCard'
+import CombatHotbar from './CombatHotbar'
+import type { HotbarTab } from './combatHotbarModel'
+import { spellAreaCells } from './spellArea'
+import type { SpellArea } from './spellArea'
 import {
   activeCombatant,
   bossPhaseLabel,
@@ -60,8 +64,6 @@ export interface CombatWindowProps {
   onNextTurn: () => void
   onEnd: () => void
   onClose: () => void
-  /** Opens the existing spell panel above the combat window. */
-  onOpenSpells?: () => void
   /** Optional V1 placeholder; no AI call is made by the result card. */
   onHandoffToAi?: () => void
 }
@@ -295,11 +297,13 @@ interface TurnConsoleProps {
   canAttack: boolean
   canAdvance: boolean
   canControlActive: boolean
+  canOpenSpells: boolean
+  attackTitle: string
   onSelectTarget: (id: string) => void
   onAttack: () => void
   onNextTurn: () => void
   onEnd: () => void
-  onOpenSpells?: () => void
+  onOpenSpells: () => void
 }
 
 function TurnConsole({
@@ -311,6 +315,8 @@ function TurnConsole({
   canAttack,
   canAdvance,
   canControlActive,
+  canOpenSpells,
+  attackTitle,
   onSelectTarget,
   onAttack,
   onNextTurn,
@@ -341,17 +347,6 @@ function TurnConsole({
       : null
   const boss = bossStatus(combat)
 
-  const attackTitle = canAttack
-    ? t('combat.attackTitle', { name: selectedTarget?.name ?? '—' })
-    : activeIncapacitated
-      ? t('combat.attackReason.incapacitated')
-      : !hasAttackBudget
-        ? t('combat.attackReason.actionUsed')
-        : !canControlActive
-          ? t('combat.attackReason.notPlayerTurn')
-          : targets.length === 0
-            ? t('combat.attackReason.noTargets')
-            : t('combat.attackReason.unavailable')
   const nextTitle = canAdvance
     ? t('combat.nextTurnTitle')
     : t('combat.nextTurnDisabled')
@@ -563,7 +558,7 @@ function TurnConsole({
           active.kind === 'player' ? '' : ' cw-turn__actions--single'
         }`}
       >
-        {active.kind === 'player' && onOpenSpells !== undefined ? (
+        {active.kind === 'player' && canOpenSpells ? (
           <button
             type="button"
             className="btn"
@@ -745,7 +740,6 @@ export function CombatWindow({
   onNextTurn,
   onEnd,
   onClose,
-  onOpenSpells,
   onHandoffToAi
 }: CombatWindowProps): ReactElement {
   const { t } = useI18n()
@@ -759,6 +753,9 @@ export function CombatWindow({
 
   const [targetId, setTargetId] = useState<string>('')
   const [rovingCell, setRovingCell] = useState<Cell>({ x: 0, y: 0 })
+  const [hotbarTab, setHotbarTab] = useState<HotbarTab>('general')
+  const [spellArea, setSpellArea] = useState<SpellArea | null>(null)
+  const [previewCell, setPreviewCell] = useState<Cell | null>(null)
 
   const active = activeCombatant(combat)
   const activeId = active?.id ?? ''
@@ -781,12 +778,74 @@ export function CombatWindow({
   const canInteractMap = canControlActive && !busy
   const canAdvance = isActive && !busy
   const economy = active?.economy ?? EMPTY_COMBAT_ECONOMY
+  const hasAttackBudget =
+    economy.attacksRemaining > 0 || !economy.actionUsed
   const canAttack =
-    canControlActive &&
-    !busy &&
-    selectedTarget !== null &&
-    (economy.attacksRemaining > 0 || !economy.actionUsed)
+    canControlActive && !busy && selectedTarget !== null && hasAttackBudget
+  const attackTitle = canAttack
+    ? t('combat.attackTitle', { name: selectedTarget?.name ?? '—' })
+    : activeIncapacitated
+      ? t('combat.attackReason.incapacitated')
+      : !hasAttackBudget
+        ? t('combat.attackReason.actionUsed')
+        : !canControlActive
+          ? t('combat.attackReason.notPlayerTurn')
+          : enemies.length === 0
+            ? t('combat.attackReason.noTargets')
+            : t('combat.attackReason.unavailable')
   const isBusy = busy || undefined
+  const activeTokenCell = useMemo(
+    () =>
+      active === null
+        ? null
+        : ((combat.tokens ?? []).find(
+            (token) => token.combatantId === active.id
+          )?.cell ?? null),
+    [active, combat.tokens]
+  )
+  const aoeCells = useMemo(() => {
+    if (
+      spellArea === null ||
+      activeTokenCell === null ||
+      setup === undefined
+    ) {
+      return new Set<string>()
+    }
+    // Self-centred spheres/cubes do not need a pointer: show the aura as soon
+    // as the spell is selected. Cones, lines and ranged areas still need a cell.
+    const selfCentred =
+      spellArea.anchor === 'self' &&
+      (spellArea.shape === 'sphere' || spellArea.shape === 'cube')
+    const cursor = previewCell ?? (selfCentred ? activeTokenCell : null)
+    if (cursor === null) return new Set<string>()
+
+    return new Set(
+      spellAreaCells({
+        area: spellArea,
+        source: activeTokenCell,
+        cursor,
+        width: setup.width,
+        height: setup.height
+      }).map((cell) => cellKey(cell))
+    )
+  }, [spellArea, previewCell, activeTokenCell, setup])
+
+  const resetSpellPreview = useCallback((): void => {
+    setSpellArea(null)
+    setPreviewCell(null)
+  }, [])
+  const handleSpellAreaChange = useCallback((area: SpellArea | null): void => {
+    setSpellArea(area)
+  }, [])
+
+  useEffect(() => {
+    setHotbarTab('general')
+    resetSpellPreview()
+  }, [combat.id, resetSpellPreview])
+
+  useEffect(() => {
+    if (!isActive) resetSpellPreview()
+  }, [isActive, resetSpellPreview])
 
   useEffect(() => {
     const previous =
@@ -893,6 +952,8 @@ export function CombatWindow({
   const handleCellClick = (cell: Cell): void => {
     if (!isActive || busy || active === null) return
     setRovingCell({ ...cell })
+    const previewingArea = spellArea !== null
+    if (previewingArea) setPreviewCell({ ...cell })
 
     const occupant = tokensByCell.get(cellKey(cell))
     if (occupant !== undefined) {
@@ -901,6 +962,10 @@ export function CombatWindow({
       }
       return
     }
+
+    // While a spell area is selected, clicks place the preview instead of
+    // spending movement. Closing the bar restores normal map clicks.
+    if (previewingArea) return
 
     if (active.kind !== 'player') return
     const move = canMoveToCell(combat, active, cell, tokensByCell, t)
@@ -1066,6 +1131,7 @@ export function CombatWindow({
                   })}
                   aria-rowcount={setup.height}
                   aria-colcount={setup.width}
+                  onMouseLeave={() => setPreviewCell(null)}
                 >
                   {Array.from({ length: setup.height }, (_, y) => (
                     <div className="cw-map__row" role="row" key={y}>
@@ -1087,16 +1153,24 @@ export function CombatWindow({
                           occupant !== undefined &&
                           occupant.combatant.kind === 'enemy' &&
                           isLiving(occupant.combatant)
+                        const isAoe = aoeCells.has(cellKey(cell))
+                        const isAoeOrigin =
+                          isAoe &&
+                          activeTokenCell !== null &&
+                          activeTokenCell.x === x &&
+                          activeTokenCell.y === y
                         const classes = [
                           'cw-map__cell-btn',
                           (x + y) % 2 === 0 ? 'is-light' : 'is-dark',
                           reachable ? 'is-reachable' : '',
                           targetable ? 'is-targetable' : '',
-                          selected ? 'is-selected-target' : ''
+                          selected ? 'is-selected-target' : '',
+                          isAoe ? 'cw-cell--aoe' : '',
+                          isAoeOrigin ? 'cw-cell--aoe-origin' : ''
                         ]
                           .filter(Boolean)
                           .join(' ')
-                        const label = mapCellLabel(
+                        const baseLabel = mapCellLabel(
                           cell,
                           occupant,
                           canControlActive ? (selectedTarget?.id ?? null) : null,
@@ -1104,9 +1178,25 @@ export function CombatWindow({
                           moveCheck,
                           t
                         )
+                        const label = isAoe
+                          ? `${baseLabel} · ${t(
+                              isAoeOrigin
+                                ? 'combat.spellArea.origin'
+                                : 'combat.spellArea.cell'
+                            )}`
+                          : baseLabel
 
                         return (
-                          <div className="cw-map__cell" role="gridcell" key={`${x},${y}`}>
+                          <div
+                            className="cw-map__cell"
+                            role="gridcell"
+                            key={`${x},${y}`}
+                            onMouseEnter={
+                              spellArea !== null
+                                ? () => setPreviewCell(cell)
+                                : undefined
+                            }
+                          >
                             <button
                               type="button"
                               className={classes}
@@ -1122,6 +1212,11 @@ export function CombatWindow({
                               aria-label={label}
                               title={label}
                               onClick={() => handleCellClick(cell)}
+                              onFocus={
+                                spellArea !== null
+                                  ? () => setPreviewCell(cell)
+                                  : undefined
+                              }
                               onKeyDown={(event) => handleGridKeyDown(event, cell)}
                             >
                               {occupant !== undefined && isAnchor ? (
@@ -1146,6 +1241,9 @@ export function CombatWindow({
               <div className="empty-state cw-map__empty">
                 <strong>{t('combat.gridUnavailable')}</strong>
                 <span>{t('combat.gridUnavailableText')}</span>
+                {spellArea !== null ? (
+                  <span>{t('combat.spellArea.noMap')}</span>
+                ) : null}
               </div>
             )}
           </div>
@@ -1186,11 +1284,13 @@ export function CombatWindow({
               canAttack={canAttack}
               canAdvance={canAdvance}
               canControlActive={canControlActive}
+              canOpenSpells={mode === 'game'}
+              attackTitle={attackTitle}
               onSelectTarget={setTargetId}
               onAttack={handleAttack}
               onNextTurn={onNextTurn}
               onEnd={onEnd}
-              {...(onOpenSpells === undefined ? {} : { onOpenSpells })}
+              onOpenSpells={() => setHotbarTab('class')}
             />
           ) : (
             <NoTurnConsole />
@@ -1199,6 +1299,21 @@ export function CombatWindow({
           <CombatLog log={combat.log} />
         </aside>
       </div>
+
+      {mode === 'game' && isActive && active !== null && active.kind === 'player' ? (
+        <CombatHotbar
+          combat={combat}
+          active={active}
+          tab={hotbarTab}
+          onTabChange={setHotbarTab}
+          hasMap={setup !== undefined && combat.tokens !== undefined}
+          busy={busy}
+          canAttack={canAttack}
+          attackReason={attackTitle}
+          onAttack={handleAttack}
+          onAreaChange={handleSpellAreaChange}
+        />
+      ) : null}
     </section>
   )
 }
