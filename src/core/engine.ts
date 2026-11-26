@@ -27,6 +27,7 @@ import { chebyshevDistance } from './combat/geometry'
 import { combatantSeedFromSheet } from './combat/seeds'
 import type { AttackProfile as CoreAttackProfile } from './combat/types'
 import { chooseCompanionSpell } from './companionAi'
+import { isHostileTo } from './combatControl'
 import { hasIncapacitatingCondition } from './conditions'
 import { isDyingCombatant, normalizeDeathSaves, rollDeathSave } from './deathSaves'
 import { rollDice } from './dice'
@@ -432,7 +433,7 @@ function autoResolveCompanionAttack(
 ): GameSnapshot {
   const combat = requireCombat(snapshot)
   const target = [...combat.combatants]
-    .filter((combatant) => combatant.kind === 'enemy' && isAlive(combatant))
+    .filter((combatant) => isAlive(combatant) && isHostileTo(companion, combatant))
     .sort(
       (left, right) => left.hp.current - right.hp.current || left.id.localeCompare(right.id)
     )[0]
@@ -510,9 +511,7 @@ function autoResolveAttackTurn(
   rng: Rng
 ): GameSnapshot {
   const targets = combat.combatants.filter(
-    (combatant) =>
-      isAlive(combatant) &&
-      (active.kind === 'enemy' ? combatant.kind !== 'enemy' : combatant.kind === 'enemy')
+    (combatant) => isAlive(combatant) && isHostileTo(active, combatant)
   )
   if (targets.length === 0) {
     return snapshot

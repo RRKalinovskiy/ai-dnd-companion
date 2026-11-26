@@ -9,6 +9,7 @@ import type {
   SpellEffect
 } from '@shared/contracts'
 
+import { controlSpellOverride } from '../../core/combatControl'
 import type { TranslationParams } from '../../i18n'
 import { localizedName } from '../../i18n/contentRu'
 import { localizeCastingTime } from '../../i18n/spellMetaRu'
@@ -162,7 +163,15 @@ export function castCost(castingTime: string): CastCost {
   return 'other'
 }
 
-export function targetModeFor(effect: SpellEffect | undefined): TargetMode {
+export function targetModeFor(
+  effect: SpellEffect | undefined,
+  spellId?: string
+): TargetMode {
+  // Charm/dominate/suggestion overrides live in the engine, not in the pack,
+  // so their reference spells still need one enemy target in both spell UIs.
+  if (spellId !== undefined && controlSpellOverride(spellId) !== undefined) {
+    return 'enemy'
+  }
   if (effect === undefined || effect.target !== 'one') return 'none'
   if (effect.kind === 'heal') return 'ally'
   if (effect.kind === 'attack' || effect.kind === 'save' || effect.kind === 'condition') {

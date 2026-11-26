@@ -10,6 +10,13 @@ import type {
 import { GameIntentSchema } from '../shared/contracts'
 import { localizedName } from '../i18n/contentRu'
 import { endCombat, isAlive } from './combat'
+import {
+  controlSpellAsSpell,
+  controlSpellOverride,
+  controlSpellSaveDc,
+  isHostileTo,
+  resolveControlSpell
+} from './combatControl'
 import { hasIncapacitatingCondition, removeConditionsBySource } from './conditions'
 import { spendAction, spendBonusAction } from './economy'
 import type { Rng } from './rng'
@@ -56,32 +63,50 @@ export function applySpellCast(
     throw new Error(`Сейчас не ход ${actor.name}.`)
   }
 
+  const control = controlSpellOverride(cast.spellId)
   const casterSheet = findSheetForCombatant(snapshot, actor)
-  if (casterSheet === undefined) {
+  if (casterSheet === undefined && (actor.kind !== 'enemy' || control === undefined)) {
     throw new Error(
       `У ${actor.name} нет листа персонажа — заклинания доступны только игроку и компаньонам.`
     )
   }
 
-  const spell = casterSheet.spells.find((candidate) => candidate.id === cast.spellId)
+  // Enemy casters have no sheet. Control overrides carry enough metadata to
+  // resolve their charm/dominate cast with the demo fallback DC of 13.
+  const spell =
+    casterSheet === undefined
+      ? control === undefined
+        ? undefined
+        : controlSpellAsSpell(control)
+      : casterSheet.spells.find((candidate) => candidate.id === cast.spellId)
   if (spell === undefined) {
-    throw new Error(`Заклинание не найдено в листе ${casterSheet.name}: ${cast.spellId}.`)
+    throw new Error(
+      `Заклинание не найдено в листе ${casterSheet?.name ?? actor.name}: ${cast.spellId}.`
+    )
   }
-  assertSpellPrepared(casterSheet, spell, actor.name)
+  if (casterSheet !== undefined) {
+    assertSpellPrepared(casterSheet, spell, actor.name)
+  }
 
   const spentEconomy = spendCastingCost(actor, spell)
-  const { sheet: casterSheetAfterSlot, slotLevel } = spendSpellSlot(
-    casterSheet,
-    spell,
-    cast.slotLevel
-  )
+  const slotSpend =
+    casterSheet === undefined
+      ? { sheet: undefined, slotLevel: 0 }
+      : spendSpellSlot(casterSheet, spell, cast.slotLevel)
+  const casterSheetAfterSlot = slotSpend.sheet
+  const slotLevel = slotSpend.slotLevel
 
   const previousConcentration = actor.concentrationSpellId
-  const concentration = applyConcentration(actor, casterSheet, spell)
+  const concentrationRequired =
+    control === undefined ? spell.concentration : control.concentration
+  const concentration = applyConcentration(actor, casterSheet, {
+    ...spell,
+    concentration: concentrationRequired
+  })
   // A non-concentration spell must not clear the effects of an existing
   // concentration. Only a new concentration spell replaces the old effects.
   const workingCombat =
-    spell.concentration && previousConcentration !== undefined
+    concentrationRequired && previousConcentration !== undefined
       ? clearConcentrationConditions(cloneCombat(combat), previousConcentration)
       : cloneCombat(combat)
   const updatedActor: Combatant = {
@@ -99,14 +124,54 @@ export function applySpellCast(
     )
   }
 
-  const log = [castLogLine(actor, spell, slotLevel), ...concentration.logs]
+  const log = [
+    casterSheet === undefined
+      ? `${actor.name} применяет «${spellLabel(spell)}» (врождённая магия).`
+      : castLogLine(actor, spell, slotLevel),
+    ...concentration.logs
+  ]
 
   const targetIds = resolveTargetIds(combatWithActor, actor, spell, cast.targetIds)
-  const targetSheets = buildTargetSheets(snapshot, combatWithActor, actor.id, casterSheetAfterSlot)
+  const targetSheets = buildTargetSheets(
+    snapshot,
+    combatWithActor,
+    actor.id,
+    casterSheetAfterSlot
+  )
 
   let resolvedCombat = combatWithActor
   const effect = spell.effect
-  if (effect === undefined) {
+  if (control !== undefined) {
+    if (targetIds.length !== 1) {
+      throw new Error(`Заклинание «${spellLabel(spell)}» требует ровно одну цель.`)
+    }
+    const targetId = targetIds[0]
+    if (targetId === undefined) {
+      throw new Error(`Заклинание «${spellLabel(spell)}» требует ровно одну цель.`)
+    }
+    const resolution = resolveControlSpell({
+      combat: combatWithActor,
+      caster: updatedActor,
+      override: control,
+      targetId,
+      dc: controlSpellSaveDc(casterSheet, updatedActor.spellSaveDc),
+      targetSheets,
+      rng
+    })
+    resolvedCombat = resolution.combat
+    log.push(...resolution.logs)
+    if (!resolution.applied && control.concentration) {
+      // The target resisted; there is nothing to concentrate on.
+      resolvedCombat = clearCasterConcentration(
+        resolvedCombat,
+        updatedActor.id,
+        control.spellId
+      )
+      log.push(
+        `Концентрация на «${spellLabel(spell)}» не требуется: цель успешно сопротивлялась.`
+      )
+    }
+  } else if (effect === undefined) {
     log.push(
       `«${spellLabel(spell)}»: эффект не автоматизирован — слот и действие потрачены, механику разрешите вручную.`
     )
@@ -136,7 +201,12 @@ export function applySpellCast(
     log: [...resolvedCombat.log, ...log]
   })
 
-  return syncSnapshot(snapshot, finalCombat, actor, casterSheetAfterSlot)
+  return syncSnapshot(
+    snapshot,
+    finalCombat,
+    actor,
+    casterSheetAfterSlot ?? snapshot.character
+  )
 }
 
 function parseSpellCastIntent(intent: SpellCastIntent): SpellCastIntent {
@@ -285,7 +355,7 @@ interface ConcentrationResult {
 
 function applyConcentration(
   actor: Combatant,
-  sheet: CharacterSheet,
+  sheet: CharacterSheet | undefined,
   spell: Spell
 ): ConcentrationResult {
   if (!spell.concentration) {
@@ -296,7 +366,7 @@ function applyConcentration(
   const logs: string[] = []
   const previousId = actor.concentrationSpellId
   if (previousId !== undefined && previousId !== spell.id) {
-    const previousSpell = sheet.spells.find((candidate) => candidate.id === previousId)
+    const previousSpell = sheet?.spells.find((candidate) => candidate.id === previousId)
     const previousName =
       previousSpell === undefined
         ? localizedName('spell', previousId, previousId)
@@ -324,6 +394,25 @@ function clearConcentrationConditions(
   return removeConditionsBySource(combat, previousSpellId)
 }
 
+/** Drops a concentration marker only when it still points at this spell. */
+function clearCasterConcentration(
+  combat: CombatState,
+  casterId: string,
+  spellId: string
+): CombatState {
+  return {
+    ...combat,
+    combatants: combat.combatants.map((combatant) => {
+      if (combatant.id !== casterId || combatant.concentrationSpellId !== spellId) {
+        return combatant
+      }
+      const rest: Combatant = { ...combatant }
+      delete rest.concentrationSpellId
+      return rest
+    })
+  }
+}
+
 function castLogLine(actor: Combatant, spell: Spell, slotLevel: number): string {
   const cost = spell.level === 0 ? 'заговор' : `ячейка ${slotLevel}-го уровня`
   return `${actor.name} применяет «${spellLabel(spell)}» (${cost}).`
@@ -346,7 +435,7 @@ function resolveTargetIds(
     targetIds = [actor.id]
   } else if (effect.target === 'all-enemies') {
     targetIds = combat.combatants
-      .filter((combatant) => combatant.kind === 'enemy' && isAlive(combatant))
+      .filter((combatant) => isAlive(combatant) && isHostileTo(actor, combatant))
       .map((combatant) => combatant.id)
     if (targetIds.length === 0) {
       throw new Error(`Нет живых врагов для заклинания «${spellLabel(spell)}».`)
@@ -427,7 +516,7 @@ function buildTargetSheets(
   snapshot: GameSnapshot,
   combat: CombatState,
   casterId: string,
-  casterSheet: CharacterSheet
+  casterSheet: CharacterSheet | undefined
 ): TargetSheets {
   const sheets: TargetSheets = {}
 
@@ -465,7 +554,10 @@ function cloneCombat(combat: CombatState): CombatState {
         : { conditionTimers: { ...combatant.conditionTimers } }),
       ...(combatant.conditionSources === undefined
         ? {}
-        : { conditionSources: { ...combatant.conditionSources } })
+        : { conditionSources: { ...combatant.conditionSources } }),
+      ...(combatant.conditionCasterIds === undefined
+        ? {}
+        : { conditionCasterIds: { ...combatant.conditionCasterIds } })
     })),
     log: [...combat.log]
   }

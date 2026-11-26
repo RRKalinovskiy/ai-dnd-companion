@@ -7,6 +7,7 @@ import type {
 } from '@shared/contracts'
 import { EMPTY_COMBAT_ECONOMY } from '@shared/contracts'
 
+import { filterCombatSpells } from './combatSpellFilter'
 import { spellAreaFor } from './spellArea'
 import type { SpellArea } from './spellArea'
 import {
@@ -69,7 +70,7 @@ export function evaluateCombatSpell(
   const cost = castCost(spell.castingTime)
   const slots = input.sheet === null ? [] : availableSlots(input.sheet, spell)
   const slotLevel = spell.level === 0 ? undefined : slots[0]?.level
-  const targetMode = targetModeFor(spell.effect)
+  const targetMode = targetModeFor(spell.effect, spell.id)
   const combatants = input.combat.combatants
   const targetCandidates = livingTargets(combatants, targetMode)
   const selectedTarget = targetCandidates[0] ?? null
@@ -117,7 +118,7 @@ export function evaluateCombatSpell(
  */
 export function availableCombatSpells(input: CombatSpellBarInput): CombatSpellEntry[] {
   const preparedSet = preparedSpellSet(input.sheet)
-  return sortSpells(input.spells)
+  return sortSpells(filterCombatSpells(input.spells))
     .map((spell) => evaluateCombatSpell(spell, input, preparedSet))
     .filter((entry) => entry.blockReason === null)
 }

@@ -119,6 +119,13 @@
   white-space: nowrap;
 }
 
+/* Dominated creatures are effectively on the party side until control ends. */
+.cw-hotbar__condition[data-condition='dominated'] {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 30%, transparent);
+}
+
 .cw-hotbar__condition--none {
   color: var(--text-faint);
   background: transparent;

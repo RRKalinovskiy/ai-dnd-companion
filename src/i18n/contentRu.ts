@@ -436,6 +436,7 @@ export const contentRu: ContentNameTables = {
     blinded: 'Ослеплён',
     deafened: 'Оглох',
     charmed: 'Очарован',
+    dominated: 'Подчинён',
     exhaustion: 'Истощение',
     'faerie-fired': 'Подсвечен',
     'vicious-mockery': 'Злая насмешка',

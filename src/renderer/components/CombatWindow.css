@@ -356,6 +356,12 @@
   white-space: nowrap;
 }
 
+.cw-init__condition-timer {
+  margin-left: 3px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .cw-init__flag {
   color: var(--cw-kind);
   font-size: 8.5px;
@@ -663,6 +669,16 @@
 
 .cw-token--npc {
   --cw-kind: var(--warning);
+}
+
+/* A dominated enemy fights for the party: use the party colour and an outer
+   ring so the side change is visible on the map as well as in the initiative
+   card and the condition chips. */
+.cw-token--dominated {
+  --cw-kind: var(--success);
+  box-shadow:
+    0 0 0 2px var(--success),
+    0 1px 3px rgba(38, 32, 26, 0.28);
 }
 
 .cw-token__inner {

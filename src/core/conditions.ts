@@ -1,14 +1,16 @@
 import type { Combatant, CombatState } from '../shared/contracts'
+import { localizedName } from '../i18n/contentRu'
 
 /**
  * Condition lifecycle for the D&D 5e 2014 vertical slice.
  *
- * `conditions` holds condition ids. `conditionTimers` and `conditionSources`
- * are parallel dictionaries keyed by the same id: a condition without a timer
- * never expires on its own, and a condition without a source is not tied to a
- * spell. Condition ids are opaque and stored verbatim. Every function is pure:
- * the inputs are never mutated and changed combatants or records are returned
- * as fresh objects.
+ * `conditions` holds condition ids. `conditionTimers`, `conditionSources` and
+ * `conditionCasterIds` are parallel dictionaries keyed by the same id: a
+ * condition without a timer never expires on its own, a condition without a
+ * source is not tied to a spell, and a condition without a caster is not tied
+ * to a specific creature (charmed/dominated need the charmer). Condition ids
+ * are opaque and stored verbatim. Every function is pure: the inputs are never
+ * mutated and changed combatants or records are returned as fresh objects.
  */
 
 export interface ConditionOptions {
@@ -16,6 +18,8 @@ export interface ConditionOptions {
   rounds?: number
   /** Spell that applied the condition, used to clean up concentration. */
   sourceSpellId?: string
+  /** Creature that applied the condition (the charmer for charmed/dominated). */
+  casterId?: string
 }
 
 const INCAPACITATING_CONDITIONS = new Set([
@@ -51,13 +55,17 @@ export function applyCondition(
 
   const source = options.sourceSpellId ?? ''
   const hasSource = source !== ''
+  const casterId = options.casterId ?? ''
+  const hasCaster = casterId !== ''
   const hasCondition = combatant.conditions.includes(key)
   const timerChanged =
     rounds !== undefined && combatant.conditionTimers?.[key] !== rounds
   const sourceChanged =
     hasSource && combatant.conditionSources?.[key] !== source
+  const casterChanged =
+    hasCaster && combatant.conditionCasterIds?.[key] !== casterId
 
-  if (hasCondition && !timerChanged && !sourceChanged) {
+  if (hasCondition && !timerChanged && !sourceChanged && !casterChanged) {
     return combatant
   }
 
@@ -77,6 +85,12 @@ export function applyCondition(
       [key]: source
     }
   }
+  if (hasCaster) {
+    next.conditionCasterIds = {
+      ...combatant.conditionCasterIds,
+      [key]: casterId
+    }
+  }
 
   return next
 }
@@ -90,11 +104,13 @@ export function removeCondition(combatant: Combatant, condition: string): Combat
   const hasCondition = combatant.conditions.includes(key)
   const timers = withoutKey(combatant.conditionTimers, key)
   const sources = withoutKey(combatant.conditionSources, key)
+  const casters = withoutKey(combatant.conditionCasterIds, key)
 
   if (
     !hasCondition &&
     timers === combatant.conditionTimers &&
-    sources === combatant.conditionSources
+    sources === combatant.conditionSources &&
+    casters === combatant.conditionCasterIds
   ) {
     return combatant
   }
@@ -107,7 +123,8 @@ export function removeCondition(combatant: Combatant, condition: string): Combat
         : combatant.conditions
     },
     timers,
-    sources
+    sources,
+    casters
   )
 }
 
@@ -149,9 +166,20 @@ export function removeConditionsBySource(
  * the incoming one.
  */
 export function tickRoundConditions(combat: CombatState): CombatState {
+  const expiredLogs: string[] = []
+  const combatants = combat.combatants.map((combatant) => {
+    const result = tickCombatant(combatant)
+    for (const condition of result.expired) {
+      const label = localizedName('condition', condition, condition)
+      expiredLogs.push(`Состояние «${label}» у ${combatant.name} заканчивается.`)
+    }
+    return result.combatant
+  })
+
   return {
     ...combat,
-    combatants: combat.combatants.map(tickCombatant)
+    combatants,
+    log: expiredLogs.length === 0 ? combat.log : [...combat.log, ...expiredLogs]
   }
 }
 
@@ -163,10 +191,15 @@ export function conditionRounds(
   return combatant.conditionTimers?.[conditionKey(condition)]
 }
 
-function tickCombatant(combatant: Combatant): Combatant {
+interface CombatantTickResult {
+  combatant: Combatant
+  expired: string[]
+}
+
+function tickCombatant(combatant: Combatant): CombatantTickResult {
   const timers = combatant.conditionTimers
   if (timers === undefined || Object.keys(timers).length === 0) {
-    return combatant
+    return { combatant, expired: [] }
   }
 
   const nextTimers: Record<string, number> = {}
@@ -182,26 +215,35 @@ function tickCombatant(combatant: Combatant): Combatant {
   }
 
   if (expired.size === 0) {
-    return withConditionDictionaries(
-      combatant,
-      nextTimers,
-      combatant.conditionSources
-    )
+    return {
+      combatant: withConditionDictionaries(
+        combatant,
+        nextTimers,
+        combatant.conditionSources,
+        combatant.conditionCasterIds
+      ),
+      expired: []
+    }
   }
 
   const conditions = combatant.conditions.filter(
     (condition) => !expired.has(condition)
   )
   const sources = withoutKeys(combatant.conditionSources, expired)
+  const casters = withoutKeys(combatant.conditionCasterIds, expired)
 
-  return withConditionDictionaries(
-    {
-      ...combatant,
-      conditions
-    },
-    Object.keys(nextTimers).length === 0 ? undefined : nextTimers,
-    sources
-  )
+  return {
+    combatant: withConditionDictionaries(
+      {
+        ...combatant,
+        conditions
+      },
+      Object.keys(nextTimers).length === 0 ? undefined : nextTimers,
+      sources,
+      casters
+    ),
+    expired: [...expired].filter((condition) => combatant.conditions.includes(condition))
+  }
 }
 
 function conditionKey(condition: string): string {
@@ -256,7 +298,8 @@ function withoutKeys<T>(
 function withConditionDictionaries(
   combatant: Combatant,
   timers: Record<string, number> | undefined,
-  sources: Record<string, string> | undefined
+  sources: Record<string, string> | undefined,
+  casters: Record<string, string> | undefined
 ): Combatant {
   const next: Combatant = { ...combatant }
 
@@ -269,6 +312,11 @@ function withConditionDictionaries(
     delete next.conditionSources
   } else {
     next.conditionSources = sources
+  }
+  if (casters === undefined) {
+    delete next.conditionCasterIds
+  } else {
+    next.conditionCasterIds = casters
   }
 
   return next

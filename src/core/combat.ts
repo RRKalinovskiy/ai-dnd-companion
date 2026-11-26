@@ -143,12 +143,18 @@ export function startCombat(input: StartCombatInput, rng: Rng = Math.random): Co
       ...(seed.conditionSources === undefined
         ? {}
         : { conditionSources: { ...seed.conditionSources } }),
+      ...(seed.conditionCasterIds === undefined
+        ? {}
+        : { conditionCasterIds: { ...seed.conditionCasterIds } }),
       ...(seed.concentrationSpellId === undefined
         ? {}
         : { concentrationSpellId: seed.concentrationSpellId })
     }
     if (seed.characterId !== undefined) {
       combatant.characterId = seed.characterId
+    }
+    if (seed.spellSaveDc !== undefined) {
+      combatant.spellSaveDc = seed.spellSaveDc
     }
     return combatant
   })

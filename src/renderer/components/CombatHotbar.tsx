@@ -32,6 +32,7 @@ import {
 } from '../../i18n/spellMetaRu'
 import { useGame } from '../hooks/useGame'
 import { useGameStore } from '../store/gameStore'
+import { filterCombatSpells } from './combatSpellFilter'
 import { ItemIcon } from './ItemIcon'
 import { Portrait } from './Portrait'
 import {
@@ -354,7 +355,7 @@ export default function CombatHotbar({
   }, [tab])
 
   const allIds = useMemo(
-    () => sortSpells(spells).map((spell) => spell.id),
+    () => sortSpells(filterCombatSpells(spells)).map((spell) => spell.id),
     [spells]
   )
   const baseOrder = preferences.heroId === heroId ? preferences.order : []

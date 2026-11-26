@@ -1,5 +1,4 @@
 import type {
-  Ability,
   CharacterSheet,
   Combatant,
   CombatState,
@@ -7,13 +6,15 @@ import type {
   Spell,
   SpellEffect
 } from '../shared/contracts'
-import { abilityModifier, formatModifier } from './abilities'
+import { formatModifier } from './abilities'
 import {
   hasFeatureId,
   savingThrowBonusFromSheet,
   spellAttackBonus,
+  spellcastingAbilityForSheet,
   spellSaveDc
 } from './character'
+import { isHostileTo } from './combatControl'
 import { checkConcentration } from './concentration'
 import { applyCondition, removeCondition, removeConditionsBySource } from './conditions'
 import { clearDeathSaves } from './deathSaves'
@@ -55,43 +56,6 @@ export interface ResolveSpellEffectInput {
   mode?: DiceMode
   targetSheets?: Readonly<Record<string, CharacterSheet | undefined>>
   rng?: Rng
-}
-
-/** Spellcasting ability by class (5e 2014). */
-const SPELLCASTING_ABILITY_BY_CLASS: Readonly<Record<string, Ability>> = {
-  artificer: 'int',
-  bard: 'cha',
-  cleric: 'wis',
-  druid: 'wis',
-  paladin: 'cha',
-  ranger: 'wis',
-  sorcerer: 'cha',
-  warlock: 'cha',
-  wizard: 'int'
-}
-
-/**
- * The ability a sheet uses for spell attacks and save DCs. The highest-level
- * spellcasting class wins for multiclass characters; a sheet without a known
- * caster class falls back to the stronger of Charisma and Wisdom.
- */
-function spellcastingAbilityForSheet(sheet: CharacterSheet): Ability {
-  let best: { ability: Ability; level: number } | undefined
-
-  for (const entry of sheet.classes) {
-    const ability = SPELLCASTING_ABILITY_BY_CLASS[entry.classId]
-    if (ability === undefined) {
-      continue
-    }
-    if (best === undefined || entry.level > best.level) {
-      best = { ability, level: entry.level }
-    }
-  }
-
-  if (best !== undefined) {
-    return best.ability
-  }
-  return abilityModifier(sheet.abilities.cha) >= abilityModifier(sheet.abilities.wis) ? 'cha' : 'wis'
 }
 
 /**
@@ -469,7 +433,7 @@ function selectTargets(
     ids = [caster.id]
   } else if (target === 'all-enemies') {
     ids = combatants
-      .filter((candidate) => isAlive(candidate) && isEnemyOf(caster, candidate))
+      .filter((candidate) => isAlive(candidate) && isHostileTo(caster, candidate))
       .map((candidate) => candidate.id)
   } else {
     ids = [...new Set(requestedIds)]
@@ -480,13 +444,6 @@ function selectTargets(
   }
 
   return ids.map((id) => findCombatant(combatants, id))
-}
-
-function isEnemyOf(caster: Combatant, candidate: Combatant): boolean {
-  if (candidate.id === caster.id) {
-    return false
-  }
-  return caster.kind === 'enemy' ? candidate.kind !== 'enemy' : candidate.kind === 'enemy'
 }
 
 function findCombatant(combatants: readonly Combatant[], id: string): Combatant {

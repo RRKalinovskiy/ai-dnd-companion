@@ -192,7 +192,12 @@ function InitiativeCard({ combatant, status }: InitiativeCardProps): ReactElemen
                 t
               )}
             >
-              {conditionLabel(condition)}
+              <span>{conditionLabel(condition)}</span>
+              {timers[condition] !== undefined ? (
+                <span className="cw-init__condition-timer">
+                  {t('combat.conditionTimer', { count: timers[condition] })}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -216,9 +221,11 @@ function MapToken({ view, active, selected }: MapTokenProps): ReactElement {
   const percent = hpPercent(combatant.hp)
   const down = !isLiving(combatant)
   const hasConditions = combatant.conditions.length > 0
+  const dominated = combatant.conditions.includes('dominated')
   const classes = [
     'cw-token',
     `cw-token--${combatant.kind}`,
+    dominated ? 'cw-token--dominated' : '',
     active ? 'is-active' : '',
     selected ? 'is-selected' : '',
     down ? 'is-down' : ''

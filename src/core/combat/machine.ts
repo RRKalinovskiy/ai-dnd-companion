@@ -380,11 +380,17 @@ function toCombatant(seed: CombatantSeed): Combatant {
   if (seed.archetypeId !== undefined) {
     combatant.archetypeId = seed.archetypeId
   }
+  if (seed.spellSaveDc !== undefined) {
+    combatant.spellSaveDc = seed.spellSaveDc
+  }
   if (seed.conditionTimers !== undefined) {
     combatant.conditionTimers = { ...seed.conditionTimers }
   }
   if (seed.conditionSources !== undefined) {
     combatant.conditionSources = { ...seed.conditionSources }
+  }
+  if (seed.conditionCasterIds !== undefined) {
+    combatant.conditionCasterIds = { ...seed.conditionCasterIds }
   }
   if (seed.concentrationSpellId !== undefined) {
     combatant.concentrationSpellId = seed.concentrationSpellId
@@ -447,6 +453,9 @@ function cloneCombatant(combatant: Combatant): Combatant {
     ...(combatant.conditionSources === undefined
       ? {}
       : { conditionSources: { ...combatant.conditionSources } }),
+    ...(combatant.conditionCasterIds === undefined
+      ? {}
+      : { conditionCasterIds: { ...combatant.conditionCasterIds } }),
     ...(combatant.deathSaves === undefined
       ? {}
       : { deathSaves: { ...combatant.deathSaves } })

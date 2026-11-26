@@ -61,6 +61,11 @@ import {
 } from '@shared/newGame'
 import type { WorldOverviewView } from '@shared/worldManagement'
 import { compileWorldDraftPreview } from '../../main/ai/worldPreview'
+import {
+  controlSpellOverride,
+  controlSpellSaveDc,
+  resolveControlSpell
+} from '../../core/combatControl'
 import { buildCharacter } from '../../core/characterBuilder'
 import { parseDiceTerms } from '../../core/dice'
 import { reduceGameIntent } from '../../core/engine'
@@ -1044,8 +1049,10 @@ function applyMockCondition(
 function removeMockCondition(combatant: Combatant, condition: string): Combatant {
   const conditionTimers = { ...(combatant.conditionTimers ?? {}) }
   const conditionSources = { ...(combatant.conditionSources ?? {}) }
+  const conditionCasterIds = { ...(combatant.conditionCasterIds ?? {}) }
   delete conditionTimers[condition]
   delete conditionSources[condition]
+  delete conditionCasterIds[condition]
 
   const updated: Combatant = {
     ...combatant,
@@ -1060,6 +1067,11 @@ function removeMockCondition(combatant: Combatant, condition: string): Combatant
     updated.conditionSources = conditionSources
   } else {
     delete updated.conditionSources
+  }
+  if (Object.keys(conditionCasterIds).length > 0) {
+    updated.conditionCasterIds = conditionCasterIds
+  } else {
+    delete updated.conditionCasterIds
   }
   return updated
 }
@@ -1123,13 +1135,20 @@ function tickMockRoundConditions(combatants: readonly Combatant[]): ConditionTic
     }
 
     const conditionSources = { ...(combatant.conditionSources ?? {}) }
+    const conditionCasterIds = { ...(combatant.conditionCasterIds ?? {}) }
     for (const condition of expiredConditions) {
       delete conditionSources[condition]
+      delete conditionCasterIds[condition]
     }
     if (Object.keys(conditionSources).length > 0) {
       updated.conditionSources = conditionSources
     } else {
       delete updated.conditionSources
+    }
+    if (Object.keys(conditionCasterIds).length > 0) {
+      updated.conditionCasterIds = conditionCasterIds
+    } else {
+      delete updated.conditionCasterIds
     }
     return updated
   })
@@ -1741,8 +1760,48 @@ function resolveMockSpellCast(
       (spell.level > 0 ? ` (ячейка ${slotLevel} ур.).` : '.')
   )
 
+  const control = controlSpellOverride(spell.id)
   const effect = spell.effect
-  if (effect === undefined) {
+  if (control !== undefined) {
+    const targetIds = [...new Set(intent.targetIds)]
+    if (targetIds.length !== 1) {
+      throw new Error(`Заклинание «${spell.name}» требует ровно одну цель.`)
+    }
+    const targetId = targetIds[0]
+    if (targetId === undefined) {
+      throw new Error(`Заклинание «${spell.name}» требует ровно одну цель.`)
+    }
+    const targetSheets: Record<string, CharacterSheet | undefined> = {}
+    for (const combatant of combatants) {
+      targetSheets[combatant.id] =
+        combatant.kind === 'enemy'
+          ? undefined
+          : findSheet(snapshot, combatant.characterId ?? combatant.id)
+    }
+    const resolution = resolveControlSpell({
+      combat: { ...combat, combatants },
+      caster,
+      override: control,
+      targetId,
+      dc: controlSpellSaveDc(sheet),
+      targetSheets
+    })
+    combatants = resolution.combat.combatants
+    logs.push(...resolution.logs)
+    if (!resolution.applied && control.concentration) {
+      combatants = combatants.map((combatant) => {
+        if (combatant.id !== caster.id || combatant.concentrationSpellId !== control.spellId) {
+          return combatant
+        }
+        const rest: Combatant = { ...combatant }
+        delete rest.concentrationSpellId
+        return rest
+      })
+      logs.push(
+        `Концентрация на «${spell.name}» не требуется: цель успешно сопротивлялась.`
+      )
+    }
+  } else if (effect === undefined) {
     logs.push(`${spell.name}: эффект разрешается по описанию (guided).`)
   } else {
     const targets = selectSpellTargets(combatants, caster, effect, intent.targetIds)

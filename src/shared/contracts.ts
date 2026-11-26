@@ -517,6 +517,11 @@ export const CombatantSchema = z.object({
   conditionTimers: z.record(z.string(), z.number().int().min(0)).optional(),
   /** Source spell id per condition, used to clean up concentration effects. */
   conditionSources: z.record(z.string(), z.string().max(100)).optional(),
+  /**
+   * Combatant id that applied the condition, used by control effects such as
+   * charmed/dominated (the charmed creature must not attack its charmer).
+   */
+  conditionCasterIds: z.record(z.string(), z.string().max(100)).optional(),
   /** Walking speed in feet; absent means the V0 default of 30. */
   speed: z.number().int().min(0).max(120).optional(),
   /** Initiative modifier used by `combat.begin`; absent means +0. */
@@ -525,6 +530,11 @@ export const CombatantSchema = z.object({
   dexterity: z.number().int().min(1).max(30).optional(),
   /** Authored monster profile id (content lookup); absent for player sheets. */
   archetypeId: z.string().min(1).max(100).optional(),
+  /**
+   * Optional innate spell save DC for a sheet-less caster (enemy profiles).
+   * Control spells fall back to 13 when this is absent.
+   */
+  spellSaveDc: z.number().int().min(1).max(40).optional(),
   /** Simplified demo death saves; absent when no save is pending. */
   deathSaves: DeathSavesSchema.optional()
 })

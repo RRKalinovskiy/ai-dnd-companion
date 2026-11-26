@@ -1,4 +1,5 @@
 import type { Cell, Combatant, CombatState } from '../../shared/contracts'
+import { conditionCasterId, isHostileTo } from '../combatControl'
 import type { Rng } from '../rng'
 import {
   announceBossTelegraph,
@@ -62,8 +63,16 @@ export function planEnemyTurn(input: PlanEnemyTurnInput): EnemyTurnPlan | null {
     throw new Error(`Неизвестный архетип врага: ${active.archetypeId}.`)
   }
 
+  // Hostility is effective-side based. A dominated enemy targets its former
+  // allies; a charmed enemy may still fight the party but never its charmer.
+  // A normal enemy treats dominated enemies as traitors and can attack them.
+  const charmerId = conditionCasterId(active, 'charmed')
   const targets = combat.combatants.filter(
-    (combatant) => combatant.kind !== 'enemy' && isCombatantAlive(combatant)
+    (combatant) =>
+      combatant.id !== active.id &&
+      isCombatantAlive(combatant) &&
+      isHostileTo(active, combatant) &&
+      (charmerId === undefined || combatant.id !== charmerId)
   )
   if (targets.length === 0) {
     return null

@@ -27,6 +27,43 @@ export function spellAttackBonus(sheet: CharacterSheet, ability: Ability): numbe
   return sheet.proficiencyBonus + abilityModifier(sheet.abilities[ability])
 }
 
+/** Spellcasting ability by class (5e 2014). */
+const SPELLCASTING_ABILITY_BY_CLASS: Readonly<Record<string, Ability>> = {
+  artificer: 'int',
+  bard: 'cha',
+  cleric: 'wis',
+  druid: 'wis',
+  paladin: 'cha',
+  ranger: 'wis',
+  sorcerer: 'cha',
+  warlock: 'cha',
+  wizard: 'int'
+}
+
+/**
+ * The ability a sheet uses for spell attacks and save DCs. The highest-level
+ * spellcasting class wins for multiclass characters; a sheet without a known
+ * caster class falls back to the stronger of Charisma and Wisdom.
+ */
+export function spellcastingAbilityForSheet(sheet: CharacterSheet): Ability {
+  let best: { ability: Ability; level: number } | undefined
+
+  for (const entry of sheet.classes) {
+    const ability = SPELLCASTING_ABILITY_BY_CLASS[entry.classId]
+    if (ability === undefined) {
+      continue
+    }
+    if (best === undefined || entry.level > best.level) {
+      best = { ability, level: entry.level }
+    }
+  }
+
+  if (best !== undefined) {
+    return best.ability
+  }
+  return abilityModifier(sheet.abilities.cha) >= abilityModifier(sheet.abilities.wis) ? 'cha' : 'wis'
+}
+
 /** Weapon or spell attack bonus; set `proficient` to false for improvised weapons. */
 export function attackBonus(sheet: CharacterSheet, ability: Ability, proficient = true): number {
   const proficiency = proficient ? sheet.proficiencyBonus : 0

@@ -6,6 +6,7 @@ import type {
   CombatToken,
   HitPoints
 } from '@shared/contracts'
+import { effectiveHostility } from '../../core/combatControl'
 import { localizedName } from '../../i18n/contentRu'
 import { createTranslator } from '../../i18n/translator'
 import { ru } from '../../i18n/ru'
@@ -141,9 +142,9 @@ export function sideLabel(
 }
 
 export function combatantSide(combatant: Combatant): CombatantSide {
-  if (combatant.kind === 'enemy') return 'enemy'
-  if (combatant.kind === 'npc') return 'neutral'
-  return 'party'
+  // `dominated` flips the effective side without changing `kind`: the card
+  // and token use the party/enemy colour the creature currently fights for.
+  return effectiveHostility(combatant)
 }
 
 export function encounterLabel(

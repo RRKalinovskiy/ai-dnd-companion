@@ -233,7 +233,7 @@ export default function SpellPanel({
     selectedSpell !== null && selectedSpell.level > 0
       ? (slots.find((slot) => slot.level === slotLevel)?.level ?? slots[0]?.level)
       : undefined
-  const targetMode = targetModeFor(selectedSpell?.effect)
+  const targetMode = targetModeFor(selectedSpell?.effect, selectedSpell?.id)
   const combatants = snapshot?.combat?.combatants ?? []
   const targetCandidates = livingTargets(combatants, targetMode)
   const selectedTarget =

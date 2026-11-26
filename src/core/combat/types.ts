@@ -90,8 +90,11 @@ export interface CombatantSeed {
   conditions?: readonly string[]
   conditionTimers?: Record<string, number>
   conditionSources?: Record<string, string>
+  conditionCasterIds?: Record<string, string>
   concentrationSpellId?: string
   archetypeId?: string
+  /** Innate spell save DC for a sheet-less caster; control spells fall back to 13. */
+  spellSaveDc?: number
   /** Pending demo death saves; absent unless the fight restores a dying hero. */
   deathSaves?: DeathSaves
 }
