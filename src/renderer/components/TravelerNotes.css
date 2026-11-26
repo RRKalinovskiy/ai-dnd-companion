@@ -285,15 +285,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 55%),
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 1px),
-      rgba(139, 94, 52, 0.14) calc(50% - 1px),
-      rgba(139, 94, 52, 0.14) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.5),
+    transparent 55%
+  );
 }
 
 .traveler-notes__page {
