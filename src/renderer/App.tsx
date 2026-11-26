@@ -13,6 +13,7 @@ import type {
 } from '@shared/contracts'
 import type { HeroCardView } from '@shared/worldManagement'
 import type { WorldSummaryView } from '@shared/worldIpc'
+import type { SessionStatusView } from '@shared/sessionStatus'
 
 import { useI18n } from '../i18n'
 import type { TranslationParams } from '../i18n'
@@ -202,6 +203,7 @@ export default function App(): ReactElement {
   const [activeModal, setActiveModal] = useState<SheetModal | null>(null)
   const [successorTarget, setSuccessorTarget] = useState<SuccessorPromptTarget | null>(null)
   const [successorRequestTick, setSuccessorRequestTick] = useState<number>(0)
+  const [sessionStatus, setSessionStatus] = useState<SessionStatusView | null>(null)
 
   const builderPanelRef = useRef<HTMLElement | null>(null)
   const builderTabRef = useRef<HTMLButtonElement | null>(null)
@@ -219,6 +221,45 @@ export default function App(): ReactElement {
 
   const successorAutoOpenRef = useRef(createSuccessorAutoOpenState())
   const successorExplicitRef = useRef(false)
+  const finalizeRequestedRef = useRef<Set<string>>(new Set())
+
+  // The active world is main-owned state, not a snapshot field: an ending
+  // hardcore session may boot before any hero snapshot loads. Read its status
+  // once per snapshot revision and finalize the pending hardcore final once.
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const api = resolveDndApi()
+        const status = await api.game.sessionStatus()
+        if (cancelled) return
+        setSessionStatus(status)
+
+        if (
+          !status.canFinalize ||
+          status.worldId === null ||
+          finalizeRequestedRef.current.has(status.worldId)
+        ) {
+          return
+        }
+        finalizeRequestedRef.current.add(status.worldId)
+        try {
+          const finalized = await api.game.finalizeHardcore()
+          if (cancelled) return
+          setSessionStatus(finalized)
+          await reload()
+          await useGameStore.getState().reloadChat()
+        } catch {
+          // Main keeps the world retryable; the next boot can finalize again.
+        }
+      } catch {
+        if (!cancelled) setSessionStatus(null)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [reload, snapshot?.revision])
 
   const runIntent = useCallback(
     async (intent: GameIntent): Promise<void> => {
@@ -879,7 +920,10 @@ export default function App(): ReactElement {
       ) : (
         <div className="center-grid">
           <div className="center-cell center-cell--chat" id="panel-chat">
-            <ChatPanel onOpenSuccessor={handleOpenSuccessorFromProposal} />
+            <ChatPanel
+              readOnly={sessionStatus?.readOnly ?? false}
+              onOpenSuccessor={handleOpenSuccessorFromProposal}
+            />
           </div>
         </div>
       )}

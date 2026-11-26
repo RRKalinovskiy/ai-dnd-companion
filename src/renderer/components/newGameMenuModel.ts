@@ -139,6 +139,7 @@ export interface NewGameMenuWorldCardModel {
   readonly world: WorldSummaryView
   readonly isActive: boolean
   readonly isSelected: boolean
+  readonly isArchived: boolean
   readonly canSelect: boolean
   readonly statusLabelKey: TranslationKey
   readonly statusTone: WorldStatusTone
@@ -196,6 +197,10 @@ export function buildNewGameMenuWorldList(
     world,
     isActive: world.isActive,
     isSelected: world.id === resolvedSelectedId,
+    isArchived:
+      world.status === 'archived' ||
+      world.status === 'ended' ||
+      world.archivedAt !== null,
     canSelect: isSelectableWorld(world),
     statusLabelKey: WORLD_STATUS_LABEL_KEYS[world.status],
     statusTone: worldStatusTone(world.status)

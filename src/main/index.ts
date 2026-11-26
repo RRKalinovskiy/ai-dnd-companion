@@ -49,6 +49,7 @@ async function startApplication(): Promise<void> {
     heroService: services.heroes,
     newGameService: services.newGame,
     deathService: services.death,
+    hardcoreEndingService: services.hardcoreEnding,
     companyService: services.companies,
     testSessionService: services.testSession,
     getVersion: () => app.getVersion()

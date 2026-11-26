@@ -47,6 +47,10 @@ import {
   type HardcoreServiceOptions
 } from './hardcoreService'
 import {
+  HardcoreEndingService,
+  createHardcoreEndingService
+} from './hardcoreEndingService'
+import {
   SettingsService,
   type SafeStorageAdapter,
   type SettingsServiceOptions
@@ -136,6 +140,8 @@ export interface AppServices {
   readonly death: DeathService
   /** Hardcore delete/undo/purge lifecycle (W6.2). */
   readonly hardcore: HardcoreService
+  /** Hardcore epilogue + archive final (W8). */
+  readonly hardcoreEnding: HardcoreEndingService
 }
 
 /**
@@ -278,11 +284,22 @@ export function createServices(options: CreateServicesOptions): AppServices {
     newId: options.newId,
     onEvent: options.successorEvents
   })
+  // The intro and the hardcore finale use plain-text completions, never the
+  // director envelope. Both are best-effort and have deterministic fallbacks.
+  const ai = createAiService(settings, options.providerFactory)
+  const worldIntro = createWorldIntroService({ chat, ai })
+  const hardcoreEnding = createHardcoreEndingService({
+    storage: options.storage,
+    campaigns,
+    chat,
+    ai
+  })
   const death = createDeathService({
     storage: options.storage,
     campaigns,
     chat,
     successors,
+    hardcoreEnding,
     now: options.now,
     onEvent: options.deathEvents
   })
@@ -293,10 +310,6 @@ export function createServices(options: CreateServicesOptions): AppServices {
     death,
     chat
   })
-  // The intro uses a plain-text completion, never the director envelope, and
-  // is generated in main after the new session is live.
-  const ai = createAiService(settings, options.providerFactory)
-  const worldIntro = createWorldIntroService({ chat, ai })
   const newGame = createNewGameService({
     storage: options.storage,
     heroes,
@@ -320,7 +333,8 @@ export function createServices(options: CreateServicesOptions): AppServices {
     companies,
     successors,
     death,
-    hardcore
+    hardcore,
+    hardcoreEnding
   }
 }
 
@@ -348,7 +362,14 @@ function loadBootSnapshot(storage: Storage): GameSnapshot {
       : [activeWorld, ...worlds.filter((world) => world.id !== activeWorld.id)]
 
   for (const world of orderedWorlds) {
-    if (world.status !== 'active' && world.status !== 'setup') continue
+    const isActiveWorld = activeWorld?.id === world.id
+    const playable = world.status === 'active' || world.status === 'setup'
+    const archivedView =
+      isActiveWorld &&
+      (world.status === 'ending' ||
+        world.status === 'ended' ||
+        world.status === 'archived')
+    if (!playable && !archivedView) continue
 
     const heroes = storage.heroes.list(world.id)
     const priority = (hero: (typeof heroes)[number]): number => {
@@ -359,15 +380,18 @@ function loadBootSnapshot(storage: Storage): GameSnapshot {
     }
 
     for (const hero of [...heroes].sort((left, right) => priority(left) - priority(right))) {
-      if (hero.status === 'dead' || hero.status === 'archived') continue
+      if (hero.status === 'archived') continue
+      if (!archivedView && hero.status === 'dead') continue
       const record = storage.snapshots.latestByHero(world.id, hero.id)
       if (record === null) continue
 
-      if (activeWorld?.id !== world.id) {
-        storage.worlds.switchActive(world.id)
-      }
-      if (world.activeHeroId !== hero.id) {
-        storage.heroes.switchActive(world.id, hero.id)
+      if (!archivedView) {
+        if (activeWorld?.id !== world.id) {
+          storage.worlds.switchActive(world.id)
+        }
+        if (world.activeHeroId !== hero.id) {
+          storage.heroes.switchActive(world.id, hero.id)
+        }
       }
       return record.snapshot
     }
@@ -449,6 +473,24 @@ export type {
   HardcoreUndoResult,
   HardcoreWorldView
 } from './hardcoreService'
+export {
+  FINALE_MAX_CHARS,
+  FINALE_MIN_CHARS,
+  HardcoreEndingService,
+  HardcoreEndingServiceError,
+  buildFallbackFinale,
+  buildFinaleCompletionRequest,
+  createHardcoreEndingService,
+  normalizeFinaleText
+} from './hardcoreEndingService'
+export type {
+  HardcoreEndingServiceErrorCode,
+  HardcoreEndingServiceOptions,
+  HardcoreEndingServicePort,
+  HardcoreEndingStorage,
+  HardcoreFinaleContext,
+  HardcoreFinaleOutcome
+} from './hardcoreEndingService'
 export { GameService, GameServiceError } from './gameService'
 export type {
   GameChatPort,

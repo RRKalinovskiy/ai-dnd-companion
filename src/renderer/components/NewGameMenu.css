@@ -276,6 +276,11 @@
   border-color: var(--border-strong);
 }
 
+.ng-menu__world--archived {
+  background: var(--surface-sunken);
+  border-style: dashed;
+}
+
 .ng-menu__world--selected {
   background: var(--surface-sunken);
   border-color: var(--accent);

@@ -59,6 +59,7 @@ import type {
   StartHeroResult
 } from '../shared/newGame'
 import type { SuccessorStateView } from '../shared/successor'
+import type { SessionStatusView } from '../shared/sessionStatus'
 import type {
   TestDispatchRequest,
   TestSessionRef,
@@ -80,7 +81,11 @@ const baseApi: Omit<DndApi, 'test'> = {
     loadHeroSession: (request: LoadHeroSessionRequest) =>
       invoke<LoadHeroSessionResult>(IpcChannels.gameLoadHeroSession, request),
     successorState: () =>
-      invoke<SuccessorStateView>(IpcChannels.gameSuccessorState, {})
+      invoke<SuccessorStateView>(IpcChannels.gameSuccessorState, {}),
+    sessionStatus: () =>
+      invoke<SessionStatusView>(IpcChannels.gameSessionStatus, {}),
+    finalizeHardcore: () =>
+      invoke<SessionStatusView>(IpcChannels.gameFinalizeHardcore, {})
   },
   ai: {
     getSettings: () => invoke<AiSettings>(IpcChannels.aiGetSettings),

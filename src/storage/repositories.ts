@@ -1166,6 +1166,7 @@ interface FinishEndedCampaignParams {
   id: string
   status: string
   endedAt: string
+  archivedAt: string | null
   updatedAt: string
 }
 
@@ -1475,7 +1476,8 @@ export class SqliteWorldRepository implements WorldRepository {
     `)
     this.finishEndedCampaign = db.prepare<[FinishEndedCampaignParams]>(`
       UPDATE campaigns
-      SET status = @status, ended_at = @endedAt, updated_at = @updatedAt
+      SET status = @status, ended_at = @endedAt,
+          archived_at = @archivedAt, updated_at = @updatedAt
       WHERE id = @id
     `)
     this.finishEndedShell = db.prepare<[FinishEndedShellParams]>(`
@@ -1818,7 +1820,10 @@ export class SqliteWorldRepository implements WorldRepository {
     return beginEnding()
   }
 
-  finishEnded(worldId: WorldId): World {
+  finishEnded(
+    worldId: WorldId,
+    options: { archive?: boolean } = {}
+  ): World {
     const id = requireWorldId(worldId, 'worlds.finishEnded')
 
     const finishEndedWorld = this.db.transaction((): World => {
@@ -1833,7 +1838,18 @@ export class SqliteWorldRepository implements WorldRepository {
       if (world.status === 'archived') {
         throw new StorageConflictError(`worlds.finishEnded: world "${id}" is archived`)
       }
+      const now = new Date().toISOString()
       if (world.status === 'ended') {
+        if (options.archive === true && world.archivedAt === null) {
+          this.setArchived.run({ id, archivedAt: now, updatedAt: now })
+          const archived = this.selectById.get(id)
+          if (archived === undefined) {
+            throw new StorageError(
+              `worlds.finishEnded: world "${id}" is missing after write`
+            )
+          }
+          return worldFromRow(archived)
+        }
         return world
       }
       if (world.status !== 'ending') {
@@ -1842,11 +1858,11 @@ export class SqliteWorldRepository implements WorldRepository {
         )
       }
 
-      const now = new Date().toISOString()
       this.finishEndedCampaign.run({
         id,
         status: 'ended',
         endedAt: now,
+        archivedAt: options.archive === true ? now : null,
         updatedAt: now
       })
       const shell = this.finishEndedShell.run({

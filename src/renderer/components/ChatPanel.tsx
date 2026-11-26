@@ -217,12 +217,20 @@ function DiceDialog({ onClose }: DiceDialogProps): ReactElement {
 export interface ChatPanelProps {
   /** Explicit successor card action: opens the player-owned dialog, never creates. */
   readonly onOpenSuccessor?: () => void
+  /** Ended/archived worlds keep history visible but accept no new messages. */
+  readonly readOnly?: boolean
+  /** Optional transcript for embedding; defaults to the world chat store. */
+  readonly messages?: readonly ChatMessage[]
 }
 
-export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElement {
+export function ChatPanel({
+  onOpenSuccessor,
+  readOnly = false,
+  messages: messagesProp
+}: ChatPanelProps = {}): ReactElement {
   const { t, locale } = useI18n()
   const {
-    messages,
+    messages: storeMessages,
     isNarrating,
     error,
     narrate,
@@ -232,6 +240,7 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
     proposalError,
     resolveProposal
   } = useChat()
+  const messages = messagesProp ?? storeMessages
   const { history: diceHistory } = useDice()
   const { addJournal } = useJournal()
 
@@ -281,6 +290,7 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
   }, [])
 
   function send(): void {
+    if (readOnly) return
     const text = draft.trim()
     if (text.length === 0 || isNarrating) return
     setDraft('')
@@ -318,7 +328,7 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
     }
   }
 
-  const canSend = draft.trim().length > 0 && !isNarrating
+  const canSend = draft.trim().length > 0 && !isNarrating && !readOnly
   const feed = useMemo(() => mergeFeed(messages, rollCards), [messages, rollCards])
 
   return (
@@ -346,7 +356,7 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
         </div>
       ) : null}
 
-      {proposal ? (
+      {proposal && !readOnly ? (
         <section
           className={`chat-proposal chat-proposal--${proposal.kind}`}
           aria-label={t('chat.proposalAria')}
@@ -421,22 +431,26 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
         {feed.length === 0 && !isNarrating ? (
           <li className="chat-empty">
             <p className="chat-empty__text">{t('chat.emptyText')}</p>
-            <p className="chat-empty__label">{t('chat.starterLabel')}</p>
-            <div className="chat-empty__prompts">
-              {STARTER_PROMPT_KEYS.map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className="chat-starter"
-                  onClick={() => {
-                    setDraft(t(key))
-                    inputRef.current?.focus()
-                  }}
-                >
-                  {t(key)}
-                </button>
-              ))}
-            </div>
+            {readOnly ? null : (
+              <>
+                <p className="chat-empty__label">{t('chat.starterLabel')}</p>
+                <div className="chat-empty__prompts">
+                  {STARTER_PROMPT_KEYS.map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className="chat-starter"
+                      onClick={() => {
+                        setDraft(t(key))
+                        inputRef.current?.focus()
+                      }}
+                    >
+                      {t(key)}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </li>
         ) : null}
 
@@ -467,7 +481,7 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
                 </p>
               ) : null}
 
-              {message.suggestions.length > 0 ? (
+              {message.suggestions.length > 0 && !readOnly ? (
                 <div className="chat-message__suggestions">
                   <span className="chat-message__suggestions-label">
                     {t('chat.suggestions')}
@@ -527,44 +541,52 @@ export function ChatPanel({ onOpenSuccessor }: ChatPanelProps = {}): ReactElemen
         ) : null}
       </ol>
 
-      <form className="chat-composer" onSubmit={handleSubmit}>
-        <textarea
-          ref={inputRef}
-          className="chat-composer__input"
-          value={draft}
-          rows={2}
-          maxLength={2000}
-          placeholder={t('chat.placeholder')}
-          aria-label={t('chat.messageAria')}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={handleComposerKeyDown}
-        />
-        <div className="chat-composer__actions">
-          <button
-            ref={diceButtonRef}
-            type="button"
-            className="chat-dice-trigger"
-            aria-haspopup="dialog"
-            aria-expanded={diceOpen}
-            title={t('chat.openDice')}
-            onClick={() => setDiceOpen(true)}
-          >
-            <span className="chat-dice-trigger__icon" aria-hidden="true">
-              <DiceIcon />
-            </span>
-            {t('dice.title')}
-          </button>
-          <span className="chat-composer__hint">{t('chat.composerHint')}</span>
-          {draft.length > 1800 ? (
-            <span className="chat-composer__counter">{draft.length}/2000</span>
-          ) : null}
-          <button type="submit" className="chat-send" disabled={!canSend}>
-            {isNarrating ? t('chat.masterWriting') : t('chat.send')}
-          </button>
-        </div>
-      </form>
+      {readOnly ? (
+        <p className="chat-readonly" role="status">
+          {t('chat.readOnlyNotice')}
+        </p>
+      ) : (
+        <>
+          <form className="chat-composer" onSubmit={handleSubmit}>
+            <textarea
+              ref={inputRef}
+              className="chat-composer__input"
+              value={draft}
+              rows={2}
+              maxLength={2000}
+              placeholder={t('chat.placeholder')}
+              aria-label={t('chat.messageAria')}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={handleComposerKeyDown}
+            />
+            <div className="chat-composer__actions">
+              <button
+                ref={diceButtonRef}
+                type="button"
+                className="chat-dice-trigger"
+                aria-haspopup="dialog"
+                aria-expanded={diceOpen}
+                title={t('chat.openDice')}
+                onClick={() => setDiceOpen(true)}
+              >
+                <span className="chat-dice-trigger__icon" aria-hidden="true">
+                  <DiceIcon />
+                </span>
+                {t('dice.title')}
+              </button>
+              <span className="chat-composer__hint">{t('chat.composerHint')}</span>
+              {draft.length > 1800 ? (
+                <span className="chat-composer__counter">{draft.length}/2000</span>
+              ) : null}
+              <button type="submit" className="chat-send" disabled={!canSend}>
+                {isNarrating ? t('chat.masterWriting') : t('chat.send')}
+              </button>
+            </div>
+          </form>
 
-      <p className="chat-composer__note">{t('chat.note')}</p>
+          <p className="chat-composer__note">{t('chat.note')}</p>
+        </>
+      )}
 
       {diceOpen ? <DiceDialog onClose={closeDice} /> : null}
     </section>

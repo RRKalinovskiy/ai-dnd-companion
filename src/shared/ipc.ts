@@ -7,6 +7,7 @@ import type {
 } from './ai'
 import type { ChatApi } from './chat'
 import type { SuccessorStateView } from './successor'
+import type { SessionStatusView } from './sessionStatus'
 import type {
   LoadHeroSessionRequest,
   LoadHeroSessionResult,
@@ -32,6 +33,10 @@ export const IpcChannels = {
   gameLoadHeroSession: 'game:load-hero-session',
   /** Active world's dead-hero successor availability; no renderer world id. */
   gameSuccessorState: 'game:successor-state',
+  /** Active world lifecycle: readonly/archived/finalize availability. */
+  gameSessionStatus: 'game:session-status',
+  /** Writes the hardcore epilogue and archives the active ending world. */
+  gameFinalizeHardcore: 'game:finalize-hardcore',
   aiGetSettings: 'ai:get-settings',
   aiSaveSettings: 'ai:save-settings',
   aiHasApiKey: 'ai:has-api-key',
@@ -121,6 +126,13 @@ export interface DndApi {
      * an empty request; main owns world/hero resolution.
      */
     successorState(): Promise<SuccessorStateView>
+    /** Lifecycle of the active world, independent of the loaded snapshot. */
+    sessionStatus(): Promise<SessionStatusView>
+    /**
+     * Idempotent hardcore final: appends the AI epilogue once, then archives
+     * the active ending world. Returns the refreshed session status.
+     */
+    finalizeHardcore(): Promise<SessionStatusView>
   }
   ai: {
     getSettings(): Promise<AiSettings>

@@ -28,6 +28,7 @@ import {
   type WorldSummary
 } from './campaignService'
 import { ChatServiceError, type ChatService } from './chatService'
+import type { HardcoreEndingService } from './hardcoreEndingService'
 import { projectHeroCards, type HeroCard } from './heroService'
 import {
   SuccessorServiceError,
@@ -144,6 +145,12 @@ export interface DeathServiceOptions {
     Partial<Pick<ChatService, 'appendAssistant'>>
   /** Existing full-transfer successor service. */
   successors: Pick<SuccessorService, 'createSuccessor'>
+  /**
+   * Optional hardcore final. Production passes it so a hardcore death writes
+   * the epilogue and archives the world in the same `handleDefeat` call. A
+   * final failure never rolls back the persisted death; boot retries it.
+   */
+  hardcoreEnding?: Pick<HardcoreEndingService, 'finalize'> | null
   /** Injected for deterministic ending timestamps in tests. */
   now?: () => Date
   /** Optional main-process event sink. Listeners cannot roll back a write. */
@@ -194,6 +201,7 @@ export class DeathService {
   private readonly campaigns: DeathServiceOptions['campaigns']
   private readonly chat: DeathServiceOptions['chat']
   private readonly successors: DeathServiceOptions['successors']
+  private readonly hardcoreEnding: DeathServiceOptions['hardcoreEnding']
   private readonly now: () => Date
   private readonly onEvent: ((event: DeathServiceEvent) => void) | undefined
 
@@ -202,6 +210,7 @@ export class DeathService {
     this.campaigns = options.campaigns
     this.chat = options.chat
     this.successors = options.successors
+    this.hardcoreEnding = options.hardcoreEnding
     this.now = options.now ?? (() => new Date())
     this.onEvent = options.onEvent
   }
@@ -320,6 +329,15 @@ export class DeathService {
     }
     if (world.status !== 'ending') {
       summary = await this.beginEnding(world, hero, source)
+    }
+    if (world.hardcore && this.hardcoreEnding !== undefined && this.hardcoreEnding !== null) {
+      try {
+        await this.hardcoreEnding.finalize(world.id)
+        summary = await this.summary(world.id)
+      } catch {
+        // The death and ending rows are already durable. A failed epilogue is
+        // retried at boot from the session status (`canFinalize`).
+      }
     }
 
     return {

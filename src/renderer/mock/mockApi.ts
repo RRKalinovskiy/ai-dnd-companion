@@ -2302,6 +2302,32 @@ function createMockApiInternal(): DndApi {
         heroName: null,
         hardcore: false,
         reason: 'no-dead-hero' as const
+      }),
+      sessionStatus: async () => {
+        const active = mockWorlds.find((world) => world.isActive) ?? null
+        const readOnly =
+          active !== null &&
+          (active.status === 'ended' || active.status === 'archived')
+        return {
+          worldId: active?.id ?? null,
+          worldStatus: active?.status ?? null,
+          heroId: null,
+          heroStatus: null,
+          readOnly,
+          archived: active?.status === 'archived',
+          hardcore: active?.hardcore ?? false,
+          canFinalize: false
+        }
+      },
+      finalizeHardcore: async () => ({
+        worldId: null,
+        worldStatus: null,
+        heroId: null,
+        heroStatus: null,
+        readOnly: false,
+        archived: false,
+        hardcore: false,
+        canFinalize: false
       })
     },
     ai: {

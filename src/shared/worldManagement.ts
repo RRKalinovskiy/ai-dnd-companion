@@ -142,8 +142,9 @@ export const HeroActiveResponseSchema = HeroCardSchema.nullable()
 // ---------------------------------------------------------------------------
 
 /**
- * `world:list` response. Exactly one world may be active for a non-empty list;
- * an active world can never be archived, ended or soft-deleted.
+ * `world:list` response. Exactly one world may be active for a non-empty list.
+ * An ended world may stay active as the read-only archive view; archived and
+ * soft-deleted worlds are never active.
  */
 export const WorldSummaryListSchema = z
   .array(WorldSummarySchema)
@@ -168,15 +169,11 @@ export const WorldSummaryListSchema = z
 
       if (world.isActive) {
         activeCount += 1
-        if (
-          world.status === 'archived' ||
-          world.status === 'ended' ||
-          world.status === 'deleted'
-        ) {
+        if (world.status === 'archived' || world.status === 'deleted') {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: [index, 'isActive'],
-            message: 'Архивный, завершённый или удалённый мир не может быть активным.'
+            message: 'Архивный или удалённый мир не может быть активным.'
           })
         }
       }

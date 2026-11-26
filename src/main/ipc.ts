@@ -89,6 +89,12 @@ import {
   type SuccessorStateView
 } from '../shared/successor'
 import {
+  SessionStatusRequestSchema,
+  SessionStatusSchema,
+  emptySessionStatus,
+  type SessionStatusView
+} from '../shared/sessionStatus'
+import {
   AiModelListResultSchema,
   type AiModelListResult
 } from '../shared/models'
@@ -133,6 +139,10 @@ import {
   DeathServiceError,
   type DeathServiceErrorCode
 } from './services/deathService'
+import {
+  HardcoreEndingServiceError,
+  type HardcoreEndingServiceErrorCode
+} from './services/hardcoreEndingService'
 import {
   SuccessorServiceError,
   type SuccessorInput,
@@ -247,6 +257,15 @@ export interface SuccessorLifecycleServicePort {
 }
 
 /**
+ * Hardcore final boundary (W8). The renderer only asks main to finalize the
+ * active world and receives the refreshed lifecycle projection.
+ */
+export interface HardcoreEndingServicePort {
+  finalize(worldId: WorldId): Promise<unknown>
+  getSessionStatus(worldId: WorldId): Promise<unknown>
+}
+
+/**
  * Company boundary reserved for the W3.2 hero-create/company card. Passing it
  * now keeps the IPC dependency graph complete without adding a channel that
  * could write a company from the renderer.
@@ -297,6 +316,8 @@ export interface IpcHandlerDependencies {
   newGameService?: NewGameServicePort
   /** Successor creation through the W6.1 death lifecycle; optional in tests. */
   deathService?: SuccessorLifecycleServicePort
+  /** Hardcore epilogue/archive final; optional in older test harnesses. */
+  hardcoreEndingService?: HardcoreEndingServicePort
   /** Company reads for W3.2; W3.1 channels never write a company. */
   companyService?: CompanyServicePort
   /** Registered only when `testToolsEnabled` is true. */
@@ -398,6 +419,7 @@ const CHAT_SERVICE_ERROR_CODES: Record<ChatServiceErrorCode, ChatIpcErrorCode> =
   'world-archived': 'world-archived',
   'world-ending': 'world-ending',
   'world-ended': 'world-ended',
+  'world-not-ending': 'chat-state-invalid',
   'chat-conflict': 'chat-conflict',
   'chat-state-invalid': 'chat-state-invalid',
   'storage-failed': 'storage-failed'
@@ -1165,6 +1187,22 @@ const SUCCESSOR_ERROR_CODES: Record<
   'storage-failed': 'storage-failed'
 }
 
+const HARDCORE_ENDING_ERROR_CODES: Record<
+  HardcoreEndingServiceErrorCode,
+  WorldsHeroesIpcErrorCode
+> = {
+  'invalid-world-id': 'invalid-world-input',
+  'world-not-found': 'world-not-found',
+  'not-hardcore': 'world-state-invalid',
+  'world-archived': 'world-archived',
+  'world-not-ending': 'world-state-invalid',
+  'hero-not-dead': 'successor-state-invalid',
+  'successor-exists': 'successor-state-invalid',
+  'finale-failed': 'storage-failed',
+  'state-invalid': 'world-state-invalid',
+  'storage-failed': 'storage-failed'
+}
+
 function toWorldsHeroesIpcError(
   error: unknown,
   fallbackCode: WorldsHeroesIpcErrorCode,
@@ -1197,6 +1235,13 @@ function toWorldsHeroesIpcError(
   if (error instanceof SuccessorServiceError) {
     return new WorldsHeroesIpcError(
       SUCCESSOR_ERROR_CODES[error.code],
+      error.message,
+      { cause: error }
+    )
+  }
+  if (error instanceof HardcoreEndingServiceError) {
+    return new WorldsHeroesIpcError(
+      HARDCORE_ENDING_ERROR_CODES[error.code],
       error.message,
       { cause: error }
     )
@@ -1771,6 +1816,101 @@ function assertSuccessorState(value: unknown): SuccessorStateView {
   return parsed.data
 }
 
+function assertSessionStatus(value: unknown): SessionStatusView {
+  const parsed = SessionStatusSchema.safeParse(value)
+  if (!parsed.success) {
+    throw new WorldsHeroesIpcError(
+      'invalid-world-response',
+      'Сервис вернул некорректное состояние сессии.'
+    )
+  }
+  return parsed.data
+}
+
+/**
+ * `game:session-status` / `game:finalize-hardcore`. Main resolves the active
+ * world (which may already be `ending` or archived); the renderer cannot name
+ * another world. Finalize is idempotent and only reports success after the
+ * world is finished and readonly (ended, optionally archived).
+ */
+function registerSessionStatusHandlers(
+  ipc: IpcRegistrar,
+  campaignService: CampaignServicePort | undefined,
+  hardcoreEndingService: HardcoreEndingServicePort | undefined
+): void {
+  registerWorldsHeroesHandler(
+    ipc,
+    IpcChannels.gameSessionStatus,
+    'world-service-unavailable',
+    'invalid-world-input',
+    async (payload) => {
+      SessionStatusRequestSchema.parse(payload ?? {})
+      if (
+        campaignService === undefined ||
+        campaignService.getActiveWorld === undefined ||
+        hardcoreEndingService === undefined
+      ) {
+        throw new WorldsHeroesIpcError(
+          'world-service-unavailable',
+          'Состояние сессии недоступно.'
+        )
+      }
+      const active = await campaignService.getActiveWorld()
+      if (active === null) {
+        return emptySessionStatus()
+      }
+      const status = assertSessionStatus(
+        await hardcoreEndingService.getSessionStatus(active.id)
+      )
+      if (status.worldId !== active.id) {
+        throw new WorldsHeroesIpcError(
+          'invalid-world-response',
+          'Сервис вернул состояние другого мира.'
+        )
+      }
+      return status
+    }
+  )
+
+  registerWorldsHeroesHandler(
+    ipc,
+    IpcChannels.gameFinalizeHardcore,
+    'world-service-unavailable',
+    'invalid-world-input',
+    async (payload) => {
+      SessionStatusRequestSchema.parse(payload ?? {})
+      if (
+        campaignService === undefined ||
+        campaignService.getActiveWorld === undefined ||
+        hardcoreEndingService === undefined
+      ) {
+        throw new WorldsHeroesIpcError(
+          'world-service-unavailable',
+          'Финал hardcore-мира недоступен.'
+        )
+      }
+      const active = await campaignService.getActiveWorld()
+      if (active === null) {
+        throw new WorldsHeroesIpcError('world-not-found', 'Нет активного мира.')
+      }
+
+      await hardcoreEndingService.finalize(active.id)
+      const status = assertSessionStatus(
+        await hardcoreEndingService.getSessionStatus(active.id)
+      )
+      const finished =
+        status.worldStatus === 'archived' || status.worldStatus === 'ended'
+      if (status.worldId !== active.id || !finished || !status.readOnly) {
+        throw new WorldsHeroesIpcError(
+          'invalid-world-response',
+          'Мир не перешёл в завершённое readonly-состояние после финала.'
+        )
+      }
+      return status
+    }
+  )
+}
+
 /**
  * Hero creation (W3.2). `hero:create` only creates the first hero of an empty
  * world and never switches; a populated world is a typed
@@ -1919,6 +2059,11 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   registerHeroManagementHandlers(deps.ipc, deps.heroService)
   registerHeroCreationHandlers(deps.ipc, deps.heroService, deps.deathService)
   registerSuccessorStateHandler(deps.ipc, deps.campaignService, deps.deathService)
+  registerSessionStatusHandlers(
+    deps.ipc,
+    deps.campaignService,
+    deps.hardcoreEndingService
+  )
 
   // No section and no IPC in a release build: the channels are simply not
   // registered, so a stolen renderer cannot reach the sandbox at all.

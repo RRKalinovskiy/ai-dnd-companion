@@ -446,11 +446,14 @@ export class CampaignService {
    * heroes, chat, recap or snapshots. Repeating the call for an ended world is
    * a no-op; a playable or archived world is rejected.
    */
-  async finishEnded(worldId: WorldId): Promise<WorldSummary> {
+  async finishEnded(
+    worldId: WorldId,
+    options: { archive?: boolean } = {}
+  ): Promise<WorldSummary> {
     const { registry, entry } = this.readWorldEntry(worldId)
     const activeWorldId = this.requireActiveWorldId(registry)
 
-    if (entry.status === 'ended') {
+    if (entry.status === 'ended' && options.archive !== true) {
       return this.toWorldSummary(entry, activeWorldId, entry.heroes.length)
     }
     if (entry.status === 'archived') {
@@ -464,8 +467,9 @@ export class CampaignService {
     }
 
     let updated: World
+    const fromEnding = entry.status === 'ending'
     try {
-      updated = this.storage.worlds.finishEnded(entry.id)
+      updated = this.storage.worlds.finishEnded(entry.id, options)
     } catch (error: unknown) {
       throw this.mapStorageError(error, 'Не удалось завершить мир.')
     }
@@ -476,7 +480,7 @@ export class CampaignService {
       this.requireActiveWorldId(refreshed.registry),
       refreshed.entry.heroes.length
     )
-    if (updated.status !== entry.status) {
+    if (fromEnding && updated.status !== 'ending') {
       this.emit({ type: 'world.ended', worldId: entry.id })
     }
     return summary
@@ -611,10 +615,20 @@ export class CampaignService {
         'Активный мир отсутствует в реестре.'
       )
     }
-    if (active.status === 'archived' || active.status === 'deleted') {
+    if (active.status === 'deleted') {
       throw new CampaignServiceError(
         'world-state-invalid',
-        'Архивный или удалённый мир не может быть активным.'
+        'Удалённый мир не может быть активным.'
+      )
+    }
+    // A hardcore final archives the world in place. That one archived world may
+    // stay the active session so its readonly history remains reachable until
+    // the user switches away or deletes it. A manually archived world (no
+    // `endedAt`) is still never treated as active.
+    if (active.status === 'archived' && active.endedAt == null) {
+      throw new CampaignServiceError(
+        'world-state-invalid',
+        'Архивный мир не может быть активным.'
       )
     }
     return activeWorldId

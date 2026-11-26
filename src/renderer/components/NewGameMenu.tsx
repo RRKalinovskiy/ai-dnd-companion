@@ -419,7 +419,8 @@ export function NewGameMenu({
                 const selectClass = [
                   'ng-menu__world',
                   card.isSelected ? 'ng-menu__world--selected' : '',
-                  card.isActive ? 'ng-menu__world--active' : ''
+                  card.isActive ? 'ng-menu__world--active' : '',
+                  card.isArchived ? 'ng-menu__world--archived' : ''
                 ]
                   .filter((value) => value !== '')
                   .join(' ')
@@ -456,6 +457,11 @@ export function NewGameMenu({
                           </span>
                         </span>
                         <span className="ng-menu__world-badges">
+                          {card.isArchived ? (
+                            <span className="badge badge--warning">
+                              {t('newGame.menu.worlds.archived')}
+                            </span>
+                          ) : null}
                           {card.isActive ? (
                             <span className="badge badge--success">
                               {t('newGame.menu.worlds.active')}

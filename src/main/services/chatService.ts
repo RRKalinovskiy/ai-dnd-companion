@@ -58,6 +58,11 @@ const RECAP_ROLE_LABELS: Record<ChatRole, string> = {
   system: 'Система'
 }
 
+/** Deterministic chat id of the one hardcore epilogue for a world. */
+export function finaleMessageId(worldId: WorldId): string {
+  return `finale-${worldId}`
+}
+
 export interface ChatAppendRequest {
   role: ChatRole
   text: string
@@ -97,6 +102,7 @@ export type ChatServiceErrorCode =
   | 'world-archived'
   | 'world-ending'
   | 'world-ended'
+  | 'world-not-ending'
   | 'chat-conflict'
   | 'chat-state-invalid'
   | 'storage-failed'
@@ -152,6 +158,53 @@ export class ChatService {
     options: ChatAppendOptions = {}
   ): Promise<ChatMessage> {
     return this.append(worldId, { ...options, role: 'system', text })
+  }
+
+  /**
+   * Appends the single deterministic hardcore epilogue. It is the only write
+   * allowed outside normal play: while the world is `ending`, and as an
+   * idempotent repeat once the finale message already exists in an `ended` or
+   * archived world. New finale messages can never be added after the end.
+   */
+  async appendFinale(
+    worldId: WorldId,
+    text: string,
+    id?: string
+  ): Promise<ChatMessage> {
+    const world = this.readWorld(worldId, 'chatService.appendFinale')
+    const finaleId = id ?? finaleMessageId(world.id)
+    const normalized = typeof text === 'string' ? text.trim() : ''
+    if (normalized.length === 0) {
+      throw new ChatServiceError(
+        'invalid-chat-input',
+        'Эпилог не может быть пустым.'
+      )
+    }
+
+    if (world.status === 'ending') {
+      return this.parseMessage(
+        this.appendMessage(world.id, {
+          id: finaleId,
+          role: 'assistant',
+          text: normalized
+        })
+      )
+    }
+
+    const existing = this.findMessage(world.id, finaleId)
+    if (existing !== null && (world.status === 'ended' || world.status === 'archived')) {
+      return existing
+    }
+    if (world.status === 'archived') {
+      throw new ChatServiceError('world-archived', 'Мир архивирован: новых сообщений нет.')
+    }
+    if (world.status === 'ended') {
+      throw new ChatServiceError('world-ended', 'Мир завершён: новых сообщений нет.')
+    }
+    throw new ChatServiceError(
+      'world-not-ending',
+      'Эпилог доступен только для завершающегося мира.'
+    )
   }
 
   /** Full world history in ascending `seq` order. */
@@ -343,6 +396,17 @@ export class ChatService {
         )
       }
       throw this.mapStorageError(error, 'Не удалось добавить сообщение.')
+    }
+  }
+
+  private findMessage(worldId: WorldId, messageId: string): ChatMessage | null {
+    try {
+      const found = this.storage.chat
+        .list(worldId)
+        .find((message) => message.id === messageId)
+      return found === undefined ? null : this.parseMessage(found)
+    } catch (error: unknown) {
+      throw this.mapStorageError(error, 'Не удалось прочитать сообщение.')
     }
   }
 

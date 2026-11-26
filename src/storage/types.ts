@@ -214,8 +214,13 @@ export interface WorldRepository {
    * ending payload are updated in one transaction.
    */
   beginEnding(worldId: WorldId, ending: CampaignEnding): World
-  /** `ending → ended`. Does not delete the world, heroes, chat or snapshots. */
-  finishEnded(worldId: WorldId): World
+  /**
+   * `ending → ended`. Does not delete the world, heroes, chat or snapshots.
+   * `options.archive` also sets `archived_at` in the same transaction, which
+   * makes the ended world appear in the archive; a repeated archived call is
+   * a no-op.
+   */
+  finishEnded(worldId: WorldId, options?: { archive?: boolean }): World
   /**
    * `ending → active` for the non-hardcore successor flow. Activates exactly
    * one draft hero and clears the ending payload in one transaction. Hardcore,
