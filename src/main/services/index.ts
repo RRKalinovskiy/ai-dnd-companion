@@ -202,8 +202,16 @@ export function createGameService(options: CreateGameServiceOptions): GameServic
   // duplicate after a snapshot reset. Do not overwrite a persisted pin state.
   const persistedJournalIds = new Set(options.storage.journal.list().map((entry) => entry.id))
   for (const entry of initialSnapshot.journal) {
-    if (!persistedJournalIds.has(entry.id)) {
+    if (persistedJournalIds.has(entry.id)) continue
+    try {
       options.storage.journal.upsert(entry)
+    } catch (error: unknown) {
+      // A recovered boot snapshot may reference a deleted legacy world/hero.
+      // Seeding its journal must not block startup; real FK bugs still surface
+      // for any other constraint.
+      if ((error as { code?: string }).code !== 'SQLITE_CONSTRAINT_FOREIGNKEY') {
+        throw error
+      }
     }
   }
 
@@ -280,7 +288,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
   })
   const game = createGameService({
     storage: options.storage,
-    initialSnapshot: options.initialSnapshot,
+    initialSnapshot: options.initialSnapshot ?? loadBootSnapshot(options.storage),
     rng: options.rng,
     death,
     chat
@@ -323,6 +331,49 @@ export function createServices(options: CreateServicesOptions): AppServices {
 function loadInitialSnapshot(storage: GameStorage): GameSnapshot {
   const seed = createInitialSnapshot()
   return storage.snapshots.latest(seed.sessionId)?.snapshot ?? seed
+}
+
+/**
+ * Boot snapshot that follows the real world/hero registry instead of the
+ * deleted legacy seed. The active world is preferred; if it has no playable
+ * hero (for example after deleting it), the newest other world with a saved
+ * hero session is adopted and made active.
+ */
+function loadBootSnapshot(storage: Storage): GameSnapshot {
+  const activeWorld = storage.worlds.getActive()
+  const worlds = storage.worlds.list()
+  const orderedWorlds =
+    activeWorld === null
+      ? worlds
+      : [activeWorld, ...worlds.filter((world) => world.id !== activeWorld.id)]
+
+  for (const world of orderedWorlds) {
+    if (world.status !== 'active' && world.status !== 'setup') continue
+
+    const heroes = storage.heroes.list(world.id)
+    const priority = (hero: (typeof heroes)[number]): number => {
+      if (hero.id === world.activeHeroId) return 0
+      if (hero.status === 'active') return 1
+      if (hero.status === 'draft') return 2
+      return 3
+    }
+
+    for (const hero of [...heroes].sort((left, right) => priority(left) - priority(right))) {
+      if (hero.status === 'dead' || hero.status === 'archived') continue
+      const record = storage.snapshots.latestByHero(world.id, hero.id)
+      if (record === null) continue
+
+      if (activeWorld?.id !== world.id) {
+        storage.worlds.switchActive(world.id)
+      }
+      if (world.activeHeroId !== hero.id) {
+        storage.heroes.switchActive(world.id, hero.id)
+      }
+      return record.snapshot
+    }
+  }
+
+  return createInitialSnapshot()
 }
 
 export { AiService, AiServiceError } from './aiService'
