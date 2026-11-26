@@ -410,6 +410,12 @@ export interface PersonalJournalRepository {
   list(scope: PersonalScopeInput, options?: PersonalJournalListOptions): ScopedJournalEntry[]
   get(scope: PersonalScopeInput, entryId: string): ScopedJournalEntry | null
   add(scope: PersonalScopeInput, input: PersonalJournalInput): ScopedJournalEntry
+  /** Updates only the pin flag of a scoped entry; never crosses hero/world. */
+  setImportant(
+    scope: PersonalScopeInput,
+    entryId: string,
+    important: boolean
+  ): ScopedJournalEntry
   /**
    * Deletes one entry owned by the scope. A missing row and a row owned by
    * another hero/world both throw `StorageScopeError`; the repository never

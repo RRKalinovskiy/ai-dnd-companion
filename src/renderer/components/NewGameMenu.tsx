@@ -531,6 +531,20 @@ export function NewGameMenu({
             </ul>
           )}
         </section>
+
+        {status === 'ready' && !worldModel.isEmpty ? (
+          <button
+            type="button"
+            className="btn btn--primary ng-menu__create-world"
+            disabled={blocked}
+            title={
+              blocked ? t('newGame.blockedCombat') : t('newGame.menu.createWorld')
+            }
+            onClick={onCreateWorld}
+          >
+            {t('newGame.menu.createWorld')}
+          </button>
+        ) : null}
       </section>
 
       <section className="ng-menu__card ng-menu__heroes" aria-labelledby={listTitleId}>

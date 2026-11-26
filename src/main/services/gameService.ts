@@ -766,6 +766,60 @@ export class GameService {
     }
 
     if (intent.type === 'journal.toggle-important') {
+      const worldId = readWorldId(snapshot.worldId ?? snapshot.world.id)
+      const heroId = readHeroId(snapshot.heroId)
+      if (worldId !== undefined && heroId !== undefined) {
+        const entry = snapshot.journal.find((candidate) => candidate.id === intent.id)
+        if (entry === undefined) {
+          return snapshot
+        }
+
+        try {
+          this.storage.personalJournal.setImportant(
+            { worldId, heroId },
+            intent.id,
+            entry.important
+          )
+          return snapshot
+        } catch (error: unknown) {
+          if (!isStorageScopeError(error)) {
+            throw error
+          }
+        }
+
+        // A seeded snapshot entry may not exist in the scoped table yet.
+        // Backfill it with the new pin state; the reducer already owns the
+        // displayed value, so only storage is touched here.
+        const persisted = this.storage.personalJournal.add(
+          { worldId, heroId },
+          {
+            title: entry.title,
+            body: entry.body,
+            important: entry.important,
+            tags: entry.tags,
+            ...(entry.sessionId === undefined ? {} : { sessionId: entry.sessionId })
+          }
+        )
+        return {
+          ...snapshot,
+          journal: snapshot.journal.map((candidate) =>
+            candidate.id === entry.id
+              ? {
+                  id: persisted.id,
+                  title: persisted.title,
+                  body: persisted.body,
+                  important: persisted.important,
+                  tags: persisted.tags,
+                  createdAt: persisted.createdAt,
+                  ...(persisted.sessionId === undefined
+                    ? {}
+                    : { sessionId: persisted.sessionId })
+                }
+              : candidate
+          )
+        }
+      }
+
       const persisted = this.storage.journal.toggleImportant(intent.id)
       if (persisted !== null) {
         return {
@@ -835,6 +889,39 @@ export class GameService {
     const added = snapshot.journal.find((entry) => !knownIds.has(entry.id))
     if (added === undefined) {
       return snapshot
+    }
+
+    const worldId = readWorldId(snapshot.worldId ?? snapshot.world.id)
+    const heroId = readHeroId(snapshot.heroId)
+    if (worldId !== undefined && heroId !== undefined) {
+      const persisted = this.storage.personalJournal.add(
+        { worldId, heroId },
+        {
+          title: intent.entry.title,
+          body: intent.entry.body,
+          important: intent.entry.important,
+          tags: intent.entry.tags,
+          sessionId: intent.entry.sessionId ?? snapshot.sessionId
+        }
+      )
+      return {
+        ...snapshot,
+        journal: snapshot.journal.map((entry) =>
+          entry.id === added.id
+            ? {
+                id: persisted.id,
+                title: persisted.title,
+                body: persisted.body,
+                important: persisted.important,
+                tags: persisted.tags,
+                createdAt: persisted.createdAt,
+                ...(persisted.sessionId === undefined
+                  ? {}
+                  : { sessionId: persisted.sessionId })
+              }
+            : entry
+        )
+      }
     }
 
     const persisted = this.storage.journal.add(

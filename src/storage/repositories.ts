@@ -3214,6 +3214,9 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
   private readonly selectByStableKey: Statement<[string, string], ScopedJournalRow>
   private readonly insertEntry: Statement<[InsertScopedJournalParams]>
   private readonly deleteById: Statement<[string]>
+  private readonly updateImportant: Statement<
+    [{ id: string; important: number; importance: number; updatedAt: string }]
+  >
 
   constructor(private readonly db: Database.Database) {
     this.selectByHero = db.prepare<[string], ScopedJournalRow>(`
@@ -3251,6 +3254,12 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
       )
     `)
     this.deleteById = db.prepare<[string]>('DELETE FROM journal WHERE id = ?')
+    this.updateImportant = db.prepare(`
+      UPDATE journal
+      SET important = @important, importance = @importance,
+          revision = revision + 1, updated_at = @updatedAt
+      WHERE id = @id
+    `)
   }
 
   list(
@@ -3365,6 +3374,44 @@ export class SqlitePersonalJournalRepository implements PersonalJournalRepositor
       throw new StorageError(`personalJournal.add: entry "${id}" is missing after write`)
     }
     return scopedJournalFromRow(row)
+  }
+
+  setImportant(
+    scope: PersonalScopeInput,
+    entryId: string,
+    important: boolean
+  ): ScopedJournalEntry {
+    const parsedScope = preparePersonalScope(
+      this.db,
+      scope,
+      'personalJournal.setImportant'
+    )
+    const id = assertNonEmptyString(entryId, 'personalJournal.setImportant entryId')
+    const row = this.selectById.get(id)
+    if (
+      row === undefined ||
+      row.hero_id !== parsedScope.heroId ||
+      row.campaign_id !== parsedScope.worldId
+    ) {
+      throw new StorageScopeError(
+        `personalJournal.setImportant: entry "${id}" does not belong to hero "${parsedScope.heroId}"`
+      )
+    }
+
+    this.updateImportant.run({
+      id,
+      important: important ? 1 : 0,
+      importance: important ? 4 : 0,
+      updatedAt: new Date().toISOString()
+    })
+
+    const updated = this.selectById.get(id)
+    if (updated === undefined) {
+      throw new StorageError(
+        `personalJournal.setImportant: entry "${id}" is missing after write`
+      )
+    }
+    return scopedJournalFromRow(updated)
   }
 
   delete(
