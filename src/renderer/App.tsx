@@ -1148,6 +1148,7 @@ export default function App(): ReactElement {
             onNextTurn={handleNextTurn}
             onEnd={handleEndCombat}
             onClose={handleCloseCombat}
+            onOpenSpells={handleOpenSpells}
           />
           {snapshot.trade !== null ? (
             <TradeWindow

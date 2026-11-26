@@ -16,6 +16,8 @@ export interface CombatHostProps {
   onNextTurn: () => void
   onEnd: () => void
   onClose: () => void
+  /** Opens the existing spell panel above the combat window. */
+  onOpenSpells?: () => void
   /** Optional V1 hook; the host does not call AI in this task. */
   onHandoffToAi?: () => void
 }
@@ -38,6 +40,7 @@ export function CombatHost({
   onNextTurn,
   onEnd,
   onClose,
+  onOpenSpells,
   onHandoffToAi
 }: CombatHostProps): ReactElement | null {
   if (!open || combat === null) {
@@ -56,6 +59,7 @@ export function CombatHost({
       onNextTurn={onNextTurn}
       onEnd={onEnd}
       onClose={onClose}
+      {...(onOpenSpells === undefined ? {} : { onOpenSpells })}
       {...(onHandoffToAi === undefined ? {} : { onHandoffToAi })}
     />
   )

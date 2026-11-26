@@ -60,6 +60,8 @@ export interface CombatWindowProps {
   onNextTurn: () => void
   onEnd: () => void
   onClose: () => void
+  /** Opens the existing spell panel above the combat window. */
+  onOpenSpells?: () => void
   /** Optional V1 placeholder; no AI call is made by the result card. */
   onHandoffToAi?: () => void
 }
@@ -297,6 +299,7 @@ interface TurnConsoleProps {
   onAttack: () => void
   onNextTurn: () => void
   onEnd: () => void
+  onOpenSpells?: () => void
 }
 
 function TurnConsole({
@@ -311,7 +314,8 @@ function TurnConsole({
   onSelectTarget,
   onAttack,
   onNextTurn,
-  onEnd
+  onEnd,
+  onOpenSpells
 }: TurnConsoleProps): ReactElement {
   const { t } = useI18n()
   const headingId = useId()
@@ -559,6 +563,16 @@ function TurnConsole({
           active.kind === 'player' ? '' : ' cw-turn__actions--single'
         }`}
       >
+        {active.kind === 'player' && onOpenSpells !== undefined ? (
+          <button
+            type="button"
+            className="btn"
+            disabled={busy}
+            onClick={onOpenSpells}
+          >
+            {t('spells.title')}
+          </button>
+        ) : null}
         {active.kind === 'player' ? (
           <button
             type="button"
@@ -731,6 +745,7 @@ export function CombatWindow({
   onNextTurn,
   onEnd,
   onClose,
+  onOpenSpells,
   onHandoffToAi
 }: CombatWindowProps): ReactElement {
   const { t } = useI18n()
@@ -1175,6 +1190,7 @@ export function CombatWindow({
               onAttack={handleAttack}
               onNextTurn={onNextTurn}
               onEnd={onEnd}
+              {...(onOpenSpells === undefined ? {} : { onOpenSpells })}
             />
           ) : (
             <NoTurnConsole />
