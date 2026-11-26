@@ -14,6 +14,7 @@ import type {
 import type { HeroCardView } from '@shared/worldManagement'
 import type { WorldSummaryView } from '@shared/worldIpc'
 import type { SessionStatusView } from '@shared/sessionStatus'
+import type { TestSessionState } from '@shared/testHarness'
 
 import { useI18n } from '../i18n'
 import type { TranslationParams } from '../i18n'
@@ -30,6 +31,16 @@ import Layout from './components/Layout'
 import type { RailView } from './components/Layout'
 import { NewGameMenu } from './components/NewGameMenu'
 import { buildPresetWorldWizardDraft } from './components/newGameMenuModel'
+import { PolygonCombatHost } from './components/PolygonCombatHost'
+import {
+  canStartPolygon,
+  closePolygonFlow,
+  dispatchPolygonFlow,
+  hasSelectedHero,
+  polygonHintKey,
+  polygonSpellIds,
+  startPolygonFlow
+} from './components/polygonModel'
 import { buildTopbarNewGameAction } from './components/topbarAction'
 import {
   chooseNewGameMode,
@@ -197,6 +208,10 @@ export default function App(): ReactElement {
   const [combatBusy, setCombatBusy] = useState<boolean>(false)
   const [combatOpen, setCombatOpen] = useState<boolean>(false)
   const [tradeBusy, setTradeBusy] = useState<boolean>(false)
+  const [polygonState, setPolygonState] = useState<TestSessionState | null>(null)
+  const [polygonOpen, setPolygonOpen] = useState<boolean>(false)
+  const [polygonBusy, setPolygonBusy] = useState<boolean>(false)
+  const [polygonError, setPolygonError] = useState<string | null>(null)
   const [builderOpen, setBuilderOpen] = useState<boolean>(false)
   const [builderTab, setBuilderTab] = useState<BuilderTab>('create')
   const [newGameFlow, setNewGameFlow] = useState<NewGameFlowState | null>(null)
@@ -276,6 +291,11 @@ export default function App(): ReactElement {
   // A finished combat keeps its result in the snapshot, but it no longer owns
   // the world/hero selection: only a live encounter blocks a new game.
   const newGameBlocked = isNewGameBlocked(snapshot?.combat ?? null)
+  const polygonAvailability = {
+    hasHero: snapshot !== null && hasSelectedHero(snapshot),
+    combat: snapshot?.combat ?? null,
+    busy: polygonBusy || combatBusy
+  }
   // With a live character the topbar action is the world/hero menu, not a
   // second character in the same world.
   const topbarNewGame = buildTopbarNewGameAction(
@@ -348,6 +368,113 @@ export default function App(): ReactElement {
   const handleCloseTrade = useCallback((): void => {
     void runTradeIntent({ type: 'trade.close' })
   }, [runTradeIntent])
+
+  // Polygon: a demo combat on a clone, never the game store. Every call goes
+  // through `polygon:*`; `game:dispatch` is not used, so no real save/death.
+  const dispatchPolygonIntent = useCallback(
+    async (intent: GameIntent): Promise<void> => {
+      setPolygonBusy(true)
+      setPolygonError(null)
+      try {
+        const result = await dispatchPolygonFlow(
+          resolveDndApi().polygon,
+          intent,
+          t('polygon.error')
+        )
+        // A failed dispatch keeps the previous window and snapshot visible.
+        if (result.state !== null) setPolygonState(result.state)
+        setPolygonError(result.error)
+      } finally {
+        setPolygonBusy(false)
+      }
+    },
+    [t]
+  )
+
+  const handleOpenPolygon = useCallback((): void => {
+    const availability = {
+      hasHero: snapshot !== null && hasSelectedHero(snapshot),
+      combat: snapshot?.combat ?? null,
+      busy: polygonBusy || combatBusy
+    }
+    if (!canStartPolygon(availability)) return
+
+    setPolygonBusy(true)
+    setPolygonError(null)
+    void (async () => {
+      try {
+        // The host defaults to the wolf pack; the response is already a clone.
+        const result = await startPolygonFlow(
+          resolveDndApi().polygon,
+          t('polygon.error')
+        )
+        if (result.state !== null) {
+          setPolygonState(result.state)
+          setPolygonOpen(result.state.combat !== null)
+        }
+        setPolygonError(result.error)
+      } finally {
+        setPolygonBusy(false)
+      }
+    })()
+  }, [combatBusy, polygonBusy, snapshot, t])
+
+  const handleClosePolygon = useCallback((): void => {
+    // Hiding is local and immediate: the previous screen is already underneath.
+    setPolygonOpen(false)
+    setPolygonError(null)
+    setPolygonBusy(true)
+    void (async () => {
+      try {
+        await closePolygonFlow(resolveDndApi().polygon)
+      } finally {
+        setPolygonState(null)
+        setPolygonBusy(false)
+      }
+    })()
+  }, [])
+
+  const handlePolygonBegin = useCallback((): void => {
+    void dispatchPolygonIntent({ type: 'combat.begin' })
+  }, [dispatchPolygonIntent])
+
+  const handlePolygonMove = useCallback(
+    (combatantId: string, to: Cell): void => {
+      void dispatchPolygonIntent({ type: 'combat.move', combatantId, to })
+    },
+    [dispatchPolygonIntent]
+  )
+
+  const handlePolygonAttack = useCallback(
+    (actorId: string, targetId: string): void => {
+      void dispatchPolygonIntent({ type: 'combat.attack', actorId, targetId })
+    },
+    [dispatchPolygonIntent]
+  )
+
+  const handlePolygonNextTurn = useCallback((): void => {
+    void dispatchPolygonIntent({ type: 'combat.next-turn' })
+  }, [dispatchPolygonIntent])
+
+  const handlePolygonEnd = useCallback((): void => {
+    void dispatchPolygonIntent({ type: 'combat.end' })
+  }, [dispatchPolygonIntent])
+
+  const handlePolygonCastSpell = useCallback(
+    (spellId: string, targetIds: readonly string[]): void => {
+      const active = polygonState?.combat?.combatants.find(
+        (combatant) => combatant.isActive
+      )
+      if (active === undefined) return
+      void dispatchPolygonIntent({
+        type: 'spell.cast',
+        actorId: active.id,
+        spellId,
+        targetIds: [...targetIds]
+      })
+    },
+    [dispatchPolygonIntent, polygonState]
+  )
 
   const handleToggleRight = useCallback((): void => {
     setRightCollapsed((previous) => !previous)
@@ -1149,6 +1276,20 @@ export default function App(): ReactElement {
             onEnd={handleEndCombat}
             onClose={handleCloseCombat}
           />
+          <PolygonCombatHost
+            combat={polygonState?.combat ?? null}
+            open={polygonOpen}
+            busy={polygonBusy}
+            error={polygonError}
+            spells={polygonSpellIds(polygonState?.snapshot?.character)}
+            onBegin={handlePolygonBegin}
+            onMove={handlePolygonMove}
+            onAttack={handlePolygonAttack}
+            onNextTurn={handlePolygonNextTurn}
+            onEnd={handlePolygonEnd}
+            onCastSpell={handlePolygonCastSpell}
+            onClose={handleClosePolygon}
+          />
           {snapshot.trade !== null ? (
             <TradeWindow
               trade={snapshot.trade}
@@ -1171,6 +1312,10 @@ export default function App(): ReactElement {
       createCharacterLabel={t(topbarNewGame.labelKey)}
       createCharacterHint={t(topbarNewGame.hintKey)}
       createCharacterAriaLabel={t(topbarNewGame.ariaLabelKey)}
+      polygonVisible={polygonAvailability.hasHero}
+      polygonDisabled={!canStartPolygon(polygonAvailability)}
+      polygonHint={t(polygonHintKey(polygonAvailability))}
+      onOpenPolygon={handleOpenPolygon}
     />
   )
 }

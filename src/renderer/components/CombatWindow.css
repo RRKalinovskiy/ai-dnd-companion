@@ -1314,6 +1314,16 @@
   font-size: 11px;
 }
 
+/* Polygon-only guided cast: keeps the sandbox console usable without the
+   game hotbar, which would dispatch through the real game store. */
+.cw-turn__spell {
+  margin-top: var(--space-1);
+}
+
+.cw-turn__spell .btn {
+  min-height: 44px;
+}
+
 .cw-turn__actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

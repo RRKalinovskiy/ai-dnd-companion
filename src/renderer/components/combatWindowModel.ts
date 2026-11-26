@@ -79,7 +79,8 @@ const STATUS_BADGES: Record<CombatState['status'], string> = {
 
 const ENCOUNTER_KEYS: Record<string, string> = {
   'goblin-ambush': 'combat.encounter.goblinAmbush',
-  'crown-hall': 'combat.encounter.crownHall'
+  'crown-hall': 'combat.encounter.crownHall',
+  'wolf-pack': 'combat.encounter.wolfPack'
 }
 
 const MAP_KEYS: Record<string, string> = {

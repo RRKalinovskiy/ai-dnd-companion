@@ -113,6 +113,15 @@ import {
   type TestStartTradeRequest
 } from '../shared/testHarness'
 import {
+  PolygonCloseResultSchema,
+  PolygonDispatchRequestSchema,
+  PolygonIpcError,
+  PolygonStartRequestSchema,
+  type PolygonCloseResult,
+  type PolygonIpcErrorCode,
+  type PolygonStartRequest
+} from '../shared/polygon'
+import {
   createDirectorTurnRoute,
   toDirectorConfirmResponse,
   type DirectorConfirmServicePort,
@@ -149,6 +158,10 @@ import {
   type SuccessorServiceErrorCode
 } from './services/successorService'
 import { compileWorldDraftPreview } from './ai/worldPreview'
+import {
+  TestSessionError,
+  type TestSessionErrorCode
+} from './services/testSessionService'
 
 /**
  * Service boundaries owned by Group 1C. The IPC layer depends only on these
@@ -293,6 +306,17 @@ export interface TestSessionServicePort {
   close(request?: TestSessionRef): Promise<TestSessionState>
 }
 
+/**
+ * Release-safe Polygon boundary. It is implemented by `TestSessionService`,
+ * but registered independently of `testToolsEnabled`; the service never
+ * reaches storage, `GameService.dispatch` or the AI provider.
+ */
+export interface PolygonSessionServicePort {
+  startPolygonCombat(request?: PolygonStartRequest): Promise<TestSessionState>
+  polygonDispatch(intent: GameIntent): Promise<TestSessionState>
+  polygonClose(): Promise<PolygonCloseResult>
+}
+
 export interface IpcHandlerDependencies {
   ipc: IpcRegistrar
   gameService: GameService
@@ -322,6 +346,8 @@ export interface IpcHandlerDependencies {
   companyService?: CompanyServicePort
   /** Registered only when `testToolsEnabled` is true. */
   testSessionService?: TestSessionServicePort
+  /** Always registered when present, including release builds. */
+  polygonService?: PolygonSessionServicePort
   /**
    * Compile-time flag override for tests/QA builds. Production omits it and
    * reads `FEATURE_FLAGS.testTools`.
@@ -2025,6 +2051,100 @@ function registerTestHandlers(
   )
 }
 
+/**
+ * Polygon failures are typed at the IPC edge. The renderer gets a stable code
+ * and a short main-authored message, never a stack or a service object.
+ */
+const POLYGON_ERROR_CODES: Record<TestSessionErrorCode, PolygonIpcErrorCode> = {
+  'test-tools-disabled': 'polygon-unavailable',
+  'session-active': 'polygon-session-active',
+  'stale-session': 'polygon-not-open',
+  'polygon-closed': 'polygon-not-open',
+  'unknown-scenario': 'polygon-unknown-scenario',
+  'unknown-merchant': 'polygon-failed',
+  'real-combat-active': 'polygon-real-combat',
+  'invalid-intent': 'polygon-invalid-intent',
+  'trade-preview-only': 'polygon-failed',
+  'intent-rejected': 'polygon-intent-rejected',
+  'invalid-state': 'polygon-state-invalid'
+}
+
+function toPolygonIpcError(error: unknown): PolygonIpcError {
+  if (error instanceof PolygonIpcError) {
+    return error
+  }
+  if (error instanceof TestSessionError) {
+    return new PolygonIpcError(POLYGON_ERROR_CODES[error.code], error.message, {
+      cause: error
+    })
+  }
+  if (error instanceof z.ZodError) {
+    return new PolygonIpcError(
+      'polygon-invalid-request',
+      formatValidationError(error),
+      { cause: error }
+    )
+  }
+  return new PolygonIpcError(
+    'polygon-failed',
+    'Не удалось выполнить действие на полигоне.',
+    { cause: error }
+  )
+}
+
+/** Log only the channel and typed code: never intents or snapshots. */
+function logPolygonFailure(channel: IpcChannel, error: PolygonIpcError): void {
+  console.error(`[ipc] ${channel}: ${error.code}`)
+}
+
+function registerPolygonHandler<TResult>(
+  ipc: IpcRegistrar,
+  channel: IpcChannel,
+  handler: (...args: unknown[]) => TResult | Promise<TResult>
+): void {
+  ipc.handle(channel, async (_event: IpcMainInvokeEvent, ...args: unknown[]): Promise<TResult> => {
+    try {
+      return await handler(...args)
+    } catch (error) {
+      const failure = toPolygonIpcError(error)
+      logPolygonFailure(channel, failure)
+      throw failure
+    }
+  })
+}
+
+/**
+ * Polygon routes are registered in every build. They never share a channel
+ * with `test:*`, so a release preload can reach only the in-memory demo and
+ * not the Settings sandbox surface.
+ */
+function registerPolygonHandlers(
+  ipc: IpcRegistrar,
+  polygonService: PolygonSessionServicePort
+): void {
+  registerPolygonHandler(ipc, IpcChannels.polygonStart, async (payload) => {
+    const request = PolygonStartRequestSchema.parse(payload ?? {})
+    const state = await polygonService.startPolygonCombat(request)
+    return assertResponse(TestSessionStateSchema, state, 'полигон')
+  })
+
+  registerPolygonHandler(ipc, IpcChannels.polygonDispatch, async (payload) => {
+    const request = PolygonDispatchRequestSchema.parse(payload)
+    const state = await polygonService.polygonDispatch(request.intent)
+    return assertResponse(TestSessionStateSchema, state, 'полигон')
+  })
+
+  registerPolygonHandler(ipc, IpcChannels.polygonClose, async (payload) => {
+    // No request body exists. Electron omits the argument entirely; direct
+    // handlers/tests may pass `undefined`. Anything else is rejected.
+    if (payload !== undefined) {
+      NoArgumentsSchema.parse([payload])
+    }
+    const result = await polygonService.polygonClose()
+    return assertResponse(PolygonCloseResultSchema, result, 'закрытие полигона')
+  })
+}
+
 function registerAppHandlers(ipc: IpcRegistrar, getVersion: () => string): void {
   registerHandler(
     ipc,
@@ -2064,6 +2184,12 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
     deps.campaignService,
     deps.hardcoreEndingService
   )
+
+  // The release-safe Polygon is independent of the compile-time flag. It has
+  // its own channels and still runs only on an in-memory snapshot clone.
+  if (deps.polygonService !== undefined) {
+    registerPolygonHandlers(deps.ipc, deps.polygonService)
+  }
 
   // No section and no IPC in a release build: the channels are simply not
   // registered, so a stolen renderer cannot reach the sandbox at all.

@@ -23,6 +23,11 @@ import type {
   TestStartCombatRequest,
   TestStartTradeRequest
 } from './testHarness'
+import type {
+  PolygonCloseResult,
+  PolygonDispatchRequest,
+  PolygonStartRequest
+} from './polygon'
 
 export const IpcChannels = {
   gameGetSnapshot: 'game:get-snapshot',
@@ -95,6 +100,13 @@ export const IpcChannels = {
   testDispatch: 'test:dispatch',
   testReset: 'test:reset',
   testClose: 'test:close',
+  /**
+   * Release-safe Polygon demo combat. These channels exist in every build but
+   * only ever touch an in-memory clone; the `test:*` block above stays gated.
+   */
+  polygonStart: 'polygon:start',
+  polygonDispatch: 'polygon:dispatch',
+  polygonClose: 'polygon:close',
   appGetVersion: 'app:get-version'
 } as const
 
@@ -107,6 +119,17 @@ export interface TestSessionApi {
   dispatch(request: TestDispatchRequest): Promise<TestSessionState>
   reset(request?: TestSessionRef): Promise<TestSessionState>
   close(request?: TestSessionRef): Promise<TestSessionState>
+}
+
+/**
+ * `window.dnd.polygon`: the release-safe demo combat on a cloned hero. Only
+ * the scenario id is renderer-chosen; main owns the sandbox session and every
+ * reply is a revalidated `TestSessionState`.
+ */
+export interface PolygonApi {
+  start(request?: PolygonStartRequest): Promise<TestSessionState>
+  dispatch(request: PolygonDispatchRequest): Promise<TestSessionState>
+  close(): Promise<PolygonCloseResult>
 }
 
 /**
@@ -156,6 +179,8 @@ export interface DndApi {
   heroes: HeroesApi
   /** Present only when `FEATURE_FLAGS.testTools` is true. */
   test?: TestSessionApi
+  /** Release-safe Polygon demo combat; always present. */
+  polygon: PolygonApi
   app: {
     getVersion(): Promise<string>
   }

@@ -28,6 +28,14 @@ export const en: Record<TranslationKey, string> = {
   'app.createCharacterHint': 'Create a new character',
   'app.changeWorld': 'Change world',
   'app.changeWorldHint': 'Choose a world and hero to continue',
+  'polygon.button': 'Polygon',
+  'polygon.hint':
+    'Demo combat on a hero clone: death, rewards and the save stay unchanged',
+  'polygon.disabledCombat': 'Finish the current combat to open the Polygon',
+  'polygon.noHero': 'Select a hero first',
+  'polygon.busy': 'Opening the Polygon…',
+  'polygon.badge': 'Polygon · demo, death disabled',
+  'polygon.error': 'The Polygon action failed.',
   'app.showRightPanel': 'Show the right panel',
   'app.collapseRightPanel': 'Collapse the right panel',
   'app.showHeroPanel': 'Show the hero panel',
@@ -1000,6 +1008,7 @@ export const en: Record<TranslationKey, string> = {
   'combat.side.neutral': 'Neutral',
   'combat.encounter.goblinAmbush': 'Goblin Ambush',
   'combat.encounter.crownHall': 'Crown Hall',
+  'combat.encounter.wolfPack': 'Wolf Pack',
   'combat.map.forestRoad': 'Forest Road',
   'combat.map.crownHall': 'Crown Hall',
   'combat.map.unknown': 'Map not specified',
@@ -1679,6 +1688,7 @@ export const en: Record<TranslationKey, string> = {
     'Preview: no transactions or ledger entries are created; the save is unchanged.',
   'testTools.scenario.goblinAmbush': 'Goblin ambush',
   'testTools.scenario.crownHall': 'Crown hall · boss',
+  'testTools.scenario.wolfPack': 'Wolf pack',
 
   // World wizard -------------------------------------------------------------
   'wizard.eyebrow': 'New world',

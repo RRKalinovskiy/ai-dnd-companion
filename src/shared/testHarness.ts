@@ -12,7 +12,11 @@ import { ItemRaritySchema, QualityTierSchema } from './rarity'
  * strict so an extra field is rejected rather than stripped.
  */
 
-const TEST_SCENARIO_IDS = ['goblin-ambush', 'crown-hall'] as const
+/**
+ * Appended ids keep the existing order stable: `TEST_SCENARIOS[0]` remains the
+ * goblin ambush used by older sandbox tests, while the Polygon adds wolves.
+ */
+const TEST_SCENARIO_IDS = ['goblin-ambush', 'crown-hall', 'wolf-pack'] as const
 export type TestScenarioId = (typeof TEST_SCENARIO_IDS)[number]
 export const TestScenarioIdSchema = z.enum(TEST_SCENARIO_IDS)
 
@@ -25,7 +29,8 @@ export interface TestScenarioDefinition {
 
 export const TEST_SCENARIOS: readonly TestScenarioDefinition[] = [
   { id: 'goblin-ambush', label: 'Засада гоблинов', encounterId: 'goblin-ambush' },
-  { id: 'crown-hall', label: 'Зал короны · босс', encounterId: 'crown-hall' }
+  { id: 'crown-hall', label: 'Зал короны · босс', encounterId: 'crown-hall' },
+  { id: 'wolf-pack', label: 'Волчья стая', encounterId: 'wolf-pack' }
 ]
 
 const TEST_MERCHANT_IDS = ['merchant-mirta'] as const

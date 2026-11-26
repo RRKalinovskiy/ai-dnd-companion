@@ -28,6 +28,12 @@ import type {
 } from '@shared/contracts'
 import type { DndApi } from '@shared/ipc'
 import type { AiModelListResult } from '@shared/models'
+import type { TestSessionState } from '@shared/testHarness'
+import {
+  DEFAULT_POLYGON_SCENARIO_ID,
+  type PolygonScenarioId,
+  type PolygonStartRequest
+} from '@shared/polygon'
 import type {
   DirectorConfirmRequest,
   DirectorConfirmResponse,
@@ -2211,6 +2217,32 @@ function createMockApiInternal(): DndApi {
   const chatMessages: ChatMessage[] = []
   let chatSeq = 0
 
+  // Browser-only Polygon sandbox. It mirrors the Electron route: a clone with
+  // no save, storage or death port, and a single replaceable session.
+  let polygonSnapshot: GameSnapshot | null = null
+  let polygonScenarioId: PolygonScenarioId = DEFAULT_POLYGON_SCENARIO_ID
+
+  const polygonState = (): TestSessionState => {
+    if (polygonSnapshot === null) {
+      throw new Error('Полигон не открыт.')
+    }
+    return {
+      enabled: false,
+      status: 'ready',
+      sessionId: polygonSnapshot.sessionId,
+      kind: 'combat',
+      scenarioId: polygonScenarioId,
+      merchantId: null,
+      dirty: true,
+      snapshot: cloneSnapshot(polygonSnapshot),
+      combat:
+        polygonSnapshot.combat === null
+          ? null
+          : structuredClone(polygonSnapshot.combat),
+      tradePreview: null
+    }
+  }
+
   // Switcher/hero demo state. The browser host has no hero rows, so every
   // roster is empty and hero actions fail with the same typed outcome the
   // renderer handles in Electron. It never touches storage or IPC.
@@ -2388,6 +2420,49 @@ function createMockApiInternal(): DndApi {
         hardcore: false,
         canFinalize: false
       })
+    },
+    polygon: {
+      start: async (request: PolygonStartRequest = {}) => {
+        if (snapshot.combat !== null && snapshot.combat.status !== 'ended') {
+          throw new Error(
+            'Сначала завершите текущий бой: полигон не запускается поверх реального боя.'
+          )
+        }
+        const scenarioId = request.scenarioId ?? DEFAULT_POLYGON_SCENARIO_ID
+        const base = cloneSnapshot(snapshot)
+        const sandbox: GameSnapshot = {
+          ...base,
+          sessionId: `test-${crypto.randomUUID()}`,
+          combat: null,
+          trade: null,
+          journal: [],
+          npcs: [],
+          diceHistory: []
+        }
+        const started = reduceGameIntent(sandbox, {
+          type: 'combat.start',
+          encounterId: scenarioId,
+          sourceDirectiveId: `turn-polygon-${scenarioId}:0`
+        })
+        polygonScenarioId = scenarioId
+        polygonSnapshot = { ...started, revision: sandbox.revision + 1 }
+        return polygonState()
+      },
+      dispatch: async (request) => {
+        if (polygonSnapshot === null) {
+          throw new Error('Полигон не открыт.')
+        }
+        const reduced = reduceMockIntent(polygonSnapshot, request.intent)
+        polygonSnapshot = {
+          ...reduced,
+          revision: polygonSnapshot.revision + 1
+        }
+        return polygonState()
+      },
+      close: async () => {
+        polygonSnapshot = null
+        return { closed: true }
+      }
     },
     ai: {
       getSettings: async () => cloneSettings(settings),

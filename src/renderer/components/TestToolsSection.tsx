@@ -31,7 +31,8 @@ const TEST_MERCHANT_ID: TestMerchantId = 'merchant-mirta'
 
 const SCENARIO_LABEL_KEYS: Record<TestScenarioId, string> = {
   'goblin-ambush': 'testTools.scenario.goblinAmbush',
-  'crown-hall': 'testTools.scenario.crownHall'
+  'crown-hall': 'testTools.scenario.crownHall',
+  'wolf-pack': 'testTools.scenario.wolfPack'
 }
 
 const MERCHANT_LABEL_KEYS: Record<TestMerchantId, string> = {

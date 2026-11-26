@@ -29,6 +29,14 @@ export const ru = {
   'app.createCharacterHint': 'Создать нового персонажа',
   'app.changeWorld': 'Сменить мир',
   'app.changeWorldHint': 'Выбрать мир и героя для продолжения',
+  'polygon.button': 'Полигон',
+  'polygon.hint':
+    'Демо-бой на копии героя: смерть, награды и сохранение не меняются',
+  'polygon.disabledCombat': 'Завершите текущий бой, чтобы открыть полигон',
+  'polygon.noHero': 'Сначала выберите героя',
+  'polygon.busy': 'Полигон открывается…',
+  'polygon.badge': 'Полигон · демо, смерть отключена',
+  'polygon.error': 'Не удалось выполнить действие на полигоне.',
   'app.showRightPanel': 'Показать правую панель',
   'app.collapseRightPanel': 'Свернуть правую панель',
   'app.showHeroPanel': 'Показать панель героя',
@@ -998,6 +1006,7 @@ export const ru = {
   'combat.side.neutral': 'Нейтральные',
   'combat.encounter.goblinAmbush': 'Засада гоблинов',
   'combat.encounter.crownHall': 'Зал короны',
+  'combat.encounter.wolfPack': 'Волчья стая',
   'combat.map.forestRoad': 'Лесная дорога',
   'combat.map.crownHall': 'Зал короны',
   'combat.map.unknown': 'Карта не указана',
@@ -1672,6 +1681,7 @@ export const ru = {
     'Предпросмотр: транзакции и ledger не создаются, сохранение не меняется.',
   'testTools.scenario.goblinAmbush': 'Засада гоблинов',
   'testTools.scenario.crownHall': 'Зал короны · босс',
+  'testTools.scenario.wolfPack': 'Волчья стая',
 
   // World wizard -------------------------------------------------------------
   'wizard.eyebrow': 'Новый мир',

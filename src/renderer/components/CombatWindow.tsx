@@ -53,17 +53,23 @@ export type CombatWindowMode = 'game' | 'test'
 export interface CombatWindowProps {
   /** `test` renders the sandbox badge; game mode is the real campaign. */
   mode: CombatWindowMode
+  /** Overrides the generic test badge, e.g. "Polygon · demo, death disabled". */
+  modeLabel?: string
   combat: CombatState
   /** Disables every mutating control while main is resolving an intent. */
   busy?: boolean
   /** Host rejection message; the window stays open and the combat is unchanged. */
   error?: string | null
+  /** Optional spell ids for a sandbox console (Polygon). Hidden when omitted. */
+  spellChoices?: readonly string[]
   onBegin: () => void
   onMove: (combatantId: string, to: Cell) => void
   onAttack: (actorId: string, targetId: string) => void
   onNextTurn: () => void
   onEnd: () => void
   onClose: () => void
+  /** Polygon-only guided cast; the callback routes to `polygon:dispatch`. */
+  onCastSpell?: (spellId: string, targetIds: readonly string[]) => void
   /** Optional V1 placeholder; no AI call is made by the result card. */
   onHandoffToAi?: () => void
 }
@@ -306,11 +312,13 @@ interface TurnConsoleProps {
   canControlActive: boolean
   canOpenSpells: boolean
   attackTitle: string
+  spellChoices?: readonly string[]
   onSelectTarget: (id: string) => void
   onAttack: () => void
   onNextTurn: () => void
   onEnd: () => void
   onOpenSpells: () => void
+  onCastSpell?: (spellId: string, targetIds: readonly string[]) => void
 }
 
 function TurnConsole({
@@ -324,17 +332,31 @@ function TurnConsole({
   canControlActive,
   canOpenSpells,
   attackTitle,
+  spellChoices = [],
   onSelectTarget,
   onAttack,
   onNextTurn,
   onEnd,
-  onOpenSpells
+  onOpenSpells,
+  onCastSpell
 }: TurnConsoleProps): ReactElement {
   const { t } = useI18n()
   const headingId = useId()
   const targetSelectId = useId()
+  const spellSelectId = useId()
   const conditionsHeadingId = useId()
   const economyHeadingId = useId()
+  const [selectedSpellId, setSelectedSpellId] = useState<string>(spellChoices[0] ?? '')
+
+  useEffect(() => {
+    if (spellChoices.length === 0) {
+      if (selectedSpellId !== '') setSelectedSpellId('')
+      return
+    }
+    if (!spellChoices.includes(selectedSpellId)) {
+      setSelectedSpellId(spellChoices[0] ?? '')
+    }
+  }, [selectedSpellId, spellChoices])
 
   const side = combatantSide(active)
   const economy = active.economy ?? EMPTY_COMBAT_ECONOMY
@@ -560,6 +582,41 @@ function TurnConsole({
         </div>
       ) : null}
 
+      {active.kind === 'player' &&
+      onCastSpell !== undefined &&
+      spellChoices.length > 0 ? (
+        <div className="cw-turn__target cw-turn__spell">
+          <label htmlFor={spellSelectId}>{t('spells.castTitle')}</label>
+          <select
+            id={spellSelectId}
+            className="select"
+            value={selectedSpellId}
+            disabled={!canControlActive || busy}
+            onChange={(event) => setSelectedSpellId(event.target.value)}
+          >
+            {spellChoices.map((spellId) => (
+              <option key={spellId} value={spellId}>
+                {spellLabel(spellId)}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            className="btn"
+            disabled={!canControlActive || busy || selectedSpellId.length === 0}
+            onClick={() => {
+              if (selectedSpellId.length === 0) return
+              onCastSpell(
+                selectedSpellId,
+                selectedTarget === null ? [] : [selectedTarget.id]
+              )
+            }}
+          >
+            {t('action.cast')}
+          </button>
+        </div>
+      ) : null}
+
       <div
         className={`cw-turn__actions${
           active.kind === 'player' ? '' : ' cw-turn__actions--single'
@@ -738,15 +795,18 @@ function NoTurnConsole(): ReactElement {
 
 export function CombatWindow({
   mode,
+  modeLabel,
   combat,
   busy = false,
   error = null,
+  spellChoices = [],
   onBegin,
   onMove,
   onAttack,
   onNextTurn,
   onEnd,
   onClose,
+  onCastSpell,
   onHandoffToAi
 }: CombatWindowProps): ReactElement {
   const { t } = useI18n()
@@ -1027,7 +1087,7 @@ export function CombatWindow({
             </h1>
             {mode === 'test' ? (
               <span className="chip chip--warning cw__mode">
-                {t('combat.testMode')}
+                {modeLabel ?? t('combat.testMode')}
               </span>
             ) : null}
           </div>
@@ -1274,6 +1334,7 @@ export function CombatWindow({
               <CombatResultCard
                 result={combat.result}
                 mode={mode}
+                {...(modeLabel === undefined ? {} : { modeLabel })}
                 busy={busy}
                 onReturn={onClose}
                 {...(onHandoffToAi === undefined ? {} : { onHandoffToAi })}
@@ -1293,11 +1354,13 @@ export function CombatWindow({
               canControlActive={canControlActive}
               canOpenSpells={mode === 'game'}
               attackTitle={attackTitle}
+              spellChoices={spellChoices}
               onSelectTarget={setTargetId}
               onAttack={handleAttack}
               onNextTurn={onNextTurn}
               onEnd={onEnd}
               onOpenSpells={() => setHotbarTab('class')}
+              {...(onCastSpell === undefined ? {} : { onCastSpell })}
             />
           ) : (
             <NoTurnConsole />

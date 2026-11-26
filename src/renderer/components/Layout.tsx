@@ -27,6 +27,11 @@ interface LayoutProps {
   createCharacterLabel?: string
   createCharacterHint?: string
   createCharacterAriaLabel?: string
+  /** Release-safe demo combat entry point, shown when a hero is selected. */
+  polygonVisible?: boolean
+  polygonDisabled?: boolean
+  polygonHint?: string
+  onOpenPolygon?: () => void
 }
 
 interface RailItem {
@@ -132,7 +137,11 @@ export default function Layout({
   createCharacterDisabled = false,
   createCharacterLabel,
   createCharacterHint,
-  createCharacterAriaLabel
+  createCharacterAriaLabel,
+  polygonVisible = false,
+  polygonDisabled = false,
+  polygonHint,
+  onOpenPolygon
 }: LayoutProps): ReactElement {
   const { t, formatNumber } = useI18n()
   const workspaceRef = useRef<HTMLElement | null>(null)
@@ -193,6 +202,20 @@ export default function Layout({
             <span className="topbar__status-dot" aria-hidden="true" />
             {t('app.localGameLabel')}
           </span>
+          {polygonVisible && onOpenPolygon !== undefined ? (
+            <button
+              type="button"
+              className="btn topbar__polygon"
+              aria-label={t('polygon.button')}
+              aria-haspopup="dialog"
+              title={polygonHint ?? t('polygon.hint')}
+              disabled={polygonDisabled}
+              onClick={onOpenPolygon}
+            >
+              <span aria-hidden="true">⚔</span>
+              <span className="topbar__create-text">{t('polygon.button')}</span>
+            </button>
+          ) : null}
           <button
             type="button"
             className="btn btn--primary"

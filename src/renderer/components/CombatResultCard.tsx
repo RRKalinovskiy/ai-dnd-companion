@@ -21,6 +21,8 @@ export interface CombatResultCardProps {
   result: CombatResult
   /** `test` hides the AI handoff and marks the card as a sandbox result. */
   mode?: 'game' | 'test'
+  /** Overrides the generic sandbox badge (Polygon). */
+  modeLabel?: string
   busy?: boolean
   /** Closes the result window; never ends, deletes or rewrites a campaign. */
   onReturn: () => void
@@ -34,6 +36,7 @@ export interface CombatResultCardProps {
 export function CombatResultCard({
   result,
   mode = 'game',
+  modeLabel,
   busy = false,
   onReturn,
   onHandoffToAi
@@ -73,7 +76,9 @@ export function CombatResultCard({
           <span className={copy.badgeClass}>{copy.title}</span>
         </div>
         {mode === 'test' ? (
-          <span className="chip chip--warning">{t('combat.testMode')}</span>
+          <span className="chip chip--warning">
+            {modeLabel ?? t('combat.testMode')}
+          </span>
         ) : null}
         <p className="crc__lead">{copy.description}</p>
       </header>

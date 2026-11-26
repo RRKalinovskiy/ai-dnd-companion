@@ -21,6 +21,12 @@ import type { ServerIntent } from '@shared/director'
 import { isFeatureEnabled } from '@shared/features'
 import type { CombatOutcome } from '@shared/phase6'
 import {
+  DEFAULT_POLYGON_SCENARIO_ID,
+  isPolygonScenarioId,
+  type PolygonCloseResult,
+  type PolygonStartRequest
+} from '@shared/polygon'
+import {
   TEST_MERCHANTS,
   TEST_SCENARIOS,
   TestSessionIdSchema,
@@ -63,6 +69,7 @@ export type TestSessionErrorCode =
   | 'test-tools-disabled'
   | 'session-active'
   | 'stale-session'
+  | 'polygon-closed'
   | 'unknown-scenario'
   | 'unknown-merchant'
   | 'real-combat-active'
@@ -83,6 +90,8 @@ export class TestSessionError extends Error {
 
 interface SandboxSession {
   id: string
+  /** `polygon` sessions are reachable from a release build; `test` ones are not. */
+  origin: 'test' | 'polygon'
   kind: 'combat' | 'trade'
   scenarioId: TestScenarioId | null
   merchantId: TestMerchantId | null
@@ -175,6 +184,7 @@ export class TestSessionService {
 
       this.session = {
         id: base.sessionId,
+        origin: 'test',
         kind: 'combat',
         scenarioId: scenario.id,
         merchantId: null,
@@ -183,6 +193,104 @@ export class TestSessionService {
         dirty: false
       }
       return this.state()
+    })
+  }
+
+  /**
+   * Release-safe demo combat on a clone of the selected hero. It shares the
+   * exact sandbox snapshot builder with Settings → «Тестирование», but does not
+   * require the compile-time `testTools` flag and never exposes a `test:*`
+   * channel. A repeated start replaces the previous Polygon session; a live
+   * real combat rejects the start with `real-combat-active`.
+   */
+  async startPolygonCombat(
+    request: PolygonStartRequest = {}
+  ): Promise<TestSessionState> {
+    return this.enqueue(async () => {
+      const scenarioId = request.scenarioId ?? DEFAULT_POLYGON_SCENARIO_ID
+      if (!isPolygonScenarioId(scenarioId)) {
+        throw new TestSessionError(
+          'unknown-scenario',
+          'Неизвестный сценарий полигона.'
+        )
+      }
+
+      const scenario = TEST_SCENARIOS.find(
+        (candidate) => candidate.id === scenarioId
+      )
+      if (scenario === undefined) {
+        throw new TestSessionError(
+          'unknown-scenario',
+          'Неизвестный сценарий полигона.'
+        )
+      }
+
+      const base = await this.buildSandboxSnapshot()
+      const snapshot = this.applyIntent(base, {
+        type: 'combat.start',
+        encounterId: scenario.encounterId,
+        // Test-only internal source id: the Polygon is not the AI route.
+        sourceDirectiveId: `turn-polygon-${scenario.id}:0`
+      })
+
+      // One session per service: a successful start replaces a previous
+      // Polygon or Settings sandbox without touching the real snapshot.
+      this.session = {
+        id: base.sessionId,
+        origin: 'polygon',
+        kind: 'combat',
+        scenarioId: scenario.id,
+        merchantId: null,
+        snapshot,
+        tradePreview: null,
+        dirty: false
+      }
+      return this.state()
+    })
+  }
+
+  /**
+   * Applies an allowlisted combat intent to the active Polygon clone. There is
+   * no renderer session id: the Polygon route owns the single session, and a
+   * closed/foreign sandbox is a typed `polygon-closed` failure.
+   */
+  async polygonDispatch(intent: GameIntent): Promise<TestSessionState> {
+    return this.enqueue(() => {
+      const session = this.session
+      if (session === null || session.origin !== 'polygon') {
+        throw new TestSessionError(
+          'polygon-closed',
+          'Полигон не открыт. Начните демо-бой заново.'
+        )
+      }
+
+      const parsed = GameIntentSchema.safeParse(intent)
+      if (!parsed.success) {
+        throw new TestSessionError('invalid-intent', 'Некорректный интент полигона.')
+      }
+      if (!TEST_COMBAT_INTENT_TYPES.has(parsed.data.type)) {
+        throw new TestSessionError(
+          'invalid-intent',
+          'Этот интент недоступен на полигоне.'
+        )
+      }
+
+      session.snapshot = this.applyIntent(session.snapshot, parsed.data)
+      session.dirty = true
+      return this.state()
+    })
+  }
+
+  /**
+   * Idempotent close. It only discards a Polygon session; a Settings sandbox
+   * opened in the same dev build is left alone.
+   */
+  async polygonClose(): Promise<PolygonCloseResult> {
+    return this.enqueue(() => {
+      if (this.session?.origin === 'polygon') {
+        this.session = null
+      }
+      return { closed: true }
     })
   }
 
@@ -209,6 +317,7 @@ export class TestSessionService {
 
       this.session = {
         id: base.sessionId,
+        origin: 'test',
         kind: 'trade',
         scenarioId: null,
         merchantId: request.merchantId,

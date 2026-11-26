@@ -52,6 +52,9 @@ async function startApplication(): Promise<void> {
     hardcoreEndingService: services.hardcoreEnding,
     companyService: services.companies,
     testSessionService: services.testSession,
+    // Same service, separate release-safe channels. Passing it does not turn
+    // on the gated `test:*` routes.
+    polygonService: services.testSession,
     getVersion: () => app.getVersion()
   })
 

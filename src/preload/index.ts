@@ -67,6 +67,11 @@ import type {
   TestStartCombatRequest,
   TestStartTradeRequest
 } from '../shared/testHarness'
+import type {
+  PolygonCloseResult,
+  PolygonDispatchRequest,
+  PolygonStartRequest
+} from '../shared/polygon'
 
 function invoke<TResult>(channel: IpcChannel, ...args: unknown[]): Promise<TResult> {
   return ipcRenderer.invoke(channel, ...args) as Promise<TResult>
@@ -127,6 +132,13 @@ const baseApi: Omit<DndApi, 'test'> = {
       invoke<WorldSummaryView>(IpcChannels.worldUnarchive, request),
     delete: (request: WorldDeleteRequest) =>
       invoke<WorldDeleteResult>(IpcChannels.worldDelete, request)
+  },
+  polygon: {
+    start: (request: PolygonStartRequest = {}) =>
+      invoke<TestSessionState>(IpcChannels.polygonStart, request),
+    dispatch: (request: PolygonDispatchRequest) =>
+      invoke<TestSessionState>(IpcChannels.polygonDispatch, request),
+    close: () => invoke<PolygonCloseResult>(IpcChannels.polygonClose)
   },
   heroes: {
     list: (request: HeroListRequest) =>
