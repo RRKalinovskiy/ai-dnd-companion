@@ -80,6 +80,24 @@ export const enemyArchetypes: Readonly<Record<string, EnemyArchetype>> = {
     },
     targetPriority: 'lowest-hp'
   },
+  wolf: {
+    id: 'wolf',
+    name: 'Волк',
+    behavior: 'skirmisher',
+    ac: 13,
+    maxHp: 11,
+    xp: 50,
+    speed: 40,
+    initiativeBonus: 2,
+    dexterity: 15,
+    attack: {
+      name: 'Укус',
+      attackBonus: 4,
+      damageExpression: '2d4+2',
+      reachFeet: 5
+    },
+    targetPriority: 'lowest-hp'
+  },
   hobgoblin: {
     id: 'hobgoblin',
     name: 'Хобгоблин',

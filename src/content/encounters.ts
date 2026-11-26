@@ -93,6 +93,18 @@ export const encounters: Readonly<Record<string, EncounterDefinition>> = {
       { archetypeId: 'bugbear', count: 1, idPrefix: 'bugbear', name: 'Медвежатник' }
     ]
   },
+  'wolf-pack': {
+    id: 'wolf-pack',
+    name: 'Волчья стая',
+    version: 1,
+    mapId: 'forest-road',
+    objective: 'Отбиться от голодной стаи волков на лесной дороге.',
+    partySpawn: { x: 1, y: 4, width: 2, height: 4 },
+    enemySpawn: { x: 14, y: 2, width: 5, height: 8 },
+    groups: [
+      { archetypeId: 'wolf', count: 4, idPrefix: 'wolf', name: 'Волк' }
+    ]
+  },
   'crown-hall': {
     id: 'crown-hall',
     name: 'Зал короны',
