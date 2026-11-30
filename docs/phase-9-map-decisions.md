@@ -89,8 +89,9 @@ Accepted: **explicit versions, forward-only**.
   are rendered by the app.
 - AI context is a compact region brief, never the full table. Budget: 1200
   estimated tokens for map context.
-- Daily implementation budget: 2.5% of the daily token allowance; task cards in
-  `docs/phase-9-map-plan.md` size each day at 1.1–1.7%.
+- Daily implementation budget: 2.5% of the **remaining monthly Go quota** at
+  the start of the day; task cards in `docs/phase-9-map-plan.md` size each day
+  at 1.1–1.7% of the monthly quota.
 - One task = one scope = one commit; two fix cycles maximum.
 
 ## Consequences for M1

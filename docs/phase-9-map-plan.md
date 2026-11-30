@@ -35,11 +35,22 @@ Non-goals for Phase 9:
 
 ## 2. Budget rules (hard)
 
-Let `D` be the daily token allowance. The hard daily cap is `0.025 × D`.
+Let `R` be the **remaining monthly Go quota** at the start of the day, in
+tokens or credits. The hard daily cap is `0.025 × R`.
 
-- Every task below has a budget in **% of D** and a **tool-call cap**.
-- A day contains at most two tasks and totals **≤ 2.2% of D**, leaving a 0.3%
-  buffer. If a task overruns, the next task moves to the next day.
+- Task budgets below are **% of the monthly quota**, not % of the daily cap.
+- A day contains at most two tasks, and their sum must stay **≤ 2.5% of R**.
+  Example: if `R = 98.6%` of the monthly quota, the cap is `2.465%` of the
+  original monthly quota.
+- After spending `S` today, tomorrow's cap is `0.025 × (R − S)`.
+- Track and report at the end of every block:
+  - remaining monthly quota `R` at the start of the day;
+  - spent today;
+  - remaining today before the cap;
+  - remaining monthly quota after the day;
+  - total Phase 9 spend and remaining.
+- The cap is a ceiling, not a target. Leave at least 0.2–0.3% of `R` unspent for
+  retries and test reruns.
 - A task stops immediately when any limit is hit:
   - 120% of its token budget;
   - its tool-call cap;
@@ -83,10 +94,12 @@ Let `D` be the daily token allowance. The hard daily cap is `0.025 × D`.
 | M11 | Merchant/NPC/trade integration | M1, M5 | 1–2 | 0.7% | 16 | linked merchants |
 | M12 | E2E acceptance and docs | all | 2–3 | 0.8% | 20 | proof + release note |
 
-Total: ~21–35 pd of work, ~10.3% of `D` across 7–8 working days.
+Total: ~21–35 pd of work, ~10.3% of the monthly quota. At the 2.5% daily
+cap this needs at least 5 working days; the 7–8 day schedule deliberately uses
+less than the cap.
 
-If `D` is known, convert: `0.9% × D` is 9k tokens at `D = 1M`, or 90k at
-`D = 10M`. A single task must never be scheduled above 1.2% of `D`.
+If the monthly quota is known, convert: `0.9%` is 9k tokens at `1M`, or 90k at
+`10M`. A single task must never be scheduled above 1.2% of the monthly quota.
 
 ### Start protocol for every task
 
@@ -100,7 +113,7 @@ If `D` is known, convert: `0.9% × D` is 9k tokens at `D = 1M`, or 90k at
 
 ## 4. Daily schedule
 
-| Day | Tasks | Budget |
+| Day | Tasks | Budget (% of monthly quota) |
 |---|---|---:|
 | 1 | M0 + M1 | 1.4% |
 | 2 | M2 + M3 | 1.7% |
@@ -111,7 +124,8 @@ If `D` is known, convert: `0.9% × D` is 9k tokens at `D = 1M`, or 90k at
 | 7 | M10 + M12 | 1.7% |
 | 8 | buffer / only failed acceptance | ≤0.8% |
 
-If a day starts with less than 2.5% remaining, stop and resume the next day.
+Before starting a batch, compute `2.5% × R`. If the planned batch is larger,
+split it. If the cap is below the smallest remaining task, stop for the day.
 
 ## 5. Task cards
 
