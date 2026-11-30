@@ -61,9 +61,9 @@ describe('migration v3', () => {
       chronicles: count(db, 'session_chronicles')
     }
 
-    expect(migrate(db)).toBe(3)
-    expect(CURRENT_SCHEMA_VERSION).toBe(3)
-    expect(db.pragma('user_version', { simple: true })).toBe(3)
+    expect(migrate(db)).toBe(4)
+    expect(CURRENT_SCHEMA_VERSION).toBe(4)
+    expect(db.pragma('user_version', { simple: true })).toBe(4)
 
     for (const table of [
       'heroes',
@@ -314,8 +314,8 @@ describe('migration v3', () => {
     const firstReport = getMigrationV3Report(db)
     const backupsAfterFirst = listBackups(directory)
 
-    expect(migrate(db)).toBe(3)
-    expect(migrate(db)).toBe(3)
+    expect(migrate(db)).toBe(4)
+    expect(migrate(db)).toBe(4)
 
     expect(listBackups(directory)).toEqual(backupsAfterFirst)
     expect(getMigrationV3Report(db)).toEqual(firstReport)
@@ -349,7 +349,7 @@ describe('migration v3', () => {
       ).toBe('Ночь в таверне')
     }
 
-    expect(migrate(db)).toBe(3)
+    expect(migrate(db)).toBe(4)
     expect(tableExists(db, 'heroes')).toBe(true)
     expect(count(db, 'heroes')).toBe(1)
   })
@@ -550,7 +550,7 @@ describe('migration v3', () => {
   })
 
   it('has exactly one v3 plan and the expected report key', () => {
-    expect(MIGRATION_VERSIONS).toEqual([1, 2, 3])
+    expect(MIGRATION_VERSIONS).toEqual([1, 2, 3, 4])
     expect(new Set(MIGRATION_VERSIONS).size).toBe(MIGRATION_VERSIONS.length)
     expect(new Set(V3_STEP_IDS).size).toBe(V3_STEP_IDS.length)
     expect(V3_STEP_IDS).toContain('v3:finalize')

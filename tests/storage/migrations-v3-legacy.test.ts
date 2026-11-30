@@ -46,7 +46,7 @@ describe('migration v3 legacy mapping', () => {
       snapshots: count(db, 'snapshots')
     }
 
-    expect(migrate(db)).toBe(3)
+    expect(migrate(db)).toBe(4)
 
     expect(count(db, 'campaigns')).toBe(1)
     expect(count(db, 'heroes')).toBe(1)

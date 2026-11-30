@@ -109,7 +109,7 @@ describe('migration v2', () => {
     const version = migrate(db, { targetVersion: 2 })
 
     expect(version).toBe(2)
-    expect(CURRENT_SCHEMA_VERSION).toBe(3)
+    expect(CURRENT_SCHEMA_VERSION).toBe(4)
     expect(db.pragma('user_version', { simple: true })).toBe(2)
 
     const tables = listTables(db)
@@ -364,10 +364,10 @@ describe('migration v2', () => {
   })
 
   it('has exactly one v2 plan with unique step ids', () => {
-    expect(MIGRATION_VERSIONS).toEqual([1, 2, 3])
+    expect(MIGRATION_VERSIONS).toEqual([1, 2, 3, 4])
     expect(MIGRATION_VERSIONS.filter((version) => version === 2)).toHaveLength(1)
     expect(new Set(MIGRATION_VERSIONS).size).toBe(MIGRATION_VERSIONS.length)
-    expect(CURRENT_SCHEMA_VERSION).toBe(3)
+    expect(CURRENT_SCHEMA_VERSION).toBe(4)
     expect(V2_STEP_IDS).toContain('finalize')
     expect(new Set(V2_STEP_IDS).size).toBe(V2_STEP_IDS.length)
   })

@@ -70,6 +70,7 @@ import {
   type WorldStatus
 } from '../shared/world'
 import { openDatabase } from './db'
+import { SqliteMapRepository } from './mapRepository'
 import { migrate, rebuildMemoryFtsIndex } from './migrations'
 import type {
   CampaignFactListOptions,
@@ -5609,6 +5610,7 @@ export function createStorage(path: string): Storage {
     successors: new SqliteSuccessorRepository(db),
     chat: new SqliteWorldChatRepository(db),
     worldRecaps: new SqliteWorldRecapRepository(db),
+    maps: new SqliteMapRepository(db),
     close
   }
 }

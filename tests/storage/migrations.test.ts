@@ -44,6 +44,10 @@ describe('storage migrations', () => {
         'heroes',
         'inventory_ledger',
         'journal',
+        'map_edges',
+        'map_merchants',
+        'map_nodes',
+        'map_templates',
         'memory_fts',
         'memory_proposals',
         'memory_records',
@@ -58,6 +62,7 @@ describe('storage migrations', () => {
         'trade_ledger',
         'trade_merchants',
         'trade_offers',
+        'world_maps',
         'world_recaps'
       ])
 

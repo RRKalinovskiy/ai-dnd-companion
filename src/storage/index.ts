@@ -28,6 +28,15 @@ export type {
   V3StepId
 } from './migrations'
 export {
+  MapStorageError,
+  SqliteMapRepository
+} from './mapRepository'
+export type {
+  CopyMapTemplateInput,
+  MapNodeListOptions,
+  MapRepository
+} from './mapRepository'
+export {
   createStorage,
   SqliteCampaignFactRepository,
   SqliteCompanionRepository,

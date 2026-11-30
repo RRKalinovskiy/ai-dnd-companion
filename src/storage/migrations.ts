@@ -273,6 +273,109 @@ const V1_SQL = `
   CREATE INDEX idx_npcs_name ON npcs(name);
 `
 
+const V4_SCHEMA_VERSION = 4
+
+const V4_SQL = `
+  CREATE TABLE IF NOT EXISTS map_templates (
+    id TEXT NOT NULL,
+    version INTEGER NOT NULL CHECK (version >= 1),
+    level TEXT NOT NULL CHECK (level IN ('world', 'region', 'city')),
+    width INTEGER NOT NULL CHECK (width > 0),
+    height INTEGER NOT NULL CHECK (height > 0),
+    svg_asset TEXT NOT NULL,
+    biome TEXT NOT NULL DEFAULT '',
+    data_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (id, version)
+  );
+
+  CREATE TABLE IF NOT EXISTS world_maps (
+    id TEXT PRIMARY KEY,
+    campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+    parent_map_id TEXT REFERENCES world_maps(id) ON DELETE CASCADE,
+    template_id TEXT NOT NULL,
+    template_version INTEGER NOT NULL,
+    level TEXT NOT NULL CHECK (level IN ('world', 'region', 'city')),
+    variant_seed TEXT NOT NULL,
+    party_node_id TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (template_id, template_version)
+      REFERENCES map_templates(id, version)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_world_maps_campaign
+    ON world_maps(campaign_id);
+  CREATE INDEX IF NOT EXISTS idx_world_maps_parent
+    ON world_maps(parent_map_id);
+
+  CREATE TABLE IF NOT EXISTS map_nodes (
+    id TEXT PRIMARY KEY,
+    map_id TEXT NOT NULL REFERENCES world_maps(id) ON DELETE CASCADE,
+    template_node_id TEXT,
+    kind TEXT NOT NULL CHECK (
+      kind IN ('settlement', 'poi', 'merchant', 'resource', 'encounter', 'entrance')
+    ),
+    x REAL NOT NULL CHECK (x >= 0),
+    y REAL NOT NULL CHECK (y >= 0),
+    name_ru TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    visibility TEXT NOT NULL DEFAULT 'hidden'
+      CHECK (visibility IN ('hidden', 'discovered')),
+    discovered_at TEXT,
+    source TEXT NOT NULL DEFAULT 'template'
+      CHECK (source IN ('template', 'ai', 'player', 'engine')),
+    rarity TEXT NOT NULL DEFAULT 'common' CHECK (
+      rarity IN ('common', 'uncommon', 'rare', 'very-rare', 'legendary')
+    ),
+    slot_id TEXT,
+    UNIQUE (map_id, template_node_id)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_map_nodes_map
+    ON map_nodes(map_id);
+  CREATE INDEX IF NOT EXISTS idx_map_nodes_visibility
+    ON map_nodes(map_id, visibility);
+
+  CREATE TABLE IF NOT EXISTS map_edges (
+    id TEXT PRIMARY KEY,
+    map_id TEXT NOT NULL REFERENCES world_maps(id) ON DELETE CASCADE,
+    from_node_id TEXT NOT NULL REFERENCES map_nodes(id) ON DELETE CASCADE,
+    to_node_id TEXT NOT NULL REFERENCES map_nodes(id) ON DELETE CASCADE,
+    distance_km REAL NOT NULL CHECK (distance_km >= 0),
+    travel_hours REAL NOT NULL CHECK (travel_hours >= 0),
+    mode TEXT NOT NULL CHECK (mode IN ('road', 'trail', 'river', 'sea')),
+    discovered INTEGER NOT NULL DEFAULT 0 CHECK (discovered IN (0, 1)),
+    UNIQUE (map_id, from_node_id, to_node_id)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_map_edges_map
+    ON map_edges(map_id);
+
+  CREATE TABLE IF NOT EXISTS map_merchants (
+    id TEXT PRIMARY KEY,
+    map_id TEXT NOT NULL REFERENCES world_maps(id) ON DELETE CASCADE,
+    node_id TEXT NOT NULL REFERENCES map_nodes(id) ON DELETE CASCADE,
+    npc_id TEXT,
+    template_slot_id TEXT NOT NULL,
+    tier TEXT NOT NULL CHECK (
+      tier IN ('common', 'uncommon', 'rare', 'very-rare', 'legendary')
+    ),
+    rarity TEXT NOT NULL CHECK (
+      rarity IN ('common', 'uncommon', 'rare', 'very-rare', 'legendary')
+    ),
+    trade_merchant_id TEXT,
+    last_visit_at TEXT,
+    UNIQUE (map_id, template_slot_id)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_map_merchants_map
+    ON map_merchants(map_id);
+  CREATE INDEX IF NOT EXISTS idx_map_merchants_node
+    ON map_merchants(node_id);
+`
+
 const MIGRATIONS: readonly Migration[] = [
   {
     version: 1,
@@ -291,6 +394,10 @@ const MIGRATIONS: readonly Migration[] = [
   {
     version: V3_SCHEMA_VERSION,
     apply: applyV3Migration
+  },
+  {
+    version: V4_SCHEMA_VERSION,
+    apply: applyV4Migration
   }
 ]
 
@@ -1648,6 +1755,14 @@ function applyV3Migration(db: Database.Database, options: MigrateOptions): void 
       }
     )
   }
+}
+
+function applyV4Migration(db: Database.Database): void {
+  const apply = db.transaction(() => {
+    db.exec(V4_SQL)
+    setSchemaVersion(db, V4_SCHEMA_VERSION)
+  })
+  apply()
 }
 
 // ---------------------------------------------------------------------------

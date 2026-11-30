@@ -1,4 +1,5 @@
 import type Database from 'better-sqlite3'
+import type { MapRepository } from './mapRepository'
 import type {
   GameEvent,
   GameSnapshot,
@@ -731,5 +732,6 @@ export interface Storage {
   readonly successors: SuccessorRepository
   readonly chat: WorldChatRepository
   readonly worldRecaps: WorldRecapRepository
+  readonly maps: MapRepository
   close(): void
 }
