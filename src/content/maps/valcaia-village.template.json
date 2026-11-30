@@ -6,8 +6,8 @@
   "height": 600,
   "svgAsset": "src/content/maps/valcaia-village.svg",
   "biome": "rural-village",
-  "nameRu": "Кир",
-  "nameEn": "Kir",
+  "nameRu": "Шейл",
+  "nameEn": "Shale",
   "data": {
     "lore": "Деревня у тракта: площадь, кузница, таверна и старая часовня на холме.",
     "nodes": [
@@ -20,7 +20,7 @@
         "nameEn": "Village gates",
         "description": "Въезд в деревню с тракта.",
         "rarity": "common",
-        "parentNodeId": "n-burg-3"
+        "parentNodeId": "n-burg-59"
       },
       {
         "id": "village-square",

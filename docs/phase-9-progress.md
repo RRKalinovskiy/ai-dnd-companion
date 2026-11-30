@@ -13,7 +13,8 @@ Updated: 2026-11-30.
 - M6 — `MapService`: Dijkstra, travel time, player/GM projections.
 - M7 — discovery: region radius 60, any city point while in the city.
 - M8 — `map:*` IPC/preload, data-driven map UI, region → city navigation,
-  discovered-only markers, RU/EN labels, vector backgrounds.
+  discovered-only markers, RU/EN labels, vector/terrain backgrounds, and a
+  region choice in the world wizard.
 - M9 — compact AI map brief: party, known places, merchants, precomputed
   distances, lore; wired through `DirectorTurnContextOptions.mapBrief`.
 - M10 — validated map directives: reveal, create near a parent, merchant upsert,
@@ -21,6 +22,9 @@ Updated: 2026-11-30.
 - M11 — map merchant → NPC link; `slot-mirta` maps to `merchant-mirta`.
 - M12 — end-to-end acceptance: create → region → city → reveal → merchant →
   brief → restart.
+- Two region templates are bundled: Valcaia (eastern coast, port start) and
+  Western Marches (cold west, village start). Their terrain backgrounds were
+  generated with Watabou Perilous Shores; data remains authored/Azgaar-derived.
 
 ## Verification snapshot
 

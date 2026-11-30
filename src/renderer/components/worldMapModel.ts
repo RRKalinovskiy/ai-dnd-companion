@@ -19,7 +19,7 @@ export interface MapSize {
 
 export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 2
-const MIN_LABEL_ZOOM = 0.45
+const MIN_LABEL_ZOOM = 0.95
 const POI_REVEAL_ZOOM = 0.95
 const POI_LABEL_ZOOM = 1.15
 

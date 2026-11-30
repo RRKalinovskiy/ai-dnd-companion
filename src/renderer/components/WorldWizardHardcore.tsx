@@ -97,8 +97,10 @@ export interface WorldWizardHardcoreStepProps {
   readonly submitting: boolean
   readonly error: string | null
   readonly created: WorldSummaryView | null
+  readonly mapTemplateId: string
   onToggleHardcore(value: boolean): void
   onAcknowledge(value: boolean): void
+  onMapTemplateChange(value: string): void
   onBack(): void
   onCreate(): void
   onRetryPreview(): void
@@ -122,8 +124,10 @@ export function WorldWizardHardcoreStep({
   submitting,
   error,
   created,
+  mapTemplateId,
   onToggleHardcore,
   onAcknowledge,
+  onMapTemplateChange,
   onBack,
   onCreate,
   onRetryPreview
@@ -335,6 +339,19 @@ export function WorldWizardHardcoreStep({
                   </dl>
                 </section>
 
+                <label className="ww-map-choice">
+                  <span className="ww-map-choice__label">{t('wizard.map.label')}</span>
+                  <select
+                    value={mapTemplateId}
+                    disabled={locked}
+                    onChange={(event) => onMapTemplateChange(event.target.value)}
+                  >
+                    <option value="valcaia-region">{t('wizard.map.east')}</option>
+                    <option value="valcaia-west">{t('wizard.map.west')}</option>
+                  </select>
+                  <span className="ww-map-choice__hint">{t('wizard.map.hint')}</span>
+                </label>
+
                 <label
                   className={[
                     'ww-hardcore__toggle',
@@ -532,6 +549,7 @@ export function WorldWizardHardcore({
   const [hardcore, setHardcoreState] = useState<WorldHardcoreState>(
     createWorldHardcoreState
   )
+  const [mapTemplateId, setMapTemplateId] = useState('valcaia-region')
   const [preview, setPreview] = useState<WorldPreview | null>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
   const [previewError, setPreviewError] = useState<string | null>(null)
@@ -637,7 +655,8 @@ export function WorldWizardHardcore({
       {
         draft,
         hardcore: hardcore.hardcore,
-        acknowledged: hardcore.acknowledged
+        acknowledged: hardcore.acknowledged,
+        mapTemplateId
       },
       { api: worldsApi, storage: resolvedStorage }
     )
@@ -683,8 +702,10 @@ export function WorldWizardHardcore({
           submitting={submitting}
           error={submitError}
           created={created}
+          mapTemplateId={mapTemplateId}
           onToggleHardcore={handleToggleHardcore}
           onAcknowledge={handleAcknowledge}
+          onMapTemplateChange={setMapTemplateId}
           onBack={handleBack}
           onCreate={() => {
             void handleCreate()

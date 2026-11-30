@@ -46,12 +46,14 @@ export function buildWorldPreviewRequest(
 export function buildWorldCreateRequest(
   draft: WorldConfigDraft,
   hardcore: boolean,
-  acknowledged: boolean
+  acknowledged: boolean,
+  mapTemplateId?: string
 ): WorldCreateRequest {
   return WorldCreateRequestSchema.parse({
     draft: { ...stripDraftSeed(draft), hardcore },
     hardcore,
-    hardcoreAcknowledged: acknowledged
+    hardcoreAcknowledged: acknowledged,
+    ...(mapTemplateId === undefined ? {} : { mapTemplateId })
   })
 }
 
@@ -90,6 +92,7 @@ export interface WorldCreateSubmission {
   readonly draft: WorldConfigDraft
   readonly hardcore: boolean
   readonly acknowledged: boolean
+  readonly mapTemplateId?: string
 }
 
 export interface WorldCreateDependencies {
@@ -112,7 +115,8 @@ export async function createWorldFromDraft(
     request = buildWorldCreateRequest(
       submission.draft,
       submission.hardcore,
-      submission.acknowledged
+      submission.acknowledged,
+      submission.mapTemplateId
     )
     // Re-parse to make the local gate independent from the caller's object.
     request = WorldCreateRequestSchema.parse(request)

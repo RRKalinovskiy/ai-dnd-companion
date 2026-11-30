@@ -226,3 +226,8 @@
     transition: none;
   }
 }
+
+.ww-map-choice { display:flex; flex-direction:column; gap:5px; padding:10px 12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); }
+.ww-map-choice__label { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.ww-map-choice select { min-height:34px; padding:5px 8px; color:var(--text); background:var(--surface-alt); border:1px solid var(--border-strong); border-radius:4px; }
+.ww-map-choice__hint { font-size:10px; color:var(--text-muted); }

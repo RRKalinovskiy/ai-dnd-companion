@@ -23,16 +23,16 @@ export const regionOverrides = {
     'берег с медными рудниками Каласа. Защита побережья слабеет, и на дорогах ' +
     'всё чаще встречаются чужие флаги.',
   settlements: [
-    { burgId: 'burg-1', nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.' },
-    { burgId: 'burg-2', nameRu: 'Харгу', nameEn: 'Khargu', description: 'Речной город на старом тракте.' },
-    { burgId: 'burg-3', nameRu: 'Кир', nameEn: 'Kir', description: 'Город у старой башни, живёт кузнечным делом.' },
-    { burgId: 'burg-14', nameRu: 'Мапджес', nameEn: 'Mapjes', description: 'Гильдейский город складов и садов.' },
-    { burgId: 'burg-94', nameRu: 'Ранджаш', nameEn: "Ran'jash", description: 'Богатый торговый квартал на южном берегу.' },
-    { burgId: 'burg-53', nameRu: 'Адрех', nameEn: 'Adrekh', description: 'Гарнизонный город на перекрёстке дорог.' },
-    { burgId: 'burg-10', nameRu: 'Асайтепе', nameEn: 'Asaytepe', description: 'Южный порт с маяком и соляными складами.' },
-    { burgId: 'burg-70', nameRu: 'Йери', nameEn: 'Yeri', description: 'Храмовый город у каменоломни.' },
-    { burgId: 'burg-21', nameRu: 'Турк', nameEn: 'Turk', description: 'Караванная остановка между берегом и югом.' },
-    { burgId: 'burg-49', nameRu: 'Калас', nameEn: 'Kalas', description: 'Северный рудный город у лесного тракта.' }
+    { burgId: 'burg-1', x: 600, y: 520, nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.' },
+    { burgId: 'burg-2', x: 560, y: 480, nameRu: 'Харгу', nameEn: 'Khargu', description: 'Речной город на старом тракте.' },
+    { burgId: 'burg-3', x: 600, y: 360, nameRu: 'Кир', nameEn: 'Kir', description: 'Город у старой башни, живёт кузнечным делом.' },
+    { burgId: 'burg-14', x: 620, y: 430, nameRu: 'Мапджес', nameEn: 'Mapjes', description: 'Гильдейский город складов и садов.' },
+    { burgId: 'burg-94', x: 630, y: 460, nameRu: 'Ранджаш', nameEn: "Ran'jash", description: 'Богатый торговый квартал на южном берегу.' },
+    { burgId: 'burg-53', x: 580, y: 380, nameRu: 'Адрех', nameEn: 'Adrekh', description: 'Гарнизонный город на перекрёстке дорог.' },
+    { burgId: 'burg-10', x: 580, y: 700, nameRu: 'Асайтепе', nameEn: 'Asaytepe', description: 'Южный порт с маяком и соляными складами.' },
+    { burgId: 'burg-70', x: 530, y: 680, nameRu: 'Йери', nameEn: 'Yeri', description: 'Храмовый город у каменоломни.' },
+    { burgId: 'burg-21', x: 600, y: 630, nameRu: 'Турк', nameEn: 'Turk', description: 'Караванная остановка между берегом и югом.' },
+    { burgId: 'burg-49', x: 300, y: 120, nameRu: 'Калас', nameEn: 'Kalas', description: 'Северный рудный город у лесного тракта.' }
   ],
   pois: [
     { id: 'poi-sariz-port', burgId: 'burg-1', dx: 14, dy: -12, kind: 'poi', nameRu: 'Портовая контора', nameEn: 'Port office', rarity: 'common' },

@@ -7,12 +7,18 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-
-import { regionOverrides as overrides } from '../src/content/maps/valcaia-region.overrides.mjs'
+import { pathToFileURL } from 'node:url'
 
 const root = resolve(import.meta.dirname, '..')
+const overridesPath = process.argv[2] ?? 'src/content/maps/valcaia-region.overrides.mjs'
+const { regionOverrides: overrides } = await import(
+  pathToFileURL(resolve(root, overridesPath)).href
+)
 const sourcePath = resolve(root, overrides.source)
-const outputPath = resolve(root, 'src/content/maps/valcaia-region.template.json')
+const outputPath = resolve(
+  root,
+  overrides.output ?? `src/content/maps/${overrides.id}.template.json`
+)
 const svgPath = resolve(root, overrides.svgAsset)
 
 const source = JSON.parse(readFileSync(sourcePath, 'utf8'))
@@ -40,8 +46,10 @@ const settlements = overrides.settlements.map((entry) => {
   if (sourceSettlement === undefined) {
     throw new Error(`Unknown source settlement ${entry.burgId}`)
   }
-  const x = clampX(localX(sourceSettlement.x))
-  const y = clampY(localY(sourceSettlement.y))
+  const x =
+    entry.x === undefined ? clampX(localX(sourceSettlement.x)) : clampX(entry.x)
+  const y =
+    entry.y === undefined ? clampY(localY(sourceSettlement.y)) : clampY(entry.y)
   return {
     id: `n-${entry.burgId}`,
     kind: 'settlement',

@@ -113,6 +113,27 @@ describe('map bootstrap on world creation', () => {
     }
   })
 
+  it('bootstraps the western region and village start when selected', async () => {
+    const storage = createStorage(':memory:')
+    try {
+      const campaigns = campaignsFor(storage)
+      const world = await campaigns.createWorld(draft('Western World'), {
+        mapTemplateId: 'valcaia-west'
+      })
+      const maps = storage.maps.listWorldMaps(world.world.id)
+      const region = maps.find((map) => map.level === 'region')!
+      const city = maps.find((map) => map.level === 'city')!
+      expect(region.templateId).toBe('valcaia-west')
+      expect(city.templateId).toBe('valcaia-village')
+      expect(city.parentMapId).toBe(region.id)
+      const visible = storage.maps.listNodes(world.world.id, region.id)
+      expect(visible).toHaveLength(10)
+      expect(visible.some((node) => node.templateNodeId === 'n-burg-59')).toBe(true)
+    } finally {
+      storage.close()
+    }
+  })
+
   it('persists maps across a storage reopen', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'phase9-map-'))
     const dbPath = join(dir, 'game.db')

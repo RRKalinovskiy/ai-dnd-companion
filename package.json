@@ -9,6 +9,7 @@
     "dev": "npm run rebuild:electron && electron-vite dev",
     "build": "electron-vite build",
     "build:map-template": "node scripts/build-map-template.mjs",
+    "build:map-templates": "node scripts/build-map-template.mjs && node scripts/build-map-template.mjs src/content/maps/valcaia-west.overrides.mjs",
     "preview": "npm run rebuild:electron && electron-vite preview",
     "test": "npm run rebuild:node && vitest run",
     "test:watch": "npm run rebuild:node && vitest",

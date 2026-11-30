@@ -12,6 +12,12 @@ export const mapCatalog = {
     width: 1000,
     height: 800
   },
+  'valcaia-west': {
+    nameRu: 'Западные пределы',
+    nameEn: 'Western Marches',
+    width: 1000,
+    height: 800
+  },
   'valcaia-port': {
     nameRu: 'Сариз',
     nameEn: 'Sariz',
@@ -19,8 +25,8 @@ export const mapCatalog = {
     height: 600
   },
   'valcaia-village': {
-    nameRu: 'Кир',
-    nameEn: 'Kir',
+    nameRu: 'Шейл',
+    nameEn: 'Shale',
     width: 800,
     height: 600
   }

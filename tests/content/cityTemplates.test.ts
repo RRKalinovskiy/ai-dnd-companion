@@ -31,7 +31,7 @@ describe('city templates', () => {
     expect(portEntrance?.kind).toBe('entrance')
     expect(portEntrance?.parentNodeId).toBe('n-burg-1')
     expect(villageEntrance?.kind).toBe('entrance')
-    expect(villageEntrance?.parentNodeId).toBe('n-burg-3')
+    expect(villageEntrance?.parentNodeId).toBe('n-burg-59')
   })
 
   it('keeps merchant slots unique and linked to nodes', () => {

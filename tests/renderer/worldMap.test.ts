@@ -67,7 +67,8 @@ describe('world map markers', () => {
   })
 
   it('shows labels by zoom and selection', () => {
-    expect(isNodeLabelVisible(settlement, 0.5)).toBe(true)
+    expect(isNodeLabelVisible(settlement, 0.5)).toBe(false)
+    expect(isNodeLabelVisible(settlement, 1)).toBe(true)
     expect(isNodeLabelVisible(poi, 0.5)).toBe(false)
     expect(isNodeLabelVisible(poi, 1.2)).toBe(true)
     expect(isNodeLabelVisible(poi, 0.5, 'p1')).toBe(true)

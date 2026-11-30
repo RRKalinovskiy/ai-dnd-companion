@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" role="img" aria-label="Western Marches base map">
+  <defs>
+    <radialGradient id="westLand" cx="40%" cy="45%" r="80%">
+      <stop offset="0%" stop-color="#eef1dc"/>
+      <stop offset="70%" stop-color="#dcd9b9"/>
+      <stop offset="100%" stop-color="#c9c3a0"/>
+    </radialGradient>
+    <linearGradient id="westSea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8fb0bd"/>
+      <stop offset="100%" stop-color="#5f8497"/>
+    </linearGradient>
+    <pattern id="westGrain" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="0.8" fill="#5d5636" opacity="0.1"/>
+      <circle cx="16" cy="14" r="0.5" fill="#5d5636" opacity="0.08"/>
+    </pattern>
+    <filter id="westSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="800" fill="url(#westLand)"/>
+  <path d="M0 640 C 120 620, 210 666, 320 650 C 440 632, 520 690, 640 676 C 760 662, 860 700, 1000 684 L 1000 800 L 0 800 Z" fill="url(#westSea)"/>
+  <path d="M0 640 C 120 620, 210 666, 320 650 C 440 632, 520 690, 640 676 C 760 662, 860 700, 1000 684" fill="none" stroke="#4e7183" stroke-width="5"/>
+  <path d="M0 560 C 90 540, 150 584, 240 570 C 330 556, 390 600, 500 588" fill="none" stroke="#b9d0d9" stroke-width="2" opacity="0.55"/>
+  <path d="M0 700 C 130 684, 260 720, 400 704 C 540 688, 680 722, 820 706" fill="none" stroke="#cfe0e6" stroke-width="2" opacity="0.45"/>
+
+  <g fill="#b9c59a" opacity="0.65" filter="url(#westSoft)">
+    <ellipse cx="240" cy="230" rx="130" ry="86"/>
+    <ellipse cx="470" cy="420" rx="160" ry="100"/>
+    <ellipse cx="760" cy="250" rx="120" ry="74"/>
+    <ellipse cx="840" cy="560" rx="120" ry="70"/>
+    <ellipse cx="160" cy="520" rx="100" ry="62"/>
+  </g>
+  <g fill="#7c9468" opacity="0.42">
+    <circle cx="190" cy="190" r="7"/><circle cx="220" cy="170" r="5"/><circle cx="250" cy="205" r="8"/>
+    <circle cx="280" cy="160" r="5"/><circle cx="310" cy="200" r="6"/><circle cx="340" cy="176" r="7"/>
+    <circle cx="420" cy="390" r="7"/><circle cx="456" cy="370" r="6"/><circle cx="490" cy="410" r="8"/>
+    <circle cx="526" cy="380" r="5"/><circle cx="558" cy="420" r="6"/><circle cx="600" cy="396" r="7"/>
+    <circle cx="720" cy="220" r="6"/><circle cx="756" cy="250" r="7"/><circle cx="792" cy="226" r="5"/>
+    <circle cx="810" cy="540" r="7"/><circle cx="846" cy="566" r="5"/><circle cx="882" cy="540" r="6"/>
+  </g>
+  <g fill="none" stroke="#9a825f" stroke-width="2.4" opacity="0.55">
+    <path d="M380 140 q 18 -28 36 0 q 18 -26 36 0"/>
+    <path d="M418 168 q 16 -24 32 0 q 16 -24 32 0"/>
+    <path d="M640 560 q 18 -26 36 0 q 18 -26 36 0"/>
+    <path d="M680 590 q 16 -24 32 0 q 16 -24 32 0"/>
+    <path d="M120 360 q 16 -24 32 0 q 16 -24 32 0"/>
+  </g>
+  <g fill="#a9936e" opacity="0.38">
+    <path d="M600 80 l 26 -40 26 40 z"/>
+    <path d="M634 96 l 20 -30 20 30 z"/>
+    <path d="M700 120 l 24 -36 24 36 z"/>
+    <path d="M760 96 l 18 -28 18 28 z"/>
+    <path d="M520 700 l 22 -34 22 34 z"/>
+  </g>
+  <g fill="none" stroke="#8eb3c4" stroke-width="4" opacity="0.7">
+    <path d="M500 0 C 520 100, 540 170, 560 250 C 580 330, 590 400, 640 470 C 690 540, 730 600, 790 650"/>
+    <path d="M240 0 C 260 90, 300 160, 330 240 C 360 320, 390 380, 440 430 C 490 480, 520 540, 540 610"/>
+    <path d="M0 460 C 80 440, 140 470, 200 500 C 260 530, 310 540, 360 530"/>
+  </g>
+  <g fill="none" stroke="#c4dbe4" stroke-width="1.5" opacity="0.5">
+    <path d="M500 0 C 520 100, 540 170, 560 250 C 580 330, 590 400, 640 470 C 690 540, 730 600, 790 650"/>
+    <path d="M240 0 C 260 90, 300 160, 330 240 C 360 320, 390 380, 440 430 C 490 480, 520 540, 540 610"/>
+  </g>
+  <rect width="1000" height="800" fill="url(#westGrain)"/>
+  <rect x="1" y="1" width="998" height="798" fill="none" stroke="#6f6247" stroke-width="2" opacity="0.3"/>
+</svg>

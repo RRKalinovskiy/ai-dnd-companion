@@ -244,7 +244,7 @@ export interface ActiveWorldServicePort {
 export interface WorldCreationServicePort {
   createWorld(
     input: WorldConfigDraft,
-    options?: { activate?: boolean }
+    options?: { activate?: boolean; mapTemplateId?: string }
   ): Promise<{ world: unknown }>
 }
 
@@ -1166,7 +1166,12 @@ function registerWorldHandlers(
         hardcore: request.hardcore
       })
 
-      const overview = await campaignService.createWorld(input, { activate: true })
+      const overview = await campaignService.createWorld(input, {
+        activate: true,
+        ...(request.mapTemplateId === undefined
+          ? {}
+          : { mapTemplateId: request.mapTemplateId })
+      })
       const world = assertResponse(
         WorldSummarySchema,
         overview.world,

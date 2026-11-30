@@ -91,7 +91,9 @@ export const WorldCreateRequestSchema = z
   .object({
     draft: WorldConfigDraftSchema,
     hardcore: z.boolean(),
-    hardcoreAcknowledged: z.boolean().default(false)
+    hardcoreAcknowledged: z.boolean().default(false),
+    /** Bundled region template selected in the wizard; main owns validation. */
+    mapTemplateId: z.string().min(1).max(100).optional()
   })
   .strict()
 export type WorldCreateRequest = z.infer<typeof WorldCreateRequestSchema>

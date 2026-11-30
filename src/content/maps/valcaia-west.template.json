@@ -1,0 +1,469 @@
+{
+  "id": "valcaia-west",
+  "version": 1,
+  "level": "region",
+  "width": 1000,
+  "height": 800,
+  "svgAsset": "src/content/maps/valcaia-west.svg",
+  "biome": "cold-forest-coast",
+  "nameRu": "Западные пределы",
+  "nameEn": "Western Marches",
+  "data": {
+    "nodes": [
+      {
+        "id": "n-burg-69",
+        "kind": "settlement",
+        "x": 550,
+        "y": 680,
+        "nameRu": "Джас",
+        "nameEn": "Jas",
+        "description": "Портовый город на южном берегу.",
+        "rarity": "common"
+      },
+      {
+        "id": "n-burg-59",
+        "kind": "settlement",
+        "x": 380,
+        "y": 150,
+        "nameRu": "Шейл",
+        "nameEn": "Shale",
+        "description": "Шахтёрский город у старой штольни.",
+        "rarity": "common"
+      },
+      {
+        "id": "n-burg-298",
+        "kind": "settlement",
+        "x": 520,
+        "y": 200,
+        "nameRu": "Мистглен",
+        "nameEn": "Mistglen",
+        "description": "Город лекарей и туманных садов.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-63",
+        "kind": "settlement",
+        "x": 600,
+        "y": 300,
+        "nameRu": "Оксбрич",
+        "nameEn": "Oxbreach",
+        "description": "Порт у каменного брода.",
+        "rarity": "common"
+      },
+      {
+        "id": "n-burg-62",
+        "kind": "settlement",
+        "x": 600,
+        "y": 220,
+        "nameRu": "Брит",
+        "nameEn": "Brit",
+        "description": "Столица старого библиотечного дома.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-89",
+        "kind": "settlement",
+        "x": 620,
+        "y": 400,
+        "nameRu": "Стормерия",
+        "nameEn": "Stormeria",
+        "description": "Порт под маяком, открытый штормам.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-88",
+        "kind": "settlement",
+        "x": 480,
+        "y": 320,
+        "nameRu": "Курунси",
+        "nameEn": "Curunsi",
+        "description": "Город у каменного моста.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-165",
+        "kind": "settlement",
+        "x": 400,
+        "y": 620,
+        "nameRu": "Преан",
+        "nameEn": "Prean",
+        "description": "Лесопилка на краю торгового тракта.",
+        "rarity": "common"
+      },
+      {
+        "id": "n-burg-380",
+        "kind": "settlement",
+        "x": 540,
+        "y": 640,
+        "nameRu": "Клилм",
+        "nameEn": "Klilm",
+        "description": "Гарнизонный город на перекрёстке.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-93",
+        "kind": "settlement",
+        "x": 260,
+        "y": 430,
+        "nameRu": "Махата",
+        "nameEn": "Mahatha",
+        "description": "Порт залива и соляные склады.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "poi-west-jas-tavern",
+        "kind": "poi",
+        "x": 564,
+        "y": 668,
+        "nameRu": "Портовая таверна",
+        "nameEn": "Harbor tavern",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-69"
+      },
+      {
+        "id": "poi-west-jas-fish",
+        "kind": "poi",
+        "x": 536,
+        "y": 690,
+        "nameRu": "Рыбный рынок",
+        "nameEn": "Fish market",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-69"
+      },
+      {
+        "id": "poi-west-shale-yard",
+        "kind": "poi",
+        "x": 392,
+        "y": 140,
+        "nameRu": "Шахтёрский двор",
+        "nameEn": "Miners yard",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-59"
+      },
+      {
+        "id": "poi-west-shale-mine",
+        "kind": "resource",
+        "x": 364,
+        "y": 162,
+        "nameRu": "Старая штольня",
+        "nameEn": "Old adit",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-59"
+      },
+      {
+        "id": "poi-west-mist-hall",
+        "kind": "poi",
+        "x": 534,
+        "y": 188,
+        "nameRu": "Ратуша",
+        "nameEn": "Town hall",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-298"
+      },
+      {
+        "id": "poi-west-mist-garden",
+        "kind": "poi",
+        "x": 508,
+        "y": 212,
+        "nameRu": "Сад лекаря",
+        "nameEn": "Healer garden",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-298"
+      },
+      {
+        "id": "poi-west-ox-smith",
+        "kind": "poi",
+        "x": 612,
+        "y": 288,
+        "nameRu": "Кузница",
+        "nameEn": "Smithy",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-63"
+      },
+      {
+        "id": "poi-west-ox-watch",
+        "kind": "poi",
+        "x": 586,
+        "y": 310,
+        "nameRu": "Смотровая башня",
+        "nameEn": "Watchtower",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-63"
+      },
+      {
+        "id": "poi-west-brit-temple",
+        "kind": "poi",
+        "x": 614,
+        "y": 210,
+        "nameRu": "Храм",
+        "nameEn": "Temple",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-62"
+      },
+      {
+        "id": "poi-west-brit-library",
+        "kind": "poi",
+        "x": 586,
+        "y": 232,
+        "nameRu": "Библиотека",
+        "nameEn": "Library",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-62"
+      },
+      {
+        "id": "poi-west-storm-light",
+        "kind": "poi",
+        "x": 632,
+        "y": 386,
+        "nameRu": "Маяк",
+        "nameEn": "Lighthouse",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-89"
+      },
+      {
+        "id": "poi-west-storm-warehouse",
+        "kind": "poi",
+        "x": 606,
+        "y": 410,
+        "nameRu": "Морской склад",
+        "nameEn": "Sea warehouse",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-89"
+      },
+      {
+        "id": "poi-west-cur-bridge",
+        "kind": "poi",
+        "x": 492,
+        "y": 310,
+        "nameRu": "Каменный мост",
+        "nameEn": "Stone bridge",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-88"
+      },
+      {
+        "id": "poi-west-cur-market",
+        "kind": "poi",
+        "x": 468,
+        "y": 332,
+        "nameRu": "Рынок",
+        "nameEn": "Market",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-88"
+      },
+      {
+        "id": "poi-west-prean-saw",
+        "kind": "resource",
+        "x": 414,
+        "y": 610,
+        "nameRu": "Лесопилка",
+        "nameEn": "Sawmill",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-165"
+      },
+      {
+        "id": "poi-west-prean-camp",
+        "kind": "encounter",
+        "x": 386,
+        "y": 630,
+        "nameRu": "Охотничий лагерь",
+        "nameEn": "Hunters camp",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-165"
+      },
+      {
+        "id": "poi-west-klilm-barracks",
+        "kind": "poi",
+        "x": 552,
+        "y": 628,
+        "nameRu": "Казармы",
+        "nameEn": "Barracks",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-380"
+      },
+      {
+        "id": "poi-west-klilm-well",
+        "kind": "poi",
+        "x": 528,
+        "y": 652,
+        "nameRu": "Колодец",
+        "nameEn": "Well",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-380"
+      },
+      {
+        "id": "poi-west-mah-port",
+        "kind": "poi",
+        "x": 274,
+        "y": 420,
+        "nameRu": "Порт",
+        "nameEn": "Harbor",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-93"
+      },
+      {
+        "id": "poi-west-mah-salt",
+        "kind": "resource",
+        "x": 246,
+        "y": 440,
+        "nameRu": "Соляной склад",
+        "nameEn": "Salt warehouse",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-93"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-west-mah-jas",
+        "fromNodeId": "n-burg-93",
+        "toNodeId": "n-burg-69",
+        "distanceKm": 90,
+        "travelHours": 20,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-mah-cur",
+        "fromNodeId": "n-burg-93",
+        "toNodeId": "n-burg-88",
+        "distanceKm": 80,
+        "travelHours": 18,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-cur-shale",
+        "fromNodeId": "n-burg-88",
+        "toNodeId": "n-burg-59",
+        "distanceKm": 50,
+        "travelHours": 12,
+        "mode": "trail"
+      },
+      {
+        "id": "e-west-cur-mist",
+        "fromNodeId": "n-burg-88",
+        "toNodeId": "n-burg-298",
+        "distanceKm": 45,
+        "travelHours": 10,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-mist-ox",
+        "fromNodeId": "n-burg-298",
+        "toNodeId": "n-burg-63",
+        "distanceKm": 30,
+        "travelHours": 7,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-ox-brit",
+        "fromNodeId": "n-burg-63",
+        "toNodeId": "n-burg-62",
+        "distanceKm": 40,
+        "travelHours": 9,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-brit-storm",
+        "fromNodeId": "n-burg-62",
+        "toNodeId": "n-burg-89",
+        "distanceKm": 35,
+        "travelHours": 8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-west-storm-jas",
+        "fromNodeId": "n-burg-89",
+        "toNodeId": "n-burg-69",
+        "distanceKm": 60,
+        "travelHours": 14,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-jas-klilm",
+        "fromNodeId": "n-burg-69",
+        "toNodeId": "n-burg-380",
+        "distanceKm": 50,
+        "travelHours": 12,
+        "mode": "road"
+      },
+      {
+        "id": "e-west-klilm-prean",
+        "fromNodeId": "n-burg-380",
+        "toNodeId": "n-burg-165",
+        "distanceKm": 45,
+        "travelHours": 10,
+        "mode": "trail"
+      },
+      {
+        "id": "e-west-prean-storm",
+        "fromNodeId": "n-burg-165",
+        "toNodeId": "n-burg-89",
+        "distanceKm": 70,
+        "travelHours": 16,
+        "mode": "road"
+      }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-west-smith",
+        "nodeId": "n-burg-59",
+        "nameRu": "Шейлский кузнец",
+        "nameEn": "Shale smith",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-west-trader",
+        "nodeId": "n-burg-69",
+        "nameRu": "Портовый торговец",
+        "nameEn": "Harbor trader",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      },
+      {
+        "slotId": "slot-west-alchemist",
+        "nodeId": "n-burg-298",
+        "nameRu": "Алхимик Мистглена",
+        "nameEn": "Mistglen alchemist",
+        "tier": "rare",
+        "rarity": "rare"
+      },
+      {
+        "slotId": "slot-west-guild",
+        "nodeId": "n-burg-62",
+        "nameRu": "Гильдейский писарь",
+        "nameEn": "Guild clerk",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-west-lighthouse",
+        "nodeId": "n-burg-89",
+        "nameRu": "Смотритель маяка",
+        "nameEn": "Lighthouse keeper",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      }
+    ],
+    "lore": "Западные пределы — холодный край шахт, лесов и старых имперских мостов. Махата держит залив, Шейл живёт углём, а караваны идут через Курунси к портам Джаса. За Стормерией начинаются земли, где карты до сих пор рисуют только со слов охотников."
+  },
+  "createdAt": "2026-11-30T12:00:00.000Z"
+}

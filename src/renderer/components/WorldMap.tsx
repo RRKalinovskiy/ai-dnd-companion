@@ -6,8 +6,9 @@ import type {
 } from 'react'
 
 import portSvg from '@content/maps/valcaia-port.svg?url'
-import regionSvg from '@content/maps/valcaia-region.svg?url'
+import eastTerrain from '@content/maps/valcaia-east-terrain.png?url'
 import villageSvg from '@content/maps/valcaia-village.svg?url'
+import westTerrain from '@content/maps/valcaia-west-terrain.png?url'
 import type { MapNode, MapSummary, MapView } from '@shared/map'
 import { useI18n } from '../../i18n'
 import { resolveDndApi } from '../mock/mockApi'
@@ -34,7 +35,8 @@ export interface WorldMapProps {
 const FALLBACK_VIEWPORT: ViewportSize = { width: 1000, height: 640 }
 
 const MAP_ASSETS: Record<string, string> = {
-  'valcaia-region': regionSvg,
+  'valcaia-region': eastTerrain,
+  'valcaia-west': westTerrain,
   'valcaia-port': portSvg,
   'valcaia-village': villageSvg
 }

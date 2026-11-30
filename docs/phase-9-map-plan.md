@@ -16,6 +16,8 @@ map state, city maps, discovery, travel distances and validated AI editing.
   rules (radius/city, source guard, host hook) are done.
 - 2026-11-30: M8 vector map UI and `map:*` IPC, M9 compact AI map brief,
   M10 validated map directives, M11 merchant/NPC link, M12 E2E are done.
+- Two region templates (Valcaia east / Western Marches) are selectable in the
+  world wizard; terrain backgrounds use Watabou Perilous Shores.
 - Settlements are known geography at bootstrap; POIs, resources and encounters
   remain hidden until discovered.
 

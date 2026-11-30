@@ -84,6 +84,8 @@ export interface WorldOverview {
 export interface CreateWorldOptions {
   /** New worlds are active by default, matching the wizard flow. */
   activate?: boolean
+  /** Bundled region template chosen in the world wizard. */
+  mapTemplateId?: string
 }
 
 export type CampaignServiceEvent =
@@ -281,7 +283,7 @@ export class CampaignService {
 
     if (this.mapBootstrap !== undefined) {
       try {
-        this.mapBootstrap.initializeWorld(id)
+        this.mapBootstrap.initializeWorld(id, options.mapTemplateId)
       } catch (error: unknown) {
         throw new CampaignServiceError(
           'map-init-failed',
