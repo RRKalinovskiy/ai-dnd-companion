@@ -1,0 +1,17 @@
+Azgaar demo map — third-party notice
+====================================
+
+Background: Valcaia, rendered from the Azgaar Fantasy Map Generator test
+fixture 1.154.0.map.
+
+Generator: Azgaar's Fantasy Map Generator
+  https://github.com/Azgaar/Fantasy-Map-Generator
+  License: MIT (Copyright 2017-2024 Max Haniyeu / Azgaar)
+
+The generator's policy grants ownership of created maps to their authors,
+including commercial use and distribution. The map is included only as a
+local demo asset; it is not generated at runtime.
+
+Files:
+  azgaar-valcaia.png  — rendered map background
+  azgaar-valcaia.json — states and settlements extracted from the .map file

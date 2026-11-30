@@ -32,6 +32,11 @@ interface LayoutProps {
   polygonDisabled?: boolean
   polygonHint?: string
   onOpenPolygon?: () => void
+  /** Demo world map entry point, shown when a hero is selected. */
+  worldMapVisible?: boolean
+  worldMapDisabled?: boolean
+  worldMapHint?: string
+  onOpenWorldMap?: () => void
 }
 
 interface RailItem {
@@ -76,6 +81,15 @@ function HeroesIcon(): ReactElement {
       <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" strokeLinecap="round" />
       <circle cx="17" cy="9" r="2.4" />
       <path d="M15 14.3a4.6 4.6 0 0 1 5.5 4.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function MapIcon(): ReactElement {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" strokeLinejoin="round" />
+      <path d="M9 3v15M15 6v15" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -141,7 +155,11 @@ export default function Layout({
   polygonVisible = false,
   polygonDisabled = false,
   polygonHint,
-  onOpenPolygon
+  onOpenPolygon,
+  worldMapVisible = false,
+  worldMapDisabled = false,
+  worldMapHint,
+  onOpenWorldMap
 }: LayoutProps): ReactElement {
   const { t, formatNumber } = useI18n()
   const workspaceRef = useRef<HTMLElement | null>(null)
@@ -202,6 +220,20 @@ export default function Layout({
             <span className="topbar__status-dot" aria-hidden="true" />
             {t('app.localGameLabel')}
           </span>
+          {worldMapVisible && onOpenWorldMap !== undefined ? (
+            <button
+              type="button"
+              className="btn topbar__world-map"
+              aria-label={t('worldMap.button')}
+              aria-haspopup="dialog"
+              title={worldMapHint ?? t('worldMap.hint')}
+              disabled={worldMapDisabled}
+              onClick={onOpenWorldMap}
+            >
+              <MapIcon />
+              <span className="topbar__create-text">{t('worldMap.button')}</span>
+            </button>
+          ) : null}
           {polygonVisible && onOpenPolygon !== undefined ? (
             <button
               type="button"

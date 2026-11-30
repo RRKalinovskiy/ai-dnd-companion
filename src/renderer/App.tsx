@@ -37,6 +37,7 @@ import {
   closePolygonFlow,
   dispatchPolygonFlow,
   hasSelectedHero,
+  isLiveCombat,
   polygonHintKey,
   polygonSpellIds,
   startPolygonFlow
@@ -66,6 +67,7 @@ import {
 import TradeWindow from './components/TradeWindow'
 import type { TradeCommitAction, TradeQuoteAction } from './components/TradeWindow'
 import TravelerNotes from './components/TravelerNotes'
+import { WorldMap } from './components/WorldMap'
 import { WorldWizardHardcore } from './components/WorldWizardHardcore'
 import { useGame } from './hooks/useGame'
 import { resolveDndApi } from './mock/mockApi'
@@ -212,6 +214,7 @@ export default function App(): ReactElement {
   const [polygonOpen, setPolygonOpen] = useState<boolean>(false)
   const [polygonBusy, setPolygonBusy] = useState<boolean>(false)
   const [polygonError, setPolygonError] = useState<string | null>(null)
+  const [worldMapOpen, setWorldMapOpen] = useState<boolean>(false)
   const [builderOpen, setBuilderOpen] = useState<boolean>(false)
   const [builderTab, setBuilderTab] = useState<BuilderTab>('create')
   const [newGameFlow, setNewGameFlow] = useState<NewGameFlowState | null>(null)
@@ -432,6 +435,17 @@ export default function App(): ReactElement {
         setPolygonBusy(false)
       }
     })()
+  }, [])
+
+  const handleOpenWorldMap = useCallback((): void => {
+    if (snapshot === null || !hasSelectedHero(snapshot) || isLiveCombat(snapshot.combat)) {
+      return
+    }
+    setWorldMapOpen(true)
+  }, [snapshot])
+
+  const handleCloseWorldMap = useCallback((): void => {
+    setWorldMapOpen(false)
   }, [])
 
   const handlePolygonBegin = useCallback((): void => {
@@ -1301,6 +1315,7 @@ export default function App(): ReactElement {
               onClose={handleCloseTrade}
             />
           ) : null}
+          <WorldMap open={worldMapOpen} onClose={handleCloseWorldMap} />
         </>
       }
       onNavigate={handleNavigate}
@@ -1316,6 +1331,12 @@ export default function App(): ReactElement {
       polygonDisabled={!canStartPolygon(polygonAvailability)}
       polygonHint={t(polygonHintKey(polygonAvailability))}
       onOpenPolygon={handleOpenPolygon}
+      worldMapVisible={polygonAvailability.hasHero}
+      worldMapDisabled={isLiveCombat(polygonAvailability.combat)}
+      worldMapHint={t(
+        isLiveCombat(polygonAvailability.combat) ? 'worldMap.disabledCombat' : 'worldMap.hint'
+      )}
+      onOpenWorldMap={handleOpenWorldMap}
     />
   )
 }
