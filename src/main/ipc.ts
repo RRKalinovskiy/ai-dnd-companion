@@ -1143,6 +1143,7 @@ const WORLD_MANAGEMENT_ERROR_CODES: Record<
   'world-hardcore': 'world-state-invalid',
   'world-active-archive': 'world-active-archive',
   'world-state-invalid': 'world-state-invalid',
+  'map-init-failed': 'storage-failed',
   'storage-failed': 'storage-failed'
 }
 

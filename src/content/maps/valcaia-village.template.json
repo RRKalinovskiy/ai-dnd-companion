@@ -1,0 +1,121 @@
+{
+  "id": "valcaia-village",
+  "version": 1,
+  "level": "city",
+  "width": 800,
+  "height": 600,
+  "svgAsset": "src/content/maps/valcaia-village.svg",
+  "biome": "rural-village",
+  "data": {
+    "lore": "Деревня у тракта: площадь, кузница, таверна и старая часовня на холме.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 90,
+        "y": 300,
+        "nameRu": "Деревенские ворота",
+        "nameEn": "Village gates",
+        "description": "Въезд в деревню с тракта.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-3"
+      },
+      {
+        "id": "village-square",
+        "kind": "poi",
+        "x": 210,
+        "y": 300,
+        "nameRu": "Деревенская площадь",
+        "nameEn": "Village square",
+        "description": "Колодец, доска объявлений и рынок.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 330,
+        "y": 220,
+        "nameRu": "Кузница",
+        "nameEn": "Smithy",
+        "description": "Кузница у северной дороги.",
+        "rarity": "common"
+      },
+      {
+        "id": "inn",
+        "kind": "poi",
+        "x": 420,
+        "y": 330,
+        "nameRu": "Постоялый двор",
+        "nameEn": "Inn",
+        "description": "Единственный постоялый двор деревни.",
+        "rarity": "common"
+      },
+      {
+        "id": "shrine",
+        "kind": "poi",
+        "x": 520,
+        "y": 180,
+        "nameRu": "Часовня на холме",
+        "nameEn": "Hill shrine",
+        "description": "Старая часовня над деревней.",
+        "rarity": "common"
+      },
+      {
+        "id": "well",
+        "kind": "poi",
+        "x": 250,
+        "y": 390,
+        "nameRu": "Колодец",
+        "nameEn": "Well",
+        "description": "Колодец на площади.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 370,
+        "y": 430,
+        "nameRu": "Погреб",
+        "nameEn": "Cellar",
+        "description": "Запертый погреб под амбаром.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-ruin",
+        "kind": "encounter",
+        "x": 600,
+        "y": 430,
+        "nameRu": "Старые руины",
+        "nameEn": "Old ruins",
+        "description": "Развалины за околицей.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "ce-village-entrance", "fromNodeId": "entrance", "toNodeId": "village-square", "distanceKm": 0.3, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-village-smithy", "fromNodeId": "village-square", "toNodeId": "smithy", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-village-inn", "fromNodeId": "village-square", "toNodeId": "inn", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-village-shrine", "fromNodeId": "village-square", "toNodeId": "shrine", "distanceKm": 0.4, "travelHours": 0.1, "mode": "trail" },
+      { "id": "ce-village-well", "fromNodeId": "village-square", "toNodeId": "well", "distanceKm": 0.1, "travelHours": 0.1, "mode": "road" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-village-smith",
+        "nodeId": "smithy",
+        "nameRu": "Деревенский кузнец",
+        "nameEn": "Village smith",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-village-inn",
+        "nodeId": "inn",
+        "nameRu": "Хозяин постоялого двора",
+        "nameEn": "Innkeeper",
+        "tier": "common",
+        "rarity": "common"
+      }
+    ]
+  },
+  "createdAt": "2026-11-30T12:00:00.000Z"
+}

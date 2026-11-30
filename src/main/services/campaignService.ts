@@ -27,6 +27,7 @@ import {
 import type { DeleteWorldResult, Storage } from '@storage/types'
 
 import { projectHeroCards, type HeroCard } from './heroService'
+import type { MapBootstrapPort } from './mapBootstrapService'
 
 /**
  * Campaign (world) registry and switcher service (Phase 7 W1.1; G0 canon:
@@ -112,6 +113,11 @@ export interface CampaignServiceOptions {
    * the world list. Failure is ignored so retention work never hides worlds.
    */
   lazyMaintenance?: () => Promise<void> | void
+  /**
+   * Optional map initializer. It runs after the world row exists and copies
+   * the region/city templates into per-world rows. Copying is idempotent.
+   */
+  mapBootstrap?: MapBootstrapPort
 }
 
 export type CampaignServiceErrorCode =
@@ -126,6 +132,7 @@ export type CampaignServiceErrorCode =
   | 'world-hardcore'
   | 'world-active-archive'
   | 'world-state-invalid'
+  | 'map-init-failed'
   | 'storage-failed'
 
 /** Human-readable world failure. Messages contain no config or personal data. */
@@ -152,6 +159,7 @@ export class CampaignService {
   private readonly newSeed: () => string
   private readonly onEvent: ((event: CampaignServiceEvent) => void) | undefined
   private readonly lazyMaintenance: (() => Promise<void> | void) | undefined
+  private readonly mapBootstrap: MapBootstrapPort | undefined
 
   constructor(storage: CampaignStorage, options: CampaignServiceOptions = {}) {
     this.storage = storage
@@ -160,6 +168,7 @@ export class CampaignService {
     this.newSeed = options.newSeed ?? (() => randomBytes(8).toString('hex'))
     this.onEvent = options.onEvent
     this.lazyMaintenance = options.lazyMaintenance
+    this.mapBootstrap = options.mapBootstrap
   }
 
   /** Switcher list, including archived worlds and exactly one active marker. */
@@ -268,6 +277,18 @@ export class CampaignService {
       })
     } catch (error: unknown) {
       throw this.mapStorageError(error, 'Не удалось создать мир.')
+    }
+
+    if (this.mapBootstrap !== undefined) {
+      try {
+        this.mapBootstrap.initializeWorld(id)
+      } catch (error: unknown) {
+        throw new CampaignServiceError(
+          'map-init-failed',
+          'Мир создан, но карту мира инициализировать не удалось.',
+          { cause: error }
+        )
+      }
     }
 
     const overview = await this.getOverview(id)

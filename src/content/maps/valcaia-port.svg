@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Port city base map">
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2e7d2"/>
+      <stop offset="100%" stop-color="#dfcfb2"/>
+    </linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="0.7" fill="#6f5637" opacity="0.12"/>
+      <circle cx="14" cy="13" r="0.5" fill="#6f5637" opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#land)"/>
+  <path d="M0 430 C 120 420, 220 450, 320 440 C 440 428, 540 460, 650 445 C 710 438, 760 448, 800 440 L 800 600 L 0 600 Z" fill="#9db8c8"/>
+  <path d="M0 430 C 120 420, 220 450, 320 440 C 440 428, 540 460, 650 445 C 710 438, 760 448, 800 440" fill="none" stroke="#647f91" stroke-width="5"/>
+  <g fill="#bda887" opacity="0.55">
+    <rect x="80" y="250" width="70" height="46" rx="4"/>
+    <rect x="180" y="210" width="54" height="60" rx="4"/>
+    <rect x="260" y="300" width="64" height="44" rx="4"/>
+    <rect x="350" y="230" width="86" height="52" rx="4"/>
+    <rect x="470" y="280" width="70" height="58" rx="4"/>
+    <rect x="570" y="230" width="62" height="48" rx="4"/>
+    <rect x="640" y="320" width="54" height="40" rx="4"/>
+  </g>
+  <g fill="none" stroke="#c2b091" stroke-width="8" opacity="0.75">
+    <path d="M60 330 C 180 320, 260 300, 360 280 C 460 260, 560 290, 700 310"/>
+    <path d="M220 300 C 240 240, 300 200, 380 180"/>
+    <path d="M430 290 C 450 360, 430 410, 410 450"/>
+    <path d="M520 300 C 540 360, 560 410, 600 450"/>
+  </g>
+  <g fill="none" stroke="#cfdde5" stroke-width="2" opacity="0.6">
+    <path d="M0 470 C 140 458, 250 486, 380 474 C 520 460, 660 490, 800 476"/>
+    <path d="M0 520 C 150 508, 280 536, 420 522 C 560 508, 690 538, 800 526"/>
+  </g>
+  <g fill="#7e9b7a" opacity="0.4">
+    <circle cx="110" cy="180" r="26"/><circle cx="145" cy="160" r="20"/><circle cx="80" cy="150" r="18"/>
+    <circle cx="700" cy="170" r="24"/><circle cx="735" cy="195" r="18"/>
+  </g>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#7b5f3d" stroke-width="2" opacity="0.3"/>
+</svg>

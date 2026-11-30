@@ -1,0 +1,132 @@
+{
+  "id": "valcaia-port",
+  "version": 1,
+  "level": "city",
+  "width": 800,
+  "height": 600,
+  "svgAsset": "src/content/maps/valcaia-port.svg",
+  "biome": "coastal-city",
+  "data": {
+    "lore": "Портовый город: доки, склады, рыночная улица и старый подвал, о котором не говорят вслух.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 70,
+        "y": 300,
+        "nameRu": "Городские ворота",
+        "nameEn": "City gates",
+        "description": "Вход в город с сухопутного тракта.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-1"
+      },
+      {
+        "id": "port-square",
+        "kind": "poi",
+        "x": 170,
+        "y": 300,
+        "nameRu": "Портовая площадь",
+        "nameEn": "Harbor square",
+        "description": "Шумная площадь у причалов.",
+        "rarity": "common"
+      },
+      {
+        "id": "docks",
+        "kind": "poi",
+        "x": 280,
+        "y": 430,
+        "nameRu": "Доки",
+        "nameEn": "Docks",
+        "description": "Причалы, краны и склады у воды.",
+        "rarity": "common"
+      },
+      {
+        "id": "market",
+        "kind": "poi",
+        "x": 390,
+        "y": 250,
+        "nameRu": "Рыночная улица",
+        "nameEn": "Market street",
+        "description": "Лавки, лотки и гильдейские конторы.",
+        "rarity": "common"
+      },
+      {
+        "id": "tavern",
+        "kind": "poi",
+        "x": 520,
+        "y": 320,
+        "nameRu": "Таверна «Мокрый фонарь»",
+        "nameEn": "The Wet Lantern",
+        "description": "Таверна у старой стены.",
+        "rarity": "common"
+      },
+      {
+        "id": "warehouse",
+        "kind": "poi",
+        "x": 610,
+        "y": 390,
+        "nameRu": "Склады",
+        "nameEn": "Warehouses",
+        "description": "Гильдейские склады с охраной.",
+        "rarity": "common"
+      },
+      {
+        "id": "chapel",
+        "kind": "poi",
+        "x": 450,
+        "y": 150,
+        "nameRu": "Часовня",
+        "nameEn": "Chapel",
+        "description": "Маленькая часовня Утренней Зари.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 350,
+        "y": 340,
+        "nameRu": "Запертый подвал",
+        "nameEn": "Locked cellar",
+        "description": "Подвал под рыбной лавкой. Заперт.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-smuggler",
+        "kind": "encounter",
+        "x": 230,
+        "y": 500,
+        "nameRu": "Контрабандистский причал",
+        "nameEn": "Smuggler pier",
+        "description": "Ночной причал под старым молом.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "ce-entrance-square", "fromNodeId": "entrance", "toNodeId": "port-square", "distanceKm": 0.4, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-square-docks", "fromNodeId": "port-square", "toNodeId": "docks", "distanceKm": 0.6, "travelHours": 0.2, "mode": "road" },
+      { "id": "ce-square-market", "fromNodeId": "port-square", "toNodeId": "market", "distanceKm": 0.5, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-market-tavern", "fromNodeId": "market", "toNodeId": "tavern", "distanceKm": 0.4, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-market-warehouse", "fromNodeId": "market", "toNodeId": "warehouse", "distanceKm": 0.5, "travelHours": 0.1, "mode": "road" },
+      { "id": "ce-market-chapel", "fromNodeId": "market", "toNodeId": "chapel", "distanceKm": 0.4, "travelHours": 0.1, "mode": "road" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-port-factor",
+        "nodeId": "market",
+        "nameRu": "Гильдейский фактор",
+        "nameEn": "Guild factor",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-port-tavern",
+        "nodeId": "tavern",
+        "nameRu": "Хозяин «Мокрого фонаря»",
+        "nameEn": "The Wet Lantern keeper",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "createdAt": "2026-11-30T12:00:00.000Z"
+}

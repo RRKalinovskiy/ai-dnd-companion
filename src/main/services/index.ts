@@ -21,6 +21,7 @@ import {
   type CampaignServiceOptions
 } from './campaignService'
 import { ChatService, createChatService } from './chatService'
+import { createMapBootstrapService } from './mapBootstrapService'
 import {
   CompanyService,
   createCompanyService,
@@ -265,6 +266,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
     newId: options.newId,
     newSeed: options.newWorldSeed,
     onEvent: options.campaignEvents,
+    mapBootstrap: createMapBootstrapService({ maps: options.storage.maps }),
     // Retention sweep before every list; boot also calls it explicitly.
     lazyMaintenance: async () => {
       await hardcore.purgeExpired()
