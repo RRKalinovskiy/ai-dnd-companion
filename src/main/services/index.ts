@@ -22,6 +22,7 @@ import {
 } from './campaignService'
 import { ChatService, createChatService } from './chatService'
 import { createMapBootstrapService } from './mapBootstrapService'
+import { createMapService, MapService } from './mapService'
 import {
   CompanyService,
   createCompanyService,
@@ -127,6 +128,8 @@ export interface AppServices {
   readonly testSession: TestSessionService
   /** Campaign (world) registry/switcher (W1.1). */
   readonly campaigns: CampaignService
+  /** Map read/travel/discovery facade (Phase 9 M6/M7). */
+  readonly maps: MapService
   /** World-scoped chat plus the canonical recap builder (W4.3 / 1.1). */
   readonly chat: ChatService
   /** Hero selection for a world (W1.2). */
@@ -321,6 +324,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
   })
   const director = createDirectorService(ai, game, companies, death)
   const testSession = new TestSessionService(game, options.testSession)
+  const maps = createMapService({ maps: options.storage.maps, now: options.now })
 
   return {
     game,
@@ -329,6 +333,7 @@ export function createServices(options: CreateServicesOptions): AppServices {
     director,
     testSession,
     campaigns,
+    maps,
     chat,
     heroes,
     newGame,
@@ -405,6 +410,18 @@ function loadBootSnapshot(storage: Storage): GameSnapshot {
 export { AiService, AiServiceError } from './aiService'
 export type { AiServiceErrorCode, AiSettingsSource } from './aiService'
 export { CampaignService, CampaignServiceError, createCampaignService } from './campaignService'
+export {
+  createMapService,
+  MapService,
+  MapServiceError,
+  REGION_DISCOVERY_RADIUS
+} from './mapService'
+export type {
+  DiscoverNodeResult,
+  MapDiscoveryEvent,
+  MapServiceErrorCode,
+  MapServiceOptions
+} from './mapService'
 export type {
   CampaignServiceErrorCode,
   CampaignServiceEvent,

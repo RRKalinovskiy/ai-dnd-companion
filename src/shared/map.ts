@@ -217,3 +217,26 @@ export const MapMerchantSchema = z
   })
   .strict()
 export type MapMerchant = z.infer<typeof MapMerchantSchema>
+
+/** Player or GM projection of one map. Hidden nodes never cross to the player. */
+export const MapViewSchema = z
+  .object({
+    map: WorldMapSchema,
+    nodes: z.array(MapNodeSchema),
+    edges: z.array(MapEdgeSchema),
+    merchants: z.array(MapMerchantSchema)
+  })
+  .strict()
+export type MapView = z.infer<typeof MapViewSchema>
+
+/** Result of a shortest-path query over `map_edges`; distances are engine facts. */
+export const MapPathSchema = z
+  .object({
+    fromNodeId: MapIdSchema,
+    toNodeId: MapIdSchema,
+    nodeIds: z.array(MapIdSchema).min(1),
+    distanceKm: z.number().finite().min(0),
+    travelHours: z.number().finite().min(0)
+  })
+  .strict()
+export type MapPath = z.infer<typeof MapPathSchema>
