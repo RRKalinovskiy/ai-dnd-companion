@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type Database from 'better-sqlite3'
 
-import { MapEdgeSchema, MapMerchantSchema, MapNodeSchema, MapTemplateSchema, WorldMapSchema, type MapEdge, type MapLevel, type MapMerchant, type MapNode, type MapSource, type MapTemplate, type WorldMap } from '../shared/map'
+import { MapEdgeSchema, MapMerchantSchema, MapNodeSchema, MapTemplateSchema, WorldMapSchema, type MapEdge, type MapLevel, type MapMerchant, type MapNode, type MapNodeKind, type MapRarity, type MapSource, type MapTemplate, type MapVisibility, type WorldMap } from '../shared/map'
 import { WorldIdSchema, type WorldId } from '../shared/world'
 
 export class MapStorageError extends Error {
@@ -29,6 +29,41 @@ export interface MapNodeListOptions {
   readonly includeHidden?: boolean
 }
 
+/** Host-authored node; ids and geometry are assigned by the service, not a model. */
+export interface CreateMapNodeInput {
+  readonly campaignId: WorldId
+  readonly mapId: string
+  readonly id: string
+  readonly kind: MapNodeKind
+  readonly x: number
+  readonly y: number
+  readonly nameRu: string
+  readonly nameEn: string
+  readonly description?: string
+  readonly visibility?: MapVisibility
+  readonly discoveredAt?: string | null
+  readonly source?: MapSource
+  readonly rarity?: MapRarity
+  readonly templateNodeId?: string | null
+  readonly slotId?: string | null
+}
+
+/**
+ * Upsert by `(mapId, templateSlotId)`. Omitted `npcId`, `tradeMerchantId` and
+ * `lastVisitAt` keep the stored link; an explicit `null` clears it.
+ */
+export interface UpsertMapMerchantInput {
+  readonly campaignId: WorldId
+  readonly mapId: string
+  readonly nodeId: string
+  readonly templateSlotId: string
+  readonly tier: MapRarity
+  readonly rarity: MapRarity
+  readonly npcId?: string | null
+  readonly tradeMerchantId?: string | null
+  readonly lastVisitAt?: string | null
+}
+
 export interface MapRepository {
   upsertTemplate(template: MapTemplate): MapTemplate
   getTemplate(id: string, version: number): MapTemplate | null
@@ -36,10 +71,21 @@ export interface MapRepository {
   copyTemplate(input: CopyMapTemplateInput): WorldMap
   getWorldMap(campaignId: WorldId, mapId: string): WorldMap | null
   listWorldMaps(campaignId: WorldId): WorldMap[]
+  /** Runs several repository writes atomically; nested calls use savepoints. */
+  transaction<T>(fn: () => T): T
   listNodes(campaignId: WorldId, mapId: string, options?: MapNodeListOptions): MapNode[]
   getNode(campaignId: WorldId, mapId: string, nodeId: string): MapNode | null
+  createNode(input: CreateMapNodeInput): MapNode
+  updateNodeDescription(
+    campaignId: WorldId,
+    mapId: string,
+    nodeId: string,
+    description: string
+  ): MapNode
   listEdges(campaignId: WorldId, mapId: string): MapEdge[]
   listMerchants(campaignId: WorldId, mapId: string): MapMerchant[]
+  getMerchant(campaignId: WorldId, mapId: string, merchantId: string): MapMerchant | null
+  upsertMerchant(input: UpsertMapMerchantInput): MapMerchant
   discoverNode(
     campaignId: WorldId,
     mapId: string,
@@ -208,6 +254,10 @@ function validateTemplateGeometry(template: MapTemplate): void {
 
 export class SqliteMapRepository implements MapRepository {
   constructor(private readonly db: Database.Database) {}
+
+  transaction<T>(fn: () => T): T {
+    return this.db.transaction(fn)()
+  }
 
   upsertTemplate(template: MapTemplate): MapTemplate {
     const parsed = MapTemplateSchema.parse(template)
@@ -461,6 +511,85 @@ export class SqliteMapRepository implements MapRepository {
     return row === undefined ? null : toMapNode(row)
   }
 
+  createNode(input: CreateMapNodeInput): MapNode {
+    const campaignId = WorldIdSchema.parse(input.campaignId)
+    if (this.getWorldMap(campaignId, input.mapId) === null) {
+      throw new MapStorageError('not-found', `Unknown map ${input.mapId}.`)
+    }
+    const node = MapNodeSchema.parse({
+      id: input.id,
+      mapId: input.mapId,
+      templateNodeId: input.templateNodeId ?? null,
+      kind: input.kind,
+      x: input.x,
+      y: input.y,
+      nameRu: input.nameRu,
+      nameEn: input.nameEn,
+      description: input.description ?? '',
+      visibility: input.visibility ?? 'hidden',
+      discoveredAt: input.discoveredAt ?? null,
+      source: input.source ?? 'template',
+      rarity: input.rarity ?? 'common',
+      slotId: input.slotId ?? null
+    })
+
+    try {
+      this.db
+        .prepare(
+          `INSERT INTO map_nodes
+             (id, map_id, template_node_id, kind, x, y, name_ru, name_en, description,
+              visibility, discovered_at, source, rarity, slot_id)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .run(
+          node.id,
+          node.mapId,
+          node.templateNodeId,
+          node.kind,
+          node.x,
+          node.y,
+          node.nameRu,
+          node.nameEn,
+          node.description,
+          node.visibility,
+          node.discoveredAt,
+          node.source,
+          node.rarity,
+          node.slotId
+        )
+    } catch (error: unknown) {
+      throw new MapStorageError('validation', `Could not create map node ${node.id}.`, {
+        cause: error
+      })
+    }
+
+    const created = this.getNode(campaignId, node.mapId, node.id)
+    if (created === null) {
+      throw new MapStorageError('corruption', 'Created map node could not be read back.')
+    }
+    return created
+  }
+
+  updateNodeDescription(
+    campaignId: WorldId,
+    mapId: string,
+    nodeId: string,
+    description: string
+  ): MapNode {
+    const parsed = MapNodeSchema.shape.description.parse(description)
+    if (this.getNode(campaignId, mapId, nodeId) === null) {
+      throw new MapStorageError('not-found', `Unknown map node ${nodeId}.`)
+    }
+    this.db
+      .prepare('UPDATE map_nodes SET description = ? WHERE id = ? AND map_id = ?')
+      .run(parsed, nodeId, mapId)
+    const updated = this.getNode(campaignId, mapId, nodeId)
+    if (updated === null) {
+      throw new MapStorageError('corruption', 'Updated map node could not be read back.')
+    }
+    return updated
+  }
+
   listEdges(campaignId: WorldId, mapId: string): MapEdge[] {
     const rows = this.db
       .prepare(
@@ -483,6 +612,81 @@ export class SqliteMapRepository implements MapRepository {
       )
       .all(mapId, WorldIdSchema.parse(campaignId)) as MapMerchantRow[]
     return rows.map(toMapMerchant)
+  }
+
+  getMerchant(campaignId: WorldId, mapId: string, merchantId: string): MapMerchant | null {
+    const row = this.db
+      .prepare(
+        `SELECT mm.* FROM map_merchants mm
+           JOIN world_maps m ON m.id = mm.map_id
+          WHERE mm.map_id = ? AND mm.id = ? AND m.campaign_id = ?`
+      )
+      .get(mapId, merchantId, WorldIdSchema.parse(campaignId)) as MapMerchantRow | undefined
+    return row === undefined ? null : toMapMerchant(row)
+  }
+
+  upsertMerchant(input: UpsertMapMerchantInput): MapMerchant {
+    const campaignId = WorldIdSchema.parse(input.campaignId)
+    if (this.getWorldMap(campaignId, input.mapId) === null) {
+      throw new MapStorageError('not-found', `Unknown map ${input.mapId}.`)
+    }
+    if (this.getNode(campaignId, input.mapId, input.nodeId) === null) {
+      throw new MapStorageError('not-found', `Unknown map node ${input.nodeId}.`)
+    }
+
+    const existing = this.findMerchantBySlot(campaignId, input.mapId, input.templateSlotId)
+    const npcId = input.npcId === undefined ? existing?.npcId ?? null : input.npcId
+    const tradeMerchantId =
+      input.tradeMerchantId === undefined
+        ? existing?.tradeMerchantId ?? null
+        : input.tradeMerchantId
+    const lastVisitAt =
+      input.lastVisitAt === undefined ? existing?.lastVisitAt ?? null : input.lastVisitAt
+
+    if (existing === null) {
+      this.db
+        .prepare(
+          `INSERT INTO map_merchants
+             (id, map_id, node_id, npc_id, template_slot_id, tier, rarity,
+              trade_merchant_id, last_visit_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .run(
+          randomUUID(),
+          input.mapId,
+          input.nodeId,
+          npcId,
+          input.templateSlotId,
+          input.tier,
+          input.rarity,
+          tradeMerchantId,
+          lastVisitAt
+        )
+    } else {
+      this.db
+        .prepare(
+          `UPDATE map_merchants
+              SET node_id = ?, npc_id = ?, tier = ?, rarity = ?,
+                  trade_merchant_id = ?, last_visit_at = ?
+            WHERE id = ? AND map_id = ?`
+        )
+        .run(
+          input.nodeId,
+          npcId,
+          input.tier,
+          input.rarity,
+          tradeMerchantId,
+          lastVisitAt,
+          existing.id,
+          input.mapId
+        )
+    }
+
+    const saved = this.findMerchantBySlot(campaignId, input.mapId, input.templateSlotId)
+    if (saved === null) {
+      throw new MapStorageError('corruption', 'Upserted merchant could not be read back.')
+    }
+    return saved
   }
 
   discoverNode(
@@ -511,6 +715,21 @@ export class SqliteMapRepository implements MapRepository {
       throw new MapStorageError('corruption', 'Discovered node could not be read back.')
     }
     return updated
+  }
+
+  private findMerchantBySlot(
+    campaignId: WorldId,
+    mapId: string,
+    templateSlotId: string
+  ): MapMerchant | null {
+    const row = this.db
+      .prepare(
+        `SELECT mm.* FROM map_merchants mm
+           JOIN world_maps m ON m.id = mm.map_id
+          WHERE mm.map_id = ? AND mm.template_slot_id = ? AND m.campaign_id = ?`
+      )
+      .get(mapId, templateSlotId, campaignId) as MapMerchantRow | undefined
+    return row === undefined ? null : toMapMerchant(row)
   }
 
   private findExistingCopy(

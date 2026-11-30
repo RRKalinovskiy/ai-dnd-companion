@@ -6,6 +6,8 @@
   "height": 800,
   "svgAsset": "src/content/maps/valcaia-region.svg",
   "biome": "temperate-coast",
+  "nameRu": "Валкайя",
+  "nameEn": "Valcaia",
   "data": {
     "nodes": [
       {

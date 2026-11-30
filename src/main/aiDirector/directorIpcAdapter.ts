@@ -27,7 +27,8 @@ import type {
 export interface DirectorTurnServicePort {
   handleTurn(
     request: DirectorTurnRequest,
-    snapshot: GameSnapshot
+    snapshot: GameSnapshot,
+    mapBrief?: string
   ): Promise<DirectorTurnResult>
 }
 
@@ -122,8 +123,9 @@ export function toDirectorConfirmResponse(
 
 export function createDirectorTurnRoute(service: DirectorTurnServicePort): (
   request: DirectorTurnRequest,
-  snapshot: GameSnapshot
+  snapshot: GameSnapshot,
+  mapBrief?: string
 ) => Promise<DirectorTurnResponse> {
-  return async (request, snapshot) =>
-    toDirectorTurnResponse(await service.handleTurn(request, snapshot))
+  return async (request, snapshot, mapBrief) =>
+    toDirectorTurnResponse(await service.handleTurn(request, snapshot, mapBrief))
 }

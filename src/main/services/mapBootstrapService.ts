@@ -54,6 +54,17 @@ export class MapBootstrapService implements MapBootstrapPort {
       partyTemplateNodeId: START_REGION_NODE
     })
 
+    // Settlements are known geography; POIs, resources and encounters remain
+    // hidden until the party actually discovers them.
+    const regionNodes = this.maps.listNodes(campaignId, regionMap.id, {
+      includeHidden: true
+    })
+    for (const node of regionNodes) {
+      if (node.kind === 'settlement' && node.visibility === 'hidden') {
+        this.maps.discoverNode(campaignId, regionMap.id, node.id, 'template')
+      }
+    }
+
     const city = this.requireTemplate(START_CITY_TEMPLATE)
     this.maps.upsertTemplate(city)
     this.maps.copyTemplate({

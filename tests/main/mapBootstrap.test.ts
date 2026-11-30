@@ -60,9 +60,10 @@ describe('map bootstrap on world creation', () => {
       expect(city.partyNodeId).not.toBeNull()
 
       const regionVisible = storage.maps.listNodes(world.world.id, region.id)
-      expect(regionVisible).toHaveLength(1)
-      expect(regionVisible[0]?.visibility).toBe('discovered')
-      expect(regionVisible[0]?.templateNodeId).toBe('n-burg-1')
+      expect(regionVisible).toHaveLength(10)
+      expect(
+        regionVisible.find((node) => node.templateNodeId === 'n-burg-1')?.visibility
+      ).toBe('discovered')
 
       const cityVisible = storage.maps.listNodes(world.world.id, city.id)
       expect(cityVisible).toHaveLength(1)

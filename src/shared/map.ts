@@ -147,6 +147,9 @@ export const MapTemplateSchema = z
     height: z.number().int().positive().max(100_000),
     svgAsset: z.string().min(1).max(500),
     biome: z.string().max(100).default(''),
+    /** Display names for the map screen; fall back to the template id. */
+    nameRu: z.string().max(200).default(''),
+    nameEn: z.string().max(200).default(''),
     data: MapTemplateDataSchema,
     createdAt: IsoUtcSchema
   })
@@ -168,6 +171,23 @@ export const WorldMapSchema = z
   })
   .strict()
 export type WorldMap = z.infer<typeof WorldMapSchema>
+
+/** Renderer-safe map list row; no seed, template data or hidden points. */
+export const MapSummarySchema = z
+  .object({
+    id: MapIdSchema,
+    templateId: MapIdSchema,
+    templateVersion: z.number().int().min(1),
+    level: MapLevelSchema,
+    parentMapId: MapIdSchema.nullable().default(null),
+    partyNodeId: MapIdSchema.nullable().default(null),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    nameRu: z.string().min(1).max(200),
+    nameEn: z.string().min(1).max(200)
+  })
+  .strict()
+export type MapSummary = z.infer<typeof MapSummarySchema>
 
 export const MapNodeSchema = z
   .object({
@@ -240,3 +260,9 @@ export const MapPathSchema = z
   })
   .strict()
 export type MapPath = z.infer<typeof MapPathSchema>
+
+/** Renderer request for one player-safe map projection. */
+export const MapViewRequestSchema = z
+  .object({ mapId: MapIdSchema })
+  .strict()
+export type MapViewRequest = z.infer<typeof MapViewRequestSchema>

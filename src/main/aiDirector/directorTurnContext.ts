@@ -94,6 +94,7 @@ const MAX_NPC_FIELD_CHARS = 120
 const MAX_PROMPT_ITEM_IDS = 32
 const MAX_PROMPT_ALLOW_IDS = 16
 const MAX_PLAYER_INTENT_CHARS = 4000
+const MAX_MAP_BRIEF_CHARS = 1600
 
 /**
  * Overflow trimming order from freeze §3.5. The required fields (`turn`,
@@ -220,6 +221,8 @@ export interface DirectorUserContext {
   playerIntent: string
   /** Host-owned successor availability; the model may not invent it. */
   successor: DirectorSuccessorState
+  /** Precomputed map/distances brief; empty when no map is initialized. */
+  mapBrief: string
 }
 
 export interface DirectorContextBudgets {
@@ -273,6 +276,8 @@ export interface DirectorTurnContextOptions {
   allow?: Partial<DirectorAllowlist>
   /** Authoritative successor availability from main; defaults from the snapshot. */
   successor?: DirectorSuccessorState
+  /** Precomputed map brief; main-owned and never accepted from the renderer. */
+  mapBrief?: string
 }
 
 /**
@@ -570,6 +575,7 @@ function buildUserContext(args: {
   policy: DirectorPolicies
   playerIntent: string
   successor: DirectorSuccessorState
+  mapBrief: string
 }): DirectorUserContext {
   return {
     turn: { turnId: args.turnId, seq: args.seq },
@@ -584,7 +590,8 @@ function buildUserContext(args: {
     policy: { ...args.policy },
     limits: { ...DIRECTOR_LIMITS },
     playerIntent: args.playerIntent,
-    successor: { ...args.successor }
+    successor: { ...args.successor },
+    mapBrief: args.mapBrief
   }
 }
 
@@ -618,6 +625,13 @@ function fitUserContext(context: DirectorUserContext): void {
     }
     if (context.npcs.length > 0) {
       context.npcs.pop()
+      continue
+    }
+    if (context.mapBrief.length > 0) {
+      context.mapBrief =
+        context.mapBrief.length > 240
+          ? `${context.mapBrief.slice(0, context.mapBrief.length - 160).trimEnd()}…`
+          : ''
       continue
     }
     if (context.allow.itemIds.length > 0) {
@@ -879,7 +893,8 @@ export function buildDirectorTurnContext(
     allow: buildPromptAllowlist(allow),
     policy,
     playerIntent,
-    successor
+    successor,
+    mapBrief: clipText(redactPromptText(options.mapBrief ?? ''), MAX_MAP_BRIEF_CHARS)
   })
 
   fitUserContext(userContext)

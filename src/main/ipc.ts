@@ -38,6 +38,13 @@ import {
   type WorldRecap
 } from '../shared/world'
 import {
+  MapSummarySchema,
+  MapViewRequestSchema,
+  MapViewSchema,
+  type MapSummary,
+  type MapView
+} from '../shared/map'
+import {
   DeleteResultSchema,
   HeroActiveResponseSchema,
   HeroCardListSchema,
@@ -213,6 +220,17 @@ export interface ChatServicePort {
   getRecap(worldId: WorldId): Promise<WorldRecap | null>
 }
 
+/** Player-safe map boundary; main resolves the active world. */
+export interface MapServicePort {
+  summaries(worldId: WorldId): MapSummary[]
+  playerView(worldId: WorldId, mapId: string): MapView
+}
+
+/** Optional AI map context; returns a compact brief or null when no map exists. */
+export interface MapContextServicePort {
+  brief(worldId: WorldId): { text: string } | null
+}
+
 /** Minimal active-world source; `CampaignService.getActiveWorld()` fits it. */
 export interface ActiveWorldServicePort {
   getActiveWorld(): Promise<{ id: WorldId } | null>
@@ -334,6 +352,10 @@ export interface IpcHandlerDependencies {
    */
   chatService?: ChatServicePort
   campaignService?: CampaignServicePort
+  /** Active-world map list/projection; optional in older test harnesses. */
+  mapService?: MapServicePort
+  /** Active-world AI map brief; optional in older test harnesses. */
+  mapContextService?: MapContextServicePort
   /** Hero selection for the switcher screen; absent in chat-only tests. */
   heroService?: HeroManagementServicePort
   /** New-game flow (`game:start-hero`); absent in older test harnesses. */
@@ -848,7 +870,8 @@ function registerAiHandlers(
   ipc: IpcRegistrar,
   gameService: GameService,
   aiService: AiService,
-  directorService: (DirectorTurnServicePort & Partial<DirectorConfirmServicePort>) | undefined
+  directorService: (DirectorTurnServicePort & Partial<DirectorConfirmServicePort>) | undefined,
+  mapContextService?: MapContextServicePort
 ): void {
   registerHandler(
     ipc,
@@ -877,12 +900,19 @@ function registerAiHandlers(
         'снимок игры'
       )
 
+      const mapBrief =
+        snapshot.worldId === undefined || mapContextService === undefined
+          ? undefined
+          : mapContextService.brief(snapshot.worldId)?.text
+
       if (directorService !== undefined) {
         const route = createDirectorTurnRoute(directorService)
-        return route(parsedRequest, snapshot)
+        return route(parsedRequest, snapshot, mapBrief)
       }
 
-      const context = buildDirectorTurnContext(snapshot, parsedRequest)
+      const context = buildDirectorTurnContext(snapshot, parsedRequest, {
+        ...(mapBrief === undefined ? {} : { mapBrief })
+      })
       const response = await aiService.narrate(context.narration)
       return assertResponse(AiNarrationResponseSchema, response, 'ответ AI')
     }
@@ -1052,6 +1082,44 @@ function registerWorldHandler<TResult>(
     }
   })
 }
+
+function registerMapHandlers(
+  ipc: IpcRegistrar,
+  mapService: MapServicePort,
+  campaignService: ActiveWorldServicePort
+): void {
+  registerHandler(
+    ipc,
+    IpcChannels.mapList,
+    policy('Не удалось загрузить список карт.', true),
+    async () => {
+      const worldId = await resolveActiveWorldId(campaignService)
+      if (worldId === null) return []
+      return assertResponse(
+        z.array(MapSummarySchema),
+        mapService.summaries(worldId),
+        'список карт'
+      )
+    }
+  )
+
+  registerHandler(
+    ipc,
+    IpcChannels.mapView,
+    policy('Не удалось загрузить карту.', true),
+    async (payload) => {
+      const request = MapViewRequestSchema.parse(payload)
+      const worldId = await resolveActiveWorldId(campaignService)
+      if (worldId === null) throw new Error('Нет активного мира.')
+      return assertResponse(
+        MapViewSchema,
+        mapService.playerView(worldId, request.mapId),
+        'карта мира'
+      )
+    }
+  )
+}
+
 
 function registerWorldHandlers(
   ipc: IpcRegistrar,
@@ -2163,12 +2231,22 @@ export function registerIpcHandlers(deps: IpcHandlerDependencies): void {
   registerGameHandlers(deps.ipc, deps.gameService)
   registerNewGameHandlers(deps.ipc, deps.newGameService)
   registerSettingsHandlers(deps.ipc, deps.settingsService, deps.aiService)
-  registerAiHandlers(deps.ipc, deps.gameService, deps.aiService, deps.directorService)
+  registerAiHandlers(
+    deps.ipc,
+    deps.gameService,
+    deps.aiService,
+    deps.directorService,
+    deps.mapContextService
+  )
 
   // Chat always reads the main-owned active world. Without both ports there is
   // no safe world scope, so the channels stay unregistered.
   if (deps.chatService !== undefined && deps.campaignService !== undefined) {
     registerChatHandlers(deps.ipc, deps.chatService, deps.campaignService)
+  }
+
+  if (deps.mapService !== undefined && deps.campaignService !== undefined) {
+    registerMapHandlers(deps.ipc, deps.mapService, deps.campaignService)
   }
 
   // Preview works without a creation service; create reports unavailability.

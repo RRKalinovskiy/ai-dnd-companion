@@ -152,6 +152,8 @@ const template = {
   height,
   svgAsset: overrides.svgAsset,
   biome: overrides.biome,
+  nameRu: overrides.nameRu,
+  nameEn: overrides.nameEn,
   data: {
     nodes,
     edges,

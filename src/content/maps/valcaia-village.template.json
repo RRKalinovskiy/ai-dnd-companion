@@ -6,6 +6,8 @@
   "height": 600,
   "svgAsset": "src/content/maps/valcaia-village.svg",
   "biome": "rural-village",
+  "nameRu": "Кир",
+  "nameEn": "Kir",
   "data": {
     "lore": "Деревня у тракта: площадь, кузница, таверна и старая часовня на холме.",
     "nodes": [

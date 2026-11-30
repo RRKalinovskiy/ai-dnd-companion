@@ -33,8 +33,10 @@ export {
 } from './mapRepository'
 export type {
   CopyMapTemplateInput,
+  CreateMapNodeInput,
   MapNodeListOptions,
-  MapRepository
+  MapRepository,
+  UpsertMapMerchantInput
 } from './mapRepository'
 export {
   createStorage,

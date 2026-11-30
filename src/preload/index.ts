@@ -25,6 +25,7 @@ import {
   type TestSessionApi
 } from '../shared/ipc'
 import type { ChatMessage, WorldRecap } from '../shared/world'
+import type { MapSummary, MapView, MapViewRequest } from '../shared/map'
 import type {
   WorldCreateRequest,
   WorldCreateResult,
@@ -139,6 +140,11 @@ const baseApi: Omit<DndApi, 'test'> = {
     dispatch: (request: PolygonDispatchRequest) =>
       invoke<TestSessionState>(IpcChannels.polygonDispatch, request),
     close: () => invoke<PolygonCloseResult>(IpcChannels.polygonClose)
+  },
+  map: {
+    list: () => invoke<MapSummary[]>(IpcChannels.mapList),
+    view: (request: MapViewRequest) =>
+      invoke<MapView>(IpcChannels.mapView, request)
   },
   heroes: {
     list: (request: HeroListRequest) =>

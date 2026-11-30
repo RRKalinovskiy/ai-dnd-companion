@@ -9,6 +9,8 @@
 export const regionOverrides = {
   id: 'valcaia-region',
   version: 1,
+  nameRu: 'Валкайя',
+  nameEn: 'Valcaia',
   source: 'src/renderer/assets/azgaar-valcaia.json',
   svgAsset: 'src/content/maps/valcaia-region.svg',
   width: 1000,

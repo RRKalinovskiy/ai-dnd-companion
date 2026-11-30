@@ -22,6 +22,9 @@ import {
 } from './campaignService'
 import { ChatService, createChatService } from './chatService'
 import { createMapBootstrapService } from './mapBootstrapService'
+import { createMapContextService, MapContextService } from './mapContextService'
+import { createMapDirectiveService, MapDirectiveService } from './mapDirectiveService'
+import { createMapMerchantService, MapMerchantService } from './mapMerchantService'
 import { createMapService, MapService } from './mapService'
 import {
   CompanyService,
@@ -130,6 +133,12 @@ export interface AppServices {
   readonly campaigns: CampaignService
   /** Map read/travel/discovery facade (Phase 9 M6/M7). */
   readonly maps: MapService
+  /** Compact AI map brief built from discovered rows (M9). */
+  readonly mapContext: MapContextService
+  /** Validated host apply path for AI map directives (M10). */
+  readonly mapDirectives: MapDirectiveService
+  /** Map merchant -> NPC/trade link (M11). */
+  readonly mapMerchants: MapMerchantService
   /** World-scoped chat plus the canonical recap builder (W4.3 / 1.1). */
   readonly chat: ChatService
   /** Hero selection for a world (W1.2). */
@@ -325,6 +334,18 @@ export function createServices(options: CreateServicesOptions): AppServices {
   const director = createDirectorService(ai, game, companies, death)
   const testSession = new TestSessionService(game, options.testSession)
   const maps = createMapService({ maps: options.storage.maps, now: options.now })
+  const mapContext = createMapContextService({ maps })
+  const mapDirectives = createMapDirectiveService({
+    maps,
+    mapRepo: options.storage.maps,
+    now: options.now
+  })
+  const mapMerchants = createMapMerchantService({
+    maps,
+    mapRepo: options.storage.maps,
+    npcs: options.storage.npcs,
+    now: options.now
+  })
 
   return {
     game,
@@ -334,6 +355,9 @@ export function createServices(options: CreateServicesOptions): AppServices {
     testSession,
     campaigns,
     maps,
+    mapContext,
+    mapDirectives,
+    mapMerchants,
     chat,
     heroes,
     newGame,
@@ -409,6 +433,30 @@ function loadBootSnapshot(storage: Storage): GameSnapshot {
 
 export { AiService, AiServiceError } from './aiService'
 export type { AiServiceErrorCode, AiSettingsSource } from './aiService'
+export {
+  createMapContextService,
+  MapContextService
+} from './mapContextService'
+export type { MapBrief, MapContextServiceOptions } from './mapContextService'
+export {
+  createMapDirectiveService,
+  MapDirectiveError,
+  MapDirectiveService
+} from './mapDirectiveService'
+export type {
+  MapDirectiveErrorCode,
+  MapDirectiveServiceOptions
+} from './mapDirectiveService'
+export {
+  createMapMerchantService,
+  MapMerchantError,
+  MapMerchantService
+} from './mapMerchantService'
+export type {
+  EnsureMerchantNpcResult,
+  MapMerchantErrorCode,
+  MapMerchantServiceOptions
+} from './mapMerchantService'
 export { CampaignService, CampaignServiceError, createCampaignService } from './campaignService'
 export {
   createMapService,

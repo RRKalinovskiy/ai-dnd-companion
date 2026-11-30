@@ -1,15 +1,19 @@
 import {
   MapPathSchema,
+  MapSummarySchema,
   MapViewSchema,
   type MapEdge,
   type MapNode,
   type MapPath,
   type MapSource,
+  type MapSummary,
+  type MapTemplate,
   type MapView,
   type WorldMap
 } from '@shared/map'
 import type { WorldId } from '@shared/world'
 import type { MapRepository } from '@storage/mapRepository'
+import { mapCatalog } from '@content/mapCatalog'
 
 /**
  * Read/travel/discovery facade over per-world map rows.
@@ -80,6 +84,32 @@ export class MapService {
 
   listWorldMaps(worldId: WorldId): WorldMap[] {
     return this.maps.listWorldMaps(worldId)
+  }
+
+  /** Renderer-safe map list with template display names and dimensions. */
+  summaries(worldId: WorldId): MapSummary[] {
+    return this.maps.listWorldMaps(worldId).map((map) => {
+      const template = this.maps.getTemplate(map.templateId, map.templateVersion)
+      const catalog =
+        mapCatalog[map.templateId as keyof typeof mapCatalog] ?? undefined
+      return MapSummarySchema.parse({
+        id: map.id,
+        templateId: map.templateId,
+        templateVersion: map.templateVersion,
+        level: map.level,
+        parentMapId: map.parentMapId,
+        partyNodeId: map.partyNodeId,
+        width: template?.width ?? catalog?.width ?? 1000,
+        height: template?.height ?? catalog?.height ?? 800,
+        nameRu: template?.nameRu || catalog?.nameRu || map.templateId,
+        nameEn: template?.nameEn || catalog?.nameEn || map.templateId
+      })
+    })
+  }
+
+  getTemplateForMap(worldId: WorldId, mapId: string): MapTemplate | null {
+    const map = this.getMap(worldId, mapId)
+    return this.maps.getTemplate(map.templateId, map.templateVersion)
   }
 
   getMap(worldId: WorldId, mapId: string): WorldMap {

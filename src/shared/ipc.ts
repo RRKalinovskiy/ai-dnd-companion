@@ -6,6 +6,7 @@ import type {
   DirectorTurnResponse
 } from './ai'
 import type { ChatApi } from './chat'
+import type { MapSummary, MapView, MapViewRequest } from './map'
 import type { SuccessorStateView } from './successor'
 import type { SessionStatusView } from './sessionStatus'
 import type {
@@ -107,6 +108,9 @@ export const IpcChannels = {
   polygonStart: 'polygon:start',
   polygonDispatch: 'polygon:dispatch',
   polygonClose: 'polygon:close',
+  /** Player-safe map list/projection for the active world. */
+  mapList: 'map:list',
+  mapView: 'map:view',
   appGetVersion: 'app:get-version'
 } as const
 
@@ -130,6 +134,12 @@ export interface PolygonApi {
   start(request?: PolygonStartRequest): Promise<TestSessionState>
   dispatch(request: PolygonDispatchRequest): Promise<TestSessionState>
   close(): Promise<PolygonCloseResult>
+}
+
+/** Player-facing map API; the active world is resolved in main. */
+export interface MapApi {
+  list(): Promise<MapSummary[]>
+  view(request: MapViewRequest): Promise<MapView>
 }
 
 /**
@@ -181,6 +191,8 @@ export interface DndApi {
   test?: TestSessionApi
   /** Release-safe Polygon demo combat; always present. */
   polygon: PolygonApi
+  /** Active-world map list and player projection. */
+  map: MapApi
   app: {
     getVersion(): Promise<string>
   }

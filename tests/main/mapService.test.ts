@@ -65,10 +65,10 @@ describe('map service', () => {
     const player = service.playerView(worldId, regionId)
     const gm = service.gmView(worldId, regionId)
 
-    expect(player.nodes).toHaveLength(1)
-    expect(player.nodes[0]?.templateNodeId).toBe('n-burg-1')
-    expect(player.merchants).toHaveLength(1)
-    expect(player.edges).toHaveLength(0)
+    expect(player.nodes).toHaveLength(10)
+    expect(player.nodes.some((node) => node.templateNodeId === 'n-burg-1')).toBe(true)
+    expect(player.merchants).toHaveLength(5)
+    expect(player.edges).toHaveLength(12)
 
     expect(gm.nodes).toHaveLength(30)
     expect(gm.merchants).toHaveLength(5)
@@ -88,7 +88,7 @@ describe('map service', () => {
 
   it('discovers a nearby region point and rejects a distant one', () => {
     const nearby = nodeId('poi-sariz-port')
-    const distant = nodeId('n-burg-2')
+    const distant = nodeId('poi-kir-tower')
 
     expect(() => service.discoverNode(worldId, regionId, distant, 'ai')).toThrow(
       MapServiceError
@@ -101,7 +101,7 @@ describe('map service', () => {
     expect(first.node.discoveredAt).toBe(NOW)
     expect(discoveryEvents).toHaveLength(1)
     expect(discoveryEvents[0]?.source).toBe('ai')
-    expect(service.playerView(worldId, regionId).nodes).toHaveLength(2)
+    expect(service.playerView(worldId, regionId).nodes).toHaveLength(11)
 
     const second = service.discoverNode(worldId, regionId, nearby, 'player', NOW)
     expect(second.alreadyDiscovered).toBe(true)

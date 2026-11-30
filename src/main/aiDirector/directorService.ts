@@ -313,13 +313,15 @@ export class AiDirectorService {
    */
   async handleTurn(
     request: DirectorTurnRequest,
-    snapshot: GameSnapshot
+    snapshot: GameSnapshot,
+    mapBrief?: string
   ): Promise<DirectorTurnResult> {
     const successorState = await this.loadSuccessorState(snapshot)
     const context = buildDirectorTurnContext(snapshot, request, {
       ...(this.policy !== undefined ? { policy: this.policy } : {}),
       ...(this.allow !== undefined ? { allow: this.allow } : {}),
-      ...(successorState !== undefined ? { successor: successorState } : {})
+      ...(successorState !== undefined ? { successor: successorState } : {}),
+      ...(mapBrief !== undefined ? { mapBrief } : {})
     })
 
     if (this.companion !== undefined && context.scope !== null) {

@@ -2464,6 +2464,12 @@ function createMockApiInternal(): DndApi {
         return { closed: true }
       }
     },
+    map: {
+      list: async () => [],
+      view: async () => {
+        throw new Error('Карта доступна в приложении Electron.')
+      }
+    },
     ai: {
       getSettings: async () => cloneSettings(settings),
       saveSettings: async (next) => {

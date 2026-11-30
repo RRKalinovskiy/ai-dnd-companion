@@ -1,6 +1,6 @@
 # Phase 9 — Map templates and world state
 
-Status: M0–M7 done (2026-11-30); next M8.
+Status: M0–M12 done (2026-11-30).
 Baseline: `0d482c2` (Azgaar demo screen, raster map).
 Goal: replace the demo raster with authored vector map templates, add per-world
 map state, city maps, discovery, travel distances and validated AI editing.
@@ -14,7 +14,10 @@ map state, city maps, discovery, travel distances and validated AI editing.
   (region + starting city copy) are done.
 - 2026-11-30: M6 map service (Dijkstra, player/GM projections), M7 discovery
   rules (radius/city, source guard, host hook) are done.
-- Next: M8 vector map UI, then M9 AI region brief.
+- 2026-11-30: M8 vector map UI and `map:*` IPC, M9 compact AI map brief,
+  M10 validated map directives, M11 merchant/NPC link, M12 E2E are done.
+- Settlements are known geography at bootstrap; POIs, resources and encounters
+  remain hidden until discovered.
 
 ## 1. What we build
 

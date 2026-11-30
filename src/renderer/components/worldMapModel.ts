@@ -1,46 +1,10 @@
-/**
- * Demo world map model.
- *
- * The data comes from an Azgaar Fantasy Map Generator export: one static
- * background image plus a compact JSON of states and burgs. Nothing here is
- * persisted; the screen is a visual spike for the future world map feature.
- */
-import mapJson from '../assets/azgaar-valcaia.json'
+import type { MapNode, MapSummary } from '@shared/map'
 
-export interface WorldMapState {
-  id: string
-  name: string
-  color: string
-}
-
-export interface WorldMapSettlement {
-  id: string
-  name: string
+/** Screen-space transform for the map image. */
+export interface MapTransform {
+  zoom: number
   x: number
   y: number
-  stateId: string
-  population: number
-  capital: boolean
-  port: boolean
-  group: 'city' | 'town'
-}
-
-export interface WorldMapData {
-  id: string
-  name: string
-  width: number
-  height: number
-  seed: string
-  year: number | null
-  states: WorldMapState[]
-  settlements: WorldMapSettlement[]
-}
-
-export type DemoPinKind = 'merchant' | 'guild'
-
-export interface DemoPin {
-  settlementId: string
-  kind: DemoPinKind
 }
 
 export interface ViewportSize {
@@ -48,78 +12,53 @@ export interface ViewportSize {
   height: number
 }
 
-/** Screen-space translation of the map's top-left corner plus its scale. */
-export interface MapView {
-  zoom: number
-  x: number
-  y: number
-}
-
-export interface MapRegion {
-  x: number
-  y: number
+export interface MapSize {
   width: number
   height: number
 }
 
 export const MIN_ZOOM = 0.1
-export const MAX_ZOOM = 1.6
+export const MAX_ZOOM = 2
+const MIN_LABEL_ZOOM = 0.45
+const POI_REVEAL_ZOOM = 0.95
+const POI_LABEL_ZOOM = 1.15
 
-/** The demo starts on the eastern coast with Sariz, Khargu and Kir. */
-export const DEFAULT_REGION: MapRegion = {
-  x: 5700,
-  y: 1550,
-  width: 2580,
-  height: 1500
-}
-
-export const DEMO_PARTY_SETTLEMENT_ID = 'burg-3'
-
-export const DEMO_PINS: readonly DemoPin[] = [
-  { settlementId: 'burg-1', kind: 'merchant' },
-  { settlementId: 'burg-2', kind: 'guild' }
-]
-
-export const demoWorldMap = mapJson as unknown as WorldMapData
-
-function clamp(value: number, min: number, max: number): number {
+export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
 
-/**
- * Keeps the map inside the viewport: when the scaled image is smaller than the
- * stage it is centered, otherwise its edges cannot be dragged past the stage.
- */
-export function clampView(
-  view: MapView,
+export function clampTransform(
+  transform: MapTransform,
   viewport: ViewportSize,
-  map: Pick<WorldMapData, 'width' | 'height'>
-): MapView {
-  const zoom = clamp(view.zoom, MIN_ZOOM, MAX_ZOOM)
+  map: MapSize
+): MapTransform {
+  const zoom = clamp(transform.zoom, MIN_ZOOM, MAX_ZOOM)
   const scaledWidth = map.width * zoom
   const scaledHeight = map.height * zoom
-  const x =
-    scaledWidth <= viewport.width
-      ? (viewport.width - scaledWidth) / 2
-      : clamp(view.x, viewport.width - scaledWidth, 0)
-  const y =
-    scaledHeight <= viewport.height
-      ? (viewport.height - scaledHeight) / 2
-      : clamp(view.y, viewport.height - scaledHeight, 0)
-  return { zoom, x, y }
+  return {
+    zoom,
+    x:
+      scaledWidth <= viewport.width
+        ? (viewport.width - scaledWidth) / 2
+        : clamp(transform.x, viewport.width - scaledWidth, 0),
+    y:
+      scaledHeight <= viewport.height
+        ? (viewport.height - scaledHeight) / 2
+        : clamp(transform.y, viewport.height - scaledHeight, 0)
+  }
 }
 
 export function fitMap(
   viewport: ViewportSize,
-  map: Pick<WorldMapData, 'width' | 'height'>,
-  padding = 0.98
-): MapView {
+  map: MapSize,
+  padding = 0.96
+): MapTransform {
   const zoom = clamp(
     Math.min(viewport.width / map.width, viewport.height / map.height) * padding,
     MIN_ZOOM,
     MAX_ZOOM
   )
-  return clampView(
+  return clampTransform(
     {
       zoom,
       x: (viewport.width - map.width * zoom) / 2,
@@ -130,45 +69,17 @@ export function fitMap(
   )
 }
 
-export function fitRegion(
-  viewport: ViewportSize,
-  map: Pick<WorldMapData, 'width' | 'height'>,
-  region: MapRegion = DEFAULT_REGION,
-  padding = 0.94
-): MapView {
-  const zoom = clamp(
-    Math.min(viewport.width / region.width, viewport.height / region.height) * padding,
-    MIN_ZOOM,
-    MAX_ZOOM
-  )
-  const centerX = region.x + region.width / 2
-  const centerY = region.y + region.height / 2
-  return clampView(
-    {
-      zoom,
-      x: viewport.width / 2 - centerX * zoom,
-      y: viewport.height / 2 - centerY * zoom
-    },
-    viewport,
-    map
-  )
-}
-
-/**
- * Zooms around a screen-space anchor so the map point under the cursor stays
- * under the cursor.
- */
 export function zoomAt(
-  view: MapView,
+  transform: MapTransform,
   viewport: ViewportSize,
-  map: Pick<WorldMapData, 'width' | 'height'>,
+  map: MapSize,
   nextZoom: number,
   anchor: { x: number; y: number }
-): MapView {
+): MapTransform {
   const zoom = clamp(nextZoom, MIN_ZOOM, MAX_ZOOM)
-  const mapX = (anchor.x - view.x) / view.zoom
-  const mapY = (anchor.y - view.y) / view.zoom
-  return clampView(
+  const mapX = (anchor.x - transform.x) / transform.zoom
+  const mapY = (anchor.y - transform.y) / transform.zoom
+  return clampTransform(
     { zoom, x: anchor.x - mapX * zoom, y: anchor.y - mapY * zoom },
     viewport,
     map
@@ -176,82 +87,86 @@ export function zoomAt(
 }
 
 export function panBy(
-  view: MapView,
+  transform: MapTransform,
   viewport: ViewportSize,
-  map: Pick<WorldMapData, 'width' | 'height'>,
+  map: MapSize,
   dx: number,
   dy: number
-): MapView {
-  return clampView({ ...view, x: view.x + dx, y: view.y + dy }, viewport, map)
+): MapTransform {
+  return clampTransform(
+    { ...transform, x: transform.x + dx, y: transform.y + dy },
+    viewport,
+    map
+  )
 }
 
-export function markerScreenPoint(
-  settlement: Pick<WorldMapSettlement, 'x' | 'y'>,
-  view: MapView
+export function nodeScreenPoint(
+  node: Pick<MapNode, 'x' | 'y'>,
+  transform: MapTransform
 ): { left: number; top: number } {
   return {
-    left: settlement.x * view.zoom + view.x,
-    top: settlement.y * view.zoom + view.y
+    left: node.x * transform.zoom + transform.x,
+    top: node.y * transform.zoom + transform.y
   }
 }
 
 /**
- * Progressive disclosure: at world scale only large capitals are shown; the
- * regional view shows ports and larger towns; a close view shows everything.
+ * Settlements and the party are always visible. POIs/resources/encounters
+ * appear when the map is close enough; the selected node is always visible.
  */
-export function isSettlementVisible(
-  settlement: Pick<WorldMapSettlement, 'capital' | 'port' | 'population'>,
-  zoom: number
+export function isNodeVisible(
+  node: Pick<MapNode, 'kind' | 'id'>,
+  zoom: number,
+  selectedId: string | null = null,
+  partyNodeId: string | null = null
 ): boolean {
-  if (zoom >= 0.8) return true
-  if (zoom >= 0.45) {
-    return settlement.capital || settlement.port || settlement.population >= 5_000
-  }
-  if (zoom >= 0.22) {
-    return settlement.capital || settlement.port || settlement.population >= 15_000
-  }
-  return settlement.capital && settlement.population >= 20_000
+  if (node.id === selectedId || node.id === partyNodeId) return true
+  if (node.kind === 'settlement' || node.kind === 'entrance') return true
+  return zoom >= POI_REVEAL_ZOOM
 }
 
-export function isSettlementLabelVisible(
-  settlement: Pick<WorldMapSettlement, 'capital' | 'population'>,
-  zoom: number
+export function isNodeLabelVisible(
+  node: Pick<MapNode, 'kind' | 'id'>,
+  zoom: number,
+  selectedId: string | null = null,
+  partyNodeId: string | null = null
 ): boolean {
-  if (zoom >= 0.85) return settlement.capital || settlement.population >= 15_000
-  if (zoom >= 0.5) return settlement.capital || settlement.population >= 40_000
-  if (zoom >= 0.3) return settlement.capital && settlement.population >= 40_000
-  return false
+  if (node.id === selectedId || node.id === partyNodeId) return true
+  if (node.kind === 'settlement' || node.kind === 'entrance') {
+    return zoom >= MIN_LABEL_ZOOM
+  }
+  return zoom >= POI_LABEL_ZOOM
 }
 
-export function settlementTypeKey(
-  settlement: Pick<WorldMapSettlement, 'capital' | 'port' | 'group'>
-): 'worldMap.type.capital' | 'worldMap.type.port' | 'worldMap.type.city' | 'worldMap.type.town' {
-  if (settlement.capital) return 'worldMap.type.capital'
-  if (settlement.port) return 'worldMap.type.port'
-  if (settlement.group === 'city') return 'worldMap.type.city'
-  return 'worldMap.type.town'
+export function pickName(
+  node: Pick<MapNode, 'nameRu' | 'nameEn'>,
+  locale: 'ru' | 'en'
+): string {
+  return locale === 'en' ? node.nameEn : node.nameRu
 }
 
-export function findSettlement(
-  data: WorldMapData,
-  id: string | null
-): WorldMapSettlement | undefined {
-  if (id === null) return undefined
-  return data.settlements.find((settlement) => settlement.id === id)
+export function pickSummaryName(
+  summary: Pick<MapSummary, 'nameRu' | 'nameEn'>,
+  locale: 'ru' | 'en'
+): string {
+  return locale === 'en' ? summary.nameEn : summary.nameRu
 }
 
-export function findState(
-  data: WorldMapData,
-  id: string | undefined
-): WorldMapState | undefined {
-  return id === undefined ? undefined : data.states.find((state) => state.id === id)
-}
-
-export function demoPinsAt(settlementId: string | null): readonly DemoPin[] {
-  if (settlementId === null) return []
-  return DEMO_PINS.filter((pin) => pin.settlementId === settlementId)
-}
-
-export function totalPopulation(data: Pick<WorldMapData, 'settlements'>): number {
-  return data.settlements.reduce((sum, settlement) => sum + settlement.population, 0)
+export function nodeKindKey(
+  kind: MapNode['kind']
+): 'worldMap.type.settlement' | 'worldMap.type.poi' | 'worldMap.type.resource' | 'worldMap.type.encounter' | 'worldMap.type.entrance' | 'worldMap.type.merchant' {
+  switch (kind) {
+    case 'settlement':
+      return 'worldMap.type.settlement'
+    case 'resource':
+      return 'worldMap.type.resource'
+    case 'encounter':
+      return 'worldMap.type.encounter'
+    case 'entrance':
+      return 'worldMap.type.entrance'
+    case 'merchant':
+      return 'worldMap.type.merchant'
+    default:
+      return 'worldMap.type.poi'
+  }
 }

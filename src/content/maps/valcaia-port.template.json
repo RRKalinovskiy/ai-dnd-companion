@@ -6,6 +6,8 @@
   "height": 600,
   "svgAsset": "src/content/maps/valcaia-port.svg",
   "biome": "coastal-city",
+  "nameRu": "Сариз",
+  "nameEn": "Sariz",
   "data": {
     "lore": "Портовый город: доки, склады, рыночная улица и старый подвал, о котором не говорят вслух.",
     "nodes": [

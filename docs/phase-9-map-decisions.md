@@ -53,7 +53,9 @@ Accepted: **AI proposes, the engine applies**.
 
 Accepted: `hidden | discovered`, owned by the engine.
 
-- Template points start `hidden`; the party's starting node is `discovered`.
+- Settlements are known geography and are discovered at bootstrap; POIs,
+  resources, encounters and merchants start `hidden`. The party's starting
+  node is `discovered`.
 - Reveal is allowed only when the party is at the node/region, or a quest or
   perception condition is met.
 - `discovered_at` and `source` (`template|ai|player|engine`) are stored.
