@@ -1,0 +1,475 @@
+{
+  "id": "valcaia-region",
+  "version": 1,
+  "level": "region",
+  "width": 1000,
+  "height": 800,
+  "svgAsset": "src/content/maps/valcaia-region.svg",
+  "biome": "temperate-coast",
+  "data": {
+    "nodes": [
+      {
+        "id": "n-burg-1",
+        "kind": "settlement",
+        "x": 814.94,
+        "y": 515.33,
+        "nameRu": "Сариз",
+        "nameEn": "Sariz",
+        "description": "Портовый город и столица Пихамии.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-2",
+        "kind": "settlement",
+        "x": 642.84,
+        "y": 478.98,
+        "nameRu": "Харгу",
+        "nameEn": "Khargu",
+        "description": "Речной город на старом тракте.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-3",
+        "kind": "settlement",
+        "x": 680.09,
+        "y": 336.79,
+        "nameRu": "Кир",
+        "nameEn": "Kir",
+        "description": "Город у старой башни, живёт кузнечным делом.",
+        "rarity": "common"
+      },
+      {
+        "id": "n-burg-14",
+        "kind": "settlement",
+        "x": 773.66,
+        "y": 441.14,
+        "nameRu": "Мапджес",
+        "nameEn": "Mapjes",
+        "description": "Гильдейский город складов и садов.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-94",
+        "kind": "settlement",
+        "x": 828.63,
+        "y": 463.99,
+        "nameRu": "Ранджаш",
+        "nameEn": "Ran'jash",
+        "description": "Богатый торговый квартал на южном берегу.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-53",
+        "kind": "settlement",
+        "x": 691.82,
+        "y": 364,
+        "nameRu": "Адрех",
+        "nameEn": "Adrekh",
+        "description": "Гарнизонный город на перекрёстке дорог.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-10",
+        "kind": "settlement",
+        "x": 854.49,
+        "y": 771.93,
+        "nameRu": "Асайтепе",
+        "nameEn": "Asaytepe",
+        "description": "Южный порт с маяком и соляными складами.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-70",
+        "kind": "settlement",
+        "x": 810.6,
+        "y": 758.31,
+        "nameRu": "Йери",
+        "nameEn": "Yeri",
+        "description": "Храмовый город у каменоломни.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-21",
+        "kind": "settlement",
+        "x": 838,
+        "y": 711.65,
+        "nameRu": "Турк",
+        "nameEn": "Turk",
+        "description": "Караванная остановка между берегом и югом.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "n-burg-49",
+        "kind": "settlement",
+        "x": 250.52,
+        "y": 70.24,
+        "nameRu": "Калас",
+        "nameEn": "Kalas",
+        "description": "Северный рудный город у лесного тракта.",
+        "rarity": "common"
+      },
+      {
+        "id": "poi-sariz-port",
+        "kind": "poi",
+        "x": 828.94,
+        "y": 503.33000000000004,
+        "nameRu": "Портовая контора",
+        "nameEn": "Port office",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-1"
+      },
+      {
+        "id": "poi-sariz-lantern",
+        "kind": "poi",
+        "x": 798.94,
+        "y": 523.33,
+        "nameRu": "Таверна «Мокрый фонарь»",
+        "nameEn": "The Wet Lantern",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-1"
+      },
+      {
+        "id": "poi-khargu-crossing",
+        "kind": "poi",
+        "x": 652.84,
+        "y": 460.98,
+        "nameRu": "Речная переправа",
+        "nameEn": "River crossing",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-2"
+      },
+      {
+        "id": "poi-khargu-market",
+        "kind": "poi",
+        "x": 630.84,
+        "y": 492.98,
+        "nameRu": "Рыбный рынок",
+        "nameEn": "Fish market",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-2"
+      },
+      {
+        "id": "poi-kir-tower",
+        "kind": "encounter",
+        "x": 660.09,
+        "y": 324.79,
+        "nameRu": "Старая башня",
+        "nameEn": "Old tower",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-3"
+      },
+      {
+        "id": "poi-kir-smithy",
+        "kind": "poi",
+        "x": 692.09,
+        "y": 346.79,
+        "nameRu": "Кузница Кира",
+        "nameEn": "Kir smithy",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-3"
+      },
+      {
+        "id": "poi-mapjes-warehouse",
+        "kind": "poi",
+        "x": 789.66,
+        "y": 431.14,
+        "nameRu": "Гильдейский склад",
+        "nameEn": "Guild warehouse",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-14"
+      },
+      {
+        "id": "poi-mapjes-garden",
+        "kind": "poi",
+        "x": 759.66,
+        "y": 453.14,
+        "nameRu": "Сад трав",
+        "nameEn": "Herb garden",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-14"
+      },
+      {
+        "id": "poi-ranjash-money",
+        "kind": "poi",
+        "x": 838.63,
+        "y": 475.99,
+        "nameRu": "Дом ростовщика",
+        "nameEn": "Moneylender's house",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-94"
+      },
+      {
+        "id": "poi-ranjash-silk",
+        "kind": "poi",
+        "x": 816.63,
+        "y": 449.99,
+        "nameRu": "Шёлковый ряд",
+        "nameEn": "Silk row",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-94"
+      },
+      {
+        "id": "poi-adrekh-barracks",
+        "kind": "poi",
+        "x": 705.82,
+        "y": 352,
+        "nameRu": "Казармы",
+        "nameEn": "Barracks",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-53"
+      },
+      {
+        "id": "poi-adrekh-watch",
+        "kind": "poi",
+        "x": 681.82,
+        "y": 348,
+        "nameRu": "Смотровая площадка",
+        "nameEn": "Watchpoint",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-53"
+      },
+      {
+        "id": "poi-asaytepe-light",
+        "kind": "poi",
+        "x": 866.49,
+        "y": 785.93,
+        "nameRu": "Маяк",
+        "nameEn": "Lighthouse",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-10"
+      },
+      {
+        "id": "poi-asaytepe-salt",
+        "kind": "resource",
+        "x": 840.49,
+        "y": 761.93,
+        "nameRu": "Соляные склады",
+        "nameEn": "Salt warehouses",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-10"
+      },
+      {
+        "id": "poi-yeri-temple",
+        "kind": "poi",
+        "x": 798.6,
+        "y": 770.31,
+        "nameRu": "Храм Утренней Зари",
+        "nameEn": "Temple of the Morning Dawn",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-70"
+      },
+      {
+        "id": "poi-yeri-quarry",
+        "kind": "resource",
+        "x": 826.6,
+        "y": 748.31,
+        "nameRu": "Каменоломня",
+        "nameEn": "Quarry",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-70"
+      },
+      {
+        "id": "poi-turk-caravanserai",
+        "kind": "poi",
+        "x": 848,
+        "y": 697.65,
+        "nameRu": "Караван-сарай",
+        "nameEn": "Caravanserai",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-21"
+      },
+      {
+        "id": "poi-turk-stables",
+        "kind": "poi",
+        "x": 824,
+        "y": 721.65,
+        "nameRu": "Конюшня",
+        "nameEn": "Stables",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-21"
+      },
+      {
+        "id": "poi-kalas-mine",
+        "kind": "resource",
+        "x": 262.52,
+        "y": 80.24,
+        "nameRu": "Медный рудник",
+        "nameEn": "Copper mine",
+        "description": "",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-49"
+      },
+      {
+        "id": "poi-kalas-lumber",
+        "kind": "resource",
+        "x": 236.52,
+        "y": 58.239999999999995,
+        "nameRu": "Лесорубный лагерь",
+        "nameEn": "Lumber camp",
+        "description": "",
+        "rarity": "common",
+        "parentNodeId": "n-burg-49"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-sariz-khargu",
+        "fromNodeId": "n-burg-1",
+        "toNodeId": "n-burg-2",
+        "distanceKm": 42,
+        "travelHours": 10,
+        "mode": "road"
+      },
+      {
+        "id": "e-khargu-kir",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-3",
+        "distanceKm": 30,
+        "travelHours": 8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-khargu-mapjes",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-14",
+        "distanceKm": 55,
+        "travelHours": 12,
+        "mode": "road"
+      },
+      {
+        "id": "e-mapjes-ranjash",
+        "fromNodeId": "n-burg-14",
+        "toNodeId": "n-burg-94",
+        "distanceKm": 18,
+        "travelHours": 4,
+        "mode": "road"
+      },
+      {
+        "id": "e-sariz-ranjash",
+        "fromNodeId": "n-burg-1",
+        "toNodeId": "n-burg-94",
+        "distanceKm": 25,
+        "travelHours": 6,
+        "mode": "road"
+      },
+      {
+        "id": "e-kir-adrekh",
+        "fromNodeId": "n-burg-3",
+        "toNodeId": "n-burg-53",
+        "distanceKm": 20,
+        "travelHours": 5,
+        "mode": "road"
+      },
+      {
+        "id": "e-adrekh-mapjes",
+        "fromNodeId": "n-burg-53",
+        "toNodeId": "n-burg-14",
+        "distanceKm": 35,
+        "travelHours": 8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-khargu-kalas",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-49",
+        "distanceKm": 90,
+        "travelHours": 20,
+        "mode": "road"
+      },
+      {
+        "id": "e-khargu-yeri",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-70",
+        "distanceKm": 70,
+        "travelHours": 16,
+        "mode": "road"
+      },
+      {
+        "id": "e-yeri-turk",
+        "fromNodeId": "n-burg-70",
+        "toNodeId": "n-burg-21",
+        "distanceKm": 45,
+        "travelHours": 10,
+        "mode": "road"
+      },
+      {
+        "id": "e-turk-asaytepe",
+        "fromNodeId": "n-burg-21",
+        "toNodeId": "n-burg-10",
+        "distanceKm": 60,
+        "travelHours": 14,
+        "mode": "trail"
+      },
+      {
+        "id": "e-sariz-asaytepe",
+        "fromNodeId": "n-burg-1",
+        "toNodeId": "n-burg-10",
+        "distanceKm": 95,
+        "travelHours": 22,
+        "mode": "road"
+      }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-mirta",
+        "nodeId": "n-burg-1",
+        "nameRu": "Мирта",
+        "nameEn": "Mirta",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      },
+      {
+        "slotId": "slot-guild-factor",
+        "nodeId": "n-burg-2",
+        "nameRu": "Гильдейский фактор",
+        "nameEn": "Guild factor",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-kir-smith",
+        "nodeId": "n-burg-3",
+        "nameRu": "Кузнец Кир",
+        "nameEn": "Kir smith",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-mapjes-alchemist",
+        "nodeId": "n-burg-14",
+        "nameRu": "Алхимик",
+        "nameEn": "Alchemist",
+        "tier": "rare",
+        "rarity": "rare"
+      },
+      {
+        "slotId": "slot-ranjash-silk",
+        "nodeId": "n-burg-94",
+        "nameRu": "Шёлковый торговец",
+        "nameEn": "Silk trader",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      }
+    ],
+    "lore": "Восточное побережье Валкайи живёт торговлей, солью и слухами о старой башне. Сариз держит порт, Харгу — речную переправу, а гильдейские караваны связывают берег с медными рудниками Каласа. Защита побережья слабеет, и на дорогах всё чаще встречаются чужие флаги."
+  },
+  "createdAt": "2026-11-30T12:00:00.000Z"
+}

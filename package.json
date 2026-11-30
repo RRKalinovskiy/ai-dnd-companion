@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "npm run rebuild:electron && electron-vite dev",
     "build": "electron-vite build",
+    "build:map-template": "node scripts/build-map-template.mjs",
     "preview": "npm run rebuild:electron && electron-vite preview",
     "test": "npm run rebuild:node && vitest run",
     "test:watch": "npm run rebuild:node && vitest",

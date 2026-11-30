@@ -1,9 +1,16 @@
 # Phase 9 — Map templates and world state
 
-Status: planned, not started.
+Status: M0–M3 done (2026-11-30); next M4 + M5.
 Baseline: `0d482c2` (Azgaar demo screen, raster map).
 Goal: replace the demo raster with authored vector map templates, add per-world
 map state, city maps, discovery, travel distances and validated AI editing.
+
+## 0. Progress
+
+- 2026-11-30: M0 decisions (`docs/phase-9-map-decisions.md`), M1 storage v4 and
+  map repository, M2 template importer, M3 Valcaia region pack (10 settlements,
+  20 POIs, 5 merchants, 12 edges) are done.
+- Next: M4 city templates + M5 world creation copy.
 
 ## 1. What we build
 
