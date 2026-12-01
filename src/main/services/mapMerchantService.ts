@@ -94,7 +94,8 @@ export class MapMerchantService {
     )
     const nameRu = slot?.nameRu ?? merchant.templateSlotId
     const nameEn = slot?.nameEn ?? merchant.templateSlotId
-    const tradeMerchantId = SLOT_TRADE_MERCHANT_IDS[merchant.templateSlotId] ?? null
+    const tradeMerchantId =
+      slot?.tradeMerchantId ?? SLOT_TRADE_MERCHANT_IDS[merchant.templateSlotId] ?? null
     const lastVisitAt = this.now().toISOString()
 
     try {

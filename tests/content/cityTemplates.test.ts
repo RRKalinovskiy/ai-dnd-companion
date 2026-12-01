@@ -19,10 +19,10 @@ describe('city templates', () => {
   it('ships a port and a village at the city level', () => {
     expect(port.level).toBe('city')
     expect(village.level).toBe('city')
-    expect(port.width).toBe(800)
-    expect(port.height).toBe(600)
-    expect(village.width).toBe(800)
-    expect(village.height).toBe(600)
+    expect(port.width).toBe(712)
+    expect(port.height).toBe(805)
+    expect(village.width).toBe(692)
+    expect(village.height).toBe(894)
   })
 
   it('links each entrance to the parent region node', () => {
@@ -46,15 +46,26 @@ describe('city templates', () => {
     }
   })
 
-  it('uses label-free SVG backgrounds of the right size', () => {
+  it('uses label-free backgrounds of the right size', () => {
     for (const template of [port, village]) {
-      const svgPath = resolve(root, template.svgAsset)
-      expect(existsSync(svgPath), template.svgAsset).toBe(true)
-      const svg = readFileSync(svgPath, 'utf8')
-      expect(svg).toContain('viewBox="0 0 800 600"')
-      expect(svg).not.toContain('<text')
-      expect(svg).not.toContain('<image')
-      expect(svg).not.toContain('<script')
+      const assetPath = resolve(root, template.svgAsset)
+      expect(existsSync(assetPath), template.svgAsset).toBe(true)
+
+      if (template.svgAsset.endsWith('.svg')) {
+        const svg = readFileSync(assetPath, 'utf8')
+        expect(svg).toMatch(/<svg[^>]*width="(712|692)/)
+        expect(svg).not.toContain('<text')
+        expect(svg).not.toContain('<image')
+        expect(svg).not.toContain('<script')
+        continue
+      }
+
+      const png = readFileSync(assetPath)
+      expect(png.subarray(0, 8)).toEqual(
+        Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
+      )
+      expect(png.readUInt32BE(16)).toBe(1384)
+      expect(png.readUInt32BE(20)).toBe(1788)
     }
   })
 })

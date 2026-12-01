@@ -23,7 +23,7 @@ export const regionOverrides = {
     'берег с медными рудниками Каласа. Защита побережья слабеет, и на дорогах ' +
     'всё чаще встречаются чужие флаги.',
   settlements: [
-    { burgId: 'burg-1', x: 600, y: 520, nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.' },
+    { burgId: 'burg-1', x: 700, y: 430, nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.' },
     { burgId: 'burg-2', x: 560, y: 480, nameRu: 'Харгу', nameEn: 'Khargu', description: 'Речной город на старом тракте.' },
     { burgId: 'burg-3', x: 600, y: 360, nameRu: 'Кир', nameEn: 'Kir', description: 'Город у старой башни, живёт кузнечным делом.' },
     { burgId: 'burg-14', x: 620, y: 430, nameRu: 'Мапджес', nameEn: 'Mapjes', description: 'Гильдейский город складов и садов.' },
@@ -71,7 +71,7 @@ export const regionOverrides = {
     { id: 'e-sariz-asaytepe', from: 'burg-1', to: 'burg-10', distanceKm: 95, travelHours: 22, mode: 'road' }
   ],
   merchants: [
-    { slotId: 'slot-mirta', burgId: 'burg-1', nameRu: 'Мирта', nameEn: 'Mirta', tier: 'uncommon', rarity: 'uncommon' },
+    { slotId: 'slot-mirta', burgId: 'burg-1', nameRu: 'Мирта', nameEn: 'Mirta', tier: 'uncommon', rarity: 'uncommon', tradeMerchantId: 'merchant-mirta' },
     { slotId: 'slot-guild-factor', burgId: 'burg-2', nameRu: 'Гильдейский фактор', nameEn: 'Guild factor', tier: 'common', rarity: 'common' },
     { slotId: 'slot-kir-smith', burgId: 'burg-3', nameRu: 'Кузнец Кир', nameEn: 'Kir smith', tier: 'common', rarity: 'common' },
     { slotId: 'slot-mapjes-alchemist', burgId: 'burg-14', nameRu: 'Алхимик', nameEn: 'Alchemist', tier: 'rare', rarity: 'rare' },

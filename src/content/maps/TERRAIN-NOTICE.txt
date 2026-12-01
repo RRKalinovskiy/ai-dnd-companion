@@ -1,12 +1,22 @@
-Terrain backgrounds — notice
+Terrain backgrounds - notice
 ============================
 
-`valcaia-east-terrain.png` and `valcaia-west-terrain.png` were generated with
+`valcaia-east-terrain.svg` and `valcaia-west-terrain.svg` were generated with
 Watabou's Perilous Shores:
 
   https://watabou.github.io/perilous-shores/
+  east: seed=12345&tags=island,highland,woodland,chaotic&h=1000
+  west: seed=67890&tags=island,difficult,civilized,evil,perilous&h=1000
 
-Generator by Oleg Dolya (Watabou). The generator UI was used to hide labels and
-the header; the resulting images are stored only as local demo backgrounds.
+Generator by Oleg Dolya (Watabou). The maps were exported through the
+generator's "Export as > SVG" action, then the decorative `<style>` block and
+all `<text>` label nodes were removed. The 1200x1000 export is displayed in the
+authored 1000x800 frame with `preserveAspectRatio="none"`, so the existing
+settlement and POI coordinates stay valid.
+
 Settlement and POI positions are authored map data and do not come from the
-background image.
+background image. The generator only supplies terrain art.
+
+Watabou's terms: maps created with the generator may be copied, modified and
+included in commercial RPG projects; attribution is appreciated but not
+required. The generator itself is not bundled or redistributed.

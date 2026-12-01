@@ -1,0 +1,20 @@
+City maps - notice
+==================
+
+`valcaia-port.svg`
+  Watabou Medieval Fantasy City Generator
+  https://watabou.github.io/city-generator/
+  size=25&seed=12345&name=Sariz&style=vivid
+  Exported with "Export as > SVG"; decorative style/text nodes removed.
+
+`valcaia-village.png`
+  Watabou Village Generator
+  https://watabou.github.io/village-generator/
+  seed=67890&name=Shale&style=sand&width=692&height=894
+  SVG export rendered at 2x into a 1384x1788 PNG (crisp at the map's 1.6x
+  maximum zoom); title and labels removed before rendering.
+
+Both generators are by Oleg Dolya (Watabou). Their terms allow maps to be
+copied, modified and included in commercial RPG projects; attribution is
+appreciated but not required. The generators themselves are not bundled or
+redistributed.

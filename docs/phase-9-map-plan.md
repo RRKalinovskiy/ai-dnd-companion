@@ -1,6 +1,6 @@
 # Phase 9 — Map templates and world state
 
-Status: M0–M12 done (2026-11-30).
+Status: M0–M12 done; 2026-12-01 visual pass on regions and city art.
 Baseline: `0d482c2` (Azgaar demo screen, raster map).
 Goal: replace the demo raster with authored vector map templates, add per-world
 map state, city maps, discovery, travel distances and validated AI editing.
@@ -17,9 +17,16 @@ map state, city maps, discovery, travel distances and validated AI editing.
 - 2026-11-30: M8 vector map UI and `map:*` IPC, M9 compact AI map brief,
   M10 validated map directives, M11 merchant/NPC link, M12 E2E are done.
 - Two region templates (Valcaia east / Western Marches) are selectable in the
-  world wizard; terrain backgrounds use Watabou Perilous Shores.
-- Settlements are known geography at bootstrap; POIs, resources and encounters
-  remain hidden until discovered.
+  world wizard. Their terrain is label-free SVG exported from Watabou Perilous
+  Shores with the original seeds/tags, so it stays crisp at max zoom while
+  keeping the authored coordinates.
+- The port uses a colored MFCG export (Vivid); the village uses a 2x PNG render
+  of the Sand palette. Both are label-free and aligned to city nodes.
+- Settlements are known geography at bootstrap; public city locations are also
+  revealed when the party enters the city, while cellars and encounters stay
+  hidden until discovered.
+- Map merchant slots may carry `tradeMerchantId`; `slot-mirta` opens the
+  existing trade window from the map panel.
 
 ## 1. What we build
 

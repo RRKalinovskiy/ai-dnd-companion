@@ -3,6 +3,7 @@ import {
   MapSummarySchema,
   MapViewSchema,
   type MapEdge,
+  type MapMerchant,
   type MapNode,
   type MapPath,
   type MapSource,
@@ -140,9 +141,11 @@ export class MapService {
           edge.discovered ||
           (visible.has(edge.fromNodeId) && visible.has(edge.toNodeId))
       )
-    const merchants = this.maps
-      .listMerchants(worldId, mapId)
-      .filter((merchant) => visible.has(merchant.nodeId))
+    const merchants = this.enrichMerchants(
+      worldId,
+      mapId,
+      this.maps.listMerchants(worldId, mapId).filter((merchant) => visible.has(merchant.nodeId))
+    )
     return MapViewSchema.parse({ map, nodes, edges, merchants })
   }
 
@@ -153,7 +156,7 @@ export class MapService {
       map,
       nodes: this.maps.listNodes(worldId, mapId, { includeHidden: true }),
       edges: this.maps.listEdges(worldId, mapId),
-      merchants: this.maps.listMerchants(worldId, mapId)
+      merchants: this.enrichMerchants(worldId, mapId, this.maps.listMerchants(worldId, mapId))
     })
   }
 
@@ -303,6 +306,26 @@ export class MapService {
         cause: error
       })
     }
+  }
+
+  private enrichMerchants(
+    worldId: WorldId,
+    mapId: string,
+    merchants: readonly MapMerchant[]
+  ): MapMerchant[] {
+    const map = this.getMap(worldId, mapId)
+    const template = this.maps.getTemplate(map.templateId, map.templateVersion)
+    return merchants.map((merchant) => {
+      const slot = template?.data.merchants.find(
+        (entry) => entry.slotId === merchant.templateSlotId
+      )
+      return {
+        ...merchant,
+        tradeMerchantId: merchant.tradeMerchantId ?? slot?.tradeMerchantId ?? null,
+        nameRu: slot?.nameRu || merchant.templateSlotId,
+        nameEn: slot?.nameEn || merchant.templateSlotId
+      }
+    })
   }
 }
 

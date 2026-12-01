@@ -89,7 +89,7 @@ export class MapBootstrapService implements MapBootstrapPort {
 
     const city = this.requireTemplate(start.cityTemplate)
     this.maps.upsertTemplate(city)
-    this.maps.copyTemplate({
+    const cityMap = this.maps.copyTemplate({
       campaignId,
       templateId: city.id,
       templateVersion: city.version,
@@ -97,6 +97,20 @@ export class MapBootstrapService implements MapBootstrapPort {
       parentMapId: regionMap.id,
       partyTemplateNodeId: start.cityEntrance
     })
+
+    // Public city locations are common knowledge once the party is inside.
+    // Secret cellars and encounters stay hidden until play reveals them.
+    const cityNodes = this.maps.listNodes(campaignId, cityMap.id, { includeHidden: true })
+    for (const node of cityNodes) {
+      const templateNodeId = node.templateNodeId ?? ''
+      if (
+        node.visibility === 'hidden' &&
+        node.kind !== 'encounter' &&
+        !templateNodeId.startsWith('hidden-')
+      ) {
+        this.maps.discoverNode(campaignId, cityMap.id, node.id, 'template')
+      }
+    }
   }
 
   private requireTemplate(id: string): MapTemplate {

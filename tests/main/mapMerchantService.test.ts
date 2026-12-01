@@ -72,6 +72,9 @@ describe('map merchant service', () => {
     expect(visible).toHaveLength(5)
     expect(visible.some((entry) => entry.templateSlotId === 'slot-mirta')).toBe(true)
     expect(visible.find((entry) => entry.templateSlotId === 'slot-mirta')?.npcId).toBeNull()
+    expect(
+      visible.find((entry) => entry.templateSlotId === 'slot-mirta')?.tradeMerchantId
+    ).toBe('merchant-mirta')
 
     const all = storage.maps.listMerchants(worldId, regionId)
     expect(all).toHaveLength(5)

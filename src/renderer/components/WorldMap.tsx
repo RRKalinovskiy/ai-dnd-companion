@@ -6,10 +6,10 @@ import type {
 } from 'react'
 
 import portSvg from '@content/maps/valcaia-port.svg?url'
-import eastTerrain from '@content/maps/valcaia-east-terrain.png?url'
-import villageSvg from '@content/maps/valcaia-village.svg?url'
-import westTerrain from '@content/maps/valcaia-west-terrain.png?url'
-import type { MapNode, MapSummary, MapView } from '@shared/map'
+import eastTerrain from '@content/maps/valcaia-east-terrain.svg?url'
+import villageMap from '@content/maps/valcaia-village.png?url'
+import westTerrain from '@content/maps/valcaia-west-terrain.svg?url'
+import type { MapMerchant, MapSummary, MapView } from '@shared/map'
 import { useI18n } from '../../i18n'
 import { resolveDndApi } from '../mock/mockApi'
 import {
@@ -38,7 +38,7 @@ const MAP_ASSETS: Record<string, string> = {
   'valcaia-region': eastTerrain,
   'valcaia-west': westTerrain,
   'valcaia-port': portSvg,
-  'valcaia-village': villageSvg
+  'valcaia-village': villageMap
 }
 
 function mapKindKey(kind: MapSummary['level']): 'worldMap.level.region' | 'worldMap.level.city' {
@@ -82,6 +82,10 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
   )
   currentRef.current = current
   const selected = data?.nodes.find((node) => node.id === selectedId) ?? null
+  const selectedMerchants =
+    selected === null
+      ? []
+      : (data?.merchants.filter((merchant) => merchant.nodeId === selected.id) ?? [])
   const partyNodeId = data?.map.partyNodeId ?? null
   const parent = current?.parentMapId
     ? summaries.find((summary) => summary.id === current.parentMapId) ?? null
@@ -231,6 +235,23 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
     if (currentMap === null) return
     setTransform(fitMap(sizeRef.current, { width: currentMap.width, height: currentMap.height }))
   }, [])
+
+  const openMerchantTrade = useCallback(
+    async (merchant: MapMerchant): Promise<void> => {
+      if (merchant.tradeMerchantId === null) return
+      setError(null)
+      try {
+        await resolveDndApi().game.dispatch({
+          type: 'trade.open',
+          merchantId: merchant.tradeMerchantId
+        })
+        onClose()
+      } catch {
+        setError(t('worldMap.tradeError'))
+      }
+    },
+    [onClose, t]
+  )
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
     if (event.button !== 0) return
@@ -545,7 +566,40 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                     <strong>{t('worldMap.partyHere')}</strong>
                   </div>
                 ) : null}
-                {selected.kind === 'settlement' && childCity !== null ? (
+                {selectedMerchants.length > 0 ? (
+                  <>
+                    <p className="world-map__panel-label">{t('worldMap.merchants')}</p>
+                    <div className="world-map__pins">
+                      {selectedMerchants.map((merchant) => (
+                        <div key={merchant.id} className="world-map__pin">
+                          <span className="world-map__pin-icon" aria-hidden="true">
+                            ◆
+                          </span>
+                          <div>
+                            <strong>
+                              {locale === 'en'
+                                ? merchant.nameEn || merchant.templateSlotId
+                                : merchant.nameRu || merchant.templateSlotId}
+                            </strong>
+                            <p>{merchant.rarity}</p>
+                            {merchant.tradeMerchantId !== null ? (
+                              <button
+                                type="button"
+                                className="btn btn--primary world-map__trade"
+                                onClick={() => void openMerchantTrade(merchant)}
+                              >
+                                {t('worldMap.trade')}
+                              </button>
+                            ) : null}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
+                {selected.kind === 'settlement' &&
+                childCity !== null &&
+                selected.id === partyNodeId ? (
                   <button
                     type="button"
                     className="btn btn--primary world-map__travel"

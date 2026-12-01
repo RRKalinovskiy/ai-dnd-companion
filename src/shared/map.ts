@@ -81,7 +81,9 @@ export const MapTemplateMerchantSchema = z
     nameRu: MapNameSchema,
     nameEn: MapNameSchema,
     tier: MapRaritySchema,
-    rarity: MapRaritySchema
+    rarity: MapRaritySchema,
+    /** Authored trade-engine merchant, when this slot has a real shop. */
+    tradeMerchantId: MapIdSchema.nullable().optional()
   })
   .strict()
 export type MapTemplateMerchant = z.infer<typeof MapTemplateMerchantSchema>
@@ -233,7 +235,10 @@ export const MapMerchantSchema = z
     tier: MapRaritySchema,
     rarity: MapRaritySchema,
     tradeMerchantId: MapIdSchema.nullable().default(null),
-    lastVisitAt: IsoUtcSchema.nullable().default(null)
+    lastVisitAt: IsoUtcSchema.nullable().default(null),
+    /** Resolved from the template at read time; never persisted. */
+    nameRu: z.string().max(200).default(''),
+    nameEn: z.string().max(200).default('')
   })
   .strict()
 export type MapMerchant = z.infer<typeof MapMerchantSchema>

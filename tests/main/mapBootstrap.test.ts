@@ -66,9 +66,9 @@ describe('map bootstrap on world creation', () => {
       ).toBe('discovered')
 
       const cityVisible = storage.maps.listNodes(world.world.id, city.id)
-      expect(cityVisible).toHaveLength(1)
-      expect(cityVisible[0]?.kind).toBe('entrance')
-      expect(cityVisible[0]?.templateNodeId).toBe('entrance')
+      expect(cityVisible).toHaveLength(7)
+      expect(cityVisible.some((node) => node.templateNodeId === 'entrance')).toBe(true)
+      expect(cityVisible.some((node) => node.templateNodeId === 'hidden-cellar')).toBe(false)
 
       const cityAll = storage.maps.listNodes(world.world.id, city.id, {
         includeHidden: true

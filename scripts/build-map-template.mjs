@@ -117,7 +117,10 @@ const merchants = overrides.merchants.map((merchant) => {
     nameRu: merchant.nameRu,
     nameEn: merchant.nameEn,
     tier: merchant.tier,
-    rarity: merchant.rarity
+    rarity: merchant.rarity,
+    ...(merchant.tradeMerchantId === undefined
+      ? {}
+      : { tradeMerchantId: merchant.tradeMerchantId })
   }
 })
 

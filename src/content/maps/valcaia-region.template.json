@@ -13,8 +13,8 @@
       {
         "id": "n-burg-1",
         "kind": "settlement",
-        "x": 600,
-        "y": 520,
+        "x": 700,
+        "y": 430,
         "nameRu": "Сариз",
         "nameEn": "Sariz",
         "description": "Портовый город и столица Пихамии.",
@@ -113,8 +113,8 @@
       {
         "id": "poi-sariz-port",
         "kind": "poi",
-        "x": 614,
-        "y": 508,
+        "x": 714,
+        "y": 418,
         "nameRu": "Портовая контора",
         "nameEn": "Port office",
         "description": "",
@@ -124,8 +124,8 @@
       {
         "id": "poi-sariz-lantern",
         "kind": "poi",
-        "x": 584,
-        "y": 528,
+        "x": 684,
+        "y": 438,
         "nameRu": "Таверна «Мокрый фонарь»",
         "nameEn": "The Wet Lantern",
         "description": "",
@@ -436,7 +436,8 @@
         "nameRu": "Мирта",
         "nameEn": "Mirta",
         "tier": "uncommon",
-        "rarity": "uncommon"
+        "rarity": "uncommon",
+        "tradeMerchantId": "merchant-mirta"
       },
       {
         "slotId": "slot-guild-factor",

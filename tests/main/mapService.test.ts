@@ -116,7 +116,8 @@ describe('map service', () => {
 
     const result = service.discoverNode(worldId, cityId, cellar, 'engine')
     expect(result.node.visibility).toBe('discovered')
-    expect(service.playerView(worldId, cityId).nodes).toHaveLength(2)
+    // Bootstrap exposes the seven public city locations; the cellar is the eighth.
+    expect(service.playerView(worldId, cityId).nodes).toHaveLength(8)
   })
 
   it('rejects template as a discovery source and unknown ids', () => {
