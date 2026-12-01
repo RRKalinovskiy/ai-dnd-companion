@@ -130,6 +130,11 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
     let cancelled = false
     setLoading(true)
     setError(null)
+    // Never flash the previous world's map while the new list is loading.
+    setSummaries([])
+    setData(null)
+    setCurrentId(null)
+    setSelectedId(null)
     void (async () => {
       try {
         const list = await resolveDndApi().map.list()
