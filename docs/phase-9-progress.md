@@ -44,6 +44,8 @@ Updated: 2026-12-01.
 - The Faerûn 1560 pack holds 259 extracted settlements linked to shared refs.
   Its atlas image is local-only (`npm run fetch:faerun`), and baked Russian
   labels are used as-is; app marker labels are suppressed for that pack.
+  Pins are centered under their label boxes (218 verified OCR boxes, 41 visual
+  points), and city-map titles keep the selected settlement name.
 
 ## Verification snapshot
 

@@ -54,3 +54,9 @@ The atlas has its own baked Russian labels, and no clean label-free source is
 available. To avoid duplicate names, the map suppresses the app's marker
 labels for `faerun-1560`; pins, the party badge and the side panel still show
 the interactive layer. Other packs keep app-rendered labels.
+
+Faerûn pins are anchored at the **bottom-centre of their OCR label box**
+(`scripts/position-faerun-markers.mjs`, +12 px below the text), so each pin
+sits under its own baked name. 218 labels have a verified OCR box; 41 points
+were placed visually by the extraction pass. Opening a linked city map from a
+Faerûn settlement keeps that settlement's name as the city title.

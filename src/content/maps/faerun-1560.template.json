@@ -14,8 +14,8 @@
       {
         "id": "n-faerun-lashlokh",
         "kind": "settlement",
-        "x": 1556,
-        "y": 80,
+        "x": 1555.5,
+        "y": 101,
         "nameRu": "Лашлох",
         "nameEn": "Лашлох",
         "description": "Деревня в окрестностях.",
@@ -27,7 +27,7 @@
         "id": "n-faerun-zheleznyy-master",
         "kind": "settlement",
         "x": 221,
-        "y": 105,
+        "y": 127,
         "nameRu": "Железный Мастер",
         "nameEn": "Железный Мастер",
         "description": "Деревня в окрестностях.",
@@ -51,7 +51,7 @@
         "id": "n-faerun-mirabar",
         "kind": "settlement",
         "x": 616,
-        "y": 123,
+        "y": 148,
         "nameRu": "Мирабар",
         "nameEn": "Mirabar",
         "description": "Крупный город на торговом пути.",
@@ -62,8 +62,8 @@
       {
         "id": "n-faerun-serebristaya-luna",
         "kind": "settlement",
-        "x": 985,
-        "y": 180,
+        "x": 997,
+        "y": 204,
         "nameRu": "Серебристая Луна",
         "nameEn": "Silverymoon",
         "description": "Столица и крупнейший город региона.",
@@ -75,7 +75,7 @@
         "id": "n-faerun-sandabar",
         "kind": "settlement",
         "x": 1164,
-        "y": 161,
+        "y": 186,
         "nameRu": "Сандабар",
         "nameEn": "Sundabar",
         "description": "Крупный город на торговом пути.",
@@ -86,8 +86,8 @@
       {
         "id": "n-faerun-askor",
         "kind": "settlement",
-        "x": 1396,
-        "y": 116,
+        "x": 1396.5,
+        "y": 140,
         "nameRu": "Аскор",
         "nameEn": "Аскор",
         "description": "Деревня в окрестностях.",
@@ -110,8 +110,8 @@
       {
         "id": "n-faerun-maram",
         "kind": "settlement",
-        "x": 2306,
-        "y": 130,
+        "x": 2305.5,
+        "y": 157,
         "nameRu": "Марам",
         "nameEn": "Maram",
         "description": "Небольшой городок или посёлок.",
@@ -123,7 +123,7 @@
         "id": "n-faerun-ilinvur",
         "kind": "settlement",
         "x": 2325,
-        "y": 192,
+        "y": 217,
         "nameRu": "Илинвур",
         "nameEn": "Илинвур",
         "description": "Деревня в окрестностях.",
@@ -134,8 +134,8 @@
       {
         "id": "n-faerun-zal-dell",
         "kind": "settlement",
-        "x": 2470,
-        "y": 125,
+        "x": 2453,
+        "y": 118,
         "nameRu": "Зал Делл",
         "nameEn": "Зал Делл",
         "description": "Небольшой городок или посёлок.",
@@ -146,8 +146,8 @@
       {
         "id": "n-faerun-talagbar",
         "kind": "settlement",
-        "x": 2666,
-        "y": 192,
+        "x": 2665.5,
+        "y": 218,
         "nameRu": "Талагбар",
         "nameEn": "Талагбар",
         "description": "Деревня в окрестностях.",
@@ -158,8 +158,8 @@
       {
         "id": "n-faerun-palishchuk",
         "kind": "settlement",
-        "x": 2690,
-        "y": 134,
+        "x": 2689.5,
+        "y": 158,
         "nameRu": "Палищук",
         "nameEn": "Палищук",
         "description": "Небольшой городок или посёлок.",
@@ -171,7 +171,7 @@
         "id": "n-faerun-zheleznaya-shpora",
         "kind": "settlement",
         "x": 2807,
-        "y": 151,
+        "y": 183,
         "nameRu": "Железная шпора",
         "nameEn": "Железная шпора",
         "description": "Деревня в окрестностях.",
@@ -182,8 +182,8 @@
       {
         "id": "n-faerun-palets-slushatelya",
         "kind": "settlement",
-        "x": 3292,
-        "y": 158,
+        "x": 3292.5,
+        "y": 187,
         "nameRu": "Палец Слушателя",
         "nameEn": "Палец Слушателя",
         "description": "Деревня в окрестностях.",
@@ -194,8 +194,8 @@
       {
         "id": "n-faerun-naug",
         "kind": "settlement",
-        "x": 3850,
-        "y": 132,
+        "x": 3849.5,
+        "y": 159,
         "nameRu": "Науг",
         "nameEn": "Науг",
         "description": "Деревня в окрестностях.",
@@ -207,7 +207,7 @@
         "id": "n-faerun-khandelskiy-kamen",
         "kind": "settlement",
         "x": 259,
-        "y": 217,
+        "y": 245,
         "nameRu": "Хандельский камень",
         "nameEn": "Хандельский камень",
         "description": "Деревня в окрестностях.",
@@ -219,7 +219,7 @@
         "id": "n-faerun-luskan",
         "kind": "settlement",
         "x": 414,
-        "y": 274,
+        "y": 295,
         "nameRu": "Лускан",
         "nameEn": "Luskan",
         "description": "Крупный город на торговом пути.",
@@ -230,8 +230,8 @@
       {
         "id": "n-faerun-gauntlgrim",
         "kind": "settlement",
-        "x": 560,
-        "y": 216,
+        "x": 559.5,
+        "y": 239,
         "nameRu": "Гаунтлгрим",
         "nameEn": "Gauntlgrym",
         "description": "Крупный город на торговом пути.",
@@ -243,7 +243,7 @@
         "id": "n-faerun-nesme",
         "kind": "settlement",
         "x": 833,
-        "y": 231,
+        "y": 253,
         "nameRu": "Несме",
         "nameEn": "Nesmé",
         "description": "Небольшой городок или посёлок.",
@@ -254,8 +254,8 @@
       {
         "id": "n-faerun-everlund",
         "kind": "settlement",
-        "x": 1014,
-        "y": 274,
+        "x": 1014.5,
+        "y": 301,
         "nameRu": "Эверлунд",
         "nameEn": "Everlund",
         "description": "Крупный город на торговом пути.",
@@ -266,8 +266,8 @@
       {
         "id": "n-faerun-mif-ondat",
         "kind": "settlement",
-        "x": 1900,
-        "y": 265,
+        "x": 2014.5,
+        "y": 251,
         "nameRu": "Миф Ондат",
         "nameEn": "Миф Ондат",
         "description": "Деревня в окрестностях.",
@@ -278,8 +278,8 @@
       {
         "id": "n-faerun-raverris",
         "kind": "settlement",
-        "x": 1902,
-        "y": 289,
+        "x": 1902.5,
+        "y": 313,
         "nameRu": "Раверрис",
         "nameEn": "Раверрис",
         "description": "Деревня в окрестностях.",
@@ -291,7 +291,7 @@
         "id": "n-faerun-forkharn",
         "kind": "settlement",
         "x": 2200,
-        "y": 216,
+        "y": 242,
         "nameRu": "Форхарн",
         "nameEn": "Форхарн",
         "description": "Деревня в окрестностях.",
@@ -302,8 +302,8 @@
       {
         "id": "n-faerun-darmshel",
         "kind": "settlement",
-        "x": 2570,
-        "y": 297,
+        "x": 2652.5,
+        "y": 325,
         "nameRu": "Дармшел",
         "nameEn": "Дармшел",
         "description": "Деревня в окрестностях.",
@@ -315,7 +315,7 @@
         "id": "n-faerun-telos",
         "kind": "settlement",
         "x": 2578,
-        "y": 208,
+        "y": 232,
         "nameRu": "Телос",
         "nameEn": "Телос",
         "description": "Деревня в окрестностях.",
@@ -326,8 +326,8 @@
       {
         "id": "n-faerun-pelarkh",
         "kind": "settlement",
-        "x": 3174,
-        "y": 235,
+        "x": 3173.5,
+        "y": 278,
         "nameRu": "Пеларх",
         "nameEn": "Пеларх",
         "description": "Деревня в окрестностях.",
@@ -339,7 +339,7 @@
         "id": "n-faerun-n-dzhast",
         "kind": "settlement",
         "x": 3371,
-        "y": 213,
+        "y": 235,
         "nameRu": "Н-Джаст",
         "nameEn": "Н-Джаст",
         "description": "Деревня в окрестностях.",
@@ -351,7 +351,7 @@
         "id": "n-faerun-bildubaris",
         "kind": "settlement",
         "x": 3424,
-        "y": 247,
+        "y": 269,
         "nameRu": "Бильдубарис",
         "nameEn": "Бильдубарис",
         "description": "Деревня в окрестностях.",
@@ -362,8 +362,8 @@
       {
         "id": "n-faerun-immilmar",
         "kind": "settlement",
-        "x": 3574,
-        "y": 284,
+        "x": 3573.5,
+        "y": 307,
         "nameRu": "Иммилмар",
         "nameEn": "Immilmar",
         "description": "Столица и крупнейший город региона.",
@@ -375,7 +375,7 @@
         "id": "n-faerun-muishtan",
         "kind": "settlement",
         "x": 3694,
-        "y": 270,
+        "y": 294,
         "nameRu": "Муиштан",
         "nameEn": "Муиштан",
         "description": "Крупный город на торговом пути.",
@@ -387,7 +387,7 @@
         "id": "n-faerun-sharband",
         "kind": "settlement",
         "x": 582,
-        "y": 346,
+        "y": 367,
         "nameRu": "Шарбанд",
         "nameEn": "Шарбанд",
         "description": "Деревня в окрестностях.",
@@ -398,8 +398,8 @@
       {
         "id": "n-faerun-dlinnoe-selo",
         "kind": "settlement",
-        "x": 640,
-        "y": 300,
+        "x": 652.5,
+        "y": 319,
         "nameRu": "Длинное Село",
         "nameEn": "Длинное Село",
         "description": "Деревня в окрестностях.",
@@ -410,8 +410,8 @@
       {
         "id": "n-faerun-lin-amaral",
         "kind": "settlement",
-        "x": 940,
-        "y": 330,
+        "x": 909.5,
+        "y": 337,
         "nameRu": "Лин Амарал",
         "nameEn": "Лин Амарал",
         "description": "Деревня в окрестностях.",
@@ -422,8 +422,8 @@
       {
         "id": "n-faerun-ksamuks",
         "kind": "settlement",
-        "x": 1164,
-        "y": 329,
+        "x": 1163.5,
+        "y": 353,
         "nameRu": "Ксамукс",
         "nameEn": "Ксамукс",
         "description": "Деревня в окрестностях.",
@@ -435,7 +435,7 @@
         "id": "n-faerun-orim",
         "kind": "settlement",
         "x": 1472,
-        "y": 353,
+        "y": 375,
         "nameRu": "Орим",
         "nameEn": "Орим",
         "description": "Деревня в окрестностях.",
@@ -459,7 +459,7 @@
         "id": "n-faerun-flan",
         "kind": "settlement",
         "x": 2293,
-        "y": 353,
+        "y": 373,
         "nameRu": "Флан",
         "nameEn": "Phlan",
         "description": "Крупный город на торговом пути.",
@@ -470,8 +470,8 @@
       {
         "id": "n-faerun-melvaunt",
         "kind": "settlement",
-        "x": 2366,
-        "y": 354,
+        "x": 2366.5,
+        "y": 377,
         "nameRu": "Мелваунт",
         "nameEn": "Melvaunt",
         "description": "Крупный город на торговом пути.",
@@ -483,7 +483,7 @@
         "id": "n-faerun-sentna",
         "kind": "settlement",
         "x": 2421,
-        "y": 371,
+        "y": 393,
         "nameRu": "Сентна",
         "nameEn": "Сентна",
         "description": "Деревня в окрестностях.",
@@ -519,7 +519,7 @@
         "id": "n-faerun-khalbarg",
         "kind": "settlement",
         "x": 2477,
-        "y": 325,
+        "y": 350,
         "nameRu": "Халбарг",
         "nameEn": "Халбарг",
         "description": "Деревня в окрестностях.",
@@ -543,7 +543,7 @@
         "id": "n-faerun-vallis",
         "kind": "settlement",
         "x": 2740,
-        "y": 362,
+        "y": 386,
         "nameRu": "Валлис",
         "nameEn": "Валлис",
         "description": "Деревня в окрестностях.",
@@ -554,8 +554,8 @@
       {
         "id": "n-faerun-praka",
         "kind": "settlement",
-        "x": 2750,
-        "y": 365,
+        "x": 2849,
+        "y": 369,
         "nameRu": "Прака",
         "nameEn": "Прака",
         "description": "Деревня в окрестностях.",
@@ -566,8 +566,8 @@
       {
         "id": "n-faerun-geliogabal",
         "kind": "settlement",
-        "x": 2760,
-        "y": 320,
+        "x": 2849,
+        "y": 369,
         "nameRu": "Гелиогабал",
         "nameEn": "Гелиогабал",
         "description": "Деревня в окрестностях.",
@@ -578,8 +578,8 @@
       {
         "id": "n-faerun-konets-trop",
         "kind": "settlement",
-        "x": 2790,
-        "y": 330,
+        "x": 2849,
+        "y": 369,
         "nameRu": "Конец троп",
         "nameEn": "Конец троп",
         "description": "Деревня в окрестностях.",
@@ -590,8 +590,8 @@
       {
         "id": "n-faerun-shandaular",
         "kind": "settlement",
-        "x": 3428,
-        "y": 344,
+        "x": 3428.5,
+        "y": 370,
         "nameRu": "Шандаулар",
         "nameEn": "Шандаулар",
         "description": "Деревня в окрестностях.",
@@ -603,7 +603,7 @@
         "id": "n-faerun-kront",
         "kind": "settlement",
         "x": 3438,
-        "y": 392,
+        "y": 416,
         "nameRu": "Кронт",
         "nameEn": "Кронт",
         "description": "Деревня в окрестностях.",
@@ -614,8 +614,8 @@
       {
         "id": "n-faerun-nevervinter",
         "kind": "settlement",
-        "x": 486,
-        "y": 439,
+        "x": 485.5,
+        "y": 463,
         "nameRu": "Невервинтер",
         "nameEn": "Neverwinter",
         "description": "Крупный город на торговом пути.",
@@ -627,7 +627,7 @@
         "id": "n-faerun-tribor",
         "kind": "settlement",
         "x": 730,
-        "y": 443,
+        "y": 468,
         "nameRu": "Трибор",
         "nameEn": "Triboar",
         "description": "Небольшой городок или посёлок.",
@@ -639,7 +639,7 @@
         "id": "n-faerun-yarkoe-oko",
         "kind": "settlement",
         "x": 874,
-        "y": 453,
+        "y": 483,
         "nameRu": "Яркое Око",
         "nameEn": "Яркое Око",
         "description": "Небольшой городок или посёлок.",
@@ -650,8 +650,8 @@
       {
         "id": "n-faerun-gorod-teney",
         "kind": "settlement",
-        "x": 1700,
-        "y": 480,
+        "x": 1787,
+        "y": 499,
         "nameRu": "Город Теней",
         "nameEn": "City of Shade",
         "description": "Крупный город на торговом пути.",
@@ -662,8 +662,8 @@
       {
         "id": "n-faerun-padshiy-klinok",
         "kind": "settlement",
-        "x": 2026,
-        "y": 452,
+        "x": 2025.5,
+        "y": 481,
         "nameRu": "Падший Клинок",
         "nameEn": "Падший Клинок",
         "description": "Деревня в окрестностях.",
@@ -675,7 +675,7 @@
         "id": "n-faerun-vunlar",
         "kind": "settlement",
         "x": 2110,
-        "y": 477,
+        "y": 502,
         "nameRu": "Вунлар",
         "nameEn": "Вунлар",
         "description": "Деревня в окрестностях.",
@@ -687,7 +687,7 @@
         "id": "n-faerun-teshvey",
         "kind": "settlement",
         "x": 2126,
-        "y": 440,
+        "y": 461,
         "nameRu": "Тешвей",
         "nameEn": "Teshwave",
         "description": "Деревня в окрестностях.",
@@ -699,7 +699,7 @@
         "id": "n-faerun-yulash",
         "kind": "settlement",
         "x": 2206,
-        "y": 444,
+        "y": 465,
         "nameRu": "Юлаш",
         "nameEn": "Yulash",
         "description": "Небольшой городок или посёлок.",
@@ -710,8 +710,8 @@
       {
         "id": "n-faerun-khilsfar",
         "kind": "settlement",
-        "x": 2288,
-        "y": 452,
+        "x": 2287.5,
+        "y": 477,
         "nameRu": "Хилсфар",
         "nameEn": "Hillsfar",
         "description": "Крупный город на торговом пути.",
@@ -734,8 +734,8 @@
       {
         "id": "n-faerun-dozor-ilm",
         "kind": "settlement",
-        "x": 2996,
-        "y": 473,
+        "x": 2996.5,
+        "y": 493,
         "nameRu": "Дозор Илм",
         "nameEn": "Дозор Илм",
         "description": "Деревня в окрестностях.",
@@ -747,7 +747,7 @@
         "id": "n-faerun-glinokame",
         "kind": "settlement",
         "x": 3359,
-        "y": 437,
+        "y": 457,
         "nameRu": "Глинокамье",
         "nameEn": "Глинокамье",
         "description": "Деревня в окрестностях.",
@@ -758,8 +758,8 @@
       {
         "id": "n-faerun-mulsantir",
         "kind": "settlement",
-        "x": 3576,
-        "y": 486,
+        "x": 3575.5,
+        "y": 511,
         "nameRu": "Мульсантир",
         "nameEn": "Mulsantir",
         "description": "Крупный город на торговом пути.",
@@ -771,7 +771,7 @@
         "id": "n-faerun-krasnaya-listvennitsa",
         "kind": "settlement",
         "x": 734,
-        "y": 513,
+        "y": 539,
         "nameRu": "Красная Лиственница",
         "nameEn": "Red Larch",
         "description": "Деревня в окрестностях.",
@@ -782,8 +782,8 @@
       {
         "id": "n-faerun-gniler",
         "kind": "settlement",
-        "x": 1116,
-        "y": 572,
+        "x": 1116.5,
+        "y": 593,
         "nameRu": "Гнильер",
         "nameEn": "Гнильер",
         "description": "Деревня в окрестностях.",
@@ -794,8 +794,8 @@
       {
         "id": "n-faerun-llorkh",
         "kind": "settlement",
-        "x": 1226,
-        "y": 543,
+        "x": 1226.5,
+        "y": 567,
         "nameRu": "Ллорх",
         "nameEn": "Ллорх",
         "description": "Деревня в окрестностях.",
@@ -806,8 +806,8 @@
       {
         "id": "n-faerun-mif-dranor",
         "kind": "settlement",
-        "x": 2202,
-        "y": 508,
+        "x": 2201.5,
+        "y": 540,
         "nameRu": "Миф Дранор",
         "nameEn": "Миф Дранор",
         "description": "Деревня в окрестностях.",
@@ -818,8 +818,8 @@
       {
         "id": "n-faerun-lavingur",
         "kind": "settlement",
-        "x": 2742,
-        "y": 557,
+        "x": 2741.5,
+        "y": 581,
         "nameRu": "Лавингур",
         "nameEn": "Лавингур",
         "description": "Деревня в окрестностях.",
@@ -831,7 +831,7 @@
         "id": "n-faerun-utmer",
         "kind": "settlement",
         "x": 3047,
-        "y": 512,
+        "y": 536,
         "nameRu": "Утмер",
         "nameEn": "Утмер",
         "description": "Деревня в окрестностях.",
@@ -854,8 +854,8 @@
       {
         "id": "n-faerun-yeshelmaar",
         "kind": "settlement",
-        "x": 3326,
-        "y": 504,
+        "x": 3326.5,
+        "y": 528,
         "nameRu": "Йешельмаар",
         "nameEn": "Йешельмаар",
         "description": "Деревня в окрестностях.",
@@ -866,8 +866,8 @@
       {
         "id": "n-faerun-dve-zvezdy",
         "kind": "settlement",
-        "x": 3490,
-        "y": 520,
+        "x": 3509.5,
+        "y": 552,
         "nameRu": "Две Звезды",
         "nameEn": "Две Звезды",
         "description": "Деревня в окрестностях.",
@@ -878,8 +878,8 @@
       {
         "id": "n-faerun-surgey",
         "kind": "settlement",
-        "x": 3638,
-        "y": 551,
+        "x": 3637.5,
+        "y": 575,
         "nameRu": "Сургэй",
         "nameEn": "Сургэй",
         "description": "Деревня в окрестностях.",
@@ -891,7 +891,7 @@
         "id": "n-faerun-glubokovode",
         "kind": "settlement",
         "x": 689,
-        "y": 607,
+        "y": 629,
         "nameRu": "Глубоководье",
         "nameEn": "Waterdeep",
         "description": "Столица и крупнейший город региона.",
@@ -902,8 +902,8 @@
       {
         "id": "n-faerun-sekomber",
         "kind": "settlement",
-        "x": 962,
-        "y": 611,
+        "x": 961.5,
+        "y": 638,
         "nameRu": "Секомбер",
         "nameEn": "Secomber",
         "description": "Деревня в окрестностях.",
@@ -914,8 +914,8 @@
       {
         "id": "n-faerun-evereska",
         "kind": "settlement",
-        "x": 1530,
-        "y": 666,
+        "x": 1530.5,
+        "y": 690,
         "nameRu": "Эвереска",
         "nameEn": "Эвереска",
         "description": "Деревня в окрестностях.",
@@ -927,7 +927,7 @@
         "id": "n-faerun-lundet",
         "kind": "settlement",
         "x": 1632,
-        "y": 698,
+        "y": 722,
         "nameRu": "Лундет",
         "nameEn": "Лундет",
         "description": "Деревня в окрестностях.",
@@ -938,8 +938,8 @@
       {
         "id": "n-faerun-ashabenford",
         "kind": "settlement",
-        "x": 2080,
-        "y": 645,
+        "x": 2184.5,
+        "y": 640,
         "nameRu": "Ашабенфорд",
         "nameEn": "Ашабенфорд",
         "description": "Деревня в окрестностях.",
@@ -950,8 +950,8 @@
       {
         "id": "n-faerun-essembra",
         "kind": "settlement",
-        "x": 2160,
-        "y": 690,
+        "x": 2246,
+        "y": 689,
         "nameRu": "Эссембра",
         "nameEn": "Эссембра",
         "description": "Деревня в окрестностях.",
@@ -962,8 +962,8 @@
       {
         "id": "n-faerun-kharrou",
         "kind": "settlement",
-        "x": 2460,
-        "y": 616,
+        "x": 2459.5,
+        "y": 645,
         "nameRu": "Харроу",
         "nameEn": "Харроу",
         "description": "Деревня в окрестностях.",
@@ -986,8 +986,8 @@
       {
         "id": "n-faerun-kalaunt",
         "kind": "settlement",
-        "x": 2585,
-        "y": 620,
+        "x": 2559,
+        "y": 643,
         "nameRu": "Калаунт",
         "nameEn": "Калаунт",
         "description": "Деревня в окрестностях.",
@@ -998,8 +998,8 @@
       {
         "id": "n-faerun-voroniy-utes",
         "kind": "settlement",
-        "x": 2600,
-        "y": 670,
+        "x": 2614.5,
+        "y": 704,
         "nameRu": "Вороний Утес",
         "nameEn": "Вороний Утес",
         "description": "Небольшой городок или посёлок.",
@@ -1010,8 +1010,8 @@
       {
         "id": "n-faerun-sarshel",
         "kind": "settlement",
-        "x": 2942,
-        "y": 671,
+        "x": 2941.5,
+        "y": 711,
         "nameRu": "Саршель",
         "nameEn": "Саршель",
         "description": "Деревня в окрестностях.",
@@ -1035,7 +1035,7 @@
         "id": "n-faerun-nayt",
         "kind": "settlement",
         "x": 3073,
-        "y": 642,
+        "y": 666,
         "nameRu": "Найт",
         "nameEn": "Найт",
         "description": "Деревня в окрестностях.",
@@ -1047,7 +1047,7 @@
         "id": "n-faerun-fsant",
         "kind": "settlement",
         "x": 3292,
-        "y": 651,
+        "y": 671,
         "nameRu": "Фсант",
         "nameEn": "Фсант",
         "description": "Деревня в окрестностях.",
@@ -1070,8 +1070,8 @@
       {
         "id": "n-faerun-sakross",
         "kind": "settlement",
-        "x": 3454,
-        "y": 658,
+        "x": 3454.5,
+        "y": 683,
         "nameRu": "Сакросс",
         "nameEn": "Сакросс",
         "description": "Деревня в окрестностях.",
@@ -1083,7 +1083,7 @@
         "id": "n-faerun-delgumid",
         "kind": "settlement",
         "x": 3800,
-        "y": 667,
+        "y": 692,
         "nameRu": "Дельгумид",
         "nameEn": "Дельгумид",
         "description": "Деревня в окрестностях.",
@@ -1094,8 +1094,8 @@
       {
         "id": "n-faerun-gauros",
         "kind": "settlement",
-        "x": 3848,
-        "y": 620,
+        "x": 3848.5,
+        "y": 645,
         "nameRu": "Гаурос",
         "nameEn": "Гаурос",
         "description": "Деревня в окрестностях.",
@@ -1107,7 +1107,7 @@
         "id": "n-faerun-daggerford",
         "kind": "settlement",
         "x": 804,
-        "y": 710,
+        "y": 734,
         "nameRu": "Даггерфорд",
         "nameEn": "Daggerford",
         "description": "Небольшой городок или посёлок.",
@@ -1119,7 +1119,7 @@
         "id": "n-faerun-atland",
         "kind": "settlement",
         "x": 922,
-        "y": 742,
+        "y": 766,
         "nameRu": "Атланд",
         "nameEn": "Атланд",
         "description": "Деревня в окрестностях.",
@@ -1130,8 +1130,8 @@
       {
         "id": "n-faerun-tilvertor",
         "kind": "settlement",
-        "x": 1920,
-        "y": 752,
+        "x": 1920.5,
+        "y": 775,
         "nameRu": "Тильвертор",
         "nameEn": "Тильвертор",
         "description": "Деревня в окрестностях.",
@@ -1143,7 +1143,7 @@
         "id": "n-faerun-vysokaya-luna",
         "kind": "settlement",
         "x": 2107,
-        "y": 780,
+        "y": 809,
         "nameRu": "Высокая Луна",
         "nameEn": "Высокая Луна",
         "description": "Деревня в окрестностях.",
@@ -1155,7 +1155,7 @@
         "id": "n-faerun-okhaun",
         "kind": "settlement",
         "x": 2375,
-        "y": 779,
+        "y": 811,
         "nameRu": "Охаун",
         "nameEn": "Охаун",
         "description": "Деревня в окрестностях.",
@@ -1166,8 +1166,8 @@
       {
         "id": "n-faerun-surgalor",
         "kind": "settlement",
-        "x": 2580,
-        "y": 790,
+        "x": 2652,
+        "y": 820,
         "nameRu": "Сургалор",
         "nameEn": "Сургалор",
         "description": "Небольшой городок или посёлок.",
@@ -1191,7 +1191,7 @@
         "id": "n-faerun-khlammas",
         "kind": "settlement",
         "x": 2860,
-        "y": 721,
+        "y": 743,
         "nameRu": "Хламмас",
         "nameEn": "Хламмас",
         "description": "Небольшой городок или посёлок.",
@@ -1203,7 +1203,7 @@
         "id": "n-faerun-telflamm",
         "kind": "settlement",
         "x": 3092,
-        "y": 705,
+        "y": 727,
         "nameRu": "Телфламм",
         "nameEn": "Телфламм",
         "description": "Небольшой городок или посёлок.",
@@ -1226,8 +1226,8 @@
       {
         "id": "n-faerun-ditya-iidrasliya",
         "kind": "settlement",
-        "x": 120,
-        "y": 850,
+        "x": 117.5,
+        "y": 923,
         "nameRu": "Дитя Иидраслия",
         "nameEn": "Дитя Иидраслия",
         "description": "Деревня в окрестностях.",
@@ -1251,7 +1251,7 @@
         "id": "n-faerun-arabel",
         "kind": "settlement",
         "x": 1898,
-        "y": 865,
+        "y": 887,
         "nameRu": "Арабель",
         "nameEn": "Арабель",
         "description": "Деревня в окрестностях.",
@@ -1262,8 +1262,8 @@
       {
         "id": "n-faerun-selgaunt",
         "kind": "settlement",
-        "x": 2304,
-        "y": 884,
+        "x": 2304.5,
+        "y": 906,
         "nameRu": "Селгаунт",
         "nameEn": "Selgaunt",
         "description": "Крупный город на торговом пути.",
@@ -1275,7 +1275,7 @@
         "id": "n-faerun-ordulin",
         "kind": "settlement",
         "x": 2363,
-        "y": 830,
+        "y": 854,
         "nameRu": "Ордулин",
         "nameEn": "Ordulin",
         "description": "Столица и крупнейший город региона.",
@@ -1286,8 +1286,8 @@
       {
         "id": "n-faerun-prokampur",
         "kind": "settlement",
-        "x": 2580,
-        "y": 850,
+        "x": 2652,
+        "y": 820,
         "nameRu": "Прокампур",
         "nameEn": "Прокампур",
         "description": "Деревня в окрестностях.",
@@ -1310,8 +1310,8 @@
       {
         "id": "n-faerun-netengir",
         "kind": "settlement",
-        "x": 3480,
-        "y": 812,
+        "x": 3480.5,
+        "y": 835,
         "nameRu": "Нетенгир",
         "nameEn": "Нетенгир",
         "description": "Деревня в окрестностях.",
@@ -1323,7 +1323,7 @@
         "id": "n-faerun-elebbar",
         "kind": "settlement",
         "x": 3756,
-        "y": 813,
+        "y": 838,
         "nameRu": "Эльэббар",
         "nameEn": "Эльэббар",
         "description": "Деревня в окрестностях.",
@@ -1371,7 +1371,7 @@
         "id": "n-faerun-khlutkhvar",
         "kind": "settlement",
         "x": 1502,
-        "y": 947,
+        "y": 969,
         "nameRu": "Хлутхвар",
         "nameEn": "Хлутхвар",
         "description": "Деревня в окрестностях.",
@@ -1382,8 +1382,8 @@
       {
         "id": "n-faerun-syuzeyl",
         "kind": "settlement",
-        "x": 1830,
-        "y": 985,
+        "x": 1834,
+        "y": 1005,
         "nameRu": "Сюзейл",
         "nameEn": "Сюзейл",
         "description": "Деревня в окрестностях.",
@@ -1394,8 +1394,8 @@
       {
         "id": "n-faerun-daerlun",
         "kind": "settlement",
-        "x": 1990,
-        "y": 985,
+        "x": 2098.5,
+        "y": 1061,
         "nameRu": "Даерлун",
         "nameEn": "Daerlun",
         "description": "Небольшой городок или посёлок.",
@@ -1406,8 +1406,8 @@
       {
         "id": "n-faerun-urlanspir",
         "kind": "settlement",
-        "x": 2075,
-        "y": 975,
+        "x": 2098.5,
+        "y": 1061,
         "nameRu": "Урланспир",
         "nameEn": "Урланспир",
         "description": "Деревня в окрестностях.",
@@ -1419,7 +1419,7 @@
         "id": "n-faerun-saerlun",
         "kind": "settlement",
         "x": 2251,
-        "y": 926,
+        "y": 951,
         "nameRu": "Саерлун",
         "nameEn": "Saerloon",
         "description": "Крупный город на торговом пути.",
@@ -1431,7 +1431,7 @@
         "id": "n-faerun-urst",
         "kind": "settlement",
         "x": 3061,
-        "y": 986,
+        "y": 1010,
         "nameRu": "Урст",
         "nameEn": "Урст",
         "description": "Деревня в окрестностях.",
@@ -1442,8 +1442,8 @@
       {
         "id": "n-faerun-amrutar",
         "kind": "settlement",
-        "x": 3608,
-        "y": 912,
+        "x": 3608.5,
+        "y": 939,
         "nameRu": "Амрутар",
         "nameEn": "Амрутар",
         "description": "Деревня в окрестностях.",
@@ -1455,7 +1455,7 @@
         "id": "n-faerun-tiraturos",
         "kind": "settlement",
         "x": 3734,
-        "y": 940,
+        "y": 967,
         "nameRu": "Тиратурос",
         "nameEn": "Тиратурос",
         "description": "Небольшой городок или посёлок.",
@@ -1466,8 +1466,8 @@
       {
         "id": "n-faerun-pyarados",
         "kind": "settlement",
-        "x": 3830,
-        "y": 956,
+        "x": 3829.5,
+        "y": 981,
         "nameRu": "Пьярадос",
         "nameEn": "Пьярадос",
         "description": "Деревня в окрестностях.",
@@ -1478,7 +1478,7 @@
       {
         "id": "n-faerun-mintarn",
         "kind": "settlement",
-        "x": 600,
+        "x": 582,
         "y": 1090,
         "nameRu": "Минтарн",
         "nameEn": "Mintarn",
@@ -1490,8 +1490,8 @@
       {
         "id": "n-faerun-vrata-baldura",
         "kind": "settlement",
-        "x": 878,
-        "y": 1090,
+        "x": 1010.5,
+        "y": 1106,
         "nameRu": "Врата Балдура",
         "nameEn": "Baldur's Gate",
         "description": "Крупный город на торговом пути.",
@@ -1503,7 +1503,7 @@
         "id": "n-faerun-triel",
         "kind": "settlement",
         "x": 1306,
-        "y": 1000,
+        "y": 1024,
         "nameRu": "Триэль",
         "nameEn": "Триэль",
         "description": "Деревня в окрестностях.",
@@ -1515,7 +1515,7 @@
         "id": "n-faerun-skornubel",
         "kind": "settlement",
         "x": 1369,
-        "y": 1063,
+        "y": 1085,
         "nameRu": "Скорнубель",
         "nameEn": "Скорнубель",
         "description": "Деревня в окрестностях.",
@@ -1526,8 +1526,8 @@
       {
         "id": "n-faerun-asbravn",
         "kind": "settlement",
-        "x": 1540,
-        "y": 1070,
+        "x": 1527,
+        "y": 1130,
         "nameRu": "Асбравн",
         "nameEn": "Асбравн",
         "description": "Деревня в окрестностях.",
@@ -1538,8 +1538,8 @@
       {
         "id": "n-faerun-proskur",
         "kind": "settlement",
-        "x": 1670,
-        "y": 1098,
+        "x": 1669.5,
+        "y": 1123,
         "nameRu": "Проскур",
         "nameEn": "Proskur",
         "description": "Деревня в окрестностях.",
@@ -1586,8 +1586,8 @@
       {
         "id": "n-faerun-arkessar",
         "kind": "settlement",
-        "x": 2570,
-        "y": 1000,
+        "x": 2584,
+        "y": 1030,
         "nameRu": "Аркессар",
         "nameEn": "Аркессар",
         "description": "Деревня в окрестностях.",
@@ -1598,8 +1598,8 @@
       {
         "id": "n-faerun-fassar",
         "kind": "settlement",
-        "x": 2690,
-        "y": 1065,
+        "x": 2616.5,
+        "y": 1072,
         "nameRu": "Фассар",
         "nameEn": "Фассар",
         "description": "Деревня в окрестностях.",
@@ -1634,8 +1634,8 @@
       {
         "id": "n-faerun-glarondar",
         "kind": "settlement",
-        "x": 3394,
-        "y": 1044,
+        "x": 3393.5,
+        "y": 1066,
         "nameRu": "Гларондар",
         "nameEn": "Гларондар",
         "description": "Деревня в окрестностях.",
@@ -1646,8 +1646,8 @@
       {
         "id": "n-faerun-bezantur",
         "kind": "settlement",
-        "x": 3616,
-        "y": 1092,
+        "x": 3615.5,
+        "y": 1117,
         "nameRu": "Безантур",
         "nameEn": "Безантур",
         "description": "Деревня в окрестностях.",
@@ -1658,8 +1658,8 @@
       {
         "id": "n-faerun-velarr",
         "kind": "settlement",
-        "x": 1106,
-        "y": 1178,
+        "x": 1105.5,
+        "y": 1205,
         "nameRu": "Веларр",
         "nameEn": "Веларр",
         "description": "Деревня в окрестностях.",
@@ -1671,7 +1671,7 @@
         "id": "n-faerun-grinest",
         "kind": "settlement",
         "x": 1328,
-        "y": 1183,
+        "y": 1205,
         "nameRu": "Гринест",
         "nameEn": "Гринест",
         "description": "Деревня в окрестностях.",
@@ -1682,8 +1682,8 @@
       {
         "id": "n-faerun-berdask",
         "kind": "settlement",
-        "x": 1444,
-        "y": 1128,
+        "x": 1443.5,
+        "y": 1153,
         "nameRu": "Бердаск",
         "nameEn": "Berdusk",
         "description": "Небольшой городок или посёлок.",
@@ -1694,8 +1694,8 @@
       {
         "id": "n-faerun-irnaebor",
         "kind": "settlement",
-        "x": 1520,
-        "y": 1120,
+        "x": 1527,
+        "y": 1130,
         "nameRu": "Ирнаэбор",
         "nameEn": "Ирнаэбор",
         "description": "Деревня в окрестностях.",
@@ -1718,8 +1718,8 @@
       {
         "id": "n-faerun-prinaurl",
         "kind": "settlement",
-        "x": 1670,
-        "y": 1139,
+        "x": 1669.5,
+        "y": 1165,
         "nameRu": "Принаурл",
         "nameEn": "Принаурл",
         "description": "Деревня в окрестностях.",
@@ -1742,8 +1742,8 @@
       {
         "id": "n-faerun-redansir",
         "kind": "settlement",
-        "x": 1986,
-        "y": 1170,
+        "x": 1986.5,
+        "y": 1194,
         "nameRu": "Редансир",
         "nameEn": "Редансир",
         "description": "Деревня в окрестностях.",
@@ -1754,8 +1754,8 @@
       {
         "id": "n-faerun-sedarsprok",
         "kind": "settlement",
-        "x": 2308,
-        "y": 1156,
+        "x": 2307.5,
+        "y": 1181,
         "nameRu": "Седарспрок",
         "nameEn": "Седарспрок",
         "description": "Небольшой городок или посёлок.",
@@ -1779,7 +1779,7 @@
         "id": "n-faerun-eskalant",
         "kind": "settlement",
         "x": 3388,
-        "y": 1104,
+        "y": 1125,
         "nameRu": "Эскалант",
         "nameEn": "Эскалант",
         "description": "Небольшой городок или посёлок.",
@@ -1790,8 +1790,8 @@
       {
         "id": "n-faerun-alaor",
         "kind": "settlement",
-        "x": 3606,
-        "y": 1168,
+        "x": 3605.5,
+        "y": 1197,
         "nameRu": "Алаор",
         "nameEn": "Алаор",
         "description": "Деревня в окрестностях.",
@@ -1815,7 +1815,7 @@
         "id": "n-faerun-kendlkip",
         "kind": "settlement",
         "x": 968,
-        "y": 1256,
+        "y": 1283,
         "nameRu": "Кендлкип",
         "nameEn": "Candlekeep",
         "description": "Небольшой городок или посёлок.",
@@ -1826,8 +1826,8 @@
       {
         "id": "n-faerun-zal-geraldov",
         "kind": "settlement",
-        "x": 1565,
-        "y": 1280,
+        "x": 1596.5,
+        "y": 1313,
         "nameRu": "Зал Геральдов",
         "nameEn": "Зал Геральдов",
         "description": "Небольшой городок или посёлок.",
@@ -1851,7 +1851,7 @@
         "id": "n-faerun-nontal",
         "kind": "settlement",
         "x": 2539,
-        "y": 1258,
+        "y": 1279,
         "nameRu": "Нонтал",
         "nameEn": "Нонтал",
         "description": "Деревня в окрестностях.",
@@ -1863,7 +1863,7 @@
         "id": "n-faerun-alagon",
         "kind": "settlement",
         "x": 2597,
-        "y": 1236,
+        "y": 1257,
         "nameRu": "Алагон",
         "nameEn": "Алагон",
         "description": "Деревня в окрестностях.",
@@ -1887,7 +1887,7 @@
         "id": "n-faerun-sapra",
         "kind": "settlement",
         "x": 2757,
-        "y": 1221,
+        "y": 1243,
         "nameRu": "Сапра",
         "nameEn": "Сапра",
         "description": "Деревня в окрестностях.",
@@ -1899,7 +1899,7 @@
         "id": "n-faerun-novyy-brin",
         "kind": "settlement",
         "x": 2859,
-        "y": 1270,
+        "y": 1302,
         "nameRu": "Новый Брин",
         "nameEn": "Новый Брин",
         "description": "Деревня в окрестностях.",
@@ -1911,7 +1911,7 @@
         "id": "n-faerun-brassun",
         "kind": "settlement",
         "x": 2900,
-        "y": 1219,
+        "y": 1245,
         "nameRu": "Брассун",
         "nameEn": "Брассун",
         "description": "Деревня в окрестностях.",
@@ -1923,7 +1923,7 @@
         "id": "n-faerun-nebesnyy-ostrog",
         "kind": "settlement",
         "x": 2949,
-        "y": 1278,
+        "y": 1310,
         "nameRu": "Небесный Острог",
         "nameEn": "Небесный Острог",
         "description": "Небольшой городок или посёлок.",
@@ -1934,8 +1934,8 @@
       {
         "id": "n-faerun-simbar",
         "kind": "settlement",
-        "x": 3058,
-        "y": 1290,
+        "x": 3057.5,
+        "y": 1317,
         "nameRu": "Симбар",
         "nameEn": "Симбар",
         "description": "Деревня в окрестностях.",
@@ -1947,7 +1947,7 @@
         "id": "n-faerun-saltin",
         "kind": "settlement",
         "x": 3755,
-        "y": 1200,
+        "y": 1221,
         "nameRu": "Салтин",
         "nameEn": "Салтин",
         "description": "Деревня в окрестностях.",
@@ -1959,7 +1959,7 @@
         "id": "n-faerun-levespin",
         "kind": "settlement",
         "x": 558,
-        "y": 1362,
+        "y": 1383,
         "nameRu": "Левеспин",
         "nameEn": "Левеспин",
         "description": "Деревня в окрестностях.",
@@ -1970,8 +1970,8 @@
       {
         "id": "n-faerun-slargagar",
         "kind": "settlement",
-        "x": 1010,
-        "y": 1394,
+        "x": 1009.5,
+        "y": 1419,
         "nameRu": "Сларгагар",
         "nameEn": "Сларгагар",
         "description": "Деревня в окрестностях.",
@@ -1983,7 +1983,7 @@
         "id": "n-faerun-nashkel",
         "kind": "settlement",
         "x": 1154,
-        "y": 1330,
+        "y": 1351,
         "nameRu": "Нашкель",
         "nameEn": "Nashkel",
         "description": "Небольшой городок или посёлок.",
@@ -1994,8 +1994,8 @@
       {
         "id": "n-faerun-kechulla",
         "kind": "settlement",
-        "x": 1434,
-        "y": 1378,
+        "x": 1434.5,
+        "y": 1405,
         "nameRu": "Кечулла",
         "nameEn": "Кечулла",
         "description": "Деревня в окрестностях.",
@@ -2007,7 +2007,7 @@
         "id": "n-faerun-chistyy-vzor",
         "kind": "settlement",
         "x": 1908,
-        "y": 1356,
+        "y": 1386,
         "nameRu": "Чистый Взор",
         "nameEn": "Чистый Взор",
         "description": "Деревня в окрестностях.",
@@ -2019,7 +2019,7 @@
         "id": "n-faerun-assam",
         "kind": "settlement",
         "x": 2051,
-        "y": 1389,
+        "y": 1409,
         "nameRu": "Ассам",
         "nameEn": "Ассам",
         "description": "Деревня в окрестностях.",
@@ -2031,7 +2031,7 @@
         "id": "n-faerun-ksarkh",
         "kind": "settlement",
         "x": 2444,
-        "y": 1395,
+        "y": 1417,
         "nameRu": "Ксарх",
         "nameEn": "Ксарх",
         "description": "Деревня в окрестностях.",
@@ -2043,7 +2043,7 @@
         "id": "n-faerun-sunar",
         "kind": "settlement",
         "x": 3081,
-        "y": 1347,
+        "y": 1372,
         "nameRu": "Сунар",
         "nameEn": "Сунар",
         "description": "Деревня в окрестностях.",
@@ -2055,7 +2055,7 @@
         "id": "n-faerun-verkrar",
         "kind": "settlement",
         "x": 3277,
-        "y": 1390,
+        "y": 1414,
         "nameRu": "Веркрар",
         "nameEn": "Веркрар",
         "description": "Деревня в окрестностях.",
@@ -2078,8 +2078,8 @@
       {
         "id": "n-faerun-messermrar",
         "kind": "settlement",
-        "x": 3528,
-        "y": 1332,
+        "x": 3528.5,
+        "y": 1357,
         "nameRu": "Мессермрар",
         "nameEn": "Мессермрар",
         "description": "Деревня в окрестностях.",
@@ -2090,8 +2090,8 @@
       {
         "id": "n-faerun-morn",
         "kind": "settlement",
-        "x": 230,
-        "y": 1470,
+        "x": 221,
+        "y": 1498,
         "nameRu": "Морн",
         "nameEn": "Морн",
         "description": "Деревня в окрестностях.",
@@ -2103,7 +2103,7 @@
         "id": "n-faerun-kaer-korvel",
         "kind": "settlement",
         "x": 474,
-        "y": 1491,
+        "y": 1527,
         "nameRu": "Каер Корвел",
         "nameEn": "Каер Корвел",
         "description": "Деревня в окрестностях.",
@@ -2115,7 +2115,7 @@
         "id": "n-faerun-askatla",
         "kind": "settlement",
         "x": 1091,
-        "y": 1434,
+        "y": 1455,
         "nameRu": "Аскатла",
         "nameEn": "Аскатла",
         "description": "Деревня в окрестностях.",
@@ -2127,7 +2127,7 @@
         "id": "n-faerun-krimmor",
         "kind": "settlement",
         "x": 1169,
-        "y": 1442,
+        "y": 1466,
         "nameRu": "Криммор",
         "nameEn": "Криммор",
         "description": "Деревня в окрестностях.",
@@ -2138,8 +2138,8 @@
       {
         "id": "n-faerun-emeltera",
         "kind": "settlement",
-        "x": 1358,
-        "y": 1478,
+        "x": 1358.5,
+        "y": 1501,
         "nameRu": "Эмельтера",
         "nameEn": "Эмельтера",
         "description": "Деревня в окрестностях.",
@@ -2150,8 +2150,8 @@
       {
         "id": "n-faerun-eshpurta",
         "kind": "settlement",
-        "x": 1540,
-        "y": 1431,
+        "x": 1539.5,
+        "y": 1455,
         "nameRu": "Эшпурта",
         "nameEn": "Эшпурта",
         "description": "Деревня в окрестностях.",
@@ -2163,7 +2163,7 @@
         "id": "n-faerun-strazh",
         "kind": "settlement",
         "x": 1776,
-        "y": 1446,
+        "y": 1470,
         "nameRu": "Страж",
         "nameEn": "Страж",
         "description": "Деревня в окрестностях.",
@@ -2187,7 +2187,7 @@
         "id": "n-faerun-vulon-valok",
         "kind": "settlement",
         "x": 3410,
-        "y": 1470,
+        "y": 1494,
         "nameRu": "Вулон Валок",
         "nameEn": "Вулон Валок",
         "description": "Деревня в окрестностях.",
@@ -2199,7 +2199,7 @@
         "id": "n-faerun-shussel",
         "kind": "settlement",
         "x": 3518,
-        "y": 1432,
+        "y": 1456,
         "nameRu": "Шуссель",
         "nameEn": "Шуссель",
         "description": "Деревня в окрестностях.",
@@ -2210,8 +2210,8 @@
       {
         "id": "n-faerun-skald",
         "kind": "settlement",
-        "x": 3894,
-        "y": 1496,
+        "x": 3893.5,
+        "y": 1520,
         "nameRu": "Скальд",
         "nameEn": "Скальд",
         "description": "Деревня в окрестностях.",
@@ -2223,7 +2223,7 @@
         "id": "n-faerun-purskal",
         "kind": "settlement",
         "x": 1170,
-        "y": 1502,
+        "y": 1526,
         "nameRu": "Пурскал",
         "nameEn": "Пурскал",
         "description": "Деревня в окрестностях.",
@@ -2234,8 +2234,8 @@
       {
         "id": "n-faerun-imneskar",
         "kind": "settlement",
-        "x": 1182,
-        "y": 1538,
+        "x": 1181.5,
+        "y": 1561,
         "nameRu": "Имнескар",
         "nameEn": "Имнескар",
         "description": "Деревня в окрестностях.",
@@ -2247,7 +2247,7 @@
         "id": "n-faerun-drak-ur",
         "kind": "settlement",
         "x": 1498,
-        "y": 1555,
+        "y": 1580,
         "nameRu": "Драк Ур",
         "nameEn": "Драк Ур",
         "description": "Деревня в окрестностях.",
@@ -2258,8 +2258,8 @@
       {
         "id": "n-faerun-shalane",
         "kind": "settlement",
-        "x": 1914,
-        "y": 1532,
+        "x": 1913.5,
+        "y": 1554,
         "nameRu": "Шалане",
         "nameEn": "Шалане",
         "description": "Деревня в окрестностях.",
@@ -2271,7 +2271,7 @@
         "id": "n-faerun-llorbaut",
         "kind": "settlement",
         "x": 2014,
-        "y": 1586,
+        "y": 1617,
         "nameRu": "Ллорбаут",
         "nameEn": "Ллорбаут",
         "description": "Деревня в окрестностях.",
@@ -2282,8 +2282,8 @@
       {
         "id": "n-faerun-khlondet",
         "kind": "settlement",
-        "x": 2404,
-        "y": 1520,
+        "x": 2404.5,
+        "y": 1542,
         "nameRu": "Хлондет",
         "nameEn": "Хлондет",
         "description": "Деревня в окрестностях.",
@@ -2295,7 +2295,7 @@
         "id": "n-faerun-massam",
         "kind": "settlement",
         "x": 2542,
-        "y": 1562,
+        "y": 1586,
         "nameRu": "Массам",
         "nameEn": "Массам",
         "description": "Деревня в окрестностях.",
@@ -2307,7 +2307,7 @@
         "id": "n-faerun-oslin",
         "kind": "settlement",
         "x": 3000,
-        "y": 1595,
+        "y": 1615,
         "nameRu": "Ослин",
         "nameEn": "Ослин",
         "description": "Деревня в окрестностях.",
@@ -2319,7 +2319,7 @@
         "id": "n-faerun-ungalassa",
         "kind": "settlement",
         "x": 3586,
-        "y": 1584,
+        "y": 1608,
         "nameRu": "Унгаласса",
         "nameEn": "Унгаласса",
         "description": "Деревня в окрестностях.",
@@ -2331,7 +2331,7 @@
         "id": "n-faerun-nerdolit",
         "kind": "settlement",
         "x": 3685,
-        "y": 1546,
+        "y": 1570,
         "nameRu": "Нердолит",
         "nameEn": "Нердолит",
         "description": "Деревня в окрестностях.",
@@ -2343,7 +2343,7 @@
         "id": "n-faerun-flamsterd",
         "kind": "settlement",
         "x": 299,
-        "y": 1606,
+        "y": 1627,
         "nameRu": "Фламстерд",
         "nameEn": "Фламстерд",
         "description": "Деревня в окрестностях.",
@@ -2355,7 +2355,7 @@
         "id": "n-faerun-irikhong",
         "kind": "settlement",
         "x": 741,
-        "y": 1628,
+        "y": 1652,
         "nameRu": "Ирихонг",
         "nameEn": "Ирихонг",
         "description": "Деревня в окрестностях.",
@@ -2367,7 +2367,7 @@
         "id": "n-faerun-velen",
         "kind": "settlement",
         "x": 856,
-        "y": 1651,
+        "y": 1673,
         "nameRu": "Велен",
         "nameEn": "Velen",
         "description": "Небольшой городок или посёлок.",
@@ -2379,7 +2379,7 @@
         "id": "n-faerun-murann",
         "kind": "settlement",
         "x": 1116,
-        "y": 1626,
+        "y": 1650,
         "nameRu": "Муранн",
         "nameEn": "Murann",
         "description": "Крупный город на торговом пути.",
@@ -2391,7 +2391,7 @@
         "id": "n-faerun-brest",
         "kind": "settlement",
         "x": 1368,
-        "y": 1616,
+        "y": 1637,
         "nameRu": "Брест",
         "nameEn": "Брест",
         "description": "Деревня в окрестностях.",
@@ -2402,8 +2402,8 @@
       {
         "id": "n-faerun-tibold",
         "kind": "settlement",
-        "x": 1800,
-        "y": 1609,
+        "x": 1799.5,
+        "y": 1631,
         "nameRu": "Тибольд",
         "nameEn": "Тибольд",
         "description": "Деревня в окрестностях.",
@@ -2415,7 +2415,7 @@
         "id": "n-faerun-dunarim",
         "kind": "settlement",
         "x": 2082,
-        "y": 1616,
+        "y": 1640,
         "nameRu": "Дунарим",
         "nameEn": "Дунарим",
         "description": "Деревня в окрестностях.",
@@ -2427,7 +2427,7 @@
         "id": "n-faerun-ormpetarr",
         "kind": "settlement",
         "x": 2492,
-        "y": 1695,
+        "y": 1720,
         "nameRu": "Ормпетарр",
         "nameEn": "Ормпетарр",
         "description": "Деревня в окрестностях.",
@@ -2439,7 +2439,7 @@
         "id": "n-faerun-metos",
         "kind": "settlement",
         "x": 3304,
-        "y": 1609,
+        "y": 1631,
         "nameRu": "Метос",
         "nameEn": "Метос",
         "description": "Деревня в окрестностях.",
@@ -2450,8 +2450,8 @@
       {
         "id": "n-faerun-dkherad-gimar",
         "kind": "settlement",
-        "x": 3518,
-        "y": 1637,
+        "x": 3518.5,
+        "y": 1669,
         "nameRu": "Дхерад Гимар",
         "nameEn": "Дхерад Гимар",
         "description": "Деревня в окрестностях.",
@@ -2463,7 +2463,7 @@
         "id": "n-faerun-geldaneg",
         "kind": "settlement",
         "x": 3741,
-        "y": 1628,
+        "y": 1647,
         "nameRu": "Гельданег",
         "nameEn": "Гельданег",
         "description": "Небольшой городок или посёлок.",
@@ -2475,7 +2475,7 @@
         "id": "n-faerun-noma",
         "kind": "settlement",
         "x": 584,
-        "y": 1767,
+        "y": 1792,
         "nameRu": "Нома",
         "nameEn": "Нома",
         "description": "Деревня в окрестностях.",
@@ -2486,8 +2486,8 @@
       {
         "id": "n-faerun-solnechnyy-gorod",
         "kind": "settlement",
-        "x": 1432,
-        "y": 1796,
+        "x": 1432.5,
+        "y": 1819,
         "nameRu": "Солнечный город",
         "nameEn": "Солнечный город",
         "description": "Небольшой городок или посёлок.",
@@ -2499,7 +2499,7 @@
         "id": "n-faerun-vechnyy",
         "kind": "settlement",
         "x": 1634,
-        "y": 1749,
+        "y": 1771,
         "nameRu": "Вечный",
         "nameEn": "Вечный",
         "description": "Деревня в окрестностях.",
@@ -2511,7 +2511,7 @@
         "id": "n-faerun-riatavin",
         "kind": "settlement",
         "x": 1706,
-        "y": 1733,
+        "y": 1755,
         "nameRu": "Риатавин",
         "nameEn": "Риатавин",
         "description": "Деревня в окрестностях.",
@@ -2522,8 +2522,8 @@
       {
         "id": "n-faerun-nemesser",
         "kind": "settlement",
-        "x": 680,
-        "y": 1856,
+        "x": 680.5,
+        "y": 1882,
         "nameRu": "Немессер",
         "nameEn": "Немессер",
         "description": "Деревня в окрестностях.",
@@ -2534,8 +2534,8 @@
       {
         "id": "n-faerun-zazesspur",
         "kind": "settlement",
-        "x": 1180,
-        "y": 1875,
+        "x": 1220,
+        "y": 1933,
         "nameRu": "Зазесспур",
         "nameEn": "Зазесспур",
         "description": "Деревня в окрестностях.",
@@ -2547,7 +2547,7 @@
         "id": "n-faerun-rubezh",
         "kind": "settlement",
         "x": 1264,
-        "y": 1800,
+        "y": 1824,
         "nameRu": "Рубеж",
         "nameEn": "Рубеж",
         "description": "Деревня в окрестностях.",
@@ -2558,8 +2558,8 @@
       {
         "id": "n-faerun-anderkhov",
         "kind": "settlement",
-        "x": 1614,
-        "y": 1856,
+        "x": 1613.5,
+        "y": 1878,
         "nameRu": "Андерхов",
         "nameEn": "Андерхов",
         "description": "Деревня в окрестностях.",
@@ -2570,8 +2570,8 @@
       {
         "id": "n-faerun-balanismar",
         "kind": "settlement",
-        "x": 1686,
-        "y": 1810,
+        "x": 1685.5,
+        "y": 1833,
         "nameRu": "Баланисмар",
         "nameEn": "Баланисмар",
         "description": "Деревня в окрестностях.",
@@ -2595,7 +2595,7 @@
         "id": "n-faerun-ankkhapur",
         "kind": "settlement",
         "x": 2189,
-        "y": 1885,
+        "y": 1911,
         "nameRu": "Анкхапур",
         "nameEn": "Анкхапур",
         "description": "Деревня в окрестностях.",
@@ -2607,7 +2607,7 @@
         "id": "n-faerun-innarlit",
         "kind": "settlement",
         "x": 2644,
-        "y": 1871,
+        "y": 1893,
         "nameRu": "Иннарлит",
         "nameEn": "Иннарлит",
         "description": "Деревня в окрестностях.",
@@ -2618,8 +2618,8 @@
       {
         "id": "n-faerun-torsh",
         "kind": "settlement",
-        "x": 2950,
-        "y": 1851,
+        "x": 2949.5,
+        "y": 1876,
         "nameRu": "Торш",
         "nameEn": "Торш",
         "description": "Деревня в окрестностях.",
@@ -2643,7 +2643,7 @@
         "id": "n-faerun-darromar",
         "kind": "settlement",
         "x": 1517,
-        "y": 1918,
+        "y": 1942,
         "nameRu": "Дарромар",
         "nameEn": "Дарромар",
         "description": "Деревня в окрестностях.",
@@ -2654,8 +2654,8 @@
       {
         "id": "n-faerun-mintar",
         "kind": "settlement",
-        "x": 1894,
-        "y": 1950,
+        "x": 1893.5,
+        "y": 1974,
         "nameRu": "Минтар",
         "nameEn": "Минтар",
         "description": "Деревня в окрестностях.",
@@ -2667,7 +2667,7 @@
         "id": "n-faerun-dalelost",
         "kind": "settlement",
         "x": 2363,
-        "y": 1922,
+        "y": 1946,
         "nameRu": "Далелост",
         "nameEn": "Далелост",
         "description": "Деревня в окрестностях.",
@@ -2679,7 +2679,7 @@
         "id": "n-faerun-yen",
         "kind": "settlement",
         "x": 2432,
-        "y": 1922,
+        "y": 1946,
         "nameRu": "Йен",
         "nameEn": "Йен",
         "description": "Деревня в окрестностях.",
@@ -2690,8 +2690,8 @@
       {
         "id": "n-faerun-memnor",
         "kind": "settlement",
-        "x": 1230,
-        "y": 2072,
+        "x": 1230.5,
+        "y": 2101,
         "nameRu": "Мемнор",
         "nameEn": "Memnon",
         "description": "Крупный город на торговом пути.",
@@ -2703,7 +2703,7 @@
         "id": "n-faerun-finibrand",
         "kind": "settlement",
         "x": 1323,
-        "y": 2011,
+        "y": 2033,
         "nameRu": "Финибранд",
         "nameEn": "Финибранд",
         "description": "Деревня в окрестностях.",
@@ -2727,7 +2727,7 @@
         "id": "n-faerun-ul-sanab",
         "kind": "settlement",
         "x": 1576,
-        "y": 2053,
+        "y": 2075,
         "nameRu": "Ул Санаб",
         "nameEn": "Ул Санаб",
         "description": "Деревня в окрестностях.",
@@ -2739,7 +2739,7 @@
         "id": "n-faerun-dertask",
         "kind": "settlement",
         "x": 2406,
-        "y": 2030,
+        "y": 2054,
         "nameRu": "Дертаск",
         "nameEn": "Дертаск",
         "description": "Деревня в окрестностях.",
@@ -2787,7 +2787,7 @@
         "id": "n-faerun-nizhnyaya-strazha",
         "kind": "settlement",
         "x": 3418,
-        "y": 2124,
+        "y": 2153,
         "nameRu": "Нижняя Стража",
         "nameEn": "Нижняя Стража",
         "description": "Деревня в окрестностях.",
@@ -2810,8 +2810,8 @@
       {
         "id": "n-faerun-manshaka",
         "kind": "settlement",
-        "x": 1460,
-        "y": 2265,
+        "x": 1476.5,
+        "y": 2282,
         "nameRu": "Маншака",
         "nameEn": "Маншака",
         "description": "Деревня в окрестностях.",
@@ -2823,7 +2823,7 @@
         "id": "n-faerun-volotamp",
         "kind": "settlement",
         "x": 1647,
-        "y": 2250,
+        "y": 2271,
         "nameRu": "Волотамп",
         "nameEn": "Волотамп",
         "description": "Деревня в окрестностях.",
@@ -2835,7 +2835,7 @@
         "id": "n-faerun-ormpur",
         "kind": "settlement",
         "x": 2263,
-        "y": 2284,
+        "y": 2308,
         "nameRu": "Ормпур",
         "nameEn": "Ормпур",
         "description": "Деревня в окрестностях.",
@@ -2858,8 +2858,8 @@
       {
         "id": "n-faerun-niranzuru",
         "kind": "settlement",
-        "x": 730,
-        "y": 2312,
+        "x": 730.5,
+        "y": 2337,
         "nameRu": "Ниранзуру",
         "nameEn": "Ниранзуру",
         "description": "Деревня в окрестностях.",
@@ -2870,8 +2870,8 @@
       {
         "id": "n-faerun-port-kastilyar",
         "kind": "settlement",
-        "x": 790,
-        "y": 2370,
+        "x": 819,
+        "y": 2389,
         "nameRu": "Порт Кастильяр",
         "nameEn": "Порт Кастильяр",
         "description": "Деревня в окрестностях.",
@@ -2882,8 +2882,8 @@
       {
         "id": "n-faerun-sheyrgalar",
         "kind": "settlement",
-        "x": 2252,
-        "y": 2363,
+        "x": 2252.5,
+        "y": 2385,
         "nameRu": "Шейргалар",
         "nameEn": "Шейргалар",
         "description": "Деревня в окрестностях.",
@@ -2894,8 +2894,8 @@
       {
         "id": "n-faerun-mezro",
         "kind": "settlement",
-        "x": 823,
-        "y": 2446,
+        "x": 823.5,
+        "y": 2471,
         "nameRu": "Мезро",
         "nameEn": "Мезро",
         "description": "Деревня в окрестностях.",
@@ -2906,8 +2906,8 @@
       {
         "id": "n-faerun-ishau",
         "kind": "settlement",
-        "x": 920,
-        "y": 2548,
+        "x": 919.5,
+        "y": 2574,
         "nameRu": "Ишау",
         "nameEn": "Ишау",
         "description": "Деревня в окрестностях.",
@@ -2918,8 +2918,8 @@
       {
         "id": "n-faerun-sammaresh",
         "kind": "settlement",
-        "x": 1940,
-        "y": 2597,
+        "x": 1940.5,
+        "y": 2623,
         "nameRu": "Саммареш",
         "nameEn": "Саммареш",
         "description": "Деревня в окрестностях.",
@@ -2931,7 +2931,7 @@
         "id": "n-faerun-elfiyskiy-dozor",
         "kind": "settlement",
         "x": 3401,
-        "y": 2582,
+        "y": 2615,
         "nameRu": "Эльфийский дозор",
         "nameEn": "Эльфийский дозор",
         "description": "Деревня в окрестностях.",
@@ -2942,8 +2942,8 @@
       {
         "id": "n-faerun-tanluta",
         "kind": "settlement",
-        "x": 1544,
-        "y": 2603,
+        "x": 1544.5,
+        "y": 2627,
         "nameRu": "Танлута",
         "nameEn": "Танлута",
         "description": "Деревня в окрестностях.",
@@ -2954,8 +2954,8 @@
       {
         "id": "n-faerun-talagard",
         "kind": "settlement",
-        "x": 2310,
-        "y": 2686,
+        "x": 2309.5,
+        "y": 2711,
         "nameRu": "Талагард",
         "nameEn": "Талагард",
         "description": "Деревня в окрестностях.",
@@ -2967,7 +2967,7 @@
         "id": "n-faerun-framt",
         "kind": "settlement",
         "x": 2498,
-        "y": 2616,
+        "y": 2640,
         "nameRu": "Фрамт",
         "nameEn": "Фрамт",
         "description": "Деревня в окрестностях.",
@@ -2978,8 +2978,8 @@
       {
         "id": "n-faerun-rvakkhaler",
         "kind": "settlement",
-        "x": 2554,
-        "y": 2678,
+        "x": 2553.5,
+        "y": 2702,
         "nameRu": "Рвакхалер",
         "nameEn": "Рвакхалер",
         "description": "Деревня в окрестностях.",
@@ -2991,7 +2991,7 @@
         "id": "n-faerun-nagkh",
         "kind": "settlement",
         "x": 2757,
-        "y": 2641,
+        "y": 2666,
         "nameRu": "Нагх",
         "nameEn": "Нагх",
         "description": "Деревня в окрестностях.",
@@ -3002,8 +3002,8 @@
       {
         "id": "n-faerun-ketir",
         "kind": "settlement",
-        "x": 3560,
-        "y": 2688,
+        "x": 3560.5,
+        "y": 2716,
         "nameRu": "Кетир",
         "nameEn": "Кетир",
         "description": "Деревня в окрестностях.",
@@ -3014,8 +3014,8 @@
       {
         "id": "n-faerun-kherar",
         "kind": "settlement",
-        "x": 3132,
-        "y": 2736,
+        "x": 3131.5,
+        "y": 2764,
         "nameRu": "Херар",
         "nameEn": "Херар",
         "description": "Деревня в окрестностях.",
@@ -3027,7 +3027,7 @@
         "id": "n-faerun-marrlit",
         "kind": "settlement",
         "x": 3411,
-        "y": 2797,
+        "y": 2825,
         "nameRu": "Маррлит",
         "nameEn": "Маррлит",
         "description": "Деревня в окрестностях.",
@@ -3038,8 +3038,8 @@
       {
         "id": "n-faerun-khalarakh",
         "kind": "settlement",
-        "x": 2418,
-        "y": 2815,
+        "x": 2418.5,
+        "y": 2839,
         "nameRu": "Халарах",
         "nameEn": "Халарах",
         "description": "Деревня в окрестностях.",
@@ -3062,8 +3062,8 @@
       {
         "id": "n-faerun-tindar",
         "kind": "settlement",
-        "x": 1264,
-        "y": 2922,
+        "x": 1264.5,
+        "y": 2949,
         "nameRu": "Тиндар",
         "nameEn": "Тиндар",
         "description": "Деревня в окрестностях.",
@@ -3075,7 +3075,7 @@
         "id": "n-faerun-mkhayrkhetel",
         "kind": "settlement",
         "x": 1774,
-        "y": 2970,
+        "y": 2994,
         "nameRu": "Мхайрхетель",
         "nameEn": "Мхайрхетель",
         "description": "Деревня в окрестностях.",
@@ -3086,8 +3086,8 @@
       {
         "id": "n-faerun-khalagard",
         "kind": "settlement",
-        "x": 2354,
-        "y": 2972,
+        "x": 2354.5,
+        "y": 2998,
         "nameRu": "Халагард",
         "nameEn": "Халагард",
         "description": "Деревня в окрестностях.",
@@ -3111,7 +3111,7 @@
         "id": "n-faerun-retild",
         "kind": "settlement",
         "x": 2981,
-        "y": 2969,
+        "y": 2991,
         "nameRu": "Ретильд",
         "nameEn": "Ретильд",
         "description": "Деревня в окрестностях.",
@@ -3125,100 +3125,108 @@
         "id": "e-faerun-1",
         "fromNodeId": "n-faerun-lashlokh",
         "toNodeId": "n-faerun-askor",
-        "distanceKm": 225,
-        "travelHours": 50,
+        "distanceKm": 224.5,
+        "travelHours": 49.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-2",
         "fromNodeId": "n-faerun-askor",
-        "toNodeId": "n-faerun-sandabar",
-        "distanceKm": 324.4,
-        "travelHours": 72.1,
+        "toNodeId": "n-faerun-orim",
+        "distanceKm": 324.8,
+        "travelHours": 72.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-3",
-        "fromNodeId": "n-faerun-sandabar",
-        "toNodeId": "n-faerun-ksamuks",
-        "distanceKm": 220,
-        "travelHours": 48.9,
+        "fromNodeId": "n-faerun-askor",
+        "toNodeId": "n-faerun-sandabar",
+        "distanceKm": 325.4,
+        "travelHours": 72.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-4",
-        "fromNodeId": "n-faerun-ksamuks",
-        "toNodeId": "n-faerun-everlund",
-        "distanceKm": 218.5,
+        "fromNodeId": "n-faerun-sandabar",
+        "toNodeId": "n-faerun-ksamuks",
+        "distanceKm": 218.7,
         "travelHours": 48.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-5",
-        "fromNodeId": "n-faerun-everlund",
-        "toNodeId": "n-faerun-lin-amaral",
-        "distanceKm": 125.4,
-        "travelHours": 27.9,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-ksamuks",
+        "toNodeId": "n-faerun-everlund",
+        "distanceKm": 215.9,
+        "travelHours": 48,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-6",
         "fromNodeId": "n-faerun-everlund",
         "toNodeId": "n-faerun-serebristaya-luna",
-        "distanceKm": 129.4,
-        "travelHours": 28.8,
+        "distanceKm": 129.3,
+        "travelHours": 28.7,
         "mode": "trail"
       },
       {
         "id": "e-faerun-7",
-        "fromNodeId": "n-faerun-lin-amaral",
-        "toNodeId": "n-faerun-yarkoe-oko",
-        "distanceKm": 184.9,
-        "travelHours": 41.1,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-everlund",
+        "toNodeId": "n-faerun-lin-amaral",
+        "distanceKm": 151.9,
+        "travelHours": 33.8,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-8",
         "fromNodeId": "n-faerun-lin-amaral",
         "toNodeId": "n-faerun-nesme",
-        "distanceKm": 196.1,
-        "travelHours": 43.6,
-        "mode": "sea"
+        "distanceKm": 152.2,
+        "travelHours": 33.8,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-9",
-        "fromNodeId": "n-faerun-yarkoe-oko",
-        "toNodeId": "n-faerun-tribor",
-        "distanceKm": 198.5,
-        "travelHours": 44.1,
+        "fromNodeId": "n-faerun-lin-amaral",
+        "toNodeId": "n-faerun-yarkoe-oko",
+        "distanceKm": 197.3,
+        "travelHours": 43.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-10",
-        "fromNodeId": "n-faerun-tribor",
-        "toNodeId": "n-faerun-krasnaya-listvennitsa",
-        "distanceKm": 91.8,
-        "travelHours": 20.4,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-yarkoe-oko",
+        "toNodeId": "n-faerun-tribor",
+        "distanceKm": 199,
+        "travelHours": 44.2,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-11",
-        "fromNodeId": "n-faerun-krasnaya-listvennitsa",
-        "toNodeId": "n-faerun-glubokovode",
-        "distanceKm": 137.8,
-        "travelHours": 30.6,
+        "fromNodeId": "n-faerun-tribor",
+        "toNodeId": "n-faerun-krasnaya-listvennitsa",
+        "distanceKm": 93.1,
+        "travelHours": 20.7,
         "mode": "trail"
       },
       {
         "id": "e-faerun-12",
-        "fromNodeId": "n-faerun-glubokovode",
-        "toNodeId": "n-faerun-daggerford",
-        "distanceKm": 207.9,
-        "travelHours": 46.2,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-krasnaya-listvennitsa",
+        "toNodeId": "n-faerun-glubokovode",
+        "distanceKm": 133.1,
+        "travelHours": 29.6,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-13",
+        "fromNodeId": "n-faerun-glubokovode",
+        "toNodeId": "n-faerun-daggerford",
+        "distanceKm": 209.6,
+        "travelHours": 46.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-14",
         "fromNodeId": "n-faerun-daggerford",
         "toNodeId": "n-faerun-atland",
         "distanceKm": 167.6,
@@ -3226,239 +3234,183 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-14",
+        "id": "e-faerun-15",
         "fromNodeId": "n-faerun-atland",
         "toNodeId": "n-faerun-sekomber",
-        "distanceKm": 180.2,
-        "travelHours": 40,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-15",
-        "fromNodeId": "n-faerun-sekomber",
-        "toNodeId": "n-faerun-gniler",
-        "distanceKm": 217.8,
-        "travelHours": 48.4,
+        "distanceKm": 176.2,
+        "travelHours": 39.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-16",
-        "fromNodeId": "n-faerun-gniler",
-        "toNodeId": "n-faerun-llorkh",
-        "distanceKm": 156,
-        "travelHours": 34.7,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-17",
-        "fromNodeId": "n-faerun-tribor",
-        "toNodeId": "n-faerun-dlinnoe-selo",
-        "distanceKm": 224.5,
-        "travelHours": 49.9,
+        "fromNodeId": "n-faerun-sekomber",
+        "toNodeId": "n-faerun-gniler",
+        "distanceKm": 221.1,
+        "travelHours": 49.1,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-18",
-        "fromNodeId": "n-faerun-dlinnoe-selo",
-        "toNodeId": "n-faerun-sharband",
-        "distanceKm": 100,
-        "travelHours": 22.2,
+        "id": "e-faerun-17",
+        "fromNodeId": "n-faerun-gniler",
+        "toNodeId": "n-faerun-llorkh",
+        "distanceKm": 155.1,
+        "travelHours": 34.5,
         "mode": "trail"
+      },
+      {
+        "id": "e-faerun-18",
+        "fromNodeId": "n-faerun-tribor",
+        "toNodeId": "n-faerun-dlinnoe-selo",
+        "distanceKm": 222.3,
+        "travelHours": 49.4,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-19",
         "fromNodeId": "n-faerun-dlinnoe-selo",
-        "toNodeId": "n-faerun-gauntlgrim",
-        "distanceKm": 155.6,
-        "travelHours": 34.6,
+        "toNodeId": "n-faerun-sharband",
+        "distanceKm": 115.5,
+        "travelHours": 25.7,
         "mode": "trail"
       },
       {
         "id": "e-faerun-20",
-        "fromNodeId": "n-faerun-gauntlgrim",
-        "toNodeId": "n-faerun-mirabar",
-        "distanceKm": 144.1,
-        "travelHours": 32,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-21",
-        "fromNodeId": "n-faerun-mirabar",
-        "toNodeId": "n-faerun-brin-shander",
-        "distanceKm": 32.2,
-        "travelHours": 7.2,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-22",
-        "fromNodeId": "n-faerun-sharband",
-        "toNodeId": "n-faerun-nevervinter",
-        "distanceKm": 179.6,
-        "travelHours": 39.9,
+        "fromNodeId": "n-faerun-dlinnoe-selo",
+        "toNodeId": "n-faerun-gauntlgrim",
+        "distanceKm": 165.3,
+        "travelHours": 36.7,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-23",
+        "id": "e-faerun-21",
         "fromNodeId": "n-faerun-gauntlgrim",
-        "toNodeId": "n-faerun-luskan",
-        "distanceKm": 214.7,
-        "travelHours": 47.7,
+        "toNodeId": "n-faerun-mirabar",
+        "distanceKm": 142.3,
+        "travelHours": 31.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-22",
+        "fromNodeId": "n-faerun-mirabar",
+        "toNodeId": "n-faerun-brin-shander",
+        "distanceKm": 60.5,
+        "travelHours": 13.4,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-23",
+        "fromNodeId": "n-faerun-sharband",
+        "toNodeId": "n-faerun-nevervinter",
+        "distanceKm": 182.8,
+        "travelHours": 40.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-24",
-        "fromNodeId": "n-faerun-luskan",
-        "toNodeId": "n-faerun-khandelskiy-kamen",
-        "distanceKm": 225.8,
-        "travelHours": 50.2,
+        "fromNodeId": "n-faerun-gauntlgrim",
+        "toNodeId": "n-faerun-luskan",
+        "distanceKm": 213.1,
+        "travelHours": 47.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-25",
-        "fromNodeId": "n-faerun-khandelskiy-kamen",
-        "toNodeId": "n-faerun-zheleznyy-master",
-        "distanceKm": 155.7,
-        "travelHours": 34.6,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-luskan",
+        "toNodeId": "n-faerun-khandelskiy-kamen",
+        "distanceKm": 223,
+        "travelHours": 49.6,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-26",
-        "fromNodeId": "n-faerun-askor",
-        "toNodeId": "n-faerun-orim",
-        "distanceKm": 327.5,
-        "travelHours": 72.8,
+        "fromNodeId": "n-faerun-khandelskiy-kamen",
+        "toNodeId": "n-faerun-zheleznyy-master",
+        "distanceKm": 163.1,
+        "travelHours": 36.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-27",
-        "fromNodeId": "n-faerun-orim",
-        "toNodeId": "n-faerun-gorod-teney",
-        "distanceKm": 354.9,
-        "travelHours": 78.9,
+        "fromNodeId": "n-faerun-atland",
+        "toNodeId": "n-faerun-subaar",
+        "distanceKm": 365.9,
+        "travelHours": 81.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-28",
-        "fromNodeId": "n-faerun-gorod-teney",
-        "toNodeId": "n-faerun-lundet",
-        "distanceKm": 300.4,
-        "travelHours": 66.8,
+        "fromNodeId": "n-faerun-subaar",
+        "toNodeId": "n-faerun-ellurel",
+        "distanceKm": 184,
+        "travelHours": 40.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-29",
-        "fromNodeId": "n-faerun-lundet",
-        "toNodeId": "n-faerun-evereska",
-        "distanceKm": 146.4,
-        "travelHours": 32.5,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-ellurel",
+        "toNodeId": "n-faerun-triel",
+        "distanceKm": 77.4,
+        "travelHours": 17.2,
+        "mode": "road"
       },
       {
         "id": "e-faerun-30",
-        "fromNodeId": "n-faerun-evereska",
-        "toNodeId": "n-faerun-orn",
-        "distanceKm": 277.5,
-        "travelHours": 61.7,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-triel",
+        "toNodeId": "n-faerun-skornubel",
+        "distanceKm": 117.8,
+        "travelHours": 26.2,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-31",
-        "fromNodeId": "n-faerun-orn",
-        "toNodeId": "n-faerun-talfir",
-        "distanceKm": 148.2,
-        "travelHours": 32.9,
+        "fromNodeId": "n-faerun-skornubel",
+        "toNodeId": "n-faerun-berdask",
+        "distanceKm": 135.7,
+        "travelHours": 30.2,
         "mode": "trail"
       },
       {
         "id": "e-faerun-32",
-        "fromNodeId": "n-faerun-talfir",
-        "toNodeId": "n-faerun-khlutkhvar",
-        "distanceKm": 94.5,
-        "travelHours": 21,
+        "fromNodeId": "n-faerun-berdask",
+        "toNodeId": "n-faerun-asbravn",
+        "distanceKm": 118.7,
+        "travelHours": 26.4,
         "mode": "trail"
       },
       {
         "id": "e-faerun-33",
-        "fromNodeId": "n-faerun-talfir",
-        "toNodeId": "n-faerun-skornubel",
-        "distanceKm": 159.3,
-        "travelHours": 35.4,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-asbravn",
+        "toNodeId": "n-faerun-irnaebor",
+        "distanceKm": 0,
+        "travelHours": 0.1,
+        "mode": "road"
       },
       {
         "id": "e-faerun-34",
-        "fromNodeId": "n-faerun-skornubel",
-        "toNodeId": "n-faerun-triel",
-        "distanceKm": 119.6,
-        "travelHours": 26.6,
+        "fromNodeId": "n-faerun-asbravn",
+        "toNodeId": "n-faerun-isting",
+        "distanceKm": 89.8,
+        "travelHours": 20,
         "mode": "trail"
       },
       {
         "id": "e-faerun-35",
-        "fromNodeId": "n-faerun-triel",
-        "toNodeId": "n-faerun-ellurel",
-        "distanceKm": 64.6,
-        "travelHours": 14.4,
-        "mode": "road"
+        "fromNodeId": "n-faerun-isting",
+        "toNodeId": "n-faerun-prinaurl",
+        "distanceKm": 123.3,
+        "travelHours": 27.4,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-36",
-        "fromNodeId": "n-faerun-skornubel",
-        "toNodeId": "n-faerun-berdask",
-        "distanceKm": 133.7,
-        "travelHours": 29.7,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-prinaurl",
+        "toNodeId": "n-faerun-proskur",
+        "distanceKm": 55,
+        "travelHours": 12.2,
+        "mode": "road"
       },
       {
         "id": "e-faerun-37",
-        "fromNodeId": "n-faerun-berdask",
-        "toNodeId": "n-faerun-irnaebor",
-        "distanceKm": 105,
-        "travelHours": 23.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-38",
-        "fromNodeId": "n-faerun-irnaebor",
-        "toNodeId": "n-faerun-asbravn",
-        "distanceKm": 71,
-        "travelHours": 15.8,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-39",
-        "fromNodeId": "n-faerun-irnaebor",
-        "toNodeId": "n-faerun-isting",
-        "distanceKm": 105.3,
-        "travelHours": 23.4,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-40",
-        "fromNodeId": "n-faerun-isting",
-        "toNodeId": "n-faerun-prinaurl",
-        "distanceKm": 130.3,
-        "travelHours": 29,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-41",
-        "fromNodeId": "n-faerun-prinaurl",
-        "toNodeId": "n-faerun-proskur",
-        "distanceKm": 53.7,
-        "travelHours": 11.9,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-42",
-        "fromNodeId": "n-faerun-isting",
-        "toNodeId": "n-faerun-zal-geraldov",
-        "distanceKm": 145.5,
-        "travelHours": 32.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-43",
         "fromNodeId": "n-faerun-skornubel",
         "toNodeId": "n-faerun-grinest",
         "distanceKm": 167,
@@ -3466,23 +3418,87 @@
         "mode": "sea"
       },
       {
+        "id": "e-faerun-38",
+        "fromNodeId": "n-faerun-skornubel",
+        "toNodeId": "n-faerun-talfir",
+        "distanceKm": 183.8,
+        "travelHours": 40.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-39",
+        "fromNodeId": "n-faerun-talfir",
+        "toNodeId": "n-faerun-khlutkhvar",
+        "distanceKm": 92.5,
+        "travelHours": 20.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-40",
+        "fromNodeId": "n-faerun-talfir",
+        "toNodeId": "n-faerun-orn",
+        "distanceKm": 148.2,
+        "travelHours": 32.9,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-41",
+        "fromNodeId": "n-faerun-isting",
+        "toNodeId": "n-faerun-zal-geraldov",
+        "distanceKm": 188.7,
+        "travelHours": 41.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-42",
+        "fromNodeId": "n-faerun-zal-geraldov",
+        "toNodeId": "n-faerun-eshpurta",
+        "distanceKm": 201.8,
+        "travelHours": 44.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-43",
+        "fromNodeId": "n-faerun-eshpurta",
+        "toNodeId": "n-faerun-kechulla",
+        "distanceKm": 158.5,
+        "travelHours": 35.2,
+        "mode": "trail"
+      },
+      {
         "id": "e-faerun-44",
-        "fromNodeId": "n-faerun-ellurel",
-        "toNodeId": "n-faerun-subaar",
-        "distanceKm": 184,
-        "travelHours": 40.9,
+        "fromNodeId": "n-faerun-kechulla",
+        "toNodeId": "n-faerun-emeltera",
+        "distanceKm": 163.5,
+        "travelHours": 36.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-45",
-        "fromNodeId": "n-faerun-proskur",
-        "toNodeId": "n-faerun-ilipur",
-        "distanceKm": 194.9,
-        "travelHours": 43.3,
+        "fromNodeId": "n-faerun-eshpurta",
+        "toNodeId": "n-faerun-drak-ur",
+        "distanceKm": 173.4,
+        "travelHours": 38.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-46",
+        "fromNodeId": "n-faerun-emeltera",
+        "toNodeId": "n-faerun-brest",
+        "distanceKm": 178.6,
+        "travelHours": 39.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-47",
+        "fromNodeId": "n-faerun-proskur",
+        "toNodeId": "n-faerun-ilipur",
+        "distanceKm": 203.2,
+        "travelHours": 45.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-48",
         "fromNodeId": "n-faerun-ilipur",
         "toNodeId": "n-faerun-pros",
         "distanceKm": 58.2,
@@ -3490,15 +3506,15 @@
         "mode": "road"
       },
       {
-        "id": "e-faerun-47",
+        "id": "e-faerun-49",
         "fromNodeId": "n-faerun-ilipur",
         "toNodeId": "n-faerun-syuzeyl",
-        "distanceKm": 121,
-        "travelHours": 26.9,
+        "distanceKm": 97.4,
+        "travelHours": 21.6,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-48",
+        "id": "e-faerun-50",
         "fromNodeId": "n-faerun-pros",
         "toNodeId": "n-faerun-tezir",
         "distanceKm": 158.7,
@@ -3506,135 +3522,95 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-49",
+        "id": "e-faerun-51",
         "fromNodeId": "n-faerun-tezir",
         "toNodeId": "n-faerun-redansir",
-        "distanceKm": 110.7,
-        "travelHours": 24.6,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-50",
-        "fromNodeId": "n-faerun-tezir",
-        "toNodeId": "n-faerun-daerlun",
-        "distanceKm": 143.6,
-        "travelHours": 31.9,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-51",
-        "fromNodeId": "n-faerun-daerlun",
-        "toNodeId": "n-faerun-urlanspir",
-        "distanceKm": 117.6,
-        "travelHours": 26.1,
+        "distanceKm": 141,
+        "travelHours": 31.3,
         "mode": "trail"
       },
       {
         "id": "e-faerun-52",
-        "fromNodeId": "n-faerun-urlanspir",
-        "toNodeId": "n-faerun-zapadnye-vrata",
-        "distanceKm": 74,
-        "travelHours": 16.4,
-        "mode": "road"
+        "fromNodeId": "n-faerun-syuzeyl",
+        "toNodeId": "n-faerun-arabel",
+        "distanceKm": 177.8,
+        "travelHours": 39.5,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-53",
-        "fromNodeId": "n-faerun-syuzeyl",
-        "toNodeId": "n-faerun-arabel",
-        "distanceKm": 182.9,
-        "travelHours": 40.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-54",
         "fromNodeId": "n-faerun-arabel",
         "toNodeId": "n-faerun-tilvertor",
-        "distanceKm": 151.1,
-        "travelHours": 33.6,
+        "distanceKm": 149.9,
+        "travelHours": 33.3,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-55",
-        "fromNodeId": "n-faerun-zal-geraldov",
-        "toNodeId": "n-faerun-eshpurta",
-        "distanceKm": 200.7,
-        "travelHours": 44.6,
+        "id": "e-faerun-54",
+        "fromNodeId": "n-faerun-redansir",
+        "toNodeId": "n-faerun-natlekkh",
+        "distanceKm": 188.8,
+        "travelHours": 42,
         "mode": "sea"
       },
       {
+        "id": "e-faerun-55",
+        "fromNodeId": "n-faerun-natlekkh",
+        "toNodeId": "n-faerun-chistyy-vzor",
+        "distanceKm": 137.8,
+        "travelHours": 30.6,
+        "mode": "trail"
+      },
+      {
         "id": "e-faerun-56",
-        "fromNodeId": "n-faerun-eshpurta",
-        "toNodeId": "n-faerun-kechulla",
-        "distanceKm": 161.5,
-        "travelHours": 35.9,
+        "fromNodeId": "n-faerun-tezir",
+        "toNodeId": "n-faerun-daerlun",
+        "distanceKm": 194.2,
+        "travelHours": 43.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-57",
-        "fromNodeId": "n-faerun-kechulla",
-        "toNodeId": "n-faerun-emeltera",
-        "distanceKm": 167.6,
-        "travelHours": 37.2,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-daerlun",
+        "toNodeId": "n-faerun-urlanspir",
+        "distanceKm": 0,
+        "travelHours": 0.1,
+        "mode": "road"
       },
       {
         "id": "e-faerun-58",
-        "fromNodeId": "n-faerun-eshpurta",
-        "toNodeId": "n-faerun-drak-ur",
-        "distanceKm": 172.4,
-        "travelHours": 38.3,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-daerlun",
+        "toNodeId": "n-faerun-zapadnye-vrata",
+        "distanceKm": 47.2,
+        "travelHours": 10.5,
+        "mode": "road"
       },
       {
         "id": "e-faerun-59",
-        "fromNodeId": "n-faerun-emeltera",
-        "toNodeId": "n-faerun-brest",
-        "distanceKm": 181.3,
-        "travelHours": 40.3,
+        "fromNodeId": "n-faerun-chistyy-vzor",
+        "toNodeId": "n-faerun-assam",
+        "distanceKm": 198.9,
+        "travelHours": 44.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-60",
-        "fromNodeId": "n-faerun-redansir",
-        "toNodeId": "n-faerun-natlekkh",
-        "distanceKm": 209.6,
-        "travelHours": 46.6,
+        "fromNodeId": "n-faerun-chistyy-vzor",
+        "toNodeId": "n-faerun-strazh",
+        "distanceKm": 212.3,
+        "travelHours": 47.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-61",
-        "fromNodeId": "n-faerun-natlekkh",
-        "toNodeId": "n-faerun-chistyy-vzor",
-        "distanceKm": 100.6,
-        "travelHours": 22.4,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-strazh",
+        "toNodeId": "n-faerun-tibold",
+        "distanceKm": 213.3,
+        "travelHours": 47.4,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-62",
-        "fromNodeId": "n-faerun-chistyy-vzor",
-        "toNodeId": "n-faerun-assam",
-        "distanceKm": 201.3,
-        "travelHours": 44.7,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-63",
-        "fromNodeId": "n-faerun-chistyy-vzor",
-        "toNodeId": "n-faerun-strazh",
-        "distanceKm": 216.4,
-        "travelHours": 48.1,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-64",
-        "fromNodeId": "n-faerun-strazh",
-        "toNodeId": "n-faerun-tibold",
-        "distanceKm": 216,
-        "travelHours": 48,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-65",
         "fromNodeId": "n-faerun-tibold",
         "toNodeId": "n-faerun-shalane",
         "distanceKm": 186.4,
@@ -3642,31 +3618,31 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-66",
+        "id": "e-faerun-63",
         "fromNodeId": "n-faerun-shalane",
         "toNodeId": "n-faerun-llorbaut",
-        "distanceKm": 154.6,
-        "travelHours": 34.4,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-67",
-        "fromNodeId": "n-faerun-llorbaut",
-        "toNodeId": "n-faerun-dunarim",
-        "distanceKm": 101.4,
-        "travelHours": 22.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-68",
-        "fromNodeId": "n-faerun-tibold",
-        "toNodeId": "n-faerun-riatavin",
-        "distanceKm": 207.6,
-        "travelHours": 46.1,
+        "distanceKm": 161,
+        "travelHours": 35.8,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-69",
+        "id": "e-faerun-64",
+        "fromNodeId": "n-faerun-llorbaut",
+        "toNodeId": "n-faerun-dunarim",
+        "distanceKm": 98.2,
+        "travelHours": 21.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-65",
+        "fromNodeId": "n-faerun-tibold",
+        "toNodeId": "n-faerun-riatavin",
+        "distanceKm": 207.1,
+        "travelHours": 46,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-66",
         "fromNodeId": "n-faerun-riatavin",
         "toNodeId": "n-faerun-vechnyy",
         "distanceKm": 101.2,
@@ -3674,71 +3650,71 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-70",
+        "id": "e-faerun-67",
         "fromNodeId": "n-faerun-riatavin",
         "toNodeId": "n-faerun-balanismar",
-        "distanceKm": 104.5,
-        "travelHours": 23.2,
+        "distanceKm": 106,
+        "travelHours": 23.6,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-71",
+        "id": "e-faerun-68",
         "fromNodeId": "n-faerun-balanismar",
         "toNodeId": "n-faerun-anderkhov",
-        "distanceKm": 115.9,
-        "travelHours": 25.8,
+        "distanceKm": 115.2,
+        "travelHours": 25.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-69",
+        "fromNodeId": "n-faerun-anderkhov",
+        "toNodeId": "n-faerun-darromar",
+        "distanceKm": 157,
+        "travelHours": 34.9,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-70",
+        "fromNodeId": "n-faerun-darromar",
+        "toNodeId": "n-faerun-tilvur",
+        "distanceKm": 175,
+        "travelHours": 38.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-71",
+        "fromNodeId": "n-faerun-tilvur",
+        "toNodeId": "n-faerun-finibrand",
+        "distanceKm": 142.5,
+        "travelHours": 31.7,
         "mode": "trail"
       },
       {
         "id": "e-faerun-72",
-        "fromNodeId": "n-faerun-anderkhov",
-        "toNodeId": "n-faerun-darromar",
-        "distanceKm": 156.2,
-        "travelHours": 34.7,
+        "fromNodeId": "n-faerun-finibrand",
+        "toNodeId": "n-faerun-kelgar",
+        "distanceKm": 146.9,
+        "travelHours": 32.6,
         "mode": "trail"
       },
       {
         "id": "e-faerun-73",
-        "fromNodeId": "n-faerun-darromar",
-        "toNodeId": "n-faerun-tilvur",
-        "distanceKm": 179.6,
-        "travelHours": 39.9,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-finibrand",
+        "toNodeId": "n-faerun-memnor",
+        "distanceKm": 155.3,
+        "travelHours": 34.5,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-74",
-        "fromNodeId": "n-faerun-tilvur",
-        "toNodeId": "n-faerun-finibrand",
-        "distanceKm": 121.9,
-        "travelHours": 27.1,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-memnor",
+        "toNodeId": "n-faerun-kalimnorg",
+        "distanceKm": 69.6,
+        "travelHours": 15.5,
+        "mode": "road"
       },
       {
         "id": "e-faerun-75",
-        "fromNodeId": "n-faerun-finibrand",
-        "toNodeId": "n-faerun-memnor",
-        "distanceKm": 150.8,
-        "travelHours": 33.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-76",
-        "fromNodeId": "n-faerun-memnor",
-        "toNodeId": "n-faerun-kalimnorg",
-        "distanceKm": 105.8,
-        "travelHours": 23.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-77",
-        "fromNodeId": "n-faerun-finibrand",
-        "toNodeId": "n-faerun-kelgar",
-        "distanceKm": 161.1,
-        "travelHours": 35.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-78",
         "fromNodeId": "n-faerun-kalimnorg",
         "toNodeId": "n-faerun-teshburl",
         "distanceKm": 177.5,
@@ -3746,7 +3722,23 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-79",
+        "id": "e-faerun-76",
+        "fromNodeId": "n-faerun-balanismar",
+        "toNodeId": "n-faerun-ognennyy-klyk",
+        "distanceKm": 177.9,
+        "travelHours": 39.5,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-77",
+        "fromNodeId": "n-faerun-ognennyy-klyk",
+        "toNodeId": "n-faerun-mintar",
+        "distanceKm": 178.1,
+        "travelHours": 39.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-78",
         "fromNodeId": "n-faerun-kelgar",
         "toNodeId": "n-faerun-shamedar",
         "distanceKm": 181.1,
@@ -3754,855 +3746,127 @@
         "mode": "sea"
       },
       {
+        "id": "e-faerun-79",
+        "fromNodeId": "n-faerun-shamedar",
+        "toNodeId": "n-faerun-ul-sanab",
+        "distanceKm": 146.3,
+        "travelHours": 32.5,
+        "mode": "trail"
+      },
+      {
         "id": "e-faerun-80",
         "fromNodeId": "n-faerun-shamedar",
         "toNodeId": "n-faerun-manshaka",
-        "distanceKm": 149.3,
-        "travelHours": 33.2,
+        "distanceKm": 158.4,
+        "travelHours": 35.2,
         "mode": "trail"
       },
       {
         "id": "e-faerun-81",
-        "fromNodeId": "n-faerun-shamedar",
-        "toNodeId": "n-faerun-ul-sanab",
-        "distanceKm": 171.5,
-        "travelHours": 38.1,
+        "fromNodeId": "n-faerun-ul-sanab",
+        "toNodeId": "n-faerun-almraveyn",
+        "distanceKm": 178.4,
+        "travelHours": 39.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-82",
-        "fromNodeId": "n-faerun-balanismar",
-        "toNodeId": "n-faerun-ognennyy-klyk",
-        "distanceKm": 187.8,
-        "travelHours": 41.7,
+        "fromNodeId": "n-faerun-tilvur",
+        "toNodeId": "n-faerun-solnechnyy-gorod",
+        "distanceKm": 181.2,
+        "travelHours": 40.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-83",
-        "fromNodeId": "n-faerun-ognennyy-klyk",
-        "toNodeId": "n-faerun-mintar",
-        "distanceKm": 156,
-        "travelHours": 34.7,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-almraveyn",
+        "toNodeId": "n-faerun-volotamp",
+        "distanceKm": 181.5,
+        "travelHours": 40.3,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-84",
-        "fromNodeId": "n-faerun-ul-sanab",
-        "toNodeId": "n-faerun-almraveyn",
-        "distanceKm": 193.8,
-        "travelHours": 43.1,
+        "fromNodeId": "n-faerun-finibrand",
+        "toNodeId": "n-faerun-zazesspur",
+        "distanceKm": 192.9,
+        "travelHours": 42.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-85",
-        "fromNodeId": "n-faerun-almraveyn",
-        "toNodeId": "n-faerun-volotamp",
-        "distanceKm": 155.7,
-        "travelHours": 34.6,
+        "fromNodeId": "n-faerun-zazesspur",
+        "toNodeId": "n-faerun-rubezh",
+        "distanceKm": 155,
+        "travelHours": 34.4,
         "mode": "trail"
       },
       {
         "id": "e-faerun-86",
-        "fromNodeId": "n-faerun-darromar",
-        "toNodeId": "n-faerun-solnechnyy-gorod",
-        "distanceKm": 198,
-        "travelHours": 44,
+        "fromNodeId": "n-faerun-zapadnye-vrata",
+        "toNodeId": "n-faerun-saerlun",
+        "distanceKm": 229.2,
+        "travelHours": 50.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-87",
-        "fromNodeId": "n-faerun-solnechnyy-gorod",
-        "toNodeId": "n-faerun-rubezh",
-        "distanceKm": 231.1,
-        "travelHours": 51.4,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-saerlun",
+        "toNodeId": "n-faerun-selgaunt",
+        "distanceKm": 94.3,
+        "travelHours": 21,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-88",
-        "fromNodeId": "n-faerun-rubezh",
-        "toNodeId": "n-faerun-zazesspur",
-        "distanceKm": 151.6,
-        "travelHours": 33.7,
+        "fromNodeId": "n-faerun-selgaunt",
+        "toNodeId": "n-faerun-ordulin",
+        "distanceKm": 105.4,
+        "travelHours": 23.4,
         "mode": "trail"
       },
       {
         "id": "e-faerun-89",
-        "fromNodeId": "n-faerun-zapadnye-vrata",
-        "toNodeId": "n-faerun-saerlun",
-        "distanceKm": 244.8,
-        "travelHours": 54.4,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-ordulin",
+        "toNodeId": "n-faerun-okhaun",
+        "distanceKm": 58.7,
+        "travelHours": 13,
+        "mode": "road"
       },
       {
         "id": "e-faerun-90",
-        "fromNodeId": "n-faerun-saerlun",
-        "toNodeId": "n-faerun-selgaunt",
-        "distanceKm": 91.3,
-        "travelHours": 20.3,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-okhaun",
+        "toNodeId": "n-faerun-essembra",
+        "distanceKm": 238.7,
+        "travelHours": 53,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-91",
-        "fromNodeId": "n-faerun-selgaunt",
-        "toNodeId": "n-faerun-ordulin",
-        "distanceKm": 107.6,
-        "travelHours": 23.9,
+        "fromNodeId": "n-faerun-essembra",
+        "toNodeId": "n-faerun-ashabenford",
+        "distanceKm": 106.2,
+        "travelHours": 23.6,
         "mode": "trail"
       },
       {
         "id": "e-faerun-92",
-        "fromNodeId": "n-faerun-ordulin",
-        "toNodeId": "n-faerun-okhaun",
-        "distanceKm": 68.8,
-        "travelHours": 15.3,
-        "mode": "road"
+        "fromNodeId": "n-faerun-ashabenford",
+        "toNodeId": "n-faerun-mif-dranor",
+        "distanceKm": 133,
+        "travelHours": 29.6,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-93",
-        "fromNodeId": "n-faerun-okhaun",
-        "toNodeId": "n-faerun-kharrou",
-        "distanceKm": 243.4,
-        "travelHours": 54.1,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-mif-dranor",
+        "toNodeId": "n-faerun-yulash",
+        "distanceKm": 98.4,
+        "travelHours": 21.9,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-94",
-        "fromNodeId": "n-faerun-kharrou",
-        "toNodeId": "n-faerun-tantras",
-        "distanceKm": 151.8,
-        "travelHours": 33.7,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-95",
-        "fromNodeId": "n-faerun-tantras",
-        "toNodeId": "n-faerun-voroniy-utes",
-        "distanceKm": 80,
-        "travelHours": 17.8,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-96",
-        "fromNodeId": "n-faerun-voroniy-utes",
-        "toNodeId": "n-faerun-kalaunt",
-        "distanceKm": 68.7,
-        "travelHours": 15.3,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-97",
-        "fromNodeId": "n-faerun-tantras",
-        "toNodeId": "n-faerun-surgalor",
-        "distanceKm": 139.5,
-        "travelHours": 31,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-98",
-        "fromNodeId": "n-faerun-surgalor",
-        "toNodeId": "n-faerun-prokampur",
-        "distanceKm": 78.6,
-        "travelHours": 17.5,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-99",
-        "fromNodeId": "n-faerun-prokampur",
-        "toNodeId": "n-faerun-arkessar",
-        "distanceKm": 196.9,
-        "travelHours": 43.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-100",
-        "fromNodeId": "n-faerun-arkessar",
-        "toNodeId": "n-faerun-fassar",
-        "distanceKm": 185.7,
-        "travelHours": 41.3,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-101",
-        "fromNodeId": "n-faerun-fassar",
-        "toNodeId": "n-faerun-sapra",
-        "distanceKm": 224.1,
-        "travelHours": 49.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-102",
-        "fromNodeId": "n-faerun-sapra",
-        "toNodeId": "n-faerun-dzhatrin",
-        "distanceKm": 93.6,
-        "travelHours": 20.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-103",
-        "fromNodeId": "n-faerun-dzhatrin",
-        "toNodeId": "n-faerun-alagon",
-        "distanceKm": 145.1,
-        "travelHours": 32.2,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-104",
-        "fromNodeId": "n-faerun-alagon",
-        "toNodeId": "n-faerun-nontal",
-        "distanceKm": 84.8,
-        "travelHours": 18.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-105",
-        "fromNodeId": "n-faerun-nontal",
-        "toNodeId": "n-faerun-utrennyaya-zvezda",
-        "distanceKm": 130.1,
-        "travelHours": 28.9,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-106",
-        "fromNodeId": "n-faerun-sapra",
-        "toNodeId": "n-faerun-novyy-brin",
-        "distanceKm": 154.3,
-        "travelHours": 34.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-107",
-        "fromNodeId": "n-faerun-novyy-brin",
-        "toNodeId": "n-faerun-brassun",
-        "distanceKm": 87.4,
-        "travelHours": 19.4,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-108",
-        "fromNodeId": "n-faerun-brassun",
-        "toNodeId": "n-faerun-nebesnyy-ostrog",
-        "distanceKm": 102.5,
-        "travelHours": 22.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-109",
-        "fromNodeId": "n-faerun-nebesnyy-ostrog",
-        "toNodeId": "n-faerun-simbar",
-        "distanceKm": 150.7,
-        "travelHours": 33.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-110",
-        "fromNodeId": "n-faerun-simbar",
-        "toNodeId": "n-faerun-sunar",
-        "distanceKm": 81.1,
-        "travelHours": 18,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-111",
-        "fromNodeId": "n-faerun-sunar",
-        "toNodeId": "n-faerun-luskek",
-        "distanceKm": 210.9,
-        "travelHours": 46.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-112",
-        "fromNodeId": "n-faerun-luskek",
-        "toNodeId": "n-faerun-verkrar",
-        "distanceKm": 169.6,
-        "travelHours": 37.7,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-113",
-        "fromNodeId": "n-faerun-verkrar",
-        "toNodeId": "n-faerun-tamor",
-        "distanceKm": 173.9,
-        "travelHours": 38.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-114",
-        "fromNodeId": "n-faerun-verkrar",
-        "toNodeId": "n-faerun-vulon-valok",
-        "distanceKm": 210.8,
-        "travelHours": 46.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-115",
-        "fromNodeId": "n-faerun-vulon-valok",
-        "toNodeId": "n-faerun-shussel",
-        "distanceKm": 156.6,
-        "travelHours": 34.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-116",
-        "fromNodeId": "n-faerun-shussel",
-        "toNodeId": "n-faerun-messermrar",
-        "distanceKm": 131.7,
-        "travelHours": 29.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-117",
-        "fromNodeId": "n-faerun-shussel",
-        "toNodeId": "n-faerun-ungalassa",
-        "distanceKm": 219.9,
-        "travelHours": 48.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-118",
-        "fromNodeId": "n-faerun-ungalassa",
-        "toNodeId": "n-faerun-dkherad-gimar",
-        "distanceKm": 116.5,
-        "travelHours": 25.9,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-119",
-        "fromNodeId": "n-faerun-ungalassa",
-        "toNodeId": "n-faerun-nerdolit",
-        "distanceKm": 145,
-        "travelHours": 32.2,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-120",
-        "fromNodeId": "n-faerun-nerdolit",
-        "toNodeId": "n-faerun-geldaneg",
-        "distanceKm": 132.2,
-        "travelHours": 29.4,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-121",
-        "fromNodeId": "n-faerun-nontal",
-        "toNodeId": "n-faerun-ksarkh",
-        "distanceKm": 221.9,
-        "travelHours": 49.3,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-122",
-        "fromNodeId": "n-faerun-ksarkh",
-        "toNodeId": "n-faerun-khlondet",
-        "distanceKm": 172.7,
-        "travelHours": 38.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-123",
-        "fromNodeId": "n-faerun-khlondet",
-        "toNodeId": "n-faerun-massam",
-        "distanceKm": 197.6,
-        "travelHours": 43.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-124",
-        "fromNodeId": "n-faerun-massam",
-        "toNodeId": "n-faerun-ormpetarr",
-        "distanceKm": 187.3,
-        "travelHours": 41.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-125",
-        "fromNodeId": "n-faerun-utrennyaya-zvezda",
-        "toNodeId": "n-faerun-sedarsprok",
-        "distanceKm": 227.2,
-        "travelHours": 50.5,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-126",
-        "fromNodeId": "n-faerun-kalaunt",
-        "toNodeId": "n-faerun-lavingur",
-        "distanceKm": 231.1,
-        "travelHours": 51.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-127",
-        "fromNodeId": "n-faerun-vulon-valok",
-        "toNodeId": "n-faerun-metos",
-        "distanceKm": 233.2,
-        "travelHours": 51.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-128",
-        "fromNodeId": "n-faerun-messermrar",
-        "toNodeId": "n-faerun-alaor",
-        "distanceKm": 240.1,
-        "travelHours": 53.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-129",
-        "fromNodeId": "n-faerun-alaor",
-        "toNodeId": "n-faerun-bezantur",
-        "distanceKm": 100.5,
-        "travelHours": 22.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-130",
-        "fromNodeId": "n-faerun-alaor",
-        "toNodeId": "n-faerun-saltin",
-        "distanceKm": 209.1,
-        "travelHours": 46.5,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-131",
-        "fromNodeId": "n-faerun-bezantur",
-        "toNodeId": "n-faerun-amrutar",
-        "distanceKm": 236,
-        "travelHours": 52.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-132",
-        "fromNodeId": "n-faerun-amrutar",
-        "toNodeId": "n-faerun-tiraturos",
-        "distanceKm": 177.1,
-        "travelHours": 39.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-133",
-        "fromNodeId": "n-faerun-tiraturos",
-        "toNodeId": "n-faerun-pyarados",
-        "distanceKm": 133.7,
-        "travelHours": 29.7,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-134",
-        "fromNodeId": "n-faerun-tiraturos",
-        "toNodeId": "n-faerun-elebbar",
-        "distanceKm": 169.1,
-        "travelHours": 37.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-135",
-        "fromNodeId": "n-faerun-elebbar",
-        "toNodeId": "n-faerun-delgumid",
-        "distanceKm": 200.6,
-        "travelHours": 44.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-136",
-        "fromNodeId": "n-faerun-delgumid",
-        "toNodeId": "n-faerun-gauros",
-        "distanceKm": 90.3,
-        "travelHours": 20.1,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-137",
-        "fromNodeId": "n-faerun-amrutar",
-        "toNodeId": "n-faerun-netengir",
-        "distanceKm": 219.4,
-        "travelHours": 48.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-138",
-        "fromNodeId": "n-faerun-netengir",
-        "toNodeId": "n-faerun-sakross",
-        "distanceKm": 204.8,
-        "travelHours": 45.5,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-139",
-        "fromNodeId": "n-faerun-sakross",
-        "toNodeId": "n-faerun-dve-zvezdy",
-        "distanceKm": 187.4,
-        "travelHours": 41.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-140",
-        "fromNodeId": "n-faerun-dve-zvezdy",
-        "toNodeId": "n-faerun-mulsantir",
-        "distanceKm": 126.4,
-        "travelHours": 28.1,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-141",
-        "fromNodeId": "n-faerun-mulsantir",
-        "toNodeId": "n-faerun-surgey",
-        "distanceKm": 120.5,
-        "travelHours": 26.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-142",
-        "fromNodeId": "n-faerun-dve-zvezdy",
-        "toNodeId": "n-faerun-kront",
-        "distanceKm": 182.3,
-        "travelHours": 40.5,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-143",
-        "fromNodeId": "n-faerun-kront",
-        "toNodeId": "n-faerun-shandaular",
-        "distanceKm": 64.4,
-        "travelHours": 14.3,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-144",
-        "fromNodeId": "n-faerun-kront",
-        "toNodeId": "n-faerun-glinokame",
-        "distanceKm": 123.6,
-        "travelHours": 27.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-145",
-        "fromNodeId": "n-faerun-glinokame",
-        "toNodeId": "n-faerun-yeshelmaar",
-        "distanceKm": 98.8,
-        "travelHours": 22,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-146",
-        "fromNodeId": "n-faerun-shandaular",
-        "toNodeId": "n-faerun-bildubaris",
-        "distanceKm": 127.2,
-        "travelHours": 28.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-147",
-        "fromNodeId": "n-faerun-bildubaris",
-        "toNodeId": "n-faerun-n-dzhast",
-        "distanceKm": 85.4,
-        "travelHours": 19,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-148",
-        "fromNodeId": "n-faerun-n-dzhast",
-        "toNodeId": "n-faerun-palets-slushatelya",
-        "distanceKm": 130.3,
-        "travelHours": 29,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-149",
-        "fromNodeId": "n-faerun-yeshelmaar",
-        "toNodeId": "n-faerun-rsant",
-        "distanceKm": 181.7,
-        "travelHours": 40.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-150",
-        "fromNodeId": "n-faerun-rsant",
-        "toNodeId": "n-faerun-fsant",
-        "distanceKm": 18.1,
-        "travelHours": 4,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-151",
-        "fromNodeId": "n-faerun-palets-slushatelya",
-        "toNodeId": "n-faerun-pelarkh",
-        "distanceKm": 191.1,
-        "travelHours": 42.5,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-152",
-        "fromNodeId": "n-faerun-bildubaris",
-        "toNodeId": "n-faerun-immilmar",
-        "distanceKm": 211.9,
-        "travelHours": 47.1,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-153",
-        "fromNodeId": "n-faerun-immilmar",
-        "toNodeId": "n-faerun-muishtan",
-        "distanceKm": 166,
-        "travelHours": 36.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-154",
-        "fromNodeId": "n-faerun-fsant",
-        "toNodeId": "n-faerun-fent",
-        "distanceKm": 212.3,
-        "travelHours": 47.2,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-155",
-        "fromNodeId": "n-faerun-fent",
-        "toNodeId": "n-faerun-telflamm",
-        "distanceKm": 101.4,
-        "travelHours": 22.5,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-156",
-        "fromNodeId": "n-faerun-telflamm",
-        "toNodeId": "n-faerun-nayt",
-        "distanceKm": 86.5,
-        "travelHours": 19.2,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-157",
-        "fromNodeId": "n-faerun-nayt",
-        "toNodeId": "n-faerun-dinpur",
-        "distanceKm": 127.3,
-        "travelHours": 28.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-158",
-        "fromNodeId": "n-faerun-dinpur",
-        "toNodeId": "n-faerun-sarshel",
-        "distanceKm": 68.5,
-        "travelHours": 15.2,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-159",
-        "fromNodeId": "n-faerun-sarshel",
-        "toNodeId": "n-faerun-khlammas",
-        "distanceKm": 130.4,
-        "travelHours": 29,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-160",
-        "fromNodeId": "n-faerun-khlammas",
-        "toNodeId": "n-faerun-lirabar",
-        "distanceKm": 32.2,
-        "travelHours": 7.2,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-161",
-        "fromNodeId": "n-faerun-nayt",
-        "toNodeId": "n-faerun-lun-taros",
-        "distanceKm": 162.9,
-        "travelHours": 36.2,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-162",
-        "fromNodeId": "n-faerun-lun-taros",
-        "toNodeId": "n-faerun-utmer",
-        "distanceKm": 11.3,
-        "travelHours": 2.5,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-163",
-        "fromNodeId": "n-faerun-utmer",
-        "toNodeId": "n-faerun-dozor-ilm",
-        "distanceKm": 86.8,
-        "travelHours": 19.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-164",
-        "fromNodeId": "n-faerun-telflamm",
-        "toNodeId": "n-faerun-vershirintalar",
-        "distanceKm": 244.5,
-        "travelHours": 54.3,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-165",
-        "fromNodeId": "n-faerun-vershirintalar",
-        "toNodeId": "n-faerun-urst",
-        "distanceKm": 145.2,
-        "travelHours": 32.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-166",
-        "fromNodeId": "n-faerun-urst",
-        "toNodeId": "n-faerun-delgantl",
-        "distanceKm": 128.7,
-        "travelHours": 28.6,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-167",
-        "fromNodeId": "n-faerun-delgantl",
-        "toNodeId": "n-faerun-ness",
-        "distanceKm": 83.5,
-        "travelHours": 18.6,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-168",
-        "fromNodeId": "n-faerun-lavingur",
-        "toNodeId": "n-faerun-praka",
-        "distanceKm": 251.7,
-        "travelHours": 55.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-169",
-        "fromNodeId": "n-faerun-praka",
-        "toNodeId": "n-faerun-vallis",
-        "distanceKm": 14.3,
-        "travelHours": 3.2,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-170",
-        "fromNodeId": "n-faerun-praka",
-        "toNodeId": "n-faerun-geliogabal",
-        "distanceKm": 60.5,
-        "travelHours": 13.4,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-171",
-        "fromNodeId": "n-faerun-geliogabal",
-        "toNodeId": "n-faerun-konets-trop",
-        "distanceKm": 43.3,
-        "travelHours": 9.6,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-172",
-        "fromNodeId": "n-faerun-geliogabal",
-        "toNodeId": "n-faerun-talagbar",
-        "distanceKm": 211.7,
-        "travelHours": 47,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-173",
-        "fromNodeId": "n-faerun-talagbar",
-        "toNodeId": "n-faerun-palishchuk",
-        "distanceKm": 82.8,
-        "travelHours": 18.4,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-174",
-        "fromNodeId": "n-faerun-talagbar",
-        "toNodeId": "n-faerun-telos",
-        "distanceKm": 122.8,
-        "travelHours": 27.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-175",
-        "fromNodeId": "n-faerun-telos",
-        "toNodeId": "n-faerun-darmshel",
-        "distanceKm": 117.1,
-        "travelHours": 26,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-176",
-        "fromNodeId": "n-faerun-darmshel",
-        "toNodeId": "n-faerun-zal-khilsfar",
-        "distanceKm": 68.9,
-        "travelHours": 15.3,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-177",
-        "fromNodeId": "n-faerun-zal-khilsfar",
-        "toNodeId": "n-faerun-khalbarg",
-        "distanceKm": 67.6,
-        "travelHours": 15,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-178",
-        "fromNodeId": "n-faerun-khalbarg",
-        "toNodeId": "n-faerun-el-kharak",
-        "distanceKm": 54.1,
-        "travelHours": 12,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-179",
-        "fromNodeId": "n-faerun-el-kharak",
-        "toNodeId": "n-faerun-sentna",
-        "distanceKm": 45.1,
-        "travelHours": 10,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-180",
-        "fromNodeId": "n-faerun-khalbarg",
-        "toNodeId": "n-faerun-tiister",
-        "distanceKm": 72.5,
-        "travelHours": 16.1,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-181",
-        "fromNodeId": "n-faerun-sentna",
-        "toNodeId": "n-faerun-melvaunt",
-        "distanceKm": 78.8,
-        "travelHours": 17.5,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-182",
-        "fromNodeId": "n-faerun-melvaunt",
-        "toNodeId": "n-faerun-flan",
-        "distanceKm": 100.4,
-        "travelHours": 22.3,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-183",
-        "fromNodeId": "n-faerun-flan",
-        "toNodeId": "n-faerun-khilsfar",
-        "distanceKm": 129.8,
-        "travelHours": 28.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-184",
-        "fromNodeId": "n-faerun-khilsfar",
-        "toNodeId": "n-faerun-yulash",
-        "distanceKm": 113.2,
-        "travelHours": 25.2,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-185",
-        "fromNodeId": "n-faerun-yulash",
-        "toNodeId": "n-faerun-mif-dranor",
-        "distanceKm": 84,
-        "travelHours": 18.7,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-186",
         "fromNodeId": "n-faerun-yulash",
         "toNodeId": "n-faerun-teshvey",
         "distanceKm": 110.1,
@@ -4610,143 +3874,327 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-187",
+        "id": "e-faerun-95",
         "fromNodeId": "n-faerun-teshvey",
         "toNodeId": "n-faerun-vunlar",
-        "distanceKm": 53.2,
-        "travelHours": 11.8,
+        "distanceKm": 58,
+        "travelHours": 12.9,
         "mode": "road"
       },
       {
-        "id": "e-faerun-188",
+        "id": "e-faerun-96",
+        "fromNodeId": "n-faerun-yulash",
+        "toNodeId": "n-faerun-khilsfar",
+        "distanceKm": 113.2,
+        "travelHours": 25.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-97",
         "fromNodeId": "n-faerun-vunlar",
         "toNodeId": "n-faerun-padshiy-klinok",
-        "distanceKm": 120.1,
-        "travelHours": 26.7,
+        "distanceKm": 119.4,
+        "travelHours": 26.5,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-189",
-        "fromNodeId": "n-faerun-darmshel",
-        "toNodeId": "n-faerun-mulmaster",
-        "distanceKm": 148.6,
-        "travelHours": 33,
+        "id": "e-faerun-98",
+        "fromNodeId": "n-faerun-khilsfar",
+        "toNodeId": "n-faerun-flan",
+        "distanceKm": 136.4,
+        "travelHours": 30.3,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-190",
-        "fromNodeId": "n-faerun-palishchuk",
-        "toNodeId": "n-faerun-zheleznaya-shpora",
-        "distanceKm": 162.4,
-        "travelHours": 36.1,
-        "mode": "sea"
+        "id": "e-faerun-99",
+        "fromNodeId": "n-faerun-flan",
+        "toNodeId": "n-faerun-melvaunt",
+        "distanceKm": 101.2,
+        "travelHours": 22.5,
+        "mode": "trail"
       },
       {
-        "id": "e-faerun-191",
+        "id": "e-faerun-100",
+        "fromNodeId": "n-faerun-melvaunt",
+        "toNodeId": "n-faerun-sentna",
+        "distanceKm": 77.8,
+        "travelHours": 17.3,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-101",
+        "fromNodeId": "n-faerun-sentna",
+        "toNodeId": "n-faerun-el-kharak",
+        "distanceKm": 63.8,
+        "travelHours": 14.2,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-102",
+        "fromNodeId": "n-faerun-el-kharak",
+        "toNodeId": "n-faerun-khalbarg",
+        "distanceKm": 37.7,
+        "travelHours": 8.4,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-103",
+        "fromNodeId": "n-faerun-el-kharak",
+        "toNodeId": "n-faerun-tiister",
+        "distanceKm": 77.1,
+        "travelHours": 17.1,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-104",
+        "fromNodeId": "n-faerun-khalbarg",
+        "toNodeId": "n-faerun-zal-khilsfar",
+        "distanceKm": 88.2,
+        "travelHours": 19.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-105",
+        "fromNodeId": "n-faerun-zal-khilsfar",
+        "toNodeId": "n-faerun-telos",
+        "distanceKm": 119.6,
+        "travelHours": 26.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-106",
         "fromNodeId": "n-faerun-telos",
-        "toNodeId": "n-faerun-zal-dell",
-        "distanceKm": 184,
-        "travelHours": 40.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-192",
-        "fromNodeId": "n-faerun-tiister",
-        "toNodeId": "n-faerun-ilinvur",
-        "distanceKm": 202.1,
-        "travelHours": 44.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-193",
-        "fromNodeId": "n-faerun-ilinvur",
-        "toNodeId": "n-faerun-maram",
-        "distanceKm": 85.3,
-        "travelHours": 19,
+        "toNodeId": "n-faerun-talagbar",
+        "distanceKm": 121.7,
+        "travelHours": 27,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-194",
-        "fromNodeId": "n-faerun-ilinvur",
-        "toNodeId": "n-faerun-forkharn",
-        "distanceKm": 174.7,
-        "travelHours": 38.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-195",
-        "fromNodeId": "n-faerun-forkharn",
-        "toNodeId": "n-faerun-mokh-fanan",
-        "distanceKm": 168.1,
-        "travelHours": 37.4,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-196",
-        "fromNodeId": "n-faerun-padshiy-klinok",
-        "toNodeId": "n-faerun-belyy-rog",
-        "distanceKm": 221.2,
-        "travelHours": 49.2,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-197",
-        "fromNodeId": "n-faerun-belyy-rog",
-        "toNodeId": "n-faerun-raverris",
-        "distanceKm": 53.3,
-        "travelHours": 11.8,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-198",
-        "fromNodeId": "n-faerun-raverris",
-        "toNodeId": "n-faerun-mif-ondat",
-        "distanceKm": 31.6,
-        "travelHours": 7,
-        "mode": "road"
-      },
-      {
-        "id": "e-faerun-199",
-        "fromNodeId": "n-faerun-vunlar",
-        "toNodeId": "n-faerun-ashabenford",
-        "distanceKm": 223.9,
-        "travelHours": 49.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-200",
-        "fromNodeId": "n-faerun-ashabenford",
-        "toNodeId": "n-faerun-essembra",
-        "distanceKm": 124.8,
-        "travelHours": 27.7,
+        "id": "e-faerun-107",
+        "fromNodeId": "n-faerun-talagbar",
+        "toNodeId": "n-faerun-palishchuk",
+        "distanceKm": 85.2,
+        "travelHours": 18.9,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-201",
-        "fromNodeId": "n-faerun-essembra",
-        "toNodeId": "n-faerun-vysokaya-luna",
+        "id": "e-faerun-108",
+        "fromNodeId": "n-faerun-khalbarg",
+        "toNodeId": "n-faerun-mulmaster",
         "distanceKm": 138.6,
         "travelHours": 30.8,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-202",
-        "fromNodeId": "n-faerun-emeltera",
-        "toNodeId": "n-faerun-imneskar",
-        "distanceKm": 254.5,
-        "travelHours": 56.6,
-        "mode": "sea"
+        "id": "e-faerun-109",
+        "fromNodeId": "n-faerun-talagbar",
+        "toNodeId": "n-faerun-darmshel",
+        "distanceKm": 141.3,
+        "travelHours": 31.4,
+        "mode": "trail"
       },
       {
-        "id": "e-faerun-203",
-        "fromNodeId": "n-faerun-imneskar",
-        "toNodeId": "n-faerun-purskal",
-        "distanceKm": 50,
-        "travelHours": 11.1,
+        "id": "e-faerun-110",
+        "fromNodeId": "n-faerun-darmshel",
+        "toNodeId": "n-faerun-vallis",
+        "distanceKm": 144.4,
+        "travelHours": 32.1,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-111",
+        "fromNodeId": "n-faerun-vallis",
+        "toNodeId": "n-faerun-praka",
+        "distanceKm": 151.5,
+        "travelHours": 33.7,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-112",
+        "fromNodeId": "n-faerun-praka",
+        "toNodeId": "n-faerun-geliogabal",
+        "distanceKm": 0,
+        "travelHours": 0.1,
         "mode": "road"
       },
       {
-        "id": "e-faerun-204",
+        "id": "e-faerun-113",
+        "fromNodeId": "n-faerun-praka",
+        "toNodeId": "n-faerun-konets-trop",
+        "distanceKm": 0,
+        "travelHours": 0.1,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-114",
+        "fromNodeId": "n-faerun-palishchuk",
+        "toNodeId": "n-faerun-zheleznaya-shpora",
+        "distanceKm": 164.9,
+        "travelHours": 36.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-115",
+        "fromNodeId": "n-faerun-tiister",
+        "toNodeId": "n-faerun-ilinvur",
+        "distanceKm": 180.7,
+        "travelHours": 40.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-116",
+        "fromNodeId": "n-faerun-ilinvur",
+        "toNodeId": "n-faerun-maram",
+        "distanceKm": 83,
+        "travelHours": 18.4,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-117",
+        "fromNodeId": "n-faerun-ilinvur",
+        "toNodeId": "n-faerun-forkharn",
+        "distanceKm": 175,
+        "travelHours": 38.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-118",
+        "fromNodeId": "n-faerun-forkharn",
+        "toNodeId": "n-faerun-mokh-fanan",
+        "distanceKm": 185.5,
+        "travelHours": 41.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-119",
+        "fromNodeId": "n-faerun-mokh-fanan",
+        "toNodeId": "n-faerun-mif-ondat",
+        "distanceKm": 158.1,
+        "travelHours": 35.1,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-120",
+        "fromNodeId": "n-faerun-mif-ondat",
+        "toNodeId": "n-faerun-belyy-rog",
+        "distanceKm": 162.1,
+        "travelHours": 36,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-121",
+        "fromNodeId": "n-faerun-belyy-rog",
+        "toNodeId": "n-faerun-raverris",
+        "distanceKm": 28.7,
+        "travelHours": 6.4,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-122",
+        "fromNodeId": "n-faerun-maram",
+        "toNodeId": "n-faerun-zal-dell",
+        "distanceKm": 209.2,
+        "travelHours": 46.5,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-123",
+        "fromNodeId": "n-faerun-ashabenford",
+        "toNodeId": "n-faerun-vysokaya-luna",
+        "distanceKm": 245.7,
+        "travelHours": 54.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-124",
+        "fromNodeId": "n-faerun-okhaun",
+        "toNodeId": "n-faerun-kharrou",
+        "distanceKm": 246.5,
+        "travelHours": 54.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-125",
+        "fromNodeId": "n-faerun-kharrou",
+        "toNodeId": "n-faerun-tantras",
+        "distanceKm": 131.5,
+        "travelHours": 29.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-126",
+        "fromNodeId": "n-faerun-tantras",
+        "toNodeId": "n-faerun-kalaunt",
+        "distanceKm": 64.5,
+        "travelHours": 14.3,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-127",
+        "fromNodeId": "n-faerun-tantras",
+        "toNodeId": "n-faerun-voroniy-utes",
+        "distanceKm": 97.3,
+        "travelHours": 21.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-128",
+        "fromNodeId": "n-faerun-voroniy-utes",
+        "toNodeId": "n-faerun-surgalor",
+        "distanceKm": 160.4,
+        "travelHours": 35.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-129",
+        "fromNodeId": "n-faerun-surgalor",
+        "toNodeId": "n-faerun-prokampur",
+        "distanceKm": 0,
+        "travelHours": 0.1,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-130",
+        "fromNodeId": "n-faerun-voroniy-utes",
+        "toNodeId": "n-faerun-lavingur",
+        "distanceKm": 237.6,
+        "travelHours": 52.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-131",
+        "fromNodeId": "n-faerun-orn",
+        "toNodeId": "n-faerun-evereska",
+        "distanceKm": 251,
+        "travelHours": 55.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-132",
+        "fromNodeId": "n-faerun-evereska",
+        "toNodeId": "n-faerun-lundet",
+        "distanceKm": 145.7,
+        "travelHours": 32.4,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-133",
+        "fromNodeId": "n-faerun-emeltera",
+        "toNodeId": "n-faerun-imneskar",
+        "distanceKm": 255.8,
+        "travelHours": 56.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-134",
+        "fromNodeId": "n-faerun-imneskar",
+        "toNodeId": "n-faerun-purskal",
+        "distanceKm": 48.5,
+        "travelHours": 10.8,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-135",
         "fromNodeId": "n-faerun-purskal",
         "toNodeId": "n-faerun-krimmor",
         "distanceKm": 78.6,
@@ -4754,111 +4202,655 @@
         "mode": "road"
       },
       {
-        "id": "e-faerun-205",
+        "id": "e-faerun-136",
         "fromNodeId": "n-faerun-krimmor",
         "toNodeId": "n-faerun-askatla",
-        "distanceKm": 107.8,
+        "distanceKm": 108.2,
         "travelHours": 24,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-206",
+        "id": "e-faerun-137",
         "fromNodeId": "n-faerun-askatla",
         "toNodeId": "n-faerun-slargagar",
-        "distanceKm": 123.1,
-        "travelHours": 27.4,
+        "distanceKm": 121.6,
+        "travelHours": 27,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-207",
+        "id": "e-faerun-138",
         "fromNodeId": "n-faerun-imneskar",
         "toNodeId": "n-faerun-murann",
-        "distanceKm": 146.7,
-        "travelHours": 32.6,
+        "distanceKm": 147.3,
+        "travelHours": 32.7,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-208",
+        "id": "e-faerun-139",
         "fromNodeId": "n-faerun-krimmor",
         "toNodeId": "n-faerun-nashkel",
-        "distanceKm": 148.1,
-        "travelHours": 32.9,
+        "distanceKm": 152,
+        "travelHours": 33.8,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-209",
+        "id": "e-faerun-140",
         "fromNodeId": "n-faerun-slargagar",
         "toNodeId": "n-faerun-kendlkip",
-        "distanceKm": 189.7,
-        "travelHours": 42.2,
+        "distanceKm": 187,
+        "travelHours": 41.6,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-210",
+        "id": "e-faerun-141",
         "fromNodeId": "n-faerun-nashkel",
         "toNodeId": "n-faerun-velarr",
-        "distanceKm": 209.7,
-        "travelHours": 46.6,
+        "distanceKm": 202.5,
+        "travelHours": 45,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-142",
+        "fromNodeId": "n-faerun-velarr",
+        "toNodeId": "n-faerun-vrata-baldura",
+        "distanceKm": 184.1,
+        "travelHours": 40.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-143",
+        "fromNodeId": "n-faerun-praka",
+        "toNodeId": "n-faerun-dozor-ilm",
+        "distanceKm": 259.8,
+        "travelHours": 57.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-144",
+        "fromNodeId": "n-faerun-dozor-ilm",
+        "toNodeId": "n-faerun-lun-taros",
+        "distanceKm": 81.6,
+        "travelHours": 18.1,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-145",
+        "fromNodeId": "n-faerun-lun-taros",
+        "toNodeId": "n-faerun-utmer",
+        "distanceKm": 21.4,
+        "travelHours": 4.8,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-146",
+        "fromNodeId": "n-faerun-utmer",
+        "toNodeId": "n-faerun-nayt",
+        "distanceKm": 174,
+        "travelHours": 38.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-147",
+        "fromNodeId": "n-faerun-nayt",
+        "toNodeId": "n-faerun-telflamm",
+        "distanceKm": 84.1,
+        "travelHours": 18.7,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-148",
+        "fromNodeId": "n-faerun-telflamm",
+        "toNodeId": "n-faerun-fent",
+        "distanceKm": 94.1,
+        "travelHours": 20.9,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-149",
+        "fromNodeId": "n-faerun-nayt",
+        "toNodeId": "n-faerun-dinpur",
+        "distanceKm": 116.8,
+        "travelHours": 26,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-150",
+        "fromNodeId": "n-faerun-dinpur",
+        "toNodeId": "n-faerun-sarshel",
+        "distanceKm": 74.9,
+        "travelHours": 16.6,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-151",
+        "fromNodeId": "n-faerun-sarshel",
+        "toNodeId": "n-faerun-khlammas",
+        "distanceKm": 119.7,
+        "travelHours": 26.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-152",
+        "fromNodeId": "n-faerun-khlammas",
+        "toNodeId": "n-faerun-lirabar",
+        "distanceKm": 7.4,
+        "travelHours": 1.6,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-153",
+        "fromNodeId": "n-faerun-fent",
+        "toNodeId": "n-faerun-fsant",
+        "distanceKm": 199.9,
+        "travelHours": 44.4,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-154",
+        "fromNodeId": "n-faerun-fsant",
+        "toNodeId": "n-faerun-rsant",
+        "distanceKm": 42.1,
+        "travelHours": 9.4,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-155",
+        "fromNodeId": "n-faerun-rsant",
+        "toNodeId": "n-faerun-yeshelmaar",
+        "distanceKm": 151.1,
+        "travelHours": 33.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-156",
+        "fromNodeId": "n-faerun-yeshelmaar",
+        "toNodeId": "n-faerun-glinokame",
+        "distanceKm": 103.2,
+        "travelHours": 22.9,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-157",
+        "fromNodeId": "n-faerun-glinokame",
+        "toNodeId": "n-faerun-kront",
+        "distanceKm": 121.2,
+        "travelHours": 26.9,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-158",
+        "fromNodeId": "n-faerun-kront",
+        "toNodeId": "n-faerun-shandaular",
+        "distanceKm": 61.6,
+        "travelHours": 13.7,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-159",
+        "fromNodeId": "n-faerun-shandaular",
+        "toNodeId": "n-faerun-bildubaris",
+        "distanceKm": 132.4,
+        "travelHours": 29.4,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-160",
+        "fromNodeId": "n-faerun-bildubaris",
+        "toNodeId": "n-faerun-n-dzhast",
+        "distanceKm": 85.4,
+        "travelHours": 19,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-161",
+        "fromNodeId": "n-faerun-n-dzhast",
+        "toNodeId": "n-faerun-palets-slushatelya",
+        "distanceKm": 124.9,
+        "travelHours": 27.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-162",
+        "fromNodeId": "n-faerun-palets-slushatelya",
+        "toNodeId": "n-faerun-pelarkh",
+        "distanceKm": 202.4,
+        "travelHours": 45,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-163",
+        "fromNodeId": "n-faerun-kront",
+        "toNodeId": "n-faerun-dve-zvezdy",
+        "distanceKm": 203.5,
+        "travelHours": 45.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-164",
+        "fromNodeId": "n-faerun-dve-zvezdy",
+        "toNodeId": "n-faerun-mulsantir",
+        "distanceKm": 105.5,
+        "travelHours": 23.4,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-165",
+        "fromNodeId": "n-faerun-mulsantir",
+        "toNodeId": "n-faerun-surgey",
+        "distanceKm": 119.6,
+        "travelHours": 26.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-166",
+        "fromNodeId": "n-faerun-dve-zvezdy",
+        "toNodeId": "n-faerun-sakross",
+        "distanceKm": 187.5,
+        "travelHours": 41.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-167",
+        "fromNodeId": "n-faerun-sakross",
+        "toNodeId": "n-faerun-netengir",
+        "distanceKm": 202.3,
+        "travelHours": 45,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-168",
+        "fromNodeId": "n-faerun-bildubaris",
+        "toNodeId": "n-faerun-immilmar",
+        "distanceKm": 211.5,
+        "travelHours": 47,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-169",
+        "fromNodeId": "n-faerun-immilmar",
+        "toNodeId": "n-faerun-muishtan",
+        "distanceKm": 166.6,
+        "travelHours": 37,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-170",
+        "fromNodeId": "n-faerun-telflamm",
+        "toNodeId": "n-faerun-vershirintalar",
+        "distanceKm": 217.8,
+        "travelHours": 48.4,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-171",
+        "fromNodeId": "n-faerun-vershirintalar",
+        "toNodeId": "n-faerun-urst",
+        "distanceKm": 175.5,
+        "travelHours": 39,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-172",
+        "fromNodeId": "n-faerun-urst",
+        "toNodeId": "n-faerun-delgantl",
+        "distanceKm": 98.2,
+        "travelHours": 21.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-173",
+        "fromNodeId": "n-faerun-delgantl",
+        "toNodeId": "n-faerun-ness",
+        "distanceKm": 83.5,
+        "travelHours": 18.6,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-174",
+        "fromNodeId": "n-faerun-netengir",
+        "toNodeId": "n-faerun-amrutar",
+        "distanceKm": 222.6,
+        "travelHours": 49.5,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-175",
+        "fromNodeId": "n-faerun-amrutar",
+        "toNodeId": "n-faerun-tiraturos",
+        "distanceKm": 176.4,
+        "travelHours": 39.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-176",
+        "fromNodeId": "n-faerun-tiraturos",
+        "toNodeId": "n-faerun-pyarados",
+        "distanceKm": 132.6,
+        "travelHours": 29.5,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-177",
+        "fromNodeId": "n-faerun-tiraturos",
+        "toNodeId": "n-faerun-elebbar",
+        "distanceKm": 171.6,
+        "travelHours": 38.1,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-178",
+        "fromNodeId": "n-faerun-elebbar",
+        "toNodeId": "n-faerun-delgumid",
+        "distanceKm": 200.6,
+        "travelHours": 44.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-179",
+        "fromNodeId": "n-faerun-delgumid",
+        "toNodeId": "n-faerun-gauros",
+        "distanceKm": 90.8,
+        "travelHours": 20.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-180",
+        "fromNodeId": "n-faerun-amrutar",
+        "toNodeId": "n-faerun-bezantur",
+        "distanceKm": 233.3,
+        "travelHours": 51.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-181",
+        "fromNodeId": "n-faerun-bezantur",
+        "toNodeId": "n-faerun-alaor",
+        "distanceKm": 105.7,
+        "travelHours": 23.5,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-182",
+        "fromNodeId": "n-faerun-alaor",
+        "toNodeId": "n-faerun-saltin",
+        "distanceKm": 208,
+        "travelHours": 46.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-183",
+        "fromNodeId": "n-faerun-alaor",
+        "toNodeId": "n-faerun-messermrar",
+        "distanceKm": 234.8,
+        "travelHours": 52.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-184",
+        "fromNodeId": "n-faerun-messermrar",
+        "toNodeId": "n-faerun-shussel",
+        "distanceKm": 130.5,
+        "travelHours": 29,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-185",
+        "fromNodeId": "n-faerun-shussel",
+        "toNodeId": "n-faerun-vulon-valok",
+        "distanceKm": 156.6,
+        "travelHours": 34.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-186",
+        "fromNodeId": "n-faerun-vulon-valok",
+        "toNodeId": "n-faerun-verkrar",
+        "distanceKm": 210.8,
+        "travelHours": 46.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-187",
+        "fromNodeId": "n-faerun-verkrar",
+        "toNodeId": "n-faerun-luskek",
+        "distanceKm": 152.2,
+        "travelHours": 33.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-188",
+        "fromNodeId": "n-faerun-luskek",
+        "toNodeId": "n-faerun-sunar",
+        "distanceKm": 187.1,
+        "travelHours": 41.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-189",
+        "fromNodeId": "n-faerun-sunar",
+        "toNodeId": "n-faerun-simbar",
+        "distanceKm": 78.9,
+        "travelHours": 17.5,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-190",
+        "fromNodeId": "n-faerun-simbar",
+        "toNodeId": "n-faerun-nebesnyy-ostrog",
+        "distanceKm": 149.5,
+        "travelHours": 33.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-191",
+        "fromNodeId": "n-faerun-nebesnyy-ostrog",
+        "toNodeId": "n-faerun-brassun",
+        "distanceKm": 108.6,
+        "travelHours": 24.1,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-192",
+        "fromNodeId": "n-faerun-brassun",
+        "toNodeId": "n-faerun-novyy-brin",
+        "distanceKm": 93.6,
+        "travelHours": 20.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-193",
+        "fromNodeId": "n-faerun-novyy-brin",
+        "toNodeId": "n-faerun-sapra",
+        "distanceKm": 160.1,
+        "travelHours": 35.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-194",
+        "fromNodeId": "n-faerun-sapra",
+        "toNodeId": "n-faerun-dzhatrin",
+        "distanceKm": 81.5,
+        "travelHours": 18.1,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-195",
+        "fromNodeId": "n-faerun-dzhatrin",
+        "toNodeId": "n-faerun-alagon",
+        "distanceKm": 141.7,
+        "travelHours": 31.5,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-196",
+        "fromNodeId": "n-faerun-alagon",
+        "toNodeId": "n-faerun-nontal",
+        "distanceKm": 84.8,
+        "travelHours": 18.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-197",
+        "fromNodeId": "n-faerun-nontal",
+        "toNodeId": "n-faerun-utrennyaya-zvezda",
+        "distanceKm": 150.3,
+        "travelHours": 33.4,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-198",
+        "fromNodeId": "n-faerun-verkrar",
+        "toNodeId": "n-faerun-tamor",
+        "distanceKm": 196.6,
+        "travelHours": 43.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-199",
+        "fromNodeId": "n-faerun-shussel",
+        "toNodeId": "n-faerun-ungalassa",
+        "distanceKm": 219.9,
+        "travelHours": 48.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-200",
+        "fromNodeId": "n-faerun-ungalassa",
+        "toNodeId": "n-faerun-dkherad-gimar",
+        "distanceKm": 122.5,
+        "travelHours": 27.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-201",
+        "fromNodeId": "n-faerun-ungalassa",
+        "toNodeId": "n-faerun-nerdolit",
+        "distanceKm": 145,
+        "travelHours": 32.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-202",
+        "fromNodeId": "n-faerun-nerdolit",
+        "toNodeId": "n-faerun-geldaneg",
+        "distanceKm": 126.9,
+        "travelHours": 28.2,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-203",
+        "fromNodeId": "n-faerun-nontal",
+        "toNodeId": "n-faerun-ksarkh",
+        "distanceKm": 223,
+        "travelHours": 49.6,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-204",
+        "fromNodeId": "n-faerun-ksarkh",
+        "toNodeId": "n-faerun-khlondet",
+        "distanceKm": 172.5,
+        "travelHours": 38.3,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-205",
+        "fromNodeId": "n-faerun-khlondet",
+        "toNodeId": "n-faerun-massam",
+        "distanceKm": 197.7,
+        "travelHours": 43.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-206",
+        "fromNodeId": "n-faerun-massam",
+        "toNodeId": "n-faerun-ormpetarr",
+        "distanceKm": 188.5,
+        "travelHours": 41.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-207",
+        "fromNodeId": "n-faerun-utrennyaya-zvezda",
+        "toNodeId": "n-faerun-sedarsprok",
+        "distanceKm": 223.8,
+        "travelHours": 49.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-208",
+        "fromNodeId": "n-faerun-tamor",
+        "toNodeId": "n-faerun-eskalant",
+        "distanceKm": 230.5,
+        "travelHours": 51.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-209",
+        "fromNodeId": "n-faerun-eskalant",
+        "toNodeId": "n-faerun-glarondar",
+        "distanceKm": 77.6,
+        "travelHours": 17.2,
+        "mode": "road"
+      },
+      {
+        "id": "e-faerun-210",
+        "fromNodeId": "n-faerun-vulon-valok",
+        "toNodeId": "n-faerun-metos",
+        "distanceKm": 231.2,
+        "travelHours": 51.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-211",
-        "fromNodeId": "n-faerun-kendlkip",
-        "toNodeId": "n-faerun-vrata-baldura",
-        "distanceKm": 250.2,
-        "travelHours": 55.6,
+        "fromNodeId": "n-faerun-alagon",
+        "toNodeId": "n-faerun-fassar",
+        "distanceKm": 243.8,
+        "travelHours": 54.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-212",
-        "fromNodeId": "n-faerun-tamor",
-        "toNodeId": "n-faerun-eskalant",
-        "distanceKm": 257.9,
-        "travelHours": 57.3,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-213",
-        "fromNodeId": "n-faerun-eskalant",
-        "toNodeId": "n-faerun-glarondar",
-        "distanceKm": 79,
-        "travelHours": 17.6,
+        "fromNodeId": "n-faerun-fassar",
+        "toNodeId": "n-faerun-arkessar",
+        "distanceKm": 70.9,
+        "travelHours": 15.8,
         "mode": "road"
       },
       {
-        "id": "e-faerun-214",
+        "id": "e-faerun-213",
         "fromNodeId": "n-faerun-geldaneg",
         "toNodeId": "n-faerun-skald",
-        "distanceKm": 272.3,
-        "travelHours": 60.5,
+        "distanceKm": 267.7,
+        "travelHours": 59.5,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-214",
+        "fromNodeId": "n-faerun-muishtan",
+        "toNodeId": "n-faerun-naug",
+        "distanceKm": 277.5,
+        "travelHours": 61.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-215",
-        "fromNodeId": "n-faerun-muishtan",
-        "toNodeId": "n-faerun-naug",
-        "distanceKm": 280.5,
-        "travelHours": 62.3,
+        "fromNodeId": "n-faerun-raverris",
+        "toNodeId": "n-faerun-gorod-teney",
+        "distanceKm": 290.8,
+        "travelHours": 64.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-216",
-        "fromNodeId": "n-faerun-luskek",
-        "toNodeId": "n-faerun-oslin",
-        "distanceKm": 296.8,
-        "travelHours": 66,
+        "fromNodeId": "n-faerun-ormpetarr",
+        "toNodeId": "n-faerun-yen",
+        "distanceKm": 307.3,
+        "travelHours": 68.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-217",
-        "fromNodeId": "n-faerun-ormpetarr",
-        "toNodeId": "n-faerun-yen",
-        "distanceKm": 308.5,
-        "travelHours": 68.6,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-218",
         "fromNodeId": "n-faerun-yen",
         "toNodeId": "n-faerun-dalelost",
         "distanceKm": 94.9,
@@ -4866,7 +4858,7 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-219",
+        "id": "e-faerun-218",
         "fromNodeId": "n-faerun-yen",
         "toNodeId": "n-faerun-dertask",
         "distanceKm": 145.9,
@@ -4874,107 +4866,115 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-220",
+        "id": "e-faerun-219",
         "fromNodeId": "n-faerun-dalelost",
         "toNodeId": "n-faerun-ankkhapur",
-        "distanceKm": 244.1,
-        "travelHours": 54.2,
+        "distanceKm": 243.6,
+        "travelHours": 54.1,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-220",
+        "fromNodeId": "n-faerun-yen",
+        "toNodeId": "n-faerun-innarlit",
+        "distanceKm": 299.7,
+        "travelHours": 66.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-221",
-        "fromNodeId": "n-faerun-yen",
-        "toNodeId": "n-faerun-innarlit",
-        "distanceKm": 299.1,
-        "travelHours": 66.5,
+        "fromNodeId": "n-faerun-luskek",
+        "toNodeId": "n-faerun-oslin",
+        "distanceKm": 312,
+        "travelHours": 69.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-222",
         "fromNodeId": "n-faerun-oslin",
         "toNodeId": "n-faerun-torsh",
-        "distanceKm": 342.3,
-        "travelHours": 76.1,
+        "distanceKm": 348.8,
+        "travelHours": 77.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-223",
         "fromNodeId": "n-faerun-murann",
         "toNodeId": "n-faerun-velen",
-        "distanceKm": 359,
-        "travelHours": 79.8,
+        "distanceKm": 358.8,
+        "travelHours": 79.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-224",
         "fromNodeId": "n-faerun-velen",
         "toNodeId": "n-faerun-irikhong",
-        "distanceKm": 161,
-        "travelHours": 35.8,
+        "distanceKm": 160.5,
+        "travelHours": 35.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-225",
         "fromNodeId": "n-faerun-irikhong",
         "toNodeId": "n-faerun-noma",
-        "distanceKm": 282.4,
-        "travelHours": 62.8,
+        "distanceKm": 283.3,
+        "travelHours": 63,
         "mode": "sea"
       },
       {
         "id": "e-faerun-226",
         "fromNodeId": "n-faerun-noma",
         "toNodeId": "n-faerun-nemesser",
-        "distanceKm": 176.1,
-        "travelHours": 39.1,
+        "distanceKm": 177.5,
+        "travelHours": 39.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-227",
-        "fromNodeId": "n-faerun-vrata-baldura",
-        "toNodeId": "n-faerun-mintarn",
-        "distanceKm": 382.3,
-        "travelHours": 85,
+        "fromNodeId": "n-faerun-noma",
+        "toNodeId": "n-faerun-kaer-korvel",
+        "distanceKm": 378.6,
+        "travelHours": 84.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-228",
-        "fromNodeId": "n-faerun-mintarn",
-        "toNodeId": "n-faerun-kaer-kalidir",
-        "distanceKm": 144.1,
-        "travelHours": 32,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-kaer-korvel",
+        "toNodeId": "n-faerun-levespin",
+        "distanceKm": 221.2,
+        "travelHours": 49.2,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-229",
-        "fromNodeId": "n-faerun-kaer-kalidir",
-        "toNodeId": "n-faerun-levespin",
-        "distanceKm": 219.9,
-        "travelHours": 48.9,
+        "fromNodeId": "n-faerun-levespin",
+        "toNodeId": "n-faerun-kaer-kalidir",
+        "distanceKm": 246.5,
+        "travelHours": 54.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-230",
-        "fromNodeId": "n-faerun-levespin",
-        "toNodeId": "n-faerun-kaer-korvel",
-        "distanceKm": 204.7,
-        "travelHours": 45.5,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-kaer-kalidir",
+        "toNodeId": "n-faerun-mintarn",
+        "distanceKm": 146.2,
+        "travelHours": 32.5,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-231",
         "fromNodeId": "n-faerun-kaer-korvel",
         "toNodeId": "n-faerun-flamsterd",
-        "distanceKm": 283.9,
-        "travelHours": 63.1,
+        "distanceKm": 274,
+        "travelHours": 60.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-232",
         "fromNodeId": "n-faerun-flamsterd",
         "toNodeId": "n-faerun-morn",
-        "distanceKm": 201.8,
-        "travelHours": 44.8,
+        "distanceKm": 200.1,
+        "travelHours": 44.5,
         "mode": "sea"
       },
       {
@@ -4989,16 +4989,16 @@
         "id": "e-faerun-234",
         "fromNodeId": "n-faerun-ormpur",
         "toNodeId": "n-faerun-sheyrgalar",
-        "distanceKm": 104.6,
-        "travelHours": 23.2,
+        "distanceKm": 101.9,
+        "travelHours": 22.6,
         "mode": "trail"
       },
       {
         "id": "e-faerun-235",
         "fromNodeId": "n-faerun-sheyrgalar",
         "toNodeId": "n-faerun-talagard",
-        "distanceKm": 430.5,
-        "travelHours": 95.7,
+        "distanceKm": 434.1,
+        "travelHours": 96.5,
         "mode": "sea"
       },
       {
@@ -5013,340 +5013,324 @@
         "id": "e-faerun-237",
         "fromNodeId": "n-faerun-khalarakh",
         "toNodeId": "n-faerun-khalagard",
-        "distanceKm": 223.7,
-        "travelHours": 49.7,
+        "distanceKm": 226.1,
+        "travelHours": 50.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-238",
         "fromNodeId": "n-faerun-khalarakh",
         "toNodeId": "n-faerun-rvakkhaler",
-        "distanceKm": 259.2,
-        "travelHours": 57.6,
+        "distanceKm": 258.2,
+        "travelHours": 57.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-239",
         "fromNodeId": "n-faerun-rvakkhaler",
         "toNodeId": "n-faerun-framt",
-        "distanceKm": 111.9,
-        "travelHours": 24.9,
+        "distanceKm": 111.4,
+        "travelHours": 24.8,
         "mode": "trail"
       },
       {
         "id": "e-faerun-240",
         "fromNodeId": "n-faerun-rvakkhaler",
         "toNodeId": "n-faerun-nagkh",
-        "distanceKm": 283.3,
-        "travelHours": 63,
+        "distanceKm": 283.8,
+        "travelHours": 63.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-241",
         "fromNodeId": "n-faerun-nagkh",
         "toNodeId": "n-faerun-kemri",
-        "distanceKm": 443.7,
-        "travelHours": 98.6,
+        "distanceKm": 417.1,
+        "travelHours": 92.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-242",
         "fromNodeId": "n-faerun-kemri",
         "toNodeId": "n-faerun-retild",
-        "distanceKm": 85.4,
-        "travelHours": 19,
+        "distanceKm": 108.7,
+        "travelHours": 24.2,
         "mode": "trail"
       },
       {
         "id": "e-faerun-243",
         "fromNodeId": "n-faerun-kemri",
         "toNodeId": "n-faerun-kherar",
-        "distanceKm": 357.5,
-        "travelHours": 79.4,
+        "distanceKm": 333.3,
+        "travelHours": 74.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-244",
         "fromNodeId": "n-faerun-kherar",
         "toNodeId": "n-faerun-marrlit",
-        "distanceKm": 391.9,
-        "travelHours": 87.1,
+        "distanceKm": 392.6,
+        "travelHours": 87.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-245",
         "fromNodeId": "n-faerun-marrlit",
         "toNodeId": "n-faerun-ketir",
-        "distanceKm": 249.7,
-        "travelHours": 55.5,
+        "distanceKm": 250.3,
+        "travelHours": 55.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-246",
         "fromNodeId": "n-faerun-ketir",
         "toNodeId": "n-faerun-elfiyskiy-dozor",
-        "distanceKm": 259,
-        "travelHours": 57.6,
+        "distanceKm": 256.1,
+        "travelHours": 56.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-247",
         "fromNodeId": "n-faerun-elfiyskiy-dozor",
         "toNodeId": "n-faerun-delzimmer",
-        "distanceKm": 401.2,
-        "travelHours": 89.2,
+        "distanceKm": 443.9,
+        "travelHours": 98.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-248",
         "fromNodeId": "n-faerun-delzimmer",
         "toNodeId": "n-faerun-nizhnyaya-strazha",
-        "distanceKm": 209,
-        "travelHours": 46.4,
+        "distanceKm": 172.1,
+        "travelHours": 38.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-249",
         "fromNodeId": "n-faerun-manshaka",
         "toNodeId": "n-faerun-tanluta",
-        "distanceKm": 457.5,
-        "travelHours": 101.7,
+        "distanceKm": 461.4,
+        "travelHours": 102.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-250",
         "fromNodeId": "n-faerun-teshburl",
         "toNodeId": "n-faerun-port-kastilyar",
-        "distanceKm": 517.9,
-        "travelHours": 115.1,
+        "distanceKm": 494.1,
+        "travelHours": 109.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-251",
         "fromNodeId": "n-faerun-port-kastilyar",
         "toNodeId": "n-faerun-mezro",
-        "distanceKm": 109.4,
-        "travelHours": 24.3,
+        "distanceKm": 107.6,
+        "travelHours": 23.9,
         "mode": "trail"
       },
       {
         "id": "e-faerun-252",
         "fromNodeId": "n-faerun-port-kastilyar",
         "toNodeId": "n-faerun-niranzuru",
-        "distanceKm": 112.2,
-        "travelHours": 24.9,
+        "distanceKm": 139.5,
+        "travelHours": 31,
         "mode": "trail"
       },
       {
         "id": "e-faerun-253",
         "fromNodeId": "n-faerun-mezro",
         "toNodeId": "n-faerun-ishau",
-        "distanceKm": 188.8,
-        "travelHours": 42,
+        "distanceKm": 188.7,
+        "travelHours": 41.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-254",
         "fromNodeId": "n-faerun-talagard",
         "toNodeId": "n-faerun-sammaresh",
-        "distanceKm": 522,
-        "travelHours": 116,
+        "distanceKm": 520.4,
+        "travelHours": 115.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-255",
         "fromNodeId": "n-faerun-sammaresh",
         "toNodeId": "n-faerun-mkhayrkhetel",
-        "distanceKm": 539.2,
-        "travelHours": 119.8,
+        "distanceKm": 537.1,
+        "travelHours": 119.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-256",
         "fromNodeId": "n-faerun-tanluta",
         "toNodeId": "n-faerun-tindar",
-        "distanceKm": 568.2,
-        "travelHours": 126.3,
+        "distanceKm": 571.1,
+        "travelHours": 126.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-257",
         "fromNodeId": "n-faerun-tindar",
         "toNodeId": "n-faerun-samargol",
-        "distanceKm": 151.4,
-        "travelHours": 33.6,
+        "distanceKm": 144.4,
+        "travelHours": 32.1,
         "mode": "trail"
       },
       {
         "id": "e-faerun-258",
         "fromNodeId": "n-faerun-mintarn",
         "toNodeId": "n-faerun-ditya-iidrasliya",
-        "distanceKm": 731.1,
-        "travelHours": 162.5,
+        "distanceKm": 675.2,
+        "travelHours": 150,
         "mode": "sea"
       },
       {
         "id": "e-faerun-259",
         "fromNodeId": "n-faerun-lashlokh",
         "toNodeId": "n-faerun-orim",
-        "distanceKm": 375.7,
-        "travelHours": 83.5,
+        "distanceKm": 376.8,
+        "travelHours": 83.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-260",
         "fromNodeId": "n-faerun-zheleznyy-master",
         "toNodeId": "n-faerun-luskan",
-        "distanceKm": 345.6,
-        "travelHours": 76.8,
+        "distanceKm": 344.7,
+        "travelHours": 76.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-261",
         "fromNodeId": "n-faerun-brin-shander",
         "toNodeId": "n-faerun-gauntlgrim",
-        "distanceKm": 155.4,
-        "travelHours": 34.5,
-        "mode": "trail"
+        "distanceKm": 184.1,
+        "travelHours": 40.9,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-262",
         "fromNodeId": "n-faerun-serebristaya-luna",
         "toNodeId": "n-faerun-lin-amaral",
-        "distanceKm": 206,
-        "travelHours": 45.8,
+        "distanceKm": 211.7,
+        "travelHours": 47,
         "mode": "sea"
       },
       {
         "id": "e-faerun-263",
         "fromNodeId": "n-faerun-sandabar",
         "toNodeId": "n-faerun-serebristaya-luna",
-        "distanceKm": 247.4,
-        "travelHours": 55,
+        "distanceKm": 230.9,
+        "travelHours": 51.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-264",
-        "fromNodeId": "n-faerun-mokh-fanan",
-        "toNodeId": "n-faerun-mif-ondat",
-        "distanceKm": 295.3,
-        "travelHours": 65.6,
+        "fromNodeId": "n-faerun-maram",
+        "toNodeId": "n-faerun-forkharn",
+        "distanceKm": 182.9,
+        "travelHours": 40.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-265",
-        "fromNodeId": "n-faerun-maram",
-        "toNodeId": "n-faerun-forkharn",
-        "distanceKm": 184.2,
-        "travelHours": 40.9,
+        "fromNodeId": "n-faerun-zal-dell",
+        "toNodeId": "n-faerun-ilinvur",
+        "distanceKm": 218.6,
+        "travelHours": 48.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-266",
-        "fromNodeId": "n-faerun-zal-dell",
-        "toNodeId": "n-faerun-ilinvur",
-        "distanceKm": 217.9,
-        "travelHours": 48.4,
+        "fromNodeId": "n-faerun-zheleznaya-shpora",
+        "toNodeId": "n-faerun-talagbar",
+        "distanceKm": 199.9,
+        "travelHours": 44.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-267",
-        "fromNodeId": "n-faerun-zheleznaya-shpora",
-        "toNodeId": "n-faerun-talagbar",
-        "distanceKm": 201.2,
-        "travelHours": 44.7,
+        "fromNodeId": "n-faerun-naug",
+        "toNodeId": "n-faerun-immilmar",
+        "distanceKm": 426.2,
+        "travelHours": 94.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-268",
-        "fromNodeId": "n-faerun-naug",
-        "toNodeId": "n-faerun-immilmar",
-        "distanceKm": 428.6,
-        "travelHours": 95.2,
+        "fromNodeId": "n-faerun-nesme",
+        "toNodeId": "n-faerun-serebristaya-luna",
+        "distanceKm": 234.5,
+        "travelHours": 52.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-269",
-        "fromNodeId": "n-faerun-nesme",
-        "toNodeId": "n-faerun-serebristaya-luna",
-        "distanceKm": 219.4,
-        "travelHours": 48.8,
+        "fromNodeId": "n-faerun-raverris",
+        "toNodeId": "n-faerun-mif-ondat",
+        "distanceKm": 174.1,
+        "travelHours": 38.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-270",
-        "fromNodeId": "n-faerun-mif-ondat",
-        "toNodeId": "n-faerun-belyy-rog",
-        "distanceKm": 83.3,
-        "travelHours": 18.5,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-pelarkh",
+        "toNodeId": "n-faerun-n-dzhast",
+        "distanceKm": 277.4,
+        "travelHours": 61.6,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-271",
-        "fromNodeId": "n-faerun-pelarkh",
-        "toNodeId": "n-faerun-n-dzhast",
-        "distanceKm": 272.4,
-        "travelHours": 60.5,
+        "fromNodeId": "n-faerun-sharband",
+        "toNodeId": "n-faerun-gauntlgrim",
+        "distanceKm": 170.5,
+        "travelHours": 37.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-272",
-        "fromNodeId": "n-faerun-sharband",
-        "toNodeId": "n-faerun-gauntlgrim",
-        "distanceKm": 172.9,
-        "travelHours": 38.4,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-tiister",
+        "toNodeId": "n-faerun-khalbarg",
+        "distanceKm": 92,
+        "travelHours": 20.4,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-273",
-        "fromNodeId": "n-faerun-tiister",
-        "toNodeId": "n-faerun-el-kharak",
-        "distanceKm": 77.1,
-        "travelHours": 17.1,
+        "fromNodeId": "n-faerun-geliogabal",
+        "toNodeId": "n-faerun-konets-trop",
+        "distanceKm": 0,
+        "travelHours": 0.1,
         "mode": "road"
       },
       {
         "id": "e-faerun-274",
-        "fromNodeId": "n-faerun-vallis",
-        "toNodeId": "n-faerun-geliogabal",
-        "distanceKm": 61.5,
-        "travelHours": 13.7,
-        "mode": "road"
+        "fromNodeId": "n-faerun-nevervinter",
+        "toNodeId": "n-faerun-luskan",
+        "distanceKm": 241,
+        "travelHours": 53.6,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-275",
-        "fromNodeId": "n-faerun-konets-trop",
-        "toNodeId": "n-faerun-praka",
-        "distanceKm": 71.6,
-        "travelHours": 15.9,
-        "mode": "road"
+        "fromNodeId": "n-faerun-gorod-teney",
+        "toNodeId": "n-faerun-belyy-rog",
+        "distanceKm": 292.2,
+        "travelHours": 64.9,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-276",
-        "fromNodeId": "n-faerun-nevervinter",
-        "toNodeId": "n-faerun-luskan",
-        "distanceKm": 237.7,
-        "travelHours": 52.8,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-277",
-        "fromNodeId": "n-faerun-gorod-teney",
-        "toNodeId": "n-faerun-evereska",
-        "distanceKm": 337.6,
-        "travelHours": 75,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-278",
         "fromNodeId": "n-faerun-padshiy-klinok",
         "toNodeId": "n-faerun-teshvey",
-        "distanceKm": 138.4,
-        "travelHours": 30.8,
+        "distanceKm": 140.7,
+        "travelHours": 31.3,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-279",
+        "id": "e-faerun-277",
         "fromNodeId": "n-faerun-mulmaster",
         "toNodeId": "n-faerun-zal-khilsfar",
         "distanceKm": 154.2,
@@ -5354,263 +5338,287 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-280",
+        "id": "e-faerun-278",
         "fromNodeId": "n-faerun-dozor-ilm",
-        "toNodeId": "n-faerun-lun-taros",
-        "distanceKm": 96.5,
-        "travelHours": 21.4,
+        "toNodeId": "n-faerun-utmer",
+        "distanceKm": 89.4,
+        "travelHours": 19.9,
         "mode": "trail"
       },
       {
-        "id": "e-faerun-281",
+        "id": "e-faerun-279",
         "fromNodeId": "n-faerun-llorkh",
         "toNodeId": "n-faerun-ksamuks",
-        "distanceKm": 293,
-        "travelHours": 65.1,
+        "distanceKm": 293.4,
+        "travelHours": 65.2,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-280",
+        "fromNodeId": "n-faerun-lavingur",
+        "toNodeId": "n-faerun-vallis",
+        "distanceKm": 255.4,
+        "travelHours": 56.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-281",
+        "fromNodeId": "n-faerun-dve-zvezdy",
+        "toNodeId": "n-faerun-surgey",
+        "distanceKm": 178.6,
+        "travelHours": 39.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-282",
-        "fromNodeId": "n-faerun-mif-dranor",
-        "toNodeId": "n-faerun-vunlar",
-        "distanceKm": 132.9,
-        "travelHours": 29.5,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-lundet",
+        "toNodeId": "n-faerun-orn",
+        "distanceKm": 324.4,
+        "travelHours": 72.1,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-283",
-        "fromNodeId": "n-faerun-lavingur",
-        "toNodeId": "n-faerun-voroniy-utes",
-        "distanceKm": 245,
-        "travelHours": 54.4,
+        "fromNodeId": "n-faerun-essembra",
+        "toNodeId": "n-faerun-mif-dranor",
+        "distanceKm": 204.5,
+        "travelHours": 45.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-284",
-        "fromNodeId": "n-faerun-surgey",
-        "toNodeId": "n-faerun-dve-zvezdy",
-        "distanceKm": 207.5,
-        "travelHours": 46.1,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-kharrou",
+        "toNodeId": "n-faerun-kalaunt",
+        "distanceKm": 136.9,
+        "travelHours": 30.4,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-285",
-        "fromNodeId": "n-faerun-ashabenford",
-        "toNodeId": "n-faerun-vysokaya-luna",
-        "distanceKm": 180.7,
-        "travelHours": 40.2,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-kalaunt",
+        "toNodeId": "n-faerun-voroniy-utes",
+        "distanceKm": 110.5,
+        "travelHours": 24.6,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-286",
-        "fromNodeId": "n-faerun-kharrou",
-        "toNodeId": "n-faerun-kalaunt",
-        "distanceKm": 172,
-        "travelHours": 38.2,
+        "fromNodeId": "n-faerun-fsant",
+        "toNodeId": "n-faerun-yeshelmaar",
+        "distanceKm": 193.2,
+        "travelHours": 42.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-287",
-        "fromNodeId": "n-faerun-tantras",
-        "toNodeId": "n-faerun-kalaunt",
-        "distanceKm": 106.9,
-        "travelHours": 23.8,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-gauros",
+        "toNodeId": "n-faerun-elebbar",
+        "distanceKm": 283,
+        "travelHours": 62.9,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-288",
-        "fromNodeId": "n-faerun-fsant",
-        "toNodeId": "n-faerun-yeshelmaar",
-        "distanceKm": 198.1,
-        "travelHours": 44,
+        "fromNodeId": "n-faerun-tilvertor",
+        "toNodeId": "n-faerun-vysokaya-luna",
+        "distanceKm": 260.3,
+        "travelHours": 57.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-289",
-        "fromNodeId": "n-faerun-gauros",
-        "toNodeId": "n-faerun-elebbar",
-        "distanceKm": 282.7,
-        "travelHours": 62.8,
+        "fromNodeId": "n-faerun-vysokaya-luna",
+        "toNodeId": "n-faerun-essembra",
+        "distanceKm": 247.5,
+        "travelHours": 55,
         "mode": "sea"
       },
       {
         "id": "e-faerun-290",
-        "fromNodeId": "n-faerun-tilvertor",
-        "toNodeId": "n-faerun-vysokaya-luna",
-        "distanceKm": 259.8,
-        "travelHours": 57.7,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-okhaun",
+        "toNodeId": "n-faerun-selgaunt",
+        "distanceKm": 157.7,
+        "travelHours": 35,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-291",
-        "fromNodeId": "n-faerun-okhaun",
-        "toNodeId": "n-faerun-selgaunt",
-        "distanceKm": 168.7,
-        "travelHours": 37.5,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-lirabar",
+        "toNodeId": "n-faerun-sarshel",
+        "distanceKm": 127,
+        "travelHours": 28.2,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-292",
-        "fromNodeId": "n-faerun-lirabar",
-        "toNodeId": "n-faerun-sarshel",
-        "distanceKm": 154,
-        "travelHours": 34.2,
+        "fromNodeId": "n-faerun-fent",
+        "toNodeId": "n-faerun-nayt",
+        "distanceKm": 149.9,
+        "travelHours": 33.3,
         "mode": "trail"
       },
       {
         "id": "e-faerun-293",
-        "fromNodeId": "n-faerun-fent",
-        "toNodeId": "n-faerun-nayt",
-        "distanceKm": 170.7,
-        "travelHours": 37.9,
+        "fromNodeId": "n-faerun-ditya-iidrasliya",
+        "toNodeId": "n-faerun-kaer-kalidir",
+        "distanceKm": 756.2,
+        "travelHours": 168,
         "mode": "sea"
       },
       {
         "id": "e-faerun-294",
-        "fromNodeId": "n-faerun-ditya-iidrasliya",
-        "toNodeId": "n-faerun-nevervinter",
-        "distanceKm": 736.9,
-        "travelHours": 163.8,
+        "fromNodeId": "n-faerun-orn",
+        "toNodeId": "n-faerun-khlutkhvar",
+        "distanceKm": 184.6,
+        "travelHours": 41,
         "mode": "sea"
       },
       {
         "id": "e-faerun-295",
-        "fromNodeId": "n-faerun-orn",
-        "toNodeId": "n-faerun-khlutkhvar",
-        "distanceKm": 161.1,
-        "travelHours": 35.8,
+        "fromNodeId": "n-faerun-prokampur",
+        "toNodeId": "n-faerun-voroniy-utes",
+        "distanceKm": 160.4,
+        "travelHours": 35.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-296",
         "fromNodeId": "n-faerun-subaar",
         "toNodeId": "n-faerun-triel",
-        "distanceKm": 244.8,
-        "travelHours": 54.4,
+        "distanceKm": 261.4,
+        "travelHours": 58.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-297",
-        "fromNodeId": "n-faerun-ellurel",
-        "toNodeId": "n-faerun-skornubel",
-        "distanceKm": 177.8,
-        "travelHours": 39.5,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-syuzeyl",
+        "toNodeId": "n-faerun-pros",
+        "distanceKm": 125.3,
+        "travelHours": 27.8,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-298",
-        "fromNodeId": "n-faerun-syuzeyl",
-        "toNodeId": "n-faerun-pros",
-        "distanceKm": 152,
-        "travelHours": 33.8,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-urlanspir",
+        "toNodeId": "n-faerun-zapadnye-vrata",
+        "distanceKm": 47.2,
+        "travelHours": 10.5,
+        "mode": "road"
       },
       {
         "id": "e-faerun-299",
         "fromNodeId": "n-faerun-saerlun",
         "toNodeId": "n-faerun-ordulin",
-        "distanceKm": 198.8,
-        "travelHours": 44.2,
+        "distanceKm": 199.7,
+        "travelHours": 44.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-300",
-        "fromNodeId": "n-faerun-pyarados",
-        "toNodeId": "n-faerun-elebbar",
-        "distanceKm": 213.1,
-        "travelHours": 47.4,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-urst",
+        "toNodeId": "n-faerun-ness",
+        "distanceKm": 125.9,
+        "travelHours": 28,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-301",
-        "fromNodeId": "n-faerun-mintarn",
-        "toNodeId": "n-faerun-levespin",
-        "distanceKm": 360.9,
-        "travelHours": 80.2,
+        "fromNodeId": "n-faerun-pyarados",
+        "toNodeId": "n-faerun-elebbar",
+        "distanceKm": 212.8,
+        "travelHours": 47.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-302",
-        "fromNodeId": "n-faerun-vrata-baldura",
-        "toNodeId": "n-faerun-velarr",
-        "distanceKm": 334,
-        "travelHours": 74.2,
+        "fromNodeId": "n-faerun-mintarn",
+        "toNodeId": "n-faerun-levespin",
+        "distanceKm": 385.2,
+        "travelHours": 85.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-303",
-        "fromNodeId": "n-faerun-asbravn",
-        "toNodeId": "n-faerun-isting",
-        "distanceKm": 142.1,
-        "travelHours": 31.6,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-vrata-baldura",
+        "toNodeId": "n-faerun-kendlkip",
+        "distanceKm": 239.1,
+        "travelHours": 53.1,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-304",
         "fromNodeId": "n-faerun-proskur",
         "toNodeId": "n-faerun-isting",
-        "distanceKm": 155.6,
-        "travelHours": 34.6,
+        "distanceKm": 137.6,
+        "travelHours": 30.6,
         "mode": "trail"
       },
       {
         "id": "e-faerun-305",
-        "fromNodeId": "n-faerun-zapadnye-vrata",
-        "toNodeId": "n-faerun-daerlun",
-        "distanceKm": 160.1,
-        "travelHours": 35.6,
+        "fromNodeId": "n-faerun-arkessar",
+        "toNodeId": "n-faerun-utrennyaya-zvezda",
+        "distanceKm": 261.7,
+        "travelHours": 58.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-306",
-        "fromNodeId": "n-faerun-ness",
-        "toNodeId": "n-faerun-urst",
-        "distanceKm": 155,
-        "travelHours": 34.4,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-glarondar",
+        "toNodeId": "n-faerun-tamor",
+        "distanceKm": 308.2,
+        "travelHours": 68.5,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-307",
-        "fromNodeId": "n-faerun-glarondar",
-        "toNodeId": "n-faerun-bezantur",
-        "distanceKm": 311.7,
-        "travelHours": 69.3,
+        "fromNodeId": "n-faerun-grinest",
+        "toNodeId": "n-faerun-berdask",
+        "distanceKm": 172.8,
+        "travelHours": 38.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-308",
-        "fromNodeId": "n-faerun-velarr",
-        "toNodeId": "n-faerun-kendlkip",
-        "distanceKm": 215.5,
-        "travelHours": 47.9,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-berdask",
+        "toNodeId": "n-faerun-irnaebor",
+        "distanceKm": 118.7,
+        "travelHours": 26.4,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-309",
-        "fromNodeId": "n-faerun-grinest",
-        "toNodeId": "n-faerun-berdask",
-        "distanceKm": 175,
-        "travelHours": 38.9,
-        "mode": "sea"
+        "fromNodeId": "n-faerun-irnaebor",
+        "toNodeId": "n-faerun-isting",
+        "distanceKm": 89.8,
+        "travelHours": 20,
+        "mode": "trail"
       },
       {
         "id": "e-faerun-310",
         "fromNodeId": "n-faerun-sedarsprok",
         "toNodeId": "n-faerun-saerlun",
-        "distanceKm": 311.3,
-        "travelHours": 69.2,
+        "distanceKm": 311.1,
+        "travelHours": 69.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-311",
         "fromNodeId": "n-faerun-utrennyaya-zvezda",
         "toNodeId": "n-faerun-alagon",
-        "distanceKm": 184.7,
-        "travelHours": 41,
+        "distanceKm": 195.5,
+        "travelHours": 43.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-312",
+        "fromNodeId": "n-faerun-kendlkip",
+        "toNodeId": "n-faerun-velarr",
+        "distanceKm": 214.9,
+        "travelHours": 47.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-313",
         "fromNodeId": "n-faerun-novyy-brin",
         "toNodeId": "n-faerun-nebesnyy-ostrog",
         "distanceKm": 124.2,
@@ -5618,15 +5626,15 @@
         "mode": "trail"
       },
       {
-        "id": "e-faerun-313",
+        "id": "e-faerun-314",
         "fromNodeId": "n-faerun-saltin",
         "toNodeId": "n-faerun-bezantur",
-        "distanceKm": 237.8,
-        "travelHours": 52.8,
+        "distanceKm": 235.3,
+        "travelHours": 52.3,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-314",
+        "id": "e-faerun-315",
         "fromNodeId": "n-faerun-nashkel",
         "toNodeId": "n-faerun-askatla",
         "distanceKm": 161.4,
@@ -5634,63 +5642,63 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-315",
-        "fromNodeId": "n-faerun-assam",
-        "toNodeId": "n-faerun-llorbaut",
-        "distanceKm": 263,
-        "travelHours": 58.4,
-        "mode": "sea"
-      },
-      {
         "id": "e-faerun-316",
-        "fromNodeId": "n-faerun-sunar",
-        "toNodeId": "n-faerun-nebesnyy-ostrog",
-        "distanceKm": 202.8,
-        "travelHours": 45.1,
+        "fromNodeId": "n-faerun-assam",
+        "toNodeId": "n-faerun-shalane",
+        "distanceKm": 268,
+        "travelHours": 59.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-317",
         "fromNodeId": "n-faerun-tamor",
         "toNodeId": "n-faerun-messermrar",
-        "distanceKm": 221.3,
-        "travelHours": 49.2,
+        "distanceKm": 230.4,
+        "travelHours": 51.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-318",
         "fromNodeId": "n-faerun-morn",
         "toNodeId": "n-faerun-kaer-korvel",
-        "distanceKm": 336.7,
-        "travelHours": 74.8,
+        "distanceKm": 350,
+        "travelHours": 77.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-319",
         "fromNodeId": "n-faerun-skald",
         "toNodeId": "n-faerun-nerdolit",
-        "distanceKm": 294.8,
-        "travelHours": 65.5,
+        "distanceKm": 294.1,
+        "travelHours": 65.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-320",
         "fromNodeId": "n-faerun-imneskar",
         "toNodeId": "n-faerun-krimmor",
-        "distanceKm": 127,
-        "travelHours": 28.2,
+        "distanceKm": 125.6,
+        "travelHours": 27.9,
         "mode": "trail"
       },
       {
         "id": "e-faerun-321",
         "fromNodeId": "n-faerun-drak-ur",
         "toNodeId": "n-faerun-brest",
-        "distanceKm": 195.8,
-        "travelHours": 43.5,
+        "distanceKm": 193.7,
+        "travelHours": 43,
         "mode": "sea"
       },
       {
         "id": "e-faerun-322",
+        "fromNodeId": "n-faerun-oslin",
+        "toNodeId": "n-faerun-sunar",
+        "distanceKm": 337.2,
+        "travelHours": 74.9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-323",
         "fromNodeId": "n-faerun-murann",
         "toNodeId": "n-faerun-purskal",
         "distanceKm": 178.6,
@@ -5698,123 +5706,115 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-323",
+        "id": "e-faerun-324",
         "fromNodeId": "n-faerun-dunarim",
         "toNodeId": "n-faerun-shalane",
-        "distanceKm": 255.9,
-        "travelHours": 56.9,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-324",
-        "fromNodeId": "n-faerun-ormpetarr",
-        "toNodeId": "n-faerun-khlondet",
-        "distanceKm": 259.2,
-        "travelHours": 57.6,
+        "distanceKm": 257.6,
+        "travelHours": 57.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-325",
-        "fromNodeId": "n-faerun-metos",
-        "toNodeId": "n-faerun-luskek",
-        "distanceKm": 249.4,
-        "travelHours": 55.4,
+        "fromNodeId": "n-faerun-ormpetarr",
+        "toNodeId": "n-faerun-khlondet",
+        "distanceKm": 262.3,
+        "travelHours": 58.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-326",
-        "fromNodeId": "n-faerun-dkherad-gimar",
-        "toNodeId": "n-faerun-nerdolit",
-        "distanceKm": 258.7,
-        "travelHours": 57.5,
+        "fromNodeId": "n-faerun-metos",
+        "toNodeId": "n-faerun-luskek",
+        "distanceKm": 271.2,
+        "travelHours": 60.3,
         "mode": "sea"
       },
       {
         "id": "e-faerun-327",
-        "fromNodeId": "n-faerun-geldaneg",
-        "toNodeId": "n-faerun-ungalassa",
-        "distanceKm": 220.8,
-        "travelHours": 49.1,
+        "fromNodeId": "n-faerun-dkherad-gimar",
+        "toNodeId": "n-faerun-nerdolit",
+        "distanceKm": 263.1,
+        "travelHours": 58.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-328",
-        "fromNodeId": "n-faerun-solnechnyy-gorod",
-        "toNodeId": "n-faerun-tilvur",
-        "distanceKm": 209.8,
-        "travelHours": 46.6,
+        "fromNodeId": "n-faerun-geldaneg",
+        "toNodeId": "n-faerun-ungalassa",
+        "distanceKm": 219.2,
+        "travelHours": 48.7,
         "mode": "sea"
       },
       {
         "id": "e-faerun-329",
-        "fromNodeId": "n-faerun-vechnyy",
-        "toNodeId": "n-faerun-balanismar",
-        "distanceKm": 107.2,
-        "travelHours": 23.8,
-        "mode": "trail"
-      },
-      {
-        "id": "e-faerun-330",
-        "fromNodeId": "n-faerun-nemesser",
-        "toNodeId": "n-faerun-irikhong",
-        "distanceKm": 310.2,
-        "travelHours": 68.9,
+        "fromNodeId": "n-faerun-solnechnyy-gorod",
+        "toNodeId": "n-faerun-darromar",
+        "distanceKm": 198.6,
+        "travelHours": 44.1,
         "mode": "sea"
       },
       {
+        "id": "e-faerun-330",
+        "fromNodeId": "n-faerun-vechnyy",
+        "toNodeId": "n-faerun-balanismar",
+        "distanceKm": 107.7,
+        "travelHours": 23.9,
+        "mode": "trail"
+      },
+      {
         "id": "e-faerun-331",
-        "fromNodeId": "n-faerun-zazesspur",
-        "toNodeId": "n-faerun-finibrand",
-        "distanceKm": 265.3,
-        "travelHours": 59,
+        "fromNodeId": "n-faerun-nemesser",
+        "toNodeId": "n-faerun-irikhong",
+        "distanceKm": 312.5,
+        "travelHours": 69.4,
         "mode": "sea"
       },
       {
         "id": "e-faerun-332",
-        "fromNodeId": "n-faerun-anderkhov",
-        "toNodeId": "n-faerun-vechnyy",
-        "distanceKm": 142.8,
-        "travelHours": 31.7,
-        "mode": "trail"
+        "fromNodeId": "n-faerun-rubezh",
+        "toNodeId": "n-faerun-solnechnyy-gorod",
+        "distanceKm": 231.8,
+        "travelHours": 51.5,
+        "mode": "sea"
       },
       {
         "id": "e-faerun-333",
+        "fromNodeId": "n-faerun-anderkhov",
+        "toNodeId": "n-faerun-vechnyy",
+        "distanceKm": 142.9,
+        "travelHours": 31.8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-faerun-334",
         "fromNodeId": "n-faerun-ankkhapur",
         "toNodeId": "n-faerun-yen",
-        "distanceKm": 337.7,
+        "distanceKm": 337.3,
         "travelHours": 75,
         "mode": "sea"
       },
       {
-        "id": "e-faerun-334",
+        "id": "e-faerun-335",
         "fromNodeId": "n-faerun-innarlit",
         "toNodeId": "n-faerun-ormpetarr",
-        "distanceKm": 311.2,
-        "travelHours": 69.2,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-335",
-        "fromNodeId": "n-faerun-torsh",
-        "toNodeId": "n-faerun-innarlit",
-        "distanceKm": 421.6,
-        "travelHours": 93.7,
+        "distanceKm": 308.3,
+        "travelHours": 68.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-336",
-        "fromNodeId": "n-faerun-tilvur",
-        "toNodeId": "n-faerun-kelgar",
-        "distanceKm": 175.2,
-        "travelHours": 38.9,
+        "fromNodeId": "n-faerun-torsh",
+        "toNodeId": "n-faerun-innarlit",
+        "distanceKm": 420.7,
+        "travelHours": 93.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-337",
         "fromNodeId": "n-faerun-mintar",
         "toNodeId": "n-faerun-balanismar",
-        "distanceKm": 339.8,
-        "travelHours": 75.5,
+        "distanceKm": 340.5,
+        "travelHours": 75.7,
         "mode": "sea"
       },
       {
@@ -5827,38 +5827,46 @@
       },
       {
         "id": "e-faerun-339",
-        "fromNodeId": "n-faerun-nizhnyaya-strazha",
-        "toNodeId": "n-faerun-elfiyskiy-dozor",
-        "distanceKm": 600.3,
-        "travelHours": 133.4,
+        "fromNodeId": "n-faerun-kelgar",
+        "toNodeId": "n-faerun-tilvur",
+        "distanceKm": 175.2,
+        "travelHours": 38.9,
         "mode": "sea"
       },
       {
         "id": "e-faerun-340",
-        "fromNodeId": "n-faerun-teshburl",
-        "toNodeId": "n-faerun-memnor",
-        "distanceKm": 216.8,
-        "travelHours": 48.2,
+        "fromNodeId": "n-faerun-nizhnyaya-strazha",
+        "toNodeId": "n-faerun-elfiyskiy-dozor",
+        "distanceKm": 605.5,
+        "travelHours": 134.6,
         "mode": "sea"
       },
       {
         "id": "e-faerun-341",
-        "fromNodeId": "n-faerun-manshaka",
-        "toNodeId": "n-faerun-kelgar",
-        "distanceKm": 248.5,
-        "travelHours": 55.2,
+        "fromNodeId": "n-faerun-teshburl",
+        "toNodeId": "n-faerun-memnor",
+        "distanceKm": 189.5,
+        "travelHours": 42.1,
         "mode": "sea"
       },
       {
         "id": "e-faerun-342",
-        "fromNodeId": "n-faerun-volotamp",
-        "toNodeId": "n-faerun-shamedar",
-        "distanceKm": 203.7,
-        "travelHours": 45.3,
+        "fromNodeId": "n-faerun-manshaka",
+        "toNodeId": "n-faerun-volotamp",
+        "distanceKm": 234.9,
+        "travelHours": 52.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-343",
+        "fromNodeId": "n-faerun-volotamp",
+        "toNodeId": "n-faerun-shamedar",
+        "distanceKm": 219.1,
+        "travelHours": 48.7,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-344",
         "fromNodeId": "n-faerun-niranzuru",
         "toNodeId": "n-faerun-mezro",
         "distanceKm": 217.2,
@@ -5866,83 +5874,83 @@
         "mode": "sea"
       },
       {
-        "id": "e-faerun-344",
+        "id": "e-faerun-345",
         "fromNodeId": "n-faerun-ishau",
         "toNodeId": "n-faerun-port-kastilyar",
-        "distanceKm": 293.8,
-        "travelHours": 65.3,
-        "mode": "sea"
-      },
-      {
-        "id": "e-faerun-345",
-        "fromNodeId": "n-faerun-sammaresh",
-        "toNodeId": "n-faerun-sheyrgalar",
-        "distanceKm": 527.3,
-        "travelHours": 117.2,
+        "distanceKm": 278.9,
+        "travelHours": 62,
         "mode": "sea"
       },
       {
         "id": "e-faerun-346",
-        "fromNodeId": "n-faerun-elfiyskiy-dozor",
-        "toNodeId": "n-faerun-marrlit",
-        "distanceKm": 281.9,
-        "travelHours": 62.6,
+        "fromNodeId": "n-faerun-sammaresh",
+        "toNodeId": "n-faerun-sheyrgalar",
+        "distanceKm": 530.3,
+        "travelHours": 117.8,
         "mode": "sea"
       },
       {
         "id": "e-faerun-347",
-        "fromNodeId": "n-faerun-tanluta",
-        "toNodeId": "n-faerun-volotamp",
-        "distanceKm": 483.5,
-        "travelHours": 107.4,
+        "fromNodeId": "n-faerun-elfiyskiy-dozor",
+        "toNodeId": "n-faerun-marrlit",
+        "distanceKm": 275.4,
+        "travelHours": 61.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-348",
-        "fromNodeId": "n-faerun-talagard",
-        "toNodeId": "n-faerun-framt",
-        "distanceKm": 274.3,
-        "travelHours": 61,
+        "fromNodeId": "n-faerun-tanluta",
+        "toNodeId": "n-faerun-volotamp",
+        "distanceKm": 487.1,
+        "travelHours": 108.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-349",
-        "fromNodeId": "n-faerun-nagkh",
+        "fromNodeId": "n-faerun-talagard",
         "toNodeId": "n-faerun-framt",
-        "distanceKm": 357.7,
-        "travelHours": 79.5,
+        "distanceKm": 275.4,
+        "travelHours": 61.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-350",
-        "fromNodeId": "n-faerun-kherar",
-        "toNodeId": "n-faerun-retild",
-        "distanceKm": 369.1,
-        "travelHours": 82,
+        "fromNodeId": "n-faerun-nagkh",
+        "toNodeId": "n-faerun-framt",
+        "distanceKm": 357.8,
+        "travelHours": 79.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-351",
-        "fromNodeId": "n-faerun-samargol",
-        "toNodeId": "n-faerun-ishau",
-        "distanceKm": 632.5,
-        "travelHours": 140.6,
+        "fromNodeId": "n-faerun-kherar",
+        "toNodeId": "n-faerun-retild",
+        "distanceKm": 362.2,
+        "travelHours": 80.5,
         "mode": "sea"
       },
       {
         "id": "e-faerun-352",
-        "fromNodeId": "n-faerun-mkhayrkhetel",
-        "toNodeId": "n-faerun-tanluta",
-        "distanceKm": 575.4,
-        "travelHours": 127.9,
+        "fromNodeId": "n-faerun-samargol",
+        "toNodeId": "n-faerun-ishau",
+        "distanceKm": 604.1,
+        "travelHours": 134.2,
         "mode": "sea"
       },
       {
         "id": "e-faerun-353",
+        "fromNodeId": "n-faerun-mkhayrkhetel",
+        "toNodeId": "n-faerun-tanluta",
+        "distanceKm": 575,
+        "travelHours": 127.8,
+        "mode": "sea"
+      },
+      {
+        "id": "e-faerun-354",
         "fromNodeId": "n-faerun-khalagard",
         "toNodeId": "n-faerun-talagard",
-        "distanceKm": 379.4,
-        "travelHours": 84.3,
+        "distanceKm": 380.9,
+        "travelHours": 84.6,
         "mode": "sea"
       }
     ],

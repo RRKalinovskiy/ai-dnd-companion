@@ -10,30 +10,46 @@
     "filtered": {
       "regionsOrSeas": 3,
       "waterPoints": 6
-    }
+    },
+    "markerPlacement": "centered below label; +12px",
+    "matchedLabelBoxes": 218,
+    "manualVisualPoints": 41,
+    "positionedFromLabelBoxes": 218
   },
   "settlements": [
     {
       "id": "faerun-lashlokh",
       "nameRu": "Лашлох",
       "nameEn": "",
-      "x": 1556,
-      "y": 80,
+      "x": 1555.5,
+      "y": 101,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Лашлох"
+      "sourceLabel": "Лашлох",
+      "labelBox": [
+        1520,
+        70,
+        1591,
+        89
+      ]
     },
     {
       "id": "faerun-zheleznyy-master",
       "nameRu": "Железный Мастер",
       "nameEn": "",
       "x": 221,
-      "y": 105,
+      "y": 127,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Железный"
+      "sourceLabel": "Железный",
+      "labelBox": [
+        181,
+        95,
+        261,
+        115
+      ]
     },
     {
       "id": "faerun-brin-shander",
@@ -51,44 +67,68 @@
       "nameRu": "Мирабар",
       "nameEn": "Mirabar",
       "x": 616,
-      "y": 123,
+      "y": 148,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.95,
-      "sourceLabel": "Мирабар"
+      "sourceLabel": "Мирабар",
+      "labelBox": [
+        580,
+        110,
+        652,
+        136
+      ]
     },
     {
       "id": "faerun-serebristaya-luna",
       "nameRu": "Серебристая Луна",
       "nameEn": "Silverymoon",
-      "x": 985,
-      "y": 180,
+      "x": 997,
+      "y": 204,
       "kind": "capital",
       "ref": "ref-walled-city",
       "confidence": 0.9,
-      "sourceLabel": "Серебристая / Луна"
+      "sourceLabel": "Серебристая / Луна",
+      "labelBox": [
+        974,
+        168,
+        1020,
+        192
+      ]
     },
     {
       "id": "faerun-sandabar",
       "nameRu": "Сандабар",
       "nameEn": "Sundabar",
       "x": 1164,
-      "y": 161,
+      "y": 186,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.85,
-      "sourceLabel": "Сандабар"
+      "sourceLabel": "Сандабар",
+      "labelBox": [
+        1126,
+        148,
+        1202,
+        174
+      ]
     },
     {
       "id": "faerun-askor",
       "nameRu": "Аскор",
       "nameEn": "",
-      "x": 1396,
-      "y": 116,
+      "x": 1396.5,
+      "y": 140,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Аскр"
+      "sourceLabel": "Аскр",
+      "labelBox": [
+        1371,
+        103,
+        1422,
+        128
+      ]
     },
     {
       "id": "faerun-mokh-fanan",
@@ -105,309 +145,477 @@
       "id": "faerun-maram",
       "nameRu": "Марам",
       "nameEn": "Maram",
-      "x": 2306,
-      "y": 130,
+      "x": 2305.5,
+      "y": 157,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.85,
-      "sourceLabel": "Марам"
+      "sourceLabel": "Марам",
+      "labelBox": [
+        2269,
+        114,
+        2342,
+        145
+      ]
     },
     {
       "id": "faerun-ilinvur",
       "nameRu": "Илинвур",
       "nameEn": "",
       "x": 2325,
-      "y": 192,
+      "y": 217,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Ишнвур"
+      "sourceLabel": "Ишнвур",
+      "labelBox": [
+        2290,
+        180,
+        2360,
+        205
+      ]
     },
     {
       "id": "faerun-zal-dell",
       "nameRu": "Зал Делл",
       "nameEn": "",
-      "x": 2470,
-      "y": 125,
+      "x": 2453,
+      "y": 118,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.7,
-      "sourceLabel": "Зал / Делл"
+      "sourceLabel": "Зал / Делл",
+      "labelBox": [
+        2430,
+        69,
+        2476,
+        106
+      ]
     },
     {
       "id": "faerun-talagbar",
       "nameRu": "Талагбар",
       "nameEn": "",
-      "x": 2666,
-      "y": 192,
+      "x": 2665.5,
+      "y": 218,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Талагбар"
+      "sourceLabel": "Талагбар",
+      "labelBox": [
+        2627,
+        179,
+        2704,
+        206
+      ]
     },
     {
       "id": "faerun-palishchuk",
       "nameRu": "Палищук",
       "nameEn": "",
-      "x": 2690,
-      "y": 134,
+      "x": 2689.5,
+      "y": 158,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.8,
-      "sourceLabel": "Палнщув"
+      "sourceLabel": "Палнщув",
+      "labelBox": [
+        2651,
+        121,
+        2728,
+        146
+      ]
     },
     {
       "id": "faerun-zheleznaya-shpora",
       "nameRu": "Железная шпора",
       "nameEn": "",
       "x": 2807,
-      "y": 151,
+      "y": 183,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Железная шпора"
+      "sourceLabel": "Железная шпора",
+      "labelBox": [
+        2769,
+        131,
+        2845,
+        171
+      ]
     },
     {
       "id": "faerun-palets-slushatelya",
       "nameRu": "Палец Слушателя",
       "nameEn": "",
-      "x": 3292,
-      "y": 158,
+      "x": 3292.5,
+      "y": 187,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Палец / Слушателя"
+      "sourceLabel": "Палец / Слушателя",
+      "labelBox": [
+        3251,
+        141,
+        3334,
+        175
+      ]
     },
     {
       "id": "faerun-naug",
       "nameRu": "Науг",
       "nameEn": "",
-      "x": 3850,
-      "y": 132,
+      "x": 3849.5,
+      "y": 159,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Науд"
+      "sourceLabel": "Науд",
+      "labelBox": [
+        3822,
+        118,
+        3877,
+        147
+      ]
     },
     {
       "id": "faerun-khandelskiy-kamen",
       "nameRu": "Хандельский камень",
       "nameEn": "",
       "x": 259,
-      "y": 217,
+      "y": 245,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Хандельский камень"
+      "sourceLabel": "Хандельский камень",
+      "labelBox": [
+        211,
+        201,
+        307,
+        233
+      ]
     },
     {
       "id": "faerun-luskan",
       "nameRu": "Лускан",
       "nameEn": "Luskan",
       "x": 414,
-      "y": 274,
+      "y": 295,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.95,
-      "sourceLabel": "Дускан"
+      "sourceLabel": "Дускан",
+      "labelBox": [
+        385,
+        265,
+        443,
+        283
+      ]
     },
     {
       "id": "faerun-gauntlgrim",
       "nameRu": "Гаунтлгрим",
       "nameEn": "Gauntlgrym",
-      "x": 560,
-      "y": 216,
+      "x": 559.5,
+      "y": 239,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Гаунгшрим"
+      "sourceLabel": "Гаунгшрим",
+      "labelBox": [
+        520,
+        206,
+        599,
+        227
+      ]
     },
     {
       "id": "faerun-nesme",
       "nameRu": "Несме",
       "nameEn": "Nesmé",
       "x": 833,
-      "y": 231,
+      "y": 253,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Несме"
+      "sourceLabel": "Несме",
+      "labelBox": [
+        807,
+        221,
+        859,
+        241
+      ]
     },
     {
       "id": "faerun-everlund",
       "nameRu": "Эверлунд",
       "nameEn": "Everlund",
-      "x": 1014,
-      "y": 274,
+      "x": 1014.5,
+      "y": 301,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Эверлунд"
+      "sourceLabel": "Эверлунд",
+      "labelBox": [
+        976,
+        260,
+        1053,
+        289
+      ]
     },
     {
       "id": "faerun-mif-ondat",
       "nameRu": "Миф Ондат",
       "nameEn": "",
-      "x": 1900,
-      "y": 265,
+      "x": 2014.5,
+      "y": 251,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Миф / Ондаг"
+      "sourceLabel": "Миф / Ондаг",
+      "labelBox": [
+        1990,
+        202,
+        2039,
+        239
+      ]
     },
     {
       "id": "faerun-raverris",
       "nameRu": "Раверрис",
       "nameEn": "",
-      "x": 1902,
-      "y": 289,
+      "x": 1902.5,
+      "y": 313,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Равсррнс"
+      "sourceLabel": "Равсррнс",
+      "labelBox": [
+        1867,
+        277,
+        1938,
+        301
+      ]
     },
     {
       "id": "faerun-forkharn",
       "nameRu": "Форхарн",
       "nameEn": "",
       "x": 2200,
-      "y": 216,
+      "y": 242,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Форхарн"
+      "sourceLabel": "Форхарн",
+      "labelBox": [
+        2156,
+        202,
+        2244,
+        230
+      ]
     },
     {
       "id": "faerun-darmshel",
       "nameRu": "Дармшел",
       "nameEn": "",
-      "x": 2570,
-      "y": 297,
+      "x": 2652.5,
+      "y": 325,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Дармшел Шеревал"
+      "sourceLabel": "Дармшел Шеревал",
+      "labelBox": [
+        2591,
+        251,
+        2714,
+        313
+      ]
     },
     {
       "id": "faerun-telos",
       "nameRu": "Телос",
       "nameEn": "",
       "x": 2578,
-      "y": 208,
+      "y": 232,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Телос"
+      "sourceLabel": "Телос",
+      "labelBox": [
+        2552,
+        196,
+        2604,
+        220
+      ]
     },
     {
       "id": "faerun-pelarkh",
       "nameRu": "Пеларх",
       "nameEn": "",
-      "x": 3174,
-      "y": 235,
+      "x": 3173.5,
+      "y": 278,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": " Пеларх Долгий Путь"
+      "sourceLabel": " Пеларх Долгий Путь",
+      "labelBox": [
+        3123,
+        204,
+        3224,
+        266
+      ]
     },
     {
       "id": "faerun-n-dzhast",
       "nameRu": "Н-Джаст",
       "nameEn": "",
       "x": 3371,
-      "y": 213,
+      "y": 235,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "НДжаст"
+      "sourceLabel": "НДжаст",
+      "labelBox": [
+        3337,
+        203,
+        3405,
+        223
+      ]
     },
     {
       "id": "faerun-bildubaris",
       "nameRu": "Бильдубарис",
       "nameEn": "",
       "x": 3424,
-      "y": 247,
+      "y": 269,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Бнльдубарна"
+      "sourceLabel": "Бнльдубарна",
+      "labelBox": [
+        3377,
+        237,
+        3471,
+        257
+      ]
     },
     {
       "id": "faerun-immilmar",
       "nameRu": "Иммилмар",
       "nameEn": "Immilmar",
-      "x": 3574,
-      "y": 284,
+      "x": 3573.5,
+      "y": 307,
       "kind": "capital",
       "ref": "ref-walled-city",
       "confidence": 0.9,
-      "sourceLabel": "Иммилмар"
+      "sourceLabel": "Иммилмар",
+      "labelBox": [
+        3534,
+        274,
+        3613,
+        295
+      ]
     },
     {
       "id": "faerun-muishtan",
       "nameRu": "Муиштан",
       "nameEn": "",
       "x": 3694,
-      "y": 270,
+      "y": 294,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.8,
-      "sourceLabel": "Мушнан"
+      "sourceLabel": "Мушнан",
+      "labelBox": [
+        3658,
+        258,
+        3730,
+        282
+      ]
     },
     {
       "id": "faerun-sharband",
       "nameRu": "Шарбанд",
       "nameEn": "",
       "x": 582,
-      "y": 346,
+      "y": 367,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Шарбанд"
+      "sourceLabel": "Шарбанд",
+      "labelBox": [
+        547,
+        337,
+        617,
+        355
+      ]
     },
     {
       "id": "faerun-dlinnoe-selo",
       "nameRu": "Длинное Село",
       "nameEn": "",
-      "x": 640,
-      "y": 300,
+      "x": 652.5,
+      "y": 319,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Диннное"
+      "sourceLabel": "Диннное",
+      "labelBox": [
+        624,
+        290,
+        681,
+        307
+      ]
     },
     {
       "id": "faerun-lin-amaral",
       "nameRu": "Лин Амарал",
       "nameEn": "",
-      "x": 940,
-      "y": 330,
+      "x": 909.5,
+      "y": 337,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Амарат"
+      "sourceLabel": "Амарат",
+      "labelBox": [
+        879,
+        301,
+        940,
+        325
+      ]
     },
     {
       "id": "faerun-ksamuks",
       "nameRu": "Ксамукс",
       "nameEn": "",
-      "x": 1164,
-      "y": 329,
+      "x": 1163.5,
+      "y": 353,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Ксамукс"
+      "sourceLabel": "Ксамукс",
+      "labelBox": [
+        1131,
+        317,
+        1196,
+        341
+      ]
     },
     {
       "id": "faerun-orim",
       "nameRu": "Орим",
       "nameEn": "",
       "x": 1472,
-      "y": 353,
+      "y": 375,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Орим"
+      "sourceLabel": "Орим",
+      "labelBox": [
+        1451,
+        343,
+        1493,
+        363
+      ]
     },
     {
       "id": "faerun-belyy-rog",
@@ -425,33 +633,51 @@
       "nameRu": "Флан",
       "nameEn": "Phlan",
       "x": 2293,
-      "y": 353,
+      "y": 373,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.9,
-      "sourceLabel": "Флан"
+      "sourceLabel": "Флан",
+      "labelBox": [
+        2273,
+        345,
+        2313,
+        361
+      ]
     },
     {
       "id": "faerun-melvaunt",
       "nameRu": "Мелваунт",
       "nameEn": "Melvaunt",
-      "x": 2366,
-      "y": 354,
+      "x": 2366.5,
+      "y": 377,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.9,
-      "sourceLabel": "Мепваунт"
+      "sourceLabel": "Мепваунт",
+      "labelBox": [
+        2330,
+        344,
+        2403,
+        365
+      ]
     },
     {
       "id": "faerun-sentna",
       "nameRu": "Сентна",
       "nameEn": "",
       "x": 2421,
-      "y": 371,
+      "y": 393,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Сентна"
+      "sourceLabel": "Сентна",
+      "labelBox": [
+        2393,
+        361,
+        2449,
+        381
+      ]
     },
     {
       "id": "faerun-tiister",
@@ -480,11 +706,17 @@
       "nameRu": "Халбарг",
       "nameEn": "",
       "x": 2477,
-      "y": 325,
+      "y": 350,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Халбарг"
+      "sourceLabel": "Халбарг",
+      "labelBox": [
+        2444,
+        312,
+        2510,
+        338
+      ]
     },
     {
       "id": "faerun-zal-khilsfar",
@@ -502,165 +734,255 @@
       "nameRu": "Валлис",
       "nameEn": "",
       "x": 2740,
-      "y": 362,
+      "y": 386,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Валлс"
+      "sourceLabel": "Валлс",
+      "labelBox": [
+        2708,
+        350,
+        2772,
+        374
+      ]
     },
     {
       "id": "faerun-praka",
       "nameRu": "Прака",
       "nameEn": "",
-      "x": 2750,
-      "y": 365,
+      "x": 2849,
+      "y": 369,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2791,
+        273,
+        2907,
+        357
+      ]
     },
     {
       "id": "faerun-geliogabal",
       "nameRu": "Гелиогабал",
       "nameEn": "",
-      "x": 2760,
-      "y": 320,
+      "x": 2849,
+      "y": 369,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Гелногабал Конец троп Прака"
+      "sourceLabel": "Гелногабал Конец троп Прака",
+      "labelBox": [
+        2791,
+        273,
+        2907,
+        357
+      ]
     },
     {
       "id": "faerun-konets-trop",
       "nameRu": "Конец троп",
       "nameEn": "",
-      "x": 2790,
-      "y": 330,
+      "x": 2849,
+      "y": 369,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2791,
+        273,
+        2907,
+        357
+      ]
     },
     {
       "id": "faerun-shandaular",
       "nameRu": "Шандаулар",
       "nameEn": "",
-      "x": 3428,
-      "y": 344,
+      "x": 3428.5,
+      "y": 370,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Шандаулар"
+      "sourceLabel": "Шандаулар",
+      "labelBox": [
+        3385,
+        331,
+        3472,
+        358
+      ]
     },
     {
       "id": "faerun-kront",
       "nameRu": "Кронт",
       "nameEn": "",
       "x": 3438,
-      "y": 392,
+      "y": 416,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Кронт"
+      "sourceLabel": "Кронт",
+      "labelBox": [
+        3412,
+        380,
+        3464,
+        404
+      ]
     },
     {
       "id": "faerun-nevervinter",
       "nameRu": "Невервинтер",
       "nameEn": "Neverwinter",
-      "x": 486,
-      "y": 439,
+      "x": 485.5,
+      "y": 463,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.95,
-      "sourceLabel": "Невервинтер"
+      "sourceLabel": "Невервинтер",
+      "labelBox": [
+        437,
+        427,
+        534,
+        451
+      ]
     },
     {
       "id": "faerun-tribor",
       "nameRu": "Трибор",
       "nameEn": "Triboar",
       "x": 730,
-      "y": 443,
+      "y": 468,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Трибор"
+      "sourceLabel": "Трибор",
+      "labelBox": [
+        700,
+        430,
+        760,
+        456
+      ]
     },
     {
       "id": "faerun-yarkoe-oko",
       "nameRu": "Яркое Око",
       "nameEn": "",
       "x": 874,
-      "y": 453,
+      "y": 483,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Яркое Око"
+      "sourceLabel": "Яркое Око",
+      "labelBox": [
+        849,
+        435,
+        899,
+        471
+      ]
     },
     {
       "id": "faerun-gorod-teney",
       "nameRu": "Город Теней",
       "nameEn": "City of Shade",
-      "x": 1700,
-      "y": 480,
+      "x": 1787,
+      "y": 499,
       "kind": "city",
       "ref": "ref-town",
       "confidence": 0.7,
-      "sourceLabel": "Тород"
+      "sourceLabel": "Тород",
+      "labelBox": [
+        1759,
+        445,
+        1815,
+        487
+      ]
     },
     {
       "id": "faerun-padshiy-klinok",
       "nameRu": "Падший Клинок",
       "nameEn": "",
-      "x": 2026,
-      "y": 452,
+      "x": 2025.5,
+      "y": 481,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Падшнн Кшннов"
+      "sourceLabel": "Падшнн Кшннов",
+      "labelBox": [
+        1994,
+        434,
+        2057,
+        469
+      ]
     },
     {
       "id": "faerun-vunlar",
       "nameRu": "Вунлар",
       "nameEn": "",
       "x": 2110,
-      "y": 477,
+      "y": 502,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Вунлар"
+      "sourceLabel": "Вунлар",
+      "labelBox": [
+        2080,
+        464,
+        2140,
+        490
+      ]
     },
     {
       "id": "faerun-teshvey",
       "nameRu": "Тешвей",
       "nameEn": "Teshwave",
       "x": 2126,
-      "y": 440,
+      "y": 461,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Тешвей"
+      "sourceLabel": "Тешвей",
+      "labelBox": [
+        2097,
+        431,
+        2155,
+        449
+      ]
     },
     {
       "id": "faerun-yulash",
       "nameRu": "Юлаш",
       "nameEn": "Yulash",
       "x": 2206,
-      "y": 444,
+      "y": 465,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.85,
-      "sourceLabel": "Юлаш"
+      "sourceLabel": "Юлаш",
+      "labelBox": [
+        2181,
+        435,
+        2231,
+        453
+      ]
     },
     {
       "id": "faerun-khilsfar",
       "nameRu": "Хилсфар",
       "nameEn": "Hillsfar",
-      "x": 2288,
-      "y": 452,
+      "x": 2287.5,
+      "y": 477,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.9,
-      "sourceLabel": "Хилсфар"
+      "sourceLabel": "Хилсфар",
+      "labelBox": [
+        2251,
+        439,
+        2324,
+        465
+      ]
     },
     {
       "id": "faerun-mulmaster",
@@ -677,100 +999,154 @@
       "id": "faerun-dozor-ilm",
       "nameRu": "Дозор Илм",
       "nameEn": "",
-      "x": 2996,
-      "y": 473,
+      "x": 2996.5,
+      "y": 493,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Дозор"
+      "sourceLabel": "Дозор",
+      "labelBox": [
+        2972,
+        454,
+        3021,
+        481
+      ]
     },
     {
       "id": "faerun-glinokame",
       "nameRu": "Глинокамье",
       "nameEn": "",
       "x": 3359,
-      "y": 437,
+      "y": 457,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Глннокамье"
+      "sourceLabel": "Глннокамье",
+      "labelBox": [
+        3316,
+        429,
+        3402,
+        445
+      ]
     },
     {
       "id": "faerun-mulsantir",
       "nameRu": "Мульсантир",
       "nameEn": "Mulsantir",
-      "x": 3576,
-      "y": 486,
+      "x": 3575.5,
+      "y": 511,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Мульсантир"
+      "sourceLabel": "Мульсантир",
+      "labelBox": [
+        3529,
+        473,
+        3622,
+        499
+      ]
     },
     {
       "id": "faerun-krasnaya-listvennitsa",
       "nameRu": "Красная Лиственница",
       "nameEn": "Red Larch",
       "x": 734,
-      "y": 513,
+      "y": 539,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Красная шнца / Лнственннца"
+      "sourceLabel": "Красная шнца / Лнственннца",
+      "labelBox": [
+        691,
+        499,
+        777,
+        527
+      ]
     },
     {
       "id": "faerun-gniler",
       "nameRu": "Гнильер",
       "nameEn": "",
-      "x": 1116,
-      "y": 572,
+      "x": 1116.5,
+      "y": 593,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Гнильер"
+      "sourceLabel": "Гнильер",
+      "labelBox": [
+        1086,
+        562,
+        1147,
+        581
+      ]
     },
     {
       "id": "faerun-llorkh",
       "nameRu": "Ллорх",
       "nameEn": "",
-      "x": 1226,
-      "y": 543,
+      "x": 1226.5,
+      "y": 567,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Ллорх"
+      "sourceLabel": "Ллорх",
+      "labelBox": [
+        1201,
+        531,
+        1252,
+        555
+      ]
     },
     {
       "id": "faerun-mif-dranor",
       "nameRu": "Миф Дранор",
       "nameEn": "",
-      "x": 2202,
-      "y": 508,
+      "x": 2201.5,
+      "y": 540,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Миф / Дранор"
+      "sourceLabel": "Миф / Дранор",
+      "labelBox": [
+        2171,
+        489,
+        2232,
+        528
+      ]
     },
     {
       "id": "faerun-lavingur",
       "nameRu": "Лавингур",
       "nameEn": "",
-      "x": 2742,
-      "y": 557,
+      "x": 2741.5,
+      "y": 581,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Лавнгунр"
+      "sourceLabel": "Лавнгунр",
+      "labelBox": [
+        2705,
+        545,
+        2778,
+        569
+      ]
     },
     {
       "id": "faerun-utmer",
       "nameRu": "Утмер",
       "nameEn": "",
       "x": 3047,
-      "y": 512,
+      "y": 536,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Утмер"
+      "sourceLabel": "Утмер",
+      "labelBox": [
+        3020,
+        500,
+        3074,
+        524
+      ]
     },
     {
       "id": "faerun-lun-taros",
@@ -787,111 +1163,171 @@
       "id": "faerun-yeshelmaar",
       "nameRu": "Йешельмаар",
       "nameEn": "",
-      "x": 3326,
-      "y": 504,
+      "x": 3326.5,
+      "y": 528,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Йешельмаар"
+      "sourceLabel": "Йешельмаар",
+      "labelBox": [
+        3279,
+        491,
+        3374,
+        516
+      ]
     },
     {
       "id": "faerun-dve-zvezdy",
       "nameRu": "Две Звезды",
       "nameEn": "",
-      "x": 3490,
-      "y": 520,
+      "x": 3509.5,
+      "y": 552,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        3482,
+        503,
+        3537,
+        540
+      ]
     },
     {
       "id": "faerun-surgey",
       "nameRu": "Сургэй",
       "nameEn": "",
-      "x": 3638,
-      "y": 551,
+      "x": 3637.5,
+      "y": 575,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        3607,
+        535,
+        3668,
+        563
+      ]
     },
     {
       "id": "faerun-glubokovode",
       "nameRu": "Глубоководье",
       "nameEn": "Waterdeep",
       "x": 689,
-      "y": 607,
+      "y": 629,
       "kind": "capital",
       "ref": "ref-port",
       "confidence": 0.98,
-      "sourceLabel": "Глубоковолье"
+      "sourceLabel": "Глубоковолье",
+      "labelBox": [
+        639,
+        597,
+        739,
+        617
+      ]
     },
     {
       "id": "faerun-sekomber",
       "nameRu": "Секомбер",
       "nameEn": "Secomber",
-      "x": 962,
-      "y": 611,
+      "x": 961.5,
+      "y": 638,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.9,
-      "sourceLabel": "Секомбер"
+      "sourceLabel": "Секомбер",
+      "labelBox": [
+        922,
+        596,
+        1001,
+        626
+      ]
     },
     {
       "id": "faerun-evereska",
       "nameRu": "Эвереска",
       "nameEn": "",
-      "x": 1530,
-      "y": 666,
+      "x": 1530.5,
+      "y": 690,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Эвереска"
+      "sourceLabel": "Эвереска",
+      "labelBox": [
+        1495,
+        653,
+        1566,
+        678
+      ]
     },
     {
       "id": "faerun-lundet",
       "nameRu": "Лундет",
       "nameEn": "",
       "x": 1632,
-      "y": 698,
+      "y": 722,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Лундет"
+      "sourceLabel": "Лундет",
+      "labelBox": [
+        1602,
+        686,
+        1662,
+        710
+      ]
     },
     {
       "id": "faerun-ashabenford",
       "nameRu": "Ашабенфорд",
       "nameEn": "",
-      "x": 2080,
-      "y": 645,
+      "x": 2184.5,
+      "y": 640,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Ашабенфорд"
+      "sourceLabel": "Ашабенфорд",
+      "labelBox": [
+        2135,
+        602,
+        2234,
+        628
+      ]
     },
     {
       "id": "faerun-essembra",
       "nameRu": "Эссембра",
       "nameEn": "",
-      "x": 2160,
-      "y": 690,
+      "x": 2246,
+      "y": 689,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Эссембра"
+      "sourceLabel": "Эссембра",
+      "labelBox": [
+        2211,
+        659,
+        2281,
+        677
+      ]
     },
     {
       "id": "faerun-kharrou",
       "nameRu": "Харроу",
       "nameEn": "",
-      "x": 2460,
-      "y": 616,
+      "x": 2459.5,
+      "y": 645,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Харроу"
+      "sourceLabel": "Харроу",
+      "labelBox": [
+        2422,
+        600,
+        2497,
+        633
+      ]
     },
     {
       "id": "faerun-tantras",
@@ -908,34 +1344,52 @@
       "id": "faerun-kalaunt",
       "nameRu": "Калаунт",
       "nameEn": "",
-      "x": 2585,
-      "y": 620,
+      "x": 2559,
+      "y": 643,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2518,
+        582,
+        2600,
+        631
+      ]
     },
     {
       "id": "faerun-voroniy-utes",
       "nameRu": "Вороний Утес",
       "nameEn": "",
-      "x": 2600,
-      "y": 670,
+      "x": 2614.5,
+      "y": 704,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.75,
-      "sourceLabel": "Вороний"
+      "sourceLabel": "Вороний",
+      "labelBox": [
+        2578,
+        654,
+        2651,
+        692
+      ]
     },
     {
       "id": "faerun-sarshel",
       "nameRu": "Саршель",
       "nameEn": "",
-      "x": 2942,
-      "y": 671,
+      "x": 2941.5,
+      "y": 711,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Саршель Дилпур"
+      "sourceLabel": "Саршель Дилпур",
+      "labelBox": [
+        2887,
+        643,
+        2996,
+        699
+      ]
     },
     {
       "id": "faerun-dinpur",
@@ -953,22 +1407,34 @@
       "nameRu": "Найт",
       "nameEn": "",
       "x": 3073,
-      "y": 642,
+      "y": 666,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Нант"
+      "sourceLabel": "Нант",
+      "labelBox": [
+        3050,
+        630,
+        3096,
+        654
+      ]
     },
     {
       "id": "faerun-fsant",
       "nameRu": "Фсант",
       "nameEn": "",
       "x": 3292,
-      "y": 651,
+      "y": 671,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Фсант"
+      "sourceLabel": "Фсант",
+      "labelBox": [
+        3269,
+        643,
+        3315,
+        659
+      ]
     },
     {
       "id": "faerun-rsant",
@@ -985,100 +1451,154 @@
       "id": "faerun-sakross",
       "nameRu": "Сакросс",
       "nameEn": "",
-      "x": 3454,
-      "y": 658,
+      "x": 3454.5,
+      "y": 683,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Сакросс"
+      "sourceLabel": "Сакросс",
+      "labelBox": [
+        3421,
+        645,
+        3488,
+        671
+      ]
     },
     {
       "id": "faerun-delgumid",
       "nameRu": "Дельгумид",
       "nameEn": "",
       "x": 3800,
-      "y": 667,
+      "y": 692,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Дельгумид"
+      "sourceLabel": "Дельгумид",
+      "labelBox": [
+        3758,
+        654,
+        3842,
+        680
+      ]
     },
     {
       "id": "faerun-gauros",
       "nameRu": "Гаурос",
       "nameEn": "",
-      "x": 3848,
-      "y": 620,
+      "x": 3848.5,
+      "y": 645,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "[Гаурос"
+      "sourceLabel": "[Гаурос",
+      "labelBox": [
+        3819,
+        607,
+        3878,
+        633
+      ]
     },
     {
       "id": "faerun-daggerford",
       "nameRu": "Даггерфорд",
       "nameEn": "Daggerford",
       "x": 804,
-      "y": 710,
+      "y": 734,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.95,
-      "sourceLabel": "Дагге / Даггерфорд"
+      "sourceLabel": "Дагге / Даггерфорд",
+      "labelBox": [
+        758,
+        698,
+        850,
+        722
+      ]
     },
     {
       "id": "faerun-atland",
       "nameRu": "Атланд",
       "nameEn": "",
       "x": 922,
-      "y": 742,
+      "y": 766,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Атланд"
+      "sourceLabel": "Атланд",
+      "labelBox": [
+        886,
+        730,
+        958,
+        754
+      ]
     },
     {
       "id": "faerun-tilvertor",
       "nameRu": "Тильвертор",
       "nameEn": "",
-      "x": 1920,
-      "y": 752,
+      "x": 1920.5,
+      "y": 775,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Тильвертор"
+      "sourceLabel": "Тильвертор",
+      "labelBox": [
+        1878,
+        742,
+        1963,
+        763
+      ]
     },
     {
       "id": "faerun-vysokaya-luna",
       "nameRu": "Высокая Луна",
       "nameEn": "",
       "x": 2107,
-      "y": 780,
+      "y": 809,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Высокая Луна"
+      "sourceLabel": "Высокая Луна",
+      "labelBox": [
+        2075,
+        763,
+        2139,
+        797
+      ]
     },
     {
       "id": "faerun-okhaun",
       "nameRu": "Охаун",
       "nameEn": "",
       "x": 2375,
-      "y": 779,
+      "y": 811,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "бИЯ юхаун"
+      "sourceLabel": "бИЯ юхаун",
+      "labelBox": [
+        2305,
+        759,
+        2445,
+        799
+      ]
     },
     {
       "id": "faerun-surgalor",
       "nameRu": "Сургалор",
       "nameEn": "",
-      "x": 2580,
-      "y": 790,
+      "x": 2652,
+      "y": 820,
       "kind": "town",
       "ref": "ref-port",
       "confidence": 0.75,
-      "sourceLabel": "Сургалор Прокампур"
+      "sourceLabel": "Сургалор Прокампур",
+      "labelBox": [
+        2590,
+        758,
+        2714,
+        808
+      ]
     },
     {
       "id": "faerun-lirabar",
@@ -1096,22 +1616,34 @@
       "nameRu": "Хламмас",
       "nameEn": "",
       "x": 2860,
-      "y": 721,
+      "y": 743,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.75,
-      "sourceLabel": "Хаммах"
+      "sourceLabel": "Хаммах",
+      "labelBox": [
+        2825,
+        711,
+        2895,
+        731
+      ]
     },
     {
       "id": "faerun-telflamm",
       "nameRu": "Телфламм",
       "nameEn": "",
       "x": 3092,
-      "y": 705,
+      "y": 727,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.75,
-      "sourceLabel": "Телфламм"
+      "sourceLabel": "Телфламм",
+      "labelBox": [
+        3053,
+        695,
+        3131,
+        715
+      ]
     },
     {
       "id": "faerun-fent",
@@ -1128,12 +1660,18 @@
       "id": "faerun-ditya-iidrasliya",
       "nameRu": "Дитя Иидраслия",
       "nameEn": "",
-      "x": 120,
-      "y": 850,
+      "x": 117.5,
+      "y": 923,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.6,
-      "sourceLabel": "Индрасиля Интар"
+      "sourceLabel": "Индрасиля Интар",
+      "labelBox": [
+        73,
+        853,
+        162,
+        911
+      ]
     },
     {
       "id": "faerun-orn",
@@ -1151,44 +1689,68 @@
       "nameRu": "Арабель",
       "nameEn": "",
       "x": 1898,
-      "y": 865,
+      "y": 887,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Арабель"
+      "sourceLabel": "Арабель",
+      "labelBox": [
+        1867,
+        855,
+        1929,
+        875
+      ]
     },
     {
       "id": "faerun-selgaunt",
       "nameRu": "Селгаунт",
       "nameEn": "Selgaunt",
-      "x": 2304,
-      "y": 884,
+      "x": 2304.5,
+      "y": 906,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.9,
-      "sourceLabel": "Сешаушг"
+      "sourceLabel": "Сешаушг",
+      "labelBox": [
+        2270,
+        874,
+        2339,
+        894
+      ]
     },
     {
       "id": "faerun-ordulin",
       "nameRu": "Ордулин",
       "nameEn": "Ordulin",
       "x": 2363,
-      "y": 830,
+      "y": 854,
       "kind": "capital",
       "ref": "ref-walled-city",
       "confidence": 0.95,
-      "sourceLabel": "Ордулин"
+      "sourceLabel": "Ордулин",
+      "labelBox": [
+        2328,
+        818,
+        2398,
+        842
+      ]
     },
     {
       "id": "faerun-prokampur",
       "nameRu": "Прокампур",
       "nameEn": "",
-      "x": 2580,
-      "y": 850,
+      "x": 2652,
+      "y": 820,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.65,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2590,
+        758,
+        2714,
+        808
+      ]
     },
     {
       "id": "faerun-vershirintalar",
@@ -1205,23 +1767,35 @@
       "id": "faerun-netengir",
       "nameRu": "Нетенгир",
       "nameEn": "",
-      "x": 3480,
-      "y": 812,
+      "x": 3480.5,
+      "y": 835,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Нетентир"
+      "sourceLabel": "Нетентир",
+      "labelBox": [
+        3444,
+        802,
+        3517,
+        823
+      ]
     },
     {
       "id": "faerun-elebbar",
       "nameRu": "Эльэббар",
       "nameEn": "",
       "x": 3756,
-      "y": 813,
+      "y": 838,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Элыаббар"
+      "sourceLabel": "Элыаббар",
+      "labelBox": [
+        3716,
+        800,
+        3796,
+        826
+      ]
     },
     {
       "id": "faerun-subaar",
@@ -1261,165 +1835,255 @@
       "nameRu": "Хлутхвар",
       "nameEn": "",
       "x": 1502,
-      "y": 947,
+      "y": 969,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Хлутхвар"
+      "sourceLabel": "Хлутхвар",
+      "labelBox": [
+        1467,
+        937,
+        1537,
+        957
+      ]
     },
     {
       "id": "faerun-syuzeyl",
       "nameRu": "Сюзейл",
       "nameEn": "",
-      "x": 1830,
-      "y": 985,
+      "x": 1834,
+      "y": 1005,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.4,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        1805,
+        977,
+        1863,
+        993
+      ]
     },
     {
       "id": "faerun-daerlun",
       "nameRu": "Даерлун",
       "nameEn": "Daerlun",
-      "x": 1990,
-      "y": 985,
+      "x": 2098.5,
+      "y": 1061,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.7,
-      "sourceLabel": "\"Даерлун Урланспир Западные"
+      "sourceLabel": "\"Даерлун Урланспир Западные",
+      "labelBox": [
+        2029,
+        963,
+        2168,
+        1049
+      ]
     },
     {
       "id": "faerun-urlanspir",
       "nameRu": "Урланспир",
       "nameEn": "",
-      "x": 2075,
-      "y": 975,
+      "x": 2098.5,
+      "y": 1061,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2029,
+        963,
+        2168,
+        1049
+      ]
     },
     {
       "id": "faerun-saerlun",
       "nameRu": "Саерлун",
       "nameEn": "Saerloon",
       "x": 2251,
-      "y": 926,
+      "y": 951,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Сасрлун"
+      "sourceLabel": "Сасрлун",
+      "labelBox": [
+        2220,
+        913,
+        2282,
+        939
+      ]
     },
     {
       "id": "faerun-urst",
       "nameRu": "Урст",
       "nameEn": "",
       "x": 3061,
-      "y": 986,
+      "y": 1010,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Урст"
+      "sourceLabel": "Урст",
+      "labelBox": [
+        3040,
+        974,
+        3082,
+        998
+      ]
     },
     {
       "id": "faerun-amrutar",
       "nameRu": "Амрутар",
       "nameEn": "",
-      "x": 3608,
-      "y": 912,
+      "x": 3608.5,
+      "y": 939,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Амрутар"
+      "sourceLabel": "Амрутар",
+      "labelBox": [
+        3572,
+        897,
+        3645,
+        927
+      ]
     },
     {
       "id": "faerun-tiraturos",
       "nameRu": "Тиратурос",
       "nameEn": "",
       "x": 3734,
-      "y": 940,
+      "y": 967,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.75,
-      "sourceLabel": "Тнратурс / Тнратурос"
+      "sourceLabel": "Тнратурс / Тнратурос",
+      "labelBox": [
+        3692,
+        924,
+        3776,
+        955
+      ]
     },
     {
       "id": "faerun-pyarados",
       "nameRu": "Пьярадос",
       "nameEn": "",
-      "x": 3830,
-      "y": 956,
+      "x": 3829.5,
+      "y": 981,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Пьярадос"
+      "sourceLabel": "Пьярадос",
+      "labelBox": [
+        3791,
+        943,
+        3868,
+        969
+      ]
     },
     {
       "id": "faerun-mintarn",
       "nameRu": "Минтарн",
       "nameEn": "Mintarn",
-      "x": 600,
+      "x": 582,
       "y": 1090,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Минтарн"
+      "sourceLabel": "Минтарн",
+      "labelBox": [
+        527,
+        1041,
+        637,
+        1078
+      ]
     },
     {
       "id": "faerun-vrata-baldura",
       "nameRu": "Врата Балдура",
       "nameEn": "Baldur's Gate",
-      "x": 878,
-      "y": 1090,
+      "x": 1010.5,
+      "y": 1106,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.95,
-      "sourceLabel": "БВраура"
+      "sourceLabel": "БВраура",
+      "labelBox": [
+        975,
+        1053,
+        1046,
+        1094
+      ]
     },
     {
       "id": "faerun-triel",
       "nameRu": "Триэль",
       "nameEn": "",
       "x": 1306,
-      "y": 1000,
+      "y": 1024,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Триэль"
+      "sourceLabel": "Триэль",
+      "labelBox": [
+        1278,
+        988,
+        1334,
+        1012
+      ]
     },
     {
       "id": "faerun-skornubel",
       "nameRu": "Скорнубель",
       "nameEn": "",
       "x": 1369,
-      "y": 1063,
+      "y": 1085,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Скорнубель"
+      "sourceLabel": "Скорнубель",
+      "labelBox": [
+        1327,
+        1053,
+        1411,
+        1073
+      ]
     },
     {
       "id": "faerun-asbravn",
       "nameRu": "Асбравн",
       "nameEn": "",
-      "x": 1540,
-      "y": 1070,
+      "x": 1527,
+      "y": 1130,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Асбравн Ирнаэс Ирнаэ( Ирнаэбор"
+      "sourceLabel": "Асбравн Ирнаэс Ирнаэ( Ирнаэбор",
+      "labelBox": [
+        1488,
+        1055,
+        1566,
+        1118
+      ]
     },
     {
       "id": "faerun-proskur",
       "nameRu": "Проскур",
       "nameEn": "Proskur",
-      "x": 1670,
-      "y": 1098,
+      "x": 1669.5,
+      "y": 1123,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.85,
-      "sourceLabel": "Проскур"
+      "sourceLabel": "Проскур",
+      "labelBox": [
+        1635,
+        1085,
+        1704,
+        1111
+      ]
     },
     {
       "id": "faerun-ilipur",
@@ -1458,23 +2122,35 @@
       "id": "faerun-arkessar",
       "nameRu": "Аркессар",
       "nameEn": "",
-      "x": 2570,
-      "y": 1000,
+      "x": 2584,
+      "y": 1030,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.7,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2546,
+        992,
+        2622,
+        1018
+      ]
     },
     {
       "id": "faerun-fassar",
       "nameRu": "Фассар",
       "nameEn": "",
-      "x": 2690,
-      "y": 1065,
+      "x": 2616.5,
+      "y": 1072,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.7,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2544,
+        1033,
+        2689,
+        1060
+      ]
     },
     {
       "id": "faerun-delgantl",
@@ -1502,67 +2178,103 @@
       "id": "faerun-glarondar",
       "nameRu": "Гларондар",
       "nameEn": "",
-      "x": 3394,
-      "y": 1044,
+      "x": 3393.5,
+      "y": 1066,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Гларондар"
+      "sourceLabel": "Гларондар",
+      "labelBox": [
+        3354,
+        1034,
+        3433,
+        1054
+      ]
     },
     {
       "id": "faerun-bezantur",
       "nameRu": "Безантур",
       "nameEn": "",
-      "x": 3616,
-      "y": 1092,
+      "x": 3615.5,
+      "y": 1117,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Бсзантур / Бсзангур"
+      "sourceLabel": "Бсзантур / Бсзангур",
+      "labelBox": [
+        3579,
+        1079,
+        3652,
+        1105
+      ]
     },
     {
       "id": "faerun-velarr",
       "nameRu": "Веларр",
       "nameEn": "",
-      "x": 1106,
-      "y": 1178,
+      "x": 1105.5,
+      "y": 1205,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Веларр "
+      "sourceLabel": "Веларр ",
+      "labelBox": [
+        1074,
+        1164,
+        1137,
+        1193
+      ]
     },
     {
       "id": "faerun-grinest",
       "nameRu": "Гринест",
       "nameEn": "",
       "x": 1328,
-      "y": 1183,
+      "y": 1205,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Грннест"
+      "sourceLabel": "Грннест",
+      "labelBox": [
+        1297,
+        1173,
+        1359,
+        1193
+      ]
     },
     {
       "id": "faerun-berdask",
       "nameRu": "Бердаск",
       "nameEn": "Berdusk",
-      "x": 1444,
-      "y": 1128,
+      "x": 1443.5,
+      "y": 1153,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.85,
-      "sourceLabel": "Бердаск"
+      "sourceLabel": "Бердаск",
+      "labelBox": [
+        1411,
+        1115,
+        1476,
+        1141
+      ]
     },
     {
       "id": "faerun-irnaebor",
       "nameRu": "Ирнаэбор",
       "nameEn": "",
-      "x": 1520,
-      "y": 1120,
+      "x": 1527,
+      "y": 1130,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        1488,
+        1055,
+        1566,
+        1118
+      ]
     },
     {
       "id": "faerun-isting",
@@ -1579,12 +2291,18 @@
       "id": "faerun-prinaurl",
       "nameRu": "Принаурл",
       "nameEn": "",
-      "x": 1670,
-      "y": 1139,
+      "x": 1669.5,
+      "y": 1165,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": " Прнапурл"
+      "sourceLabel": " Прнапурл",
+      "labelBox": [
+        1629,
+        1125,
+        1710,
+        1153
+      ]
     },
     {
       "id": "faerun-pros",
@@ -1601,23 +2319,35 @@
       "id": "faerun-redansir",
       "nameRu": "Редансир",
       "nameEn": "",
-      "x": 1986,
-      "y": 1170,
+      "x": 1986.5,
+      "y": 1194,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Редансир"
+      "sourceLabel": "Редансир",
+      "labelBox": [
+        1949,
+        1157,
+        2024,
+        1182
+      ]
     },
     {
       "id": "faerun-sedarsprok",
       "nameRu": "Седарспрок",
       "nameEn": "",
-      "x": 2308,
-      "y": 1156,
+      "x": 2307.5,
+      "y": 1181,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.65,
-      "sourceLabel": "Седарспрок"
+      "sourceLabel": "Седарспрок",
+      "labelBox": [
+        2261,
+        1143,
+        2354,
+        1169
+      ]
     },
     {
       "id": "faerun-utrennyaya-zvezda",
@@ -1635,22 +2365,34 @@
       "nameRu": "Эскалант",
       "nameEn": "",
       "x": 3388,
-      "y": 1104,
+      "y": 1125,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.75,
-      "sourceLabel": "Эскалант"
+      "sourceLabel": "Эскалант",
+      "labelBox": [
+        3353,
+        1095,
+        3423,
+        1113
+      ]
     },
     {
       "id": "faerun-alaor",
       "nameRu": "Алаор",
       "nameEn": "",
-      "x": 3606,
-      "y": 1168,
+      "x": 3605.5,
+      "y": 1197,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Алаор"
+      "sourceLabel": "Алаор",
+      "labelBox": [
+        3572,
+        1152,
+        3639,
+        1185
+      ]
     },
     {
       "id": "faerun-kaer-kalidir",
@@ -1668,22 +2410,34 @@
       "nameRu": "Кендлкип",
       "nameEn": "Candlekeep",
       "x": 968,
-      "y": 1256,
+      "y": 1283,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.7,
-      "sourceLabel": "Кэнджип"
+      "sourceLabel": "Кэнджип",
+      "labelBox": [
+        928,
+        1242,
+        1008,
+        1271
+      ]
     },
     {
       "id": "faerun-zal-geraldov",
       "nameRu": "Зал Геральдов",
       "nameEn": "",
-      "x": 1565,
-      "y": 1280,
+      "x": 1596.5,
+      "y": 1313,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.6,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        1557,
+        1263,
+        1636,
+        1301
+      ]
     },
     {
       "id": "faerun-natlekkh",
@@ -1701,22 +2455,34 @@
       "nameRu": "Нонтал",
       "nameEn": "",
       "x": 2539,
-      "y": 1258,
+      "y": 1279,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Ноштал"
+      "sourceLabel": "Ноштал",
+      "labelBox": [
+        2511,
+        1249,
+        2567,
+        1267
+      ]
     },
     {
       "id": "faerun-alagon",
       "nameRu": "Алагон",
       "nameEn": "",
       "x": 2597,
-      "y": 1236,
+      "y": 1257,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Алагон"
+      "sourceLabel": "Алагон",
+      "labelBox": [
+        2569,
+        1227,
+        2625,
+        1245
+      ]
     },
     {
       "id": "faerun-dzhatrin",
@@ -1734,165 +2500,255 @@
       "nameRu": "Сапра",
       "nameEn": "",
       "x": 2757,
-      "y": 1221,
+      "y": 1243,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Сапра"
+      "sourceLabel": "Сапра",
+      "labelBox": [
+        2733,
+        1211,
+        2781,
+        1231
+      ]
     },
     {
       "id": "faerun-novyy-brin",
       "nameRu": "Новый Брин",
       "nameEn": "",
       "x": 2859,
-      "y": 1270,
+      "y": 1302,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Новый / Брин"
+      "sourceLabel": "Новый / Брин",
+      "labelBox": [
+        2831,
+        1249,
+        2887,
+        1290
+      ]
     },
     {
       "id": "faerun-brassun",
       "nameRu": "Брассун",
       "nameEn": "",
       "x": 2900,
-      "y": 1219,
+      "y": 1245,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Брассун"
+      "sourceLabel": "Брассун",
+      "labelBox": [
+        2866,
+        1205,
+        2934,
+        1233
+      ]
     },
     {
       "id": "faerun-nebesnyy-ostrog",
       "nameRu": "Небесный Острог",
       "nameEn": "",
       "x": 2949,
-      "y": 1278,
+      "y": 1310,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.65,
-      "sourceLabel": "(Небесный / Острог"
+      "sourceLabel": "(Небесный / Острог",
+      "labelBox": [
+        2907,
+        1257,
+        2991,
+        1298
+      ]
     },
     {
       "id": "faerun-simbar",
       "nameRu": "Симбар",
       "nameEn": "",
-      "x": 3058,
-      "y": 1290,
+      "x": 3057.5,
+      "y": 1317,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Симбар"
+      "sourceLabel": "Симбар",
+      "labelBox": [
+        3024,
+        1274,
+        3091,
+        1305
+      ]
     },
     {
       "id": "faerun-saltin",
       "nameRu": "Салтин",
       "nameEn": "",
       "x": 3755,
-      "y": 1200,
+      "y": 1221,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Сашин"
+      "sourceLabel": "Сашин",
+      "labelBox": [
+        3727,
+        1191,
+        3783,
+        1209
+      ]
     },
     {
       "id": "faerun-levespin",
       "nameRu": "Левеспин",
       "nameEn": "",
       "x": 558,
-      "y": 1362,
+      "y": 1383,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Левешна"
+      "sourceLabel": "Левешна",
+      "labelBox": [
+        519,
+        1353,
+        597,
+        1371
+      ]
     },
     {
       "id": "faerun-slargagar",
       "nameRu": "Сларгагар",
       "nameEn": "",
-      "x": 1010,
-      "y": 1394,
+      "x": 1009.5,
+      "y": 1419,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Сларгагар"
+      "sourceLabel": "Сларгагар",
+      "labelBox": [
+        971,
+        1381,
+        1048,
+        1407
+      ]
     },
     {
       "id": "faerun-nashkel",
       "nameRu": "Нашкель",
       "nameEn": "Nashkel",
       "x": 1154,
-      "y": 1330,
+      "y": 1351,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.9,
-      "sourceLabel": "Нашкель"
+      "sourceLabel": "Нашкель",
+      "labelBox": [
+        1121,
+        1321,
+        1187,
+        1339
+      ]
     },
     {
       "id": "faerun-kechulla",
       "nameRu": "Кечулла",
       "nameEn": "",
-      "x": 1434,
-      "y": 1378,
+      "x": 1434.5,
+      "y": 1405,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "Кечуша"
+      "sourceLabel": "Кечуша",
+      "labelBox": [
+        1400,
+        1364,
+        1469,
+        1393
+      ]
     },
     {
       "id": "faerun-chistyy-vzor",
       "nameRu": "Чистый Взор",
       "nameEn": "",
       "x": 1908,
-      "y": 1356,
+      "y": 1386,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Чистый / Взор"
+      "sourceLabel": "Чистый / Взор",
+      "labelBox": [
+        1871,
+        1337,
+        1945,
+        1374
+      ]
     },
     {
       "id": "faerun-assam",
       "nameRu": "Ассам",
       "nameEn": "",
       "x": 2051,
-      "y": 1389,
+      "y": 1409,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Ассам"
+      "sourceLabel": "Ассам",
+      "labelBox": [
+        2027,
+        1381,
+        2075,
+        1397
+      ]
     },
     {
       "id": "faerun-ksarkh",
       "nameRu": "Ксарх",
       "nameEn": "",
       "x": 2444,
-      "y": 1395,
+      "y": 1417,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Ксарх"
+      "sourceLabel": "Ксарх",
+      "labelBox": [
+        2419,
+        1385,
+        2469,
+        1405
+      ]
     },
     {
       "id": "faerun-sunar",
       "nameRu": "Сунар",
       "nameEn": "",
       "x": 3081,
-      "y": 1347,
+      "y": 1372,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Суенар"
+      "sourceLabel": "Суенар",
+      "labelBox": [
+        3052,
+        1334,
+        3110,
+        1360
+      ]
     },
     {
       "id": "faerun-verkrar",
       "nameRu": "Веркрар",
       "nameEn": "",
       "x": 3277,
-      "y": 1390,
+      "y": 1414,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.45,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        3244,
+        1378,
+        3310,
+        1402
+      ]
     },
     {
       "id": "faerun-tamor",
@@ -1909,89 +2765,137 @@
       "id": "faerun-messermrar",
       "nameRu": "Мессермрар",
       "nameEn": "",
-      "x": 3528,
-      "y": 1332,
+      "x": 3528.5,
+      "y": 1357,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.65,
-      "sourceLabel": "Месссрмрар"
+      "sourceLabel": "Месссрмрар",
+      "labelBox": [
+        3481,
+        1319,
+        3576,
+        1345
+      ]
     },
     {
       "id": "faerun-morn",
       "nameRu": "Морн",
       "nameEn": "",
-      "x": 230,
-      "y": 1470,
+      "x": 221,
+      "y": 1498,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Мори"
+      "sourceLabel": "Мори",
+      "labelBox": [
+        190,
+        1454,
+        252,
+        1486
+      ]
     },
     {
       "id": "faerun-kaer-korvel",
       "nameRu": "Каер Корвел",
       "nameEn": "",
       "x": 474,
-      "y": 1491,
+      "y": 1527,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "~Каер / Корвел"
+      "sourceLabel": "~Каер / Корвел",
+      "labelBox": [
+        444,
+        1468,
+        504,
+        1515
+      ]
     },
     {
       "id": "faerun-askatla",
       "nameRu": "Аскатла",
       "nameEn": "",
       "x": 1091,
-      "y": 1434,
+      "y": 1455,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Аскатла"
+      "sourceLabel": "Аскатла",
+      "labelBox": [
+        1061,
+        1425,
+        1121,
+        1443
+      ]
     },
     {
       "id": "faerun-krimmor",
       "nameRu": "Криммор",
       "nameEn": "",
       "x": 1169,
-      "y": 1442,
+      "y": 1466,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Криммор"
+      "sourceLabel": "Криммор",
+      "labelBox": [
+        1132,
+        1430,
+        1206,
+        1454
+      ]
     },
     {
       "id": "faerun-emeltera",
       "nameRu": "Эмельтера",
       "nameEn": "",
-      "x": 1358,
-      "y": 1478,
+      "x": 1358.5,
+      "y": 1501,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "Эсмелыара"
+      "sourceLabel": "Эсмелыара",
+      "labelBox": [
+        1316,
+        1468,
+        1401,
+        1489
+      ]
     },
     {
       "id": "faerun-eshpurta",
       "nameRu": "Эшпурта",
       "nameEn": "",
-      "x": 1540,
-      "y": 1431,
+      "x": 1539.5,
+      "y": 1455,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Эшурга"
+      "sourceLabel": "Эшурга",
+      "labelBox": [
+        1505,
+        1419,
+        1574,
+        1443
+      ]
     },
     {
       "id": "faerun-strazh",
       "nameRu": "Страж",
       "nameEn": "",
       "x": 1776,
-      "y": 1446,
+      "y": 1470,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Страж"
+      "sourceLabel": "Страж",
+      "labelBox": [
+        1742,
+        1434,
+        1810,
+        1458
+      ]
     },
     {
       "id": "faerun-luskek",
@@ -2009,363 +2913,561 @@
       "nameRu": "Вулон Валок",
       "nameEn": "",
       "x": 3410,
-      "y": 1470,
+      "y": 1494,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Вулов"
+      "sourceLabel": "Вулов",
+      "labelBox": [
+        3384,
+        1458,
+        3436,
+        1482
+      ]
     },
     {
       "id": "faerun-shussel",
       "nameRu": "Шуссель",
       "nameEn": "",
       "x": 3518,
-      "y": 1432,
+      "y": 1456,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Шуссель"
+      "sourceLabel": "Шуссель",
+      "labelBox": [
+        3482,
+        1420,
+        3554,
+        1444
+      ]
     },
     {
       "id": "faerun-skald",
       "nameRu": "Скальд",
       "nameEn": "",
-      "x": 3894,
-      "y": 1496,
+      "x": 3893.5,
+      "y": 1520,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Скальд"
+      "sourceLabel": "Скальд",
+      "labelBox": [
+        3863,
+        1483,
+        3924,
+        1508
+      ]
     },
     {
       "id": "faerun-purskal",
       "nameRu": "Пурскал",
       "nameEn": "",
       "x": 1170,
-      "y": 1502,
+      "y": 1526,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Пурскат"
+      "sourceLabel": "Пурскат",
+      "labelBox": [
+        1136,
+        1490,
+        1204,
+        1514
+      ]
     },
     {
       "id": "faerun-imneskar",
       "nameRu": "Имнескар",
       "nameEn": "",
-      "x": 1182,
-      "y": 1538,
+      "x": 1181.5,
+      "y": 1561,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Имнескар"
+      "sourceLabel": "Имнескар",
+      "labelBox": [
+        1144,
+        1528,
+        1219,
+        1549
+      ]
     },
     {
       "id": "faerun-drak-ur",
       "nameRu": "Драк Ур",
       "nameEn": "",
       "x": 1498,
-      "y": 1555,
+      "y": 1580,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Драк Ур"
+      "sourceLabel": "Драк Ур",
+      "labelBox": [
+        1466,
+        1542,
+        1530,
+        1568
+      ]
     },
     {
       "id": "faerun-shalane",
       "nameRu": "Шалане",
       "nameEn": "",
-      "x": 1914,
-      "y": 1532,
+      "x": 1913.5,
+      "y": 1554,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Шалане"
+      "sourceLabel": "Шалане",
+      "labelBox": [
+        1882,
+        1521,
+        1945,
+        1542
+      ]
     },
     {
       "id": "faerun-llorbaut",
       "nameRu": "Ллорбаут",
       "nameEn": "",
       "x": 2014,
-      "y": 1586,
+      "y": 1617,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Ллорбаут/"
+      "sourceLabel": "Ллорбаут/",
+      "labelBox": [
+        1963,
+        1567,
+        2065,
+        1605
+      ]
     },
     {
       "id": "faerun-khlondet",
       "nameRu": "Хлондет",
       "nameEn": "",
-      "x": 2404,
-      "y": 1520,
+      "x": 2404.5,
+      "y": 1542,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.5,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2372,
+        1510,
+        2437,
+        1530
+      ]
     },
     {
       "id": "faerun-massam",
       "nameRu": "Массам",
       "nameEn": "",
       "x": 2542,
-      "y": 1562,
+      "y": 1586,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Массам"
+      "sourceLabel": "Массам",
+      "labelBox": [
+        2510,
+        1550,
+        2574,
+        1574
+      ]
     },
     {
       "id": "faerun-oslin",
       "nameRu": "Ослин",
       "nameEn": "",
       "x": 3000,
-      "y": 1595,
+      "y": 1615,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Осшк / Осшн"
+      "sourceLabel": "Осшк / Осшн",
+      "labelBox": [
+        2975,
+        1587,
+        3025,
+        1603
+      ]
     },
     {
       "id": "faerun-ungalassa",
       "nameRu": "Унгаласса",
       "nameEn": "",
       "x": 3586,
-      "y": 1584,
+      "y": 1608,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.75,
-      "sourceLabel": "Унталасса"
+      "sourceLabel": "Унталасса",
+      "labelBox": [
+        3546,
+        1572,
+        3626,
+        1596
+      ]
     },
     {
       "id": "faerun-nerdolit",
       "nameRu": "Нердолит",
       "nameEn": "",
       "x": 3685,
-      "y": 1546,
+      "y": 1570,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Нердолит"
+      "sourceLabel": "Нердолит",
+      "labelBox": [
+        3646,
+        1534,
+        3724,
+        1558
+      ]
     },
     {
       "id": "faerun-flamsterd",
       "nameRu": "Фламстерд",
       "nameEn": "",
       "x": 299,
-      "y": 1606,
+      "y": 1627,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.75,
-      "sourceLabel": "Фламстерд"
+      "sourceLabel": "Фламстерд",
+      "labelBox": [
+        259,
+        1597,
+        339,
+        1615
+      ]
     },
     {
       "id": "faerun-irikhong",
       "nameRu": "Ирихонг",
       "nameEn": "",
       "x": 741,
-      "y": 1628,
+      "y": 1652,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.75,
-      "sourceLabel": "Ирпхонг"
+      "sourceLabel": "Ирпхонг",
+      "labelBox": [
+        706,
+        1616,
+        776,
+        1640
+      ]
     },
     {
       "id": "faerun-velen",
       "nameRu": "Велен",
       "nameEn": "Velen",
       "x": 856,
-      "y": 1651,
+      "y": 1673,
       "kind": "town",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Велен"
+      "sourceLabel": "Велен",
+      "labelBox": [
+        831,
+        1641,
+        881,
+        1661
+      ]
     },
     {
       "id": "faerun-murann",
       "nameRu": "Муранн",
       "nameEn": "Murann",
       "x": 1116,
-      "y": 1626,
+      "y": 1650,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.85,
-      "sourceLabel": "Муранн"
+      "sourceLabel": "Муранн",
+      "labelBox": [
+        1084,
+        1614,
+        1148,
+        1638
+      ]
     },
     {
       "id": "faerun-brest",
       "nameRu": "Брест",
       "nameEn": "",
       "x": 1368,
-      "y": 1616,
+      "y": 1637,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Брост"
+      "sourceLabel": "Брост",
+      "labelBox": [
+        1345,
+        1607,
+        1391,
+        1625
+      ]
     },
     {
       "id": "faerun-tibold",
       "nameRu": "Тибольд",
       "nameEn": "",
-      "x": 1800,
-      "y": 1609,
+      "x": 1799.5,
+      "y": 1631,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Тнбольд"
+      "sourceLabel": "Тнбольд",
+      "labelBox": [
+        1766,
+        1599,
+        1833,
+        1619
+      ]
     },
     {
       "id": "faerun-dunarim",
       "nameRu": "Дунарим",
       "nameEn": "",
       "x": 2082,
-      "y": 1616,
+      "y": 1640,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Дулнарим"
+      "sourceLabel": "Дулнарим",
+      "labelBox": [
+        2042,
+        1604,
+        2122,
+        1628
+      ]
     },
     {
       "id": "faerun-ormpetarr",
       "nameRu": "Ормпетарр",
       "nameEn": "",
       "x": 2492,
-      "y": 1695,
+      "y": 1720,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Ормпетарр"
+      "sourceLabel": "Ормпетарр",
+      "labelBox": [
+        2450,
+        1682,
+        2534,
+        1708
+      ]
     },
     {
       "id": "faerun-metos",
       "nameRu": "Метос",
       "nameEn": "",
       "x": 3304,
-      "y": 1609,
+      "y": 1631,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Метос"
+      "sourceLabel": "Метос",
+      "labelBox": [
+        3279,
+        1599,
+        3329,
+        1619
+      ]
     },
     {
       "id": "faerun-dkherad-gimar",
       "nameRu": "Дхерад Гимар",
       "nameEn": "",
-      "x": 3518,
-      "y": 1637,
+      "x": 3518.5,
+      "y": 1669,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Дхерад / Джерад 0 / Тимар"
+      "sourceLabel": "Дхерад / Джерад 0 / Тимар",
+      "labelBox": [
+        3469,
+        1617,
+        3568,
+        1657
+      ]
     },
     {
       "id": "faerun-geldaneg",
       "nameRu": "Гельданег",
       "nameEn": "",
       "x": 3741,
-      "y": 1628,
+      "y": 1647,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.65,
-      "sourceLabel": "Дельданет"
+      "sourceLabel": "Дельданет",
+      "labelBox": [
+        3703,
+        1620,
+        3779,
+        1635
+      ]
     },
     {
       "id": "faerun-noma",
       "nameRu": "Нома",
       "nameEn": "",
       "x": 584,
-      "y": 1767,
+      "y": 1792,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.7,
-      "sourceLabel": "Иома"
+      "sourceLabel": "Иома",
+      "labelBox": [
+        556,
+        1754,
+        612,
+        1780
+      ]
     },
     {
       "id": "faerun-solnechnyy-gorod",
       "nameRu": "Солнечный город",
       "nameEn": "",
-      "x": 1432,
-      "y": 1796,
+      "x": 1432.5,
+      "y": 1819,
       "kind": "town",
       "ref": "ref-town",
       "confidence": 0.7,
-      "sourceLabel": "Солнечный город"
+      "sourceLabel": "Солнечный город",
+      "labelBox": [
+        1370,
+        1786,
+        1495,
+        1807
+      ]
     },
     {
       "id": "faerun-vechnyy",
       "nameRu": "Вечный",
       "nameEn": "",
       "x": 1634,
-      "y": 1749,
+      "y": 1771,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Ветнын"
+      "sourceLabel": "Ветнын",
+      "labelBox": [
+        1603,
+        1739,
+        1665,
+        1759
+      ]
     },
     {
       "id": "faerun-riatavin",
       "nameRu": "Риатавин",
       "nameEn": "",
       "x": 1706,
-      "y": 1733,
+      "y": 1755,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Рнатавнн"
+      "sourceLabel": "Рнатавнн",
+      "labelBox": [
+        1671,
+        1723,
+        1741,
+        1743
+      ]
     },
     {
       "id": "faerun-nemesser",
       "nameRu": "Немессер",
       "nameEn": "",
-      "x": 680,
-      "y": 1856,
+      "x": 680.5,
+      "y": 1882,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Немессер"
+      "sourceLabel": "Немессер",
+      "labelBox": [
+        641,
+        1843,
+        720,
+        1870
+      ]
     },
     {
       "id": "faerun-zazesspur",
       "nameRu": "Зазесспур",
       "nameEn": "",
-      "x": 1180,
-      "y": 1875,
+      "x": 1220,
+      "y": 1933,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Зазесспур Замок"
+      "sourceLabel": "Зазесспур Замок",
+      "labelBox": [
+        1177,
+        1863,
+        1263,
+        1921
+      ]
     },
     {
       "id": "faerun-rubezh",
       "nameRu": "Рубеж",
       "nameEn": "",
       "x": 1264,
-      "y": 1800,
+      "y": 1824,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Рубеж"
+      "sourceLabel": "Рубеж",
+      "labelBox": [
+        1238,
+        1788,
+        1290,
+        1812
+      ]
     },
     {
       "id": "faerun-anderkhov",
       "nameRu": "Андерхов",
       "nameEn": "",
-      "x": 1614,
-      "y": 1856,
+      "x": 1613.5,
+      "y": 1878,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Шандерхов"
+      "sourceLabel": "Шандерхов",
+      "labelBox": [
+        1572,
+        1846,
+        1655,
+        1866
+      ]
     },
     {
       "id": "faerun-balanismar",
       "nameRu": "Баланисмар",
       "nameEn": "",
-      "x": 1686,
-      "y": 1810,
+      "x": 1685.5,
+      "y": 1833,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Балансимар"
+      "sourceLabel": "Балансимар",
+      "labelBox": [
+        1642,
+        1800,
+        1729,
+        1821
+      ]
     },
     {
       "id": "faerun-ognennyy-klyk",
@@ -2383,33 +3485,51 @@
       "nameRu": "Анкхапур",
       "nameEn": "",
       "x": 2189,
-      "y": 1885,
+      "y": 1911,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Анкхапур"
+      "sourceLabel": "Анкхапур",
+      "labelBox": [
+        2150,
+        1871,
+        2228,
+        1899
+      ]
     },
     {
       "id": "faerun-innarlit",
       "nameRu": "Иннарлит",
       "nameEn": "",
       "x": 2644,
-      "y": 1871,
+      "y": 1893,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Иннарлнт"
+      "sourceLabel": "Иннарлнт",
+      "labelBox": [
+        2607,
+        1861,
+        2681,
+        1881
+      ]
     },
     {
       "id": "faerun-torsh",
       "nameRu": "Торш",
       "nameEn": "",
-      "x": 2950,
-      "y": 1851,
+      "x": 2949.5,
+      "y": 1876,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Торш"
+      "sourceLabel": "Торш",
+      "labelBox": [
+        2926,
+        1838,
+        2973,
+        1864
+      ]
     },
     {
       "id": "faerun-tilvur",
@@ -2427,66 +3547,102 @@
       "nameRu": "Дарромар",
       "nameEn": "",
       "x": 1517,
-      "y": 1918,
+      "y": 1942,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Дарромар"
+      "sourceLabel": "Дарромар",
+      "labelBox": [
+        1480,
+        1906,
+        1554,
+        1930
+      ]
     },
     {
       "id": "faerun-mintar",
       "nameRu": "Минтар",
       "nameEn": "",
-      "x": 1894,
-      "y": 1950,
+      "x": 1893.5,
+      "y": 1974,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Минтар"
+      "sourceLabel": "Минтар",
+      "labelBox": [
+        1861,
+        1937,
+        1926,
+        1962
+      ]
     },
     {
       "id": "faerun-dalelost",
       "nameRu": "Далелост",
       "nameEn": "",
       "x": 2363,
-      "y": 1922,
+      "y": 1946,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Далелост"
+      "sourceLabel": "Далелост",
+      "labelBox": [
+        2326,
+        1910,
+        2400,
+        1934
+      ]
     },
     {
       "id": "faerun-yen",
       "nameRu": "Йен",
       "nameEn": "",
       "x": 2432,
-      "y": 1922,
+      "y": 1946,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Йеп"
+      "sourceLabel": "Йеп",
+      "labelBox": [
+        2412,
+        1910,
+        2452,
+        1934
+      ]
     },
     {
       "id": "faerun-memnor",
       "nameRu": "Мемнор",
       "nameEn": "Memnon",
-      "x": 1230,
-      "y": 2072,
+      "x": 1230.5,
+      "y": 2101,
       "kind": "city",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Мемнор"
+      "sourceLabel": "Мемнор",
+      "labelBox": [
+        1188,
+        2056,
+        1273,
+        2089
+      ]
     },
     {
       "id": "faerun-finibrand",
       "nameRu": "Финибранд",
       "nameEn": "",
       "x": 1323,
-      "y": 2011,
+      "y": 2033,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Финибранд"
+      "sourceLabel": "Финибранд",
+      "labelBox": [
+        1281,
+        2001,
+        1365,
+        2021
+      ]
     },
     {
       "id": "faerun-kelgar",
@@ -2504,22 +3660,34 @@
       "nameRu": "Ул Санаб",
       "nameEn": "",
       "x": 1576,
-      "y": 2053,
+      "y": 2075,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "УлСанаб"
+      "sourceLabel": "УлСанаб",
+      "labelBox": [
+        1541,
+        2043,
+        1611,
+        2063
+      ]
     },
     {
       "id": "faerun-dertask",
       "nameRu": "Дертаск",
       "nameEn": "",
       "x": 2406,
-      "y": 2030,
+      "y": 2054,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.5,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        2372,
+        2018,
+        2440,
+        2042
+      ]
     },
     {
       "id": "faerun-kalimnorg",
@@ -2559,11 +3727,17 @@
       "nameRu": "Нижняя Стража",
       "nameEn": "",
       "x": 3418,
-      "y": 2124,
+      "y": 2153,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "Ннжнля Стража"
+      "sourceLabel": "Ннжнля Стража",
+      "labelBox": [
+        3387,
+        2107,
+        3449,
+        2141
+      ]
     },
     {
       "id": "faerun-teshburl",
@@ -2580,34 +3754,52 @@
       "id": "faerun-manshaka",
       "nameRu": "Маншака",
       "nameEn": "",
-      "x": 1460,
-      "y": 2265,
+      "x": 1476.5,
+      "y": 2282,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.65,
-      "sourceLabel": "Манша / шаа"
+      "sourceLabel": "Манша / шаа",
+      "labelBox": [
+        1442,
+        2249,
+        1511,
+        2270
+      ]
     },
     {
       "id": "faerun-volotamp",
       "nameRu": "Волотамп",
       "nameEn": "",
       "x": 1647,
-      "y": 2250,
+      "y": 2271,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Волотамп"
+      "sourceLabel": "Волотамп",
+      "labelBox": [
+        1611,
+        2241,
+        1683,
+        2259
+      ]
     },
     {
       "id": "faerun-ormpur",
       "nameRu": "Ормпур",
       "nameEn": "",
       "x": 2263,
-      "y": 2284,
+      "y": 2308,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "@рмпур"
+      "sourceLabel": "@рмпур",
+      "labelBox": [
+        2232,
+        2272,
+        2294,
+        2296
+      ]
     },
     {
       "id": "faerun-delzimmer",
@@ -2624,177 +3816,273 @@
       "id": "faerun-niranzuru",
       "nameRu": "Ниранзуру",
       "nameEn": "",
-      "x": 730,
-      "y": 2312,
+      "x": 730.5,
+      "y": 2337,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Ниранзуру"
+      "sourceLabel": "Ниранзуру",
+      "labelBox": [
+        689,
+        2299,
+        772,
+        2325
+      ]
     },
     {
       "id": "faerun-port-kastilyar",
       "nameRu": "Порт Кастильяр",
       "nameEn": "",
-      "x": 790,
-      "y": 2370,
+      "x": 819,
+      "y": 2389,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Порт / Кастнльяр"
+      "sourceLabel": "Порт / Кастнльяр",
+      "labelBox": [
+        781,
+        2338,
+        857,
+        2377
+      ]
     },
     {
       "id": "faerun-sheyrgalar",
       "nameRu": "Шейргалар",
       "nameEn": "",
-      "x": 2252,
-      "y": 2363,
+      "x": 2252.5,
+      "y": 2385,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "ейрталар"
+      "sourceLabel": "ейрталар",
+      "labelBox": [
+        2220,
+        2353,
+        2285,
+        2373
+      ]
     },
     {
       "id": "faerun-mezro",
       "nameRu": "Мезро",
       "nameEn": "",
-      "x": 823,
-      "y": 2446,
+      "x": 823.5,
+      "y": 2471,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "manual visual"
+      "sourceLabel": "manual visual",
+      "labelBox": [
+        796,
+        2434,
+        851,
+        2459
+      ]
     },
     {
       "id": "faerun-ishau",
       "nameRu": "Ишау",
       "nameEn": "",
-      "x": 920,
-      "y": 2548,
+      "x": 919.5,
+      "y": 2574,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Ишау"
+      "sourceLabel": "Ишау",
+      "labelBox": [
+        891,
+        2535,
+        948,
+        2562
+      ]
     },
     {
       "id": "faerun-sammaresh",
       "nameRu": "Саммареш",
       "nameEn": "",
-      "x": 1940,
-      "y": 2597,
+      "x": 1940.5,
+      "y": 2623,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.8,
-      "sourceLabel": "Саммареш"
+      "sourceLabel": "Саммареш",
+      "labelBox": [
+        1899,
+        2583,
+        1982,
+        2611
+      ]
     },
     {
       "id": "faerun-elfiyskiy-dozor",
       "nameRu": "Эльфийский дозор",
       "nameEn": "",
       "x": 3401,
-      "y": 2582,
+      "y": 2615,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.6,
-      "sourceLabel": "Эльфннскин / дозор"
+      "sourceLabel": "Эльфннскин / дозор",
+      "labelBox": [
+        3354,
+        2562,
+        3448,
+        2603
+      ]
     },
     {
       "id": "faerun-tanluta",
       "nameRu": "Танлута",
       "nameEn": "",
-      "x": 1544,
-      "y": 2603,
+      "x": 1544.5,
+      "y": 2627,
       "kind": "village",
       "ref": "ref-port",
       "confidence": 0.7,
-      "sourceLabel": "Ташлуа"
+      "sourceLabel": "Ташлуа",
+      "labelBox": [
+        1511,
+        2591,
+        1578,
+        2615
+      ]
     },
     {
       "id": "faerun-talagard",
       "nameRu": "Талагард",
       "nameEn": "",
-      "x": 2310,
-      "y": 2686,
+      "x": 2309.5,
+      "y": 2711,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "Талапард"
+      "sourceLabel": "Талапард",
+      "labelBox": [
+        2271,
+        2673,
+        2348,
+        2699
+      ]
     },
     {
       "id": "faerun-framt",
       "nameRu": "Фрамт",
       "nameEn": "",
       "x": 2498,
-      "y": 2616,
+      "y": 2640,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Фрамт"
+      "sourceLabel": "Фрамт",
+      "labelBox": [
+        2470,
+        2604,
+        2526,
+        2628
+      ]
     },
     {
       "id": "faerun-rvakkhaler",
       "nameRu": "Рвакхалер",
       "nameEn": "",
-      "x": 2554,
-      "y": 2678,
+      "x": 2553.5,
+      "y": 2702,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Рвапхалер"
+      "sourceLabel": "Рвапхалер",
+      "labelBox": [
+        2513,
+        2665,
+        2594,
+        2690
+      ]
     },
     {
       "id": "faerun-nagkh",
       "nameRu": "Нагх",
       "nameEn": "",
       "x": 2757,
-      "y": 2641,
+      "y": 2666,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Натx"
+      "sourceLabel": "Натx",
+      "labelBox": [
+        2730,
+        2628,
+        2784,
+        2654
+      ]
     },
     {
       "id": "faerun-ketir",
       "nameRu": "Кетир",
       "nameEn": "",
-      "x": 3560,
-      "y": 2688,
+      "x": 3560.5,
+      "y": 2716,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Жетир"
+      "sourceLabel": "Жетир",
+      "labelBox": [
+        3527,
+        2671,
+        3594,
+        2704
+      ]
     },
     {
       "id": "faerun-kherar",
       "nameRu": "Херар",
       "nameEn": "",
-      "x": 3132,
-      "y": 2736,
+      "x": 3131.5,
+      "y": 2764,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Хсрат / Херат R"
+      "sourceLabel": "Хсрат / Херат R",
+      "labelBox": [
+        3093,
+        2719,
+        3170,
+        2752
+      ]
     },
     {
       "id": "faerun-marrlit",
       "nameRu": "Маррлит",
       "nameEn": "",
       "x": 3411,
-      "y": 2797,
+      "y": 2825,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Маррлит"
+      "sourceLabel": "Маррлит",
+      "labelBox": [
+        3366,
+        2781,
+        3456,
+        2813
+      ]
     },
     {
       "id": "faerun-khalarakh",
       "nameRu": "Халарах",
       "nameEn": "",
-      "x": 2418,
-      "y": 2815,
+      "x": 2418.5,
+      "y": 2839,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.7,
-      "sourceLabel": "Халарахх"
+      "sourceLabel": "Халарахх",
+      "labelBox": [
+        2381,
+        2803,
+        2456,
+        2827
+      ]
     },
     {
       "id": "faerun-samargol",
@@ -2811,34 +4099,52 @@
       "id": "faerun-tindar",
       "nameRu": "Тиндар",
       "nameEn": "",
-      "x": 1264,
-      "y": 2922,
+      "x": 1264.5,
+      "y": 2949,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.8,
-      "sourceLabel": "Тнндар"
+      "sourceLabel": "Тнндар",
+      "labelBox": [
+        1234,
+        2908,
+        1295,
+        2937
+      ]
     },
     {
       "id": "faerun-mkhayrkhetel",
       "nameRu": "Мхайрхетель",
       "nameEn": "",
       "x": 1774,
-      "y": 2970,
+      "y": 2994,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.65,
-      "sourceLabel": "Мханрхстеь"
+      "sourceLabel": "Мханрхстеь",
+      "labelBox": [
+        1724,
+        2958,
+        1824,
+        2982
+      ]
     },
     {
       "id": "faerun-khalagard",
       "nameRu": "Халагард",
       "nameEn": "",
-      "x": 2354,
-      "y": 2972,
+      "x": 2354.5,
+      "y": 2998,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Халагард"
+      "sourceLabel": "Халагард",
+      "labelBox": [
+        2317,
+        2959,
+        2392,
+        2986
+      ]
     },
     {
       "id": "faerun-kemri",
@@ -2856,11 +4162,17 @@
       "nameRu": "Ретильд",
       "nameEn": "",
       "x": 2981,
-      "y": 2969,
+      "y": 2991,
       "kind": "village",
       "ref": "ref-village",
       "confidence": 0.75,
-      "sourceLabel": "Ретильд"
+      "sourceLabel": "Ретильд",
+      "labelBox": [
+        2949,
+        2959,
+        3013,
+        2979
+      ]
     }
   ]
 }
