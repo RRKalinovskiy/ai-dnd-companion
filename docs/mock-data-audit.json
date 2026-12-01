@@ -1,0 +1,758 @@
+{
+  "generatedAt": "2026-12-01T12:04:07.677096Z",
+  "source": {
+    "database": "%APPDATA%\\ai-dnd-companion\\game.db",
+    "copiedTo": "C:\\Users\\1\\AppData\\Local\\Temp\\opencode\\mock-audit\\game.db",
+    "sizeBytes": 18714624,
+    "sha256": "bde6fafdbdcc50244a6808946a3a04cbc9a11a39ca4a22559e8780e33c352990",
+    "walPresentAtCopyTime": false,
+    "shmPresentAtCopyTime": false,
+    "note": "Исходная game.db скопирована без WAL/SHM (их не было). Пустые game.db-wal/game.db-shm в temp созданы read-only открытием копии и данных не содержат."
+  },
+  "summary": {
+    "totalWorlds": 11,
+    "totalHeroes": 11,
+    "totalWorldMaps": 18,
+    "totalChatMessages": 38,
+    "totalJournalEntries": 3,
+    "activeWorldId": "02a83507-509e-4dc8-b8c1-a221cc22f2d2",
+    "activeWorldName": "Восток P9c",
+    "createdToday": [
+      "29542cbd-9ecf-43a5-80d1-17b6b6f4fe23",
+      "51e23f4d-7851-4b6e-8b25-29402fe5edd6",
+      "fa9da08a-3144-48dc-814a-6db3dbf86e3b"
+    ],
+    "createdTodayNames": [
+      "Запад P9d",
+      "Восток P9e",
+      "Запад P9f"
+    ],
+    "likelyTestButOlder": [
+      "ee7a0f36-ef49-413f-8371-63ba0d594ef8",
+      "f5104114-6827-450e-b2bf-a56b6b097a77",
+      "14cc0d44-8cf1-4016-92b4-e724497b4858",
+      "907682ac-60f9-4fce-b29d-05c8c07575c5",
+      "dea00fd0-add4-4ccf-a736-4576267a1587",
+      "f7b64e30-f129-44c1-b629-cbb055ce98a4",
+      "02a83507-509e-4dc8-b8c1-a221cc22f2d2",
+      "42a21434-29d8-4f20-b27c-a7438b0b6992"
+    ],
+    "likelyTestButOlderNames": [
+      "Тест",
+      "Тестовый бой",
+      "Карта P9",
+      "Карта P9b",
+      "Запад P9",
+      "Запад P9c",
+      "Восток P9c",
+      "11"
+    ],
+    "userWorlds": []
+  },
+  "worlds": [
+    {
+      "id": "ee7a0f36-ef49-413f-8371-63ba0d594ef8",
+      "name": "Тест",
+      "createdAt": "2026-11-26T06:26:38.858Z",
+      "updatedAt": "2026-11-26T06:27:14.239Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "3228614c-ba17-4701-b190-862db4adf881",
+          "name": "Тест Тестгович",
+          "status": "active",
+          "createdAt": "2026-11-26T06:27:14.238Z"
+        }
+      ],
+      "maps": [],
+      "mapCount": 0,
+      "lastModifiedAt": "2026-11-27T08:44:45.493Z",
+      "chatMessageCount": 9,
+      "journalEntryCount": 3,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Мон"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-feature-tests",
+      "confidence": "medium",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир от 2026-11-26 (до карт: 'Тест', герой 'Тест Тестгович'). Содержит playtest-историю (9 сообщ., 3 записей журнала). Не относится к разработке карт — удалять только после подтверждения."
+    },
+    {
+      "id": "f5104114-6827-450e-b2bf-a56b6b097a77",
+      "name": "Тестовый бой",
+      "createdAt": "2026-11-26T07:06:24.578Z",
+      "updatedAt": "2026-11-26T10:24:27.310Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "2b8ce397-9a8d-49b1-872c-01cff2b7b7e3",
+          "name": "Игорь 2",
+          "status": "active",
+          "createdAt": "2026-11-26T10:24:27.305Z"
+        }
+      ],
+      "maps": [],
+      "mapCount": 0,
+      "lastModifiedAt": "2026-11-26T10:24:27.310Z",
+      "chatMessageCount": 10,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 3,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Пограничье"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-feature-tests",
+      "confidence": "medium",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир от 2026-11-26 (до карт: 'Тестовый бой', герой 'Игорь 2'). Содержит playtest-историю (10 сообщ., 0 записей журнала). Не относится к разработке карт — удалять только после подтверждения."
+    },
+    {
+      "id": "14cc0d44-8cf1-4016-92b4-e724497b4858",
+      "name": "Карта P9",
+      "createdAt": "2026-11-30T10:55:44.501Z",
+      "updatedAt": "2026-11-30T10:55:44.514Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "73643f74-9cf9-432d-832d-fa60b547584f",
+          "name": "Картограф",
+          "status": "active",
+          "createdAt": "2026-11-30T10:55:44.512Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "7a5b2c4f-a268-4646-a782-be99f975f1fd",
+          "templateId": "valcaia-region",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T10:55:44.507Z",
+          "updatedAt": "2026-11-30T10:55:44.507Z",
+          "nodeCount": 30,
+          "edgeCount": 12,
+          "merchantCount": 5,
+          "discoveredNodeCount": 1
+        },
+        {
+          "id": "3bd6f33a-13d6-44e2-b8d4-2a032c06c5fd",
+          "templateId": "valcaia-port",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "7a5b2c4f-a268-4646-a782-be99f975f1fd",
+          "createdAt": "2026-11-30T10:55:44.509Z",
+          "updatedAt": "2026-11-30T10:55:44.509Z",
+          "nodeCount": 9,
+          "edgeCount": 6,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T10:55:44.957Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Valcaia",
+        "description": "Eastern coast"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 1 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "907682ac-60f9-4fce-b29d-05c8c07575c5",
+      "name": "Карта P9b",
+      "createdAt": "2026-11-30T10:58:09.684Z",
+      "updatedAt": "2026-11-30T10:58:09.697Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "85626321-9cdf-4902-95e2-2a50776eeee4",
+          "name": "Картограф 2",
+          "status": "active",
+          "createdAt": "2026-11-30T10:58:09.696Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "65f2f3c2-6186-46a4-aeae-05a3c7d78f69",
+          "templateId": "valcaia-region",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T10:58:09.686Z",
+          "updatedAt": "2026-11-30T10:58:09.686Z",
+          "nodeCount": 30,
+          "edgeCount": 12,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "9de43807-e20c-4d6f-874b-1c5696c7ff37",
+          "templateId": "valcaia-port",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "65f2f3c2-6186-46a4-aeae-05a3c7d78f69",
+          "createdAt": "2026-11-30T10:58:09.692Z",
+          "updatedAt": "2026-11-30T10:58:09.692Z",
+          "nodeCount": 9,
+          "edgeCount": 6,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T11:02:24.660Z",
+      "chatMessageCount": 11,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Valcaia",
+        "description": "Eastern coast"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 11 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "dea00fd0-add4-4ccf-a736-4576267a1587",
+      "name": "Запад P9",
+      "createdAt": "2026-11-30T11:24:12.356Z",
+      "updatedAt": "2026-11-30T11:24:12.371Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "cabe72e6-9d15-4875-a62b-44880a52c59f",
+          "name": "Вестр",
+          "status": "active",
+          "createdAt": "2026-11-30T11:24:12.370Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "9a3301f0-01e5-49b9-9528-311bbf616644",
+          "templateId": "valcaia-west",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T11:24:12.361Z",
+          "updatedAt": "2026-11-30T11:24:12.361Z",
+          "nodeCount": 30,
+          "edgeCount": 11,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "26b63e73-a1ae-478c-9fc8-55278332225f",
+          "templateId": "valcaia-village",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "9a3301f0-01e5-49b9-9528-311bbf616644",
+          "createdAt": "2026-11-30T11:24:12.366Z",
+          "updatedAt": "2026-11-30T11:24:12.366Z",
+          "nodeCount": 8,
+          "edgeCount": 5,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T11:24:23.049Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Western Marches",
+        "description": "Cold coast"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 1 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "f7b64e30-f129-44c1-b629-cbb055ce98a4",
+      "name": "Запад P9c",
+      "createdAt": "2026-11-30T11:29:13.110Z",
+      "updatedAt": "2026-11-30T11:29:13.120Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "fcf464cc-3efb-4632-8a30-13a8927a4699",
+          "name": "Вестр 2",
+          "status": "active",
+          "createdAt": "2026-11-30T11:29:13.119Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "ae67ea12-10e8-4968-ba41-70a894dd1989",
+          "templateId": "valcaia-west",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T11:29:13.112Z",
+          "updatedAt": "2026-11-30T11:29:13.112Z",
+          "nodeCount": 30,
+          "edgeCount": 11,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "6f336589-32a5-44df-bef0-e065cf9da5c8",
+          "templateId": "valcaia-village",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "ae67ea12-10e8-4968-ba41-70a894dd1989",
+          "createdAt": "2026-11-30T11:29:13.115Z",
+          "updatedAt": "2026-11-30T11:29:13.115Z",
+          "nodeCount": 8,
+          "edgeCount": 5,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T11:29:20.600Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Western Marches",
+        "description": "Cold coast"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 1 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "02a83507-509e-4dc8-b8c1-a221cc22f2d2",
+      "name": "Восток P9c",
+      "createdAt": "2026-11-30T11:29:40.660Z",
+      "updatedAt": "2026-11-30T11:29:40.667Z",
+      "status": "active",
+      "isActive": true,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "a2188122-de69-415a-9842-73248d40653a",
+          "name": "Островитянин",
+          "status": "active",
+          "createdAt": "2026-11-30T11:29:40.667Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "a77586d0-0618-4eb6-a22f-df512123a547",
+          "templateId": "valcaia-region",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T11:29:40.662Z",
+          "updatedAt": "2026-11-30T11:29:40.662Z",
+          "nodeCount": 30,
+          "edgeCount": 12,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "8eb15819-ed7a-491c-bdae-6fdf21ab681d",
+          "templateId": "valcaia-port",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "a77586d0-0618-4eb6-a22f-df512123a547",
+          "createdAt": "2026-11-30T11:29:40.664Z",
+          "updatedAt": "2026-11-30T11:29:40.664Z",
+          "nodeCount": 9,
+          "edgeCount": 6,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T11:29:48.368Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Valcaia",
+        "description": "Eastern coast"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 1 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "42a21434-29d8-4f20-b27c-a7438b0b6992",
+      "name": "11",
+      "createdAt": "2026-11-30T13:03:49.827Z",
+      "updatedAt": "2026-11-30T13:04:14.631Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "1f3e9298-0e44-414c-9c48-033906fb96d2",
+          "name": "1231223",
+          "status": "active",
+          "createdAt": "2026-11-30T13:04:14.630Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "147a3c89-39c6-4ddc-bb24-fe70e24f39a1",
+          "templateId": "valcaia-west",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-11-30T13:03:49.832Z",
+          "updatedAt": "2026-11-30T13:03:49.832Z",
+          "nodeCount": 30,
+          "edgeCount": 11,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "003985e6-3367-435e-92a5-7e4a192f7099",
+          "templateId": "valcaia-village",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "147a3c89-39c6-4ddc-bb24-fe70e24f39a1",
+          "createdAt": "2026-11-30T13:03:49.835Z",
+          "updatedAt": "2026-11-30T13:03:49.835Z",
+          "nodeCount": 8,
+          "edgeCount": 5,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-11-30T13:04:25.136Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "122"
+      },
+      "createdToday": false,
+      "cleanupGroup": "earlier-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": true,
+      "reason": "Тестовый мир серии P9 по разработке карт, создан 2026-11-30. 1 герой, 2 карты, 1 сообщ. чата; имя и содержимое явно тестовые."
+    },
+    {
+      "id": "29542cbd-9ecf-43a5-80d1-17b6b6f4fe23",
+      "name": "Запад P9d",
+      "createdAt": "2026-12-01T06:43:25.676Z",
+      "updatedAt": "2026-12-01T06:43:25.725Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "18245e8f-c6d0-4721-ac49-73587d2ba3fe",
+          "name": "Вестр 3",
+          "status": "active",
+          "createdAt": "2026-12-01T06:43:25.723Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "9c23f998-d4b4-4b86-b100-cde0da1b441e",
+          "templateId": "valcaia-west",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-12-01T06:43:25.711Z",
+          "updatedAt": "2026-12-01T06:43:25.711Z",
+          "nodeCount": 30,
+          "edgeCount": 11,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "ccaaeefa-336c-47b2-9343-282fe7a7c064",
+          "templateId": "valcaia-village",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "9c23f998-d4b4-4b86-b100-cde0da1b441e",
+          "createdAt": "2026-12-01T06:43:25.719Z",
+          "updatedAt": "2026-12-01T06:43:25.719Z",
+          "nodeCount": 8,
+          "edgeCount": 5,
+          "merchantCount": 2,
+          "discoveredNodeCount": 1
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-12-01T06:43:37.770Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Western Marches",
+        "description": "Cold coast"
+      },
+      "createdToday": true,
+      "cleanupGroup": "today-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": false,
+      "reason": "Создан сегодня 2026-12-01 в ходе тестов карт Phase 9. 1 герой, 2 карты (region+city), только вступительное сообщение чата; пользовательского контента нет."
+    },
+    {
+      "id": "51e23f4d-7851-4b6e-8b25-29402fe5edd6",
+      "name": "Восток P9e",
+      "createdAt": "2026-12-01T07:13:18.327Z",
+      "updatedAt": "2026-12-01T07:13:18.341Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "bb655526-943f-42b3-88b2-b6fcb4835943",
+          "name": "Эйра",
+          "status": "active",
+          "createdAt": "2026-12-01T07:13:18.339Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "f81e6e18-4a72-4137-a522-7c4ad011e5a0",
+          "templateId": "valcaia-region",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-12-01T07:13:18.329Z",
+          "updatedAt": "2026-12-01T07:13:18.329Z",
+          "nodeCount": 30,
+          "edgeCount": 12,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "ee25837d-a27d-4d0f-83e0-4ba324f4ed15",
+          "templateId": "valcaia-port",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "f81e6e18-4a72-4137-a522-7c4ad011e5a0",
+          "createdAt": "2026-12-01T07:13:18.333Z",
+          "updatedAt": "2026-12-01T07:13:18.333Z",
+          "nodeCount": 9,
+          "edgeCount": 6,
+          "merchantCount": 2,
+          "discoveredNodeCount": 7
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-12-01T07:13:29.721Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Valcaia",
+        "description": "Eastern coast"
+      },
+      "createdToday": true,
+      "cleanupGroup": "today-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": false,
+      "reason": "Создан сегодня 2026-12-01 в ходе тестов карт Phase 9. 1 герой, 2 карты (region+city), только вступительное сообщение чата; пользовательского контента нет."
+    },
+    {
+      "id": "fa9da08a-3144-48dc-814a-6db3dbf86e3b",
+      "name": "Запад P9f",
+      "createdAt": "2026-12-01T07:17:37.637Z",
+      "updatedAt": "2026-12-01T07:17:37.647Z",
+      "status": "active",
+      "isActive": false,
+      "heroCount": 1,
+      "heroes": [
+        {
+          "id": "c2665650-468f-4a6c-9581-2b50d14498ed",
+          "name": "Бран",
+          "status": "active",
+          "createdAt": "2026-12-01T07:17:37.646Z"
+        }
+      ],
+      "maps": [
+        {
+          "id": "a0c38f94-2550-451e-9769-046af7dd19d7",
+          "templateId": "valcaia-west",
+          "templateVersion": 1,
+          "level": "region",
+          "parentMapId": null,
+          "createdAt": "2026-12-01T07:17:37.638Z",
+          "updatedAt": "2026-12-01T07:17:37.638Z",
+          "nodeCount": 30,
+          "edgeCount": 11,
+          "merchantCount": 5,
+          "discoveredNodeCount": 10
+        },
+        {
+          "id": "fd0fa7f4-f7df-41b1-9c3b-b50fe31a1cf8",
+          "templateId": "valcaia-village",
+          "templateVersion": 1,
+          "level": "city",
+          "parentMapId": "a0c38f94-2550-451e-9769-046af7dd19d7",
+          "createdAt": "2026-12-01T07:17:37.641Z",
+          "updatedAt": "2026-12-01T07:17:37.641Z",
+          "nodeCount": 8,
+          "edgeCount": 5,
+          "merchantCount": 2,
+          "discoveredNodeCount": 6
+        }
+      ],
+      "mapCount": 2,
+      "lastModifiedAt": "2026-12-01T07:17:49.662Z",
+      "chatMessageCount": 1,
+      "journalEntryCount": 0,
+      "snapshotCount": 1,
+      "recapCount": 0,
+      "campaignStage": "prologue",
+      "setting": {
+        "region": "Western Marches",
+        "description": "Cold coast"
+      },
+      "createdToday": true,
+      "cleanupGroup": "today-map-tests",
+      "confidence": "high",
+      "recommendedDelete": true,
+      "reviewBeforeDelete": false,
+      "reason": "Создан сегодня 2026-12-01 в ходе тестов карт Phase 9. 1 герой, 2 карты (region+city), только вступительное сообщение чата; пользовательского контента нет."
+    }
+  ],
+  "codeMocks": [
+    {
+      "path": "src/renderer/mock/mockApi.ts",
+      "kind": "browser-mock-host",
+      "description": "Браузерный mock для plain Vite: module-level массив mockWorlds, стартует с legacy-мира 'Осколки короны' (id campaign-legacy) из createMockSnapshot; worlds.create/switch/archive/delete меняют только массив в памяти. localStorage/IndexedDB/SQLite не используются.",
+      "recommendedAction": "Оставить. На game.db не влияет; миры, созданные в mock-режиме, исчезают при перезагрузке вкладки."
+    },
+    {
+      "path": "src/renderer/mock/mockApi.ts#createMockSnapshot",
+      "kind": "demo-snapshot",
+      "description": "Demo-снимок Phase 0: бард Лиэль Ветрокрылая, два компаньона (Дорна, Кай), журнал 'Пролог: письмо из Ольхового Брода', NPC Ольхового Брода. Используется только в mock-хосте и тестах parity.",
+      "recommendedAction": "Оставить как authored demo/fallback; в рабочих таблицах этих строк нет."
+    },
+    {
+      "path": "src/content/seed.ts",
+      "kind": "seed-content",
+      "description": "createInitialSnapshot/createEmptySnapshot: legacy-мир 'Осколки короны', кампания campaign-legacy, стартовый журнал и NPC. Используется как fallback при создании сессии и в тестах.",
+      "recommendedAction": "Оставить. Это контент приложения, не моковые строки в БД."
+    },
+    {
+      "path": "src/content/bardSwordsFighter.ts, src/content/companions.ts, src/content/npcs.ts",
+      "kind": "demo-content",
+      "description": "Authored demo-герой (Лиэль, бард/фехтовальщик 9 уровня), компаньоны и NPC из стартовой сцены. Подмешиваются в seed/mock, в текущем game.db строк heroes/companions/npcs для них нет.",
+      "recommendedAction": "Оставить. Удаление сломает seed/demo и тесты; к тестовым мирам в БД не относится."
+    },
+    {
+      "path": "src/content/maps/valcaia-*.template.json + *.svg/png",
+      "kind": "bundled-map-content",
+      "description": "Четыре production-шаблона карт (valcaia-region, valcaia-west, valcaia-port, valcaia-village), копируются в world_maps/map_nodes/map_edges при создании мира. 4 строки map_templates — общие для всех миров.",
+      "recommendedAction": "НЕ удалять: это контент, а не тестовые данные. Удаление map_templates сломает создание новых миров и bootstrap карт."
+    },
+    {
+      "path": "tests/main/campaignServicesFixture.ts",
+      "kind": "test-fixture",
+      "description": "Фикстура сервисов: createStorage(':memory:'), миры 'Мир А'/'Мир Б', герои Аэлита/Бран/Вейла/Грим. Всё живёт в памяти процесса vitest.",
+      "recommendedAction": "Оставить; рабочая тестовая фикстура, APPDATA/game.db не трогает."
+    },
+    {
+      "path": "tests/main/mapE2E.test.ts",
+      "kind": "test-fixture",
+      "description": "Phase 9 E2E: mkdtempSync(%TEMP%/phase9-e2e-*), отдельный game.db, мир 'Phase 9 E2E', create -> reveal -> merchant -> brief -> restart; каталог удаляется в finally.",
+      "recommendedAction": "Оставить; изолированная временная БД, в production не пишет."
+    },
+    {
+      "path": "tests/main/mapBootstrap.test.ts",
+      "kind": "test-fixture",
+      "description": "Bootstrap карт: createStorage(':memory:') и tempdir phase9-map-* для restart-проверки; миры 'Map World A' и временные копии шаблонов.",
+      "recommendedAction": "Оставить; тестовая изоляция in-memory/temp."
+    },
+    {
+      "path": "tests/storage/migrations-v2.test.ts, tests/storage/migrations-v3*.test.ts, tests/storage/v3Fixture.ts",
+      "kind": "test-fixture",
+      "description": "Миграционные фикстуры v2/v3: mkdtemp(%TEMP%/dnd-migration-*) и сборка legacy-БД в памяти/времени. Проверяют перенос legacy-мира/героя, но не касаются %APPDATA%.",
+      "recommendedAction": "Оставить; рабочие фикстуры."
+    },
+    {
+      "path": "tests/main/hardcoreLifecycle.test.ts",
+      "kind": "test-fixture",
+      "description": "Hardcore lifecycle: tempdir hardcore-lifecycle-*, резервные копии и soft-delete проверяются на временной БД.",
+      "recommendedAction": "Оставить; APPDATA не затрагивает."
+    },
+    {
+      "path": "tests/** (renderer/*, contracts/*, core/*)",
+      "kind": "test-fixture",
+      "description": "Модельные/контрактные тесты используют литералы 'Мир А'/'Мир Б', 'Тестовая героиня', 'Test Hero', но не создают строк в рабочей SQLite.",
+      "recommendedAction": "Оставить; это рабочие фикстуры, не пользовательские данные."
+    }
+  ],
+  "warnings": [
+    "В рабочей БД нет ни одного явно 'пользовательского' мира: все 11 кампаний имеют тестовые имена/героев и созданы 2026-11-26, 2026-11-30 или 2026-12-01.",
+    "Активный мир (settings.activeWorldId) — 02a83507-509e-4dc8-b8c1-a221cc22f2d2 'Восток P9c' (создан 2026-11-30, тестовый). Удаление сегодняшних P9d/P9e/P9f его не затрагивает; удаление 'Восток P9c' переключит activeWorldId на следующий доступный мир (код replaceActiveWorld).",
+    "Перед удалением сделать резервную копию game.db: в %APPDATA%\\ai-dnd-companion уже есть bak-файлы, но свежая копия надёжнее. Приложение сейчас не запущено.",
+    "Удаление мира в приложении — жёсткое (storage.worlds.deleteWorld): каскадно удаляются герои, карты, чат, журнал, снапшоты и campaign_state этого мира. Отменить без бэкапа нельзя.",
+    "79 строк events и 79 строк snapshots имеют campaign_id='campaign-legacy', хотя строки campaigns с таким id уже нет. Это legacy-остатки; удаление миров их не затронет, но и к удаляемым тестовым мирам они не относятся. Отдельное решение по ним — после проверки.",
+    "4 строки map_templates — общий production-контент (valcaia-*), не удалять вместе с мирами.",
+    "3 записи journal принадлежат миру 'Тест' (ee7a0f36) и будут удалены вместе с ним, если координатор решит удалять старые тестовые миры.",
+    "WAL/SHM у game.db отсутствовали; копия сделана в C:\\Users\\1\\AppData\\Local\\Temp\\opencode\\mock-audit\\game.db, рабочая БД не блокировалась.",
+    "docs/mock-data-audit.json — новый untracked-файл, не закоммичен. В рабочем дереве параллельно есть незакоммиченные изменения других задач (map-* и др.); этот аудит их не трогал."
+  ]
+}

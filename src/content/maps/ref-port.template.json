@@ -1,0 +1,144 @@
+{
+  "id": "ref-port",
+  "version": 1,
+  "level": "city",
+  "width": 699,
+  "height": 805,
+  "svgAsset": "src/content/maps/ref-port.svg",
+  "biome": "coastal-city",
+  "nameRu": "Порт",
+  "nameEn": "Port",
+  "data": {
+    "lore": "Портовый город за старыми стенами: у причалов пахнет смолой и солью, на рыночной улице торгуют гильдейские факторы, а в цитадели на юго-востоке квартирует гарнизон.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 435,
+        "y": 207,
+        "nameRu": "Северные ворота",
+        "nameEn": "North gate",
+        "description": "Ворота на сухопутном тракте, главный въезд в город с севера.",
+        "rarity": "common"
+      },
+      {
+        "id": "port-square",
+        "kind": "poi",
+        "x": 372,
+        "y": 440,
+        "nameRu": "Портовая площадь",
+        "nameEn": "Harbor square",
+        "description": "Открытая площадь с памятником кормчему; отсюда начинаются все городские улицы.",
+        "rarity": "common"
+      },
+      {
+        "id": "market",
+        "kind": "poi",
+        "x": 450,
+        "y": 368,
+        "nameRu": "Рыночная улица",
+        "nameEn": "Market street",
+        "description": "Лавки, лотки и конторы гильдий между площадью и доками.",
+        "rarity": "common"
+      },
+      {
+        "id": "docks",
+        "kind": "poi",
+        "x": 590,
+        "y": 372,
+        "nameRu": "Доки",
+        "nameEn": "Docks",
+        "description": "Причалы, краны и таможенная пристань у восточной стены.",
+        "rarity": "common"
+      },
+      {
+        "id": "warehouse",
+        "kind": "poi",
+        "x": 566,
+        "y": 442,
+        "nameRu": "Гильдейские склады",
+        "nameEn": "Guild warehouses",
+        "description": "Склады с солью, смолой и тюками, которые не всегда попадают в декларацию.",
+        "rarity": "common"
+      },
+      {
+        "id": "tavern",
+        "kind": "poi",
+        "x": 345,
+        "y": 365,
+        "nameRu": "Таверна «Солёный фонарь»",
+        "nameEn": "The Salt Lantern",
+        "description": "Таверна у западной стены, где собираются моряки и лоцманы.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 216,
+        "y": 500,
+        "nameRu": "Кузница у западных ворот",
+        "nameEn": "West gate smithy",
+        "description": "Кузница и оружейная мастерская рядом с западным выездом.",
+        "rarity": "common"
+      },
+      {
+        "id": "temple",
+        "kind": "poi",
+        "x": 423,
+        "y": 438,
+        "nameRu": "Храм Морской Звезды",
+        "nameEn": "Temple of the Sea Star",
+        "description": "Городской храм мореходов с высокой звонницей.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 548,
+        "y": 500,
+        "nameRu": "Запертый подвал",
+        "nameEn": "Locked cellar",
+        "description": "Подвал под складом; ход в старые дренажные туннели заложен кирпичом.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-smuggler",
+        "kind": "encounter",
+        "x": 613,
+        "y": 425,
+        "nameRu": "Контрабандистский причал",
+        "nameEn": "Smuggler pier",
+        "description": "Ночной причал в конце старого помоста, куда не заходят таможенники.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "e-port-gate-square", "fromNodeId": "entrance", "toNodeId": "port-square", "distanceKm": 0.9, "travelHours": 0.2, "mode": "road" },
+      { "id": "e-port-square-market", "fromNodeId": "port-square", "toNodeId": "market", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-port-square-temple", "fromNodeId": "port-square", "toNodeId": "temple", "distanceKm": 0.15, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-port-square-tavern", "fromNodeId": "port-square", "toNodeId": "tavern", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-port-market-docks", "fromNodeId": "market", "toNodeId": "docks", "distanceKm": 0.35, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-port-market-smithy", "fromNodeId": "market", "toNodeId": "smithy", "distanceKm": 0.5, "travelHours": 0.15, "mode": "road" },
+      { "id": "e-port-docks-warehouse", "fromNodeId": "docks", "toNodeId": "warehouse", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-ref-port-market",
+        "nodeId": "market",
+        "nameRu": "Гильдейский фактор",
+        "nameEn": "Guild factor",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-ref-port-tavern",
+        "nodeId": "tavern",
+        "nameRu": "Хозяйка «Солёного фонаря»",
+        "nameEn": "The Salt Lantern keeper",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

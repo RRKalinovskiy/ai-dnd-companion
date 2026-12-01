@@ -1,0 +1,26 @@
+Faerûn atlas pack - local-only notice
+=====================================
+
+The `faerun-1560` pack uses the interactive Faerûn atlas published by the
+unofficial Russian fan project «Мрачный Фаэрун»:
+
+  https://mrachnyfaerun.ru/atlas
+  Map: https://mrachnyfaerun.ru/static/atlas/faerun-1560-original.jpg
+
+The image is NOT committed to this repository. It is downloaded on the local
+machine by `scripts/fetch-faerun-map.mjs` and ignored by Git.
+
+Rights and attribution:
+- The atlas is an unofficial fan project, not an official Wizards of the Coast
+  product. The site's footer reserves copyright for «Мрачный Фаэрун».
+- Faerûn and its locations are intellectual property of Wizards of the Coast.
+  Wizards' Fan Content Policy allows free, non-commercial fan content with an
+  unofficial notice, but it does not grant a licence to redistribute this map
+  or to use Wizards IP in another game. Do not publish a build containing this
+  image without written permission from the map author and a legal review of
+  the Wizards terms.
+- The pack is for personal/local demo use only. Keep the unofficial notice
+  visible in the UI and do not sell or redistribute the image.
+
+The map labels are baked into the raster. The app overlays its own settlement
+markers and travel logic; it does not relicense the atlas.

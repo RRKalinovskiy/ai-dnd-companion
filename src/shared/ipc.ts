@@ -6,7 +6,14 @@ import type {
   DirectorTurnResponse
 } from './ai'
 import type { ChatApi } from './chat'
-import type { MapSummary, MapView, MapViewRequest } from './map'
+import type {
+  MapPackSummary,
+  MapSummary,
+  MapTravelRequest,
+  MapTravelResult,
+  MapView,
+  MapViewRequest
+} from './map'
 import type { SuccessorStateView } from './successor'
 import type { SessionStatusView } from './sessionStatus'
 import type {
@@ -111,6 +118,8 @@ export const IpcChannels = {
   /** Player-safe map list/projection for the active world. */
   mapList: 'map:list',
   mapView: 'map:view',
+  mapTravel: 'map:travel',
+  mapPacks: 'map:packs',
   appGetVersion: 'app:get-version'
 } as const
 
@@ -140,6 +149,9 @@ export interface PolygonApi {
 export interface MapApi {
   list(): Promise<MapSummary[]>
   view(request: MapViewRequest): Promise<MapView>
+  travel(request: MapTravelRequest): Promise<MapTravelResult>
+  /** Bundled world-creation packs; no campaign state required. */
+  packs(): Promise<MapPackSummary[]>
 }
 
 /**

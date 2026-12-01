@@ -15,3 +15,10 @@ agent-mail/.data/
 agent-mail/__pycache__/
 __pycache__/
 *.pyc
+
+# Local-only Faerûn atlas image; obtained by scripts/fetch-faerun-map.mjs.
+src/content/maps/faerun-1560.jpg
+src/content/maps/faerun-1560.png
+src/content/maps/faerun-1560-clean.jpg
+src/content/maps/faerun-1560-clean.png
+src/content/maps/faerun-1560-clean.webp

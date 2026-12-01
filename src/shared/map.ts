@@ -57,7 +57,11 @@ export const MapTemplateNodeSchema = z
     description: MapTextSchema.default(''),
     rarity: MapRaritySchema.default('common'),
     slotId: z.string().min(1).max(100).optional(),
-    parentNodeId: z.string().min(1).max(100).optional()
+    parentNodeId: z.string().min(1).max(100).optional(),
+    /** City/village template opened from this region settlement. */
+    cityTemplateId: z.string().min(1).max(100).optional(),
+    /** Entrance node inside `cityTemplateId`; defaults to `entrance`. */
+    cityEntranceId: z.string().min(1).max(100).optional()
   })
   .strict()
 export type MapTemplateNode = z.infer<typeof MapTemplateNodeSchema>
@@ -206,7 +210,9 @@ export const MapNodeSchema = z
     discoveredAt: IsoUtcSchema.nullable().default(null),
     source: MapSourceSchema.default('template'),
     rarity: MapRaritySchema.default('common'),
-    slotId: z.string().min(1).max(100).nullable().default(null)
+    slotId: z.string().min(1).max(100).nullable().default(null),
+    /** Derived at read time from the region template; never model-supplied. */
+    cityMapId: MapIdSchema.nullable().default(null)
   })
   .strict()
 export type MapNode = z.infer<typeof MapNodeSchema>
@@ -271,3 +277,33 @@ export const MapViewRequestSchema = z
   .object({ mapId: MapIdSchema })
   .strict()
 export type MapViewRequest = z.infer<typeof MapViewRequestSchema>
+
+/** Host-owned party travel to a discovered region settlement. */
+export const MapTravelRequestSchema = z
+  .object({ mapId: MapIdSchema, nodeId: MapIdSchema })
+  .strict()
+export type MapTravelRequest = z.infer<typeof MapTravelRequestSchema>
+
+export const MapTravelResultSchema = z
+  .object({
+    region: MapViewSchema,
+    path: MapPathSchema,
+    /** City map linked to the destination, if the settlement has a ref. */
+    cityMapId: MapIdSchema.nullable().default(null)
+  })
+  .strict()
+export type MapTravelResult = z.infer<typeof MapTravelResultSchema>
+
+/** Renderer-safe world-creation map pack. */
+export const MapPackSummarySchema = z
+  .object({
+    id: MapIdSchema,
+    nameRu: z.string().min(1).max(200),
+    nameEn: z.string().min(1).max(200),
+    descriptionRu: z.string().max(600).default(''),
+    descriptionEn: z.string().max(600).default(''),
+    regionTemplateId: MapIdSchema,
+    startNodeId: MapIdSchema
+  })
+  .strict()
+export type MapPackSummary = z.infer<typeof MapPackSummarySchema>

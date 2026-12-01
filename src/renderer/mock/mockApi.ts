@@ -2468,7 +2468,57 @@ function createMockApiInternal(): DndApi {
       list: async () => [],
       view: async () => {
         throw new Error('Карта доступна в приложении Electron.')
-      }
+      },
+      travel: async () => {
+        throw new Error('Путешествие доступно в приложении Electron.')
+      },
+      packs: async () => [
+        {
+          id: 'valcaia-region',
+          nameRu: 'Восточное побережье',
+          nameEn: 'Eastern Coast',
+          descriptionRu: '',
+          descriptionEn: '',
+          regionTemplateId: 'valcaia-region',
+          startNodeId: 'n-burg-1'
+        },
+        {
+          id: 'valcaia-west',
+          nameRu: 'Западные пределы',
+          nameEn: 'Western Marches',
+          descriptionRu: '',
+          descriptionEn: '',
+          regionTemplateId: 'valcaia-west',
+          startNodeId: 'n-burg-59'
+        },
+        {
+          id: 'emerald-archipelago',
+          nameRu: 'Изумрудный архипелаг',
+          nameEn: 'Emerald Archipelago',
+          descriptionRu: '',
+          descriptionEn: '',
+          regionTemplateId: 'emerald-archipelago',
+          startNodeId: 'n-burg-1'
+        },
+        {
+          id: 'frostfang-reach',
+          nameRu: 'Морозный Предел',
+          nameEn: 'Frostfang Reach',
+          descriptionRu: '',
+          descriptionEn: '',
+          regionTemplateId: 'frostfang-reach',
+          startNodeId: 'n-burg-1'
+        },
+        {
+          id: 'faerun-1560',
+          nameRu: 'Фаэрун, 1560 DR',
+          nameEn: 'Faerûn, 1560 DR',
+          descriptionRu: '',
+          descriptionEn: '',
+          regionTemplateId: 'faerun-1560',
+          startNodeId: 'n-faerun-glubokovode'
+        }
+      ]
     },
     ai: {
       getSettings: async () => cloneSettings(settings),

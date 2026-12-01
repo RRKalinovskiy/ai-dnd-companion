@@ -1,0 +1,42 @@
+Shared city/village refs - sources and cleanup
+================================================
+
+All backgrounds are label-free exports from Oleg Dolya's (Watabou) generators.
+Generator art may be copied, modified and included in commercial RPG projects;
+attribution is appreciated but not required. The generators themselves are not
+bundled or redistributed.
+
+`ref-port.svg` - Medieval Fantasy City Generator, Vivid
+  https://watabou.github.io/city-generator/?size=25&seed=603&style=vivid
+    &coast=1&river=0&walls=1&citadel=1&plaza=1&temple=1
+    &shantytown=0&greens=0&sea=0
+  698.911x805 SVG export. `<style>` and all `<text>` nodes removed.
+
+`ref-walled-city.svg` - Medieval Fantasy City Generator, Vivid
+  https://watabou.github.io/city-generator/?size=30&seed=704&style=vivid
+    &coast=0&river=1&walls=1&citadel=1&plaza=1&temple=1
+    &shantytown=1&greens=0&sea=0
+  707.039x800 SVG export. `<style>` and all `<text>` nodes removed.
+
+`ref-town.svg` - Medieval Fantasy City Generator, Vivid
+  https://watabou.github.io/city-generator/?size=15&seed=803&style=vivid
+    &coast=0&river=1&walls=0&citadel=0&plaza=1&temple=1
+    &shantytown=1&greens=1&sea=0
+  605.823x700 SVG export. `<style>` and all `<text>` nodes removed.
+
+`ref-village.png` - Village Generator, Sand
+  https://watabou.github.io/village-generator/?seed=414&style=sand
+    &width=692&height=894&tags=farmland,isolated
+  692x894 SVG export, labels and title removed, rendered at 2x into a
+  1384x1788 PNG.
+
+`ref-hamlet.png` - Village Generator, Sand
+  https://watabou.github.io/village-generator/?seed=420&style=sand
+    &width=500&height=500&tags=farmland,highway
+  500x500 SVG export, labels and title removed, rendered at 2x into a
+  1000x1000 PNG.
+
+The decorative MFCG grid, compass and scale bar were kept, matching
+`valcaia-port.svg`; only headings, settlement/district labels and legend text
+were stripped. Settlement and POI positions are authored map data and are not
+derived from the background art.

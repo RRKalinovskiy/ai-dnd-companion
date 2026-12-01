@@ -23,7 +23,7 @@ export const regionOverrides = {
     'берег с медными рудниками Каласа. Защита побережья слабеет, и на дорогах ' +
     'всё чаще встречаются чужие флаги.',
   settlements: [
-    { burgId: 'burg-1', x: 700, y: 430, nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.' },
+    { burgId: 'burg-1', x: 700, y: 430, nameRu: 'Сариз', nameEn: 'Sariz', description: 'Портовый город и столица Пихамии.', cityTemplateId: 'valcaia-port', cityEntranceId: 'entrance' },
     { burgId: 'burg-2', x: 560, y: 480, nameRu: 'Харгу', nameEn: 'Khargu', description: 'Речной город на старом тракте.' },
     { burgId: 'burg-3', x: 600, y: 360, nameRu: 'Кир', nameEn: 'Kir', description: 'Город у старой башни, живёт кузнечным делом.' },
     { burgId: 'burg-14', x: 620, y: 430, nameRu: 'Мапджес', nameEn: 'Mapjes', description: 'Гильдейский город складов и садов.' },

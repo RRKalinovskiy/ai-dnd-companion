@@ -1,6 +1,7 @@
 # Phase 9 — Map templates and world state
 
-Status: M0–M12 done; 2026-12-01 visual pass on regions and city art.
+Status: M0–M12 done; 2026-12-01 five-pack pass, travel, marker redesign and
+Faerûn atlas extraction.
 Baseline: `0d482c2` (Azgaar demo screen, raster map).
 Goal: replace the demo raster with authored vector map templates, add per-world
 map state, city maps, discovery, travel distances and validated AI editing.
@@ -16,10 +17,14 @@ map state, city maps, discovery, travel distances and validated AI editing.
   rules (radius/city, source guard, host hook) are done.
 - 2026-11-30: M8 vector map UI and `map:*` IPC, M9 compact AI map brief,
   M10 validated map directives, M11 merchant/NPC link, M12 E2E are done.
-- Two region templates (Valcaia east / Western Marches) are selectable in the
-  world wizard. Their terrain is label-free SVG exported from Watabou Perilous
-  Shores with the original seeds/tags, so it stays crisp at max zoom while
-  keeping the authored coordinates.
+- Five packs are selectable in the world wizard: Valcaia east, Western Marches,
+  Emerald Archipelago, Frostfang Reach and Faerûn 1560. The first four use
+  label-free SVG terrain exported from Watabou Perilous Shores; Faerûn uses a
+  local-only atlas image with baked labels.
+- Region settlements link to shared `ref-*` city/village templates. Each ref
+  entrance is authored at a gate/road; bootstrap copies each ref once per world.
+- `map:travel` moves the party and the linked city marker; the map has a
+  dedicated **Отправить** action and shows distance/time.
 - The port uses a colored MFCG export (Vivid); the village uses a 2x PNG render
   of the Sand palette. Both are label-free and aligned to city nodes.
 - Settlements are known geography at bootstrap; public city locations are also

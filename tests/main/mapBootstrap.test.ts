@@ -40,6 +40,14 @@ function regionTemplate() {
   )
 }
 
+function cityTemplate(id: string) {
+  return MapTemplateSchema.parse(
+    JSON.parse(
+      readFileSync(resolve(root, `src/content/maps/${id}.template.json`), 'utf8')
+    ) as unknown
+  )
+}
+
 describe('map bootstrap on world creation', () => {
   it('creates the region and starting city copies', async () => {
     const storage = createStorage(':memory:')
@@ -129,6 +137,97 @@ describe('map bootstrap on world creation', () => {
       const visible = storage.maps.listNodes(world.world.id, region.id)
       expect(visible).toHaveLength(10)
       expect(visible.some((node) => node.templateNodeId === 'n-burg-59')).toBe(true)
+    } finally {
+      storage.close()
+    }
+  })
+
+  it('copies one map per linked city ref and reuses it for several nodes', async () => {
+    const storage = createStorage(':memory:')
+    try {
+      const region = regionTemplate()
+      const withRefs = MapTemplateSchema.parse({
+        ...region,
+        data: {
+          ...region.data,
+          nodes: region.data.nodes.map((node) => {
+            if (node.id === 'n-burg-1') {
+              return {
+                ...node,
+                cityTemplateId: 'valcaia-port',
+                cityEntranceId: 'entrance'
+              }
+            }
+            if (node.id === 'n-burg-2') {
+              return {
+                ...node,
+                cityTemplateId: 'valcaia-village',
+                cityEntranceId: 'entrance'
+              }
+            }
+            if (node.id === 'n-burg-3') {
+              return {
+                ...node,
+                cityTemplateId: 'valcaia-village',
+                cityEntranceId: 'entrance'
+              }
+            }
+            return node
+          })
+        }
+      })
+      const campaigns = createCampaignService({
+        storage,
+        mapBootstrap: createMapBootstrapService({
+          maps: storage.maps,
+          templates: [
+            withRefs,
+            cityTemplate('valcaia-port'),
+            cityTemplate('valcaia-village')
+          ]
+        })
+      })
+      const world = await campaigns.createWorld(draft('Ref World'))
+      const maps = storage.maps.listWorldMaps(world.world.id)
+      expect(maps).toHaveLength(3)
+      expect(maps.filter((map) => map.level === 'city')).toHaveLength(2)
+    } finally {
+      storage.close()
+    }
+  })
+
+  it('bootstraps the emerald pack with one map per city ref', async () => {
+    const storage = createStorage(':memory:')
+    try {
+      const campaigns = campaignsFor(storage)
+      const world = await campaigns.createWorld(draft('Emerald World'), {
+        mapTemplateId: 'emerald-archipelago'
+      })
+      const maps = storage.maps.listWorldMaps(world.world.id)
+      const region = maps.find((map) => map.level === 'region')!
+      expect(region.templateId).toBe('emerald-archipelago')
+      expect(maps.filter((map) => map.level === 'city')).toHaveLength(4)
+      expect(
+        storage.maps.listNodes(world.world.id, region.id)
+      ).toHaveLength(10)
+    } finally {
+      storage.close()
+    }
+  })
+
+  it('bootstraps the Faerûn pack with all settlement points and shared refs', async () => {
+    const storage = createStorage(':memory:')
+    try {
+      const campaigns = campaignsFor(storage)
+      const world = await campaigns.createWorld(draft('Faerûn World'), {
+        mapTemplateId: 'faerun-1560'
+      })
+      const maps = storage.maps.listWorldMaps(world.world.id)
+      const region = maps.find((map) => map.level === 'region')!
+      expect(region.templateId).toBe('faerun-1560')
+      expect(region.partyNodeId).not.toBeNull()
+      expect(maps.filter((map) => map.level === 'city')).toHaveLength(4)
+      expect(storage.maps.listNodes(world.world.id, region.id)).toHaveLength(259)
     } finally {
       storage.close()
     }

@@ -28,7 +28,9 @@
         "nameRu": "Шейл",
         "nameEn": "Shale",
         "description": "Шахтёрский город у старой штольни.",
-        "rarity": "common"
+        "rarity": "common",
+        "cityTemplateId": "valcaia-village",
+        "cityEntranceId": "entrance"
       },
       {
         "id": "n-burg-298",

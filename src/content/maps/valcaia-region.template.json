@@ -18,7 +18,9 @@
         "nameRu": "Сариз",
         "nameEn": "Sariz",
         "description": "Портовый город и столица Пихамии.",
-        "rarity": "uncommon"
+        "rarity": "uncommon",
+        "cityTemplateId": "valcaia-port",
+        "cityEntranceId": "entrance"
       },
       {
         "id": "n-burg-2",

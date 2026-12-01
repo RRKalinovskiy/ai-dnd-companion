@@ -67,6 +67,12 @@ describe('map service', () => {
 
     expect(player.nodes).toHaveLength(10)
     expect(player.nodes.some((node) => node.templateNodeId === 'n-burg-1')).toBe(true)
+    expect(
+      player.nodes.find((node) => node.templateNodeId === 'n-burg-1')?.cityMapId
+    ).toBe(cityId)
+    expect(
+      player.nodes.find((node) => node.templateNodeId === 'n-burg-2')?.cityMapId
+    ).toBeNull()
     expect(player.merchants).toHaveLength(5)
     expect(player.edges).toHaveLength(12)
 
@@ -84,6 +90,31 @@ describe('map service', () => {
     expect(path.distanceKm).toBe(95)
     expect(path.travelHours).toBe(22)
     expect(service.travelTime(worldId, regionId, from, to)).toEqual(path)
+  })
+
+  it('moves the party and the linked city entrance together', () => {
+    const sariz = nodeId('n-burg-1')
+    const asaytepe = nodeId('n-burg-10')
+
+    const outbound = service.travelTo(worldId, regionId, asaytepe)
+    expect(outbound.region.map.partyNodeId).toBe(asaytepe)
+    expect(outbound.path.distanceKm).toBe(95)
+    expect(outbound.cityMapId).toBeNull()
+
+    const inbound = service.travelTo(worldId, regionId, sariz)
+    expect(inbound.cityMapId).toBe(cityId)
+    expect(inbound.region.map.partyNodeId).toBe(sariz)
+    expect(service.playerView(worldId, cityId).map.partyNodeId).toBe(
+      nodeId('entrance', cityId)
+    )
+  })
+
+  it('rejects travel to a hidden or non-settlement node', () => {
+    const poi = nodeId('poi-sariz-port')
+    expect(() => service.travelTo(worldId, regionId, poi)).toThrow(MapServiceError)
+    expect(() => service.travelTo(worldId, cityId, nodeId('entrance', cityId))).toThrow(
+      MapServiceError
+    )
   })
 
   it('discovers a nearby region point and rejects a distant one', () => {

@@ -21,7 +21,7 @@ export const regionOverrides = {
     'рисуют только со слов охотников.',
   settlements: [
     { burgId: 'burg-69', x: 550, y: 680, nameRu: 'Джас', nameEn: 'Jas', description: 'Портовый город на южном берегу.' },
-    { burgId: 'burg-59', x: 380, y: 150, nameRu: 'Шейл', nameEn: 'Shale', description: 'Шахтёрский город у старой штольни.' },
+    { burgId: 'burg-59', x: 380, y: 150, nameRu: 'Шейл', nameEn: 'Shale', description: 'Шахтёрский город у старой штольни.', cityTemplateId: 'valcaia-village', cityEntranceId: 'entrance' },
     { burgId: 'burg-298', x: 520, y: 200, nameRu: 'Мистглен', nameEn: 'Mistglen', description: 'Город лекарей и туманных садов.' },
     { burgId: 'burg-63', x: 600, y: 300, nameRu: 'Оксбрич', nameEn: 'Oxbreach', description: 'Порт у каменного брода.' },
     { burgId: 'burg-62', x: 600, y: 220, nameRu: 'Брит', nameEn: 'Brit', description: 'Столица старого библиотечного дома.' },

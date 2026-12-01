@@ -1,0 +1,133 @@
+{
+  "id": "ref-walled-city",
+  "version": 1,
+  "level": "city",
+  "width": 707,
+  "height": 800,
+  "svgAsset": "src/content/maps/ref-walled-city.svg",
+  "biome": "walled-city",
+  "nameRu": "Город",
+  "nameEn": "Walled City",
+  "data": {
+    "lore": "Большой речной город за кольцом стен: над черепичными крышами поднимается цитадель, у западных ворот всегда стоит очередь телег, а на старой площади торгуют зерном и железом.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 230,
+        "y": 478,
+        "nameRu": "Западные ворота",
+        "nameEn": "West gate",
+        "description": "Ворота у моста через реку; главный въезд с торгового тракта.",
+        "rarity": "common"
+      },
+      {
+        "id": "grand-square",
+        "kind": "poi",
+        "x": 345,
+        "y": 468,
+        "nameRu": "Старая площадь",
+        "nameEn": "Old square",
+        "description": "Площадь у ратуши, где торгуют зерном, железом и лошадьми.",
+        "rarity": "common"
+      },
+      {
+        "id": "market",
+        "kind": "poi",
+        "x": 400,
+        "y": 395,
+        "nameRu": "Верхний рынок",
+        "nameEn": "Upper market",
+        "description": "Рыночные ряды на перекрёстке ремесленных улиц.",
+        "rarity": "common"
+      },
+      {
+        "id": "tavern",
+        "kind": "poi",
+        "x": 430,
+        "y": 420,
+        "nameRu": "Таверна «Медный ключ»",
+        "nameEn": "The Copper Key",
+        "description": "Таверна для купцов и гильдейских писарей.",
+        "rarity": "common"
+      },
+      {
+        "id": "temple",
+        "kind": "poi",
+        "x": 365,
+        "y": 425,
+        "nameRu": "Храм Святого Покрова",
+        "nameEn": "Temple of the Veil",
+        "description": "Старый храм с высокой колокольней и тесным двором.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 250,
+        "y": 510,
+        "nameRu": "Кузнечный двор",
+        "nameEn": "Smiths' yard",
+        "description": "Кузницы и склады железа у городской стены.",
+        "rarity": "common"
+      },
+      {
+        "id": "citadel",
+        "kind": "poi",
+        "x": 480,
+        "y": 560,
+        "nameRu": "Цитадель",
+        "nameEn": "Citadel",
+        "description": "Крепость гарнизона с высокой башней и собственным колодцем.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-catacombs",
+        "kind": "poi",
+        "x": 370,
+        "y": 450,
+        "nameRu": "Катакомбы",
+        "nameEn": "Catacombs",
+        "description": "Подземелья под храмом; вход заложен кирпичом и засыпан щебнем.",
+        "rarity": "rare"
+      },
+      {
+        "id": "hidden-thieves-den",
+        "kind": "encounter",
+        "x": 565,
+        "y": 505,
+        "nameRu": "Воровская малина",
+        "nameEn": "Thieves' den",
+        "description": "Дом в предместье, где укрываются контрабандисты и скупщики краденого.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "e-walled-gate-square", "fromNodeId": "entrance", "toNodeId": "grand-square", "distanceKm": 0.7, "travelHours": 0.2, "mode": "road" },
+      { "id": "e-walled-square-market", "fromNodeId": "grand-square", "toNodeId": "market", "distanceKm": 0.25, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-walled-square-temple", "fromNodeId": "grand-square", "toNodeId": "temple", "distanceKm": 0.15, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-walled-square-tavern", "fromNodeId": "grand-square", "toNodeId": "tavern", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-walled-square-smithy", "fromNodeId": "grand-square", "toNodeId": "smithy", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-walled-market-citadel", "fromNodeId": "market", "toNodeId": "citadel", "distanceKm": 0.7, "travelHours": 0.2, "mode": "road" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-ref-walled-market",
+        "nodeId": "market",
+        "nameRu": "Суконщик",
+        "nameEn": "Cloth merchant",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-ref-walled-tavern",
+        "nodeId": "tavern",
+        "nameRu": "Хозяин «Медного ключа»",
+        "nameEn": "The Copper Key keeper",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

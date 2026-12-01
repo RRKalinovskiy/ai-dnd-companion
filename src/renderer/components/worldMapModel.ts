@@ -19,9 +19,10 @@ export interface MapSize {
 
 export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 2
-const MIN_LABEL_ZOOM = 0.95
-const POI_REVEAL_ZOOM = 0.95
-const POI_LABEL_ZOOM = 1.15
+const SETTLEMENT_LABEL_ZOOM = 0.45
+const DENSE_SETTLEMENT_LABEL_ZOOM = 1
+const POI_REVEAL_ZOOM = 0.55
+const POI_LABEL_ZOOM = 0.8
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
@@ -115,13 +116,19 @@ export function nodeScreenPoint(
  * appear when the map is close enough; the selected node is always visible.
  */
 export function isNodeVisible(
-  node: Pick<MapNode, 'kind' | 'id'>,
+  node: Pick<MapNode, 'kind' | 'id'> & { rarity?: MapNode['rarity'] },
   zoom: number,
   selectedId: string | null = null,
-  partyNodeId: string | null = null
+  partyNodeId: string | null = null,
+  dense = false
 ): boolean {
   if (node.id === selectedId || node.id === partyNodeId) return true
-  if (node.kind === 'settlement' || node.kind === 'entrance') return true
+  if (node.kind === 'settlement') {
+    // Large region maps start with capitals/cities only; every town and
+    // village appears once the user zooms in.
+    return !dense || zoom >= 0.45 || node.rarity !== 'common'
+  }
+  if (node.kind === 'entrance') return true
   return zoom >= POI_REVEAL_ZOOM
 }
 
@@ -129,11 +136,12 @@ export function isNodeLabelVisible(
   node: Pick<MapNode, 'kind' | 'id'>,
   zoom: number,
   selectedId: string | null = null,
-  partyNodeId: string | null = null
+  partyNodeId: string | null = null,
+  dense = false
 ): boolean {
   if (node.id === selectedId || node.id === partyNodeId) return true
   if (node.kind === 'settlement' || node.kind === 'entrance') {
-    return zoom >= MIN_LABEL_ZOOM
+    return zoom >= (dense ? DENSE_SETTLEMENT_LABEL_ZOOM : SETTLEMENT_LABEL_ZOOM)
   }
   return zoom >= POI_LABEL_ZOOM
 }

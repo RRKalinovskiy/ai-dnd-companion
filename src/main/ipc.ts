@@ -38,12 +38,19 @@ import {
   type WorldRecap
 } from '../shared/world'
 import {
+  MapPackSummarySchema,
   MapSummarySchema,
+  MapTravelRequestSchema,
+  MapTravelResultSchema,
   MapViewRequestSchema,
   MapViewSchema,
+  type MapPackSummary,
   type MapSummary,
+  type MapTravelResult,
   type MapView
 } from '../shared/map'
+import { mapPacks } from '../content/mapPacks'
+import { bundledMapTemplates } from '../content/mapTemplates'
 import {
   DeleteResultSchema,
   HeroActiveResponseSchema,
@@ -224,6 +231,7 @@ export interface ChatServicePort {
 export interface MapServicePort {
   summaries(worldId: WorldId): MapSummary[]
   playerView(worldId: WorldId, mapId: string): MapView
+  travelTo(worldId: WorldId, mapId: string, nodeId: string): MapTravelResult
 }
 
 /** Optional AI map context; returns a compact brief or null when no map exists. */
@@ -1117,6 +1125,46 @@ function registerMapHandlers(
         'карта мира'
       )
     }
+  )
+
+  registerHandler(
+    ipc,
+    IpcChannels.mapTravel,
+    policy('Не удалось отправить отряд.', true),
+    async (payload) => {
+      const request = MapTravelRequestSchema.parse(payload)
+      const worldId = await resolveActiveWorldId(campaignService)
+      if (worldId === null) throw new Error('Нет активного мира.')
+      return assertResponse(
+        MapTravelResultSchema,
+        mapService.travelTo(worldId, request.mapId, request.nodeId),
+        'путешествие отряда'
+      )
+    }
+  )
+
+  registerHandler(
+    ipc,
+    IpcChannels.mapPacks,
+    policy('Не удалось получить паки карт.', true),
+    async () =>
+      mapPacks
+        .filter((pack) =>
+          bundledMapTemplates.some(
+            (template) => template.id === pack.regionTemplateId
+          )
+        )
+        .map((pack) =>
+          MapPackSummarySchema.parse({
+            id: pack.id,
+            nameRu: pack.nameRu,
+            nameEn: pack.nameEn,
+            descriptionRu: pack.descriptionRu,
+            descriptionEn: pack.descriptionEn,
+            regionTemplateId: pack.regionTemplateId,
+            startNodeId: pack.startNodeId
+          })
+        )
   )
 }
 

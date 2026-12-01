@@ -8,6 +8,7 @@ import type {
   WorldGenre,
   WorldTone
 } from '@shared/world'
+import type { MapPackSummary } from '@shared/map'
 import type {
   WorldPreview,
   WorldSummaryView,
@@ -39,6 +40,27 @@ import {
   loadWorldPreview
 } from './worldPreview'
 import './WorldWizardHardcore.css'
+
+const FALLBACK_MAP_PACKS: readonly MapPackSummary[] = [
+  {
+    id: 'valcaia-region',
+    nameRu: 'Восточное побережье',
+    nameEn: 'Eastern Coast',
+    descriptionRu: '',
+    descriptionEn: '',
+    regionTemplateId: 'valcaia-region',
+    startNodeId: 'n-burg-1'
+  },
+  {
+    id: 'valcaia-west',
+    nameRu: 'Западные пределы',
+    nameEn: 'Western Marches',
+    descriptionRu: '',
+    descriptionEn: '',
+    regionTemplateId: 'valcaia-west',
+    startNodeId: 'n-burg-59'
+  }
+]
 
 const GENRE_LABEL_KEYS = {
   'dark-fantasy': 'wizard.genre.darkFantasy',
@@ -132,7 +154,8 @@ export function WorldWizardHardcoreStep({
   onCreate,
   onRetryPreview
 }: WorldWizardHardcoreStepProps): ReactElement {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const [packs, setPacks] = useState<readonly MapPackSummary[]>(FALLBACK_MAP_PACKS)
   const baseId = useId()
   const titleId = `${baseId}-title`
   const subtitleId = `${baseId}-subtitle`
@@ -145,6 +168,21 @@ export function WorldWizardHardcoreStep({
 
   useEffect(() => {
     headingRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const list = await resolveDndApi().map.packs()
+        if (!cancelled && list.length > 0) setPacks(list)
+      } catch {
+        // Keep the bundled fallback list when the map bridge is unavailable.
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const validation = validateWorldHardcore(hardcore)
@@ -346,10 +384,24 @@ export function WorldWizardHardcoreStep({
                     disabled={locked}
                     onChange={(event) => onMapTemplateChange(event.target.value)}
                   >
-                    <option value="valcaia-region">{t('wizard.map.east')}</option>
-                    <option value="valcaia-west">{t('wizard.map.west')}</option>
+                    {packs.map((pack) => (
+                      <option key={pack.id} value={pack.id}>
+                        {locale === 'en' ? pack.nameEn : pack.nameRu}
+                      </option>
+                    ))}
                   </select>
-                  <span className="ww-map-choice__hint">{t('wizard.map.hint')}</span>
+                  <span className="ww-map-choice__hint">
+                    {(() => {
+                      const selected = packs.find((pack) => pack.id === mapTemplateId)
+                      const description =
+                        locale === 'en'
+                          ? selected?.descriptionEn
+                          : selected?.descriptionRu
+                      return description && description.length > 0
+                        ? description
+                        : t('wizard.map.hint')
+                    })()}
+                  </span>
                 </label>
 
                 <label

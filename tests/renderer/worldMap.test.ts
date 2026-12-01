@@ -66,9 +66,19 @@ describe('world map markers', () => {
     expect(isNodeVisible(poi, 0.3, 'p1')).toBe(true)
   })
 
-  it('shows labels by zoom and selection', () => {
-    expect(isNodeLabelVisible(settlement, 0.5)).toBe(false)
-    expect(isNodeLabelVisible(settlement, 1)).toBe(true)
+  it('declutters dense region maps to major settlements until zoomed in', () => {
+    const common = { ...settlement, rarity: 'common' as const }
+    const major = { ...settlement, rarity: 'uncommon' as const }
+    expect(isNodeVisible(common, 0.3, null, null, true)).toBe(false)
+    expect(isNodeVisible(major, 0.3, null, null, true)).toBe(true)
+    expect(isNodeVisible(common, 0.5, null, null, true)).toBe(true)
+  })
+
+  it('shows labels by zoom, density and selection', () => {
+    expect(isNodeLabelVisible(settlement, 0.4)).toBe(false)
+    expect(isNodeLabelVisible(settlement, 0.5)).toBe(true)
+    expect(isNodeLabelVisible(settlement, 0.5, null, null, true)).toBe(false)
+    expect(isNodeLabelVisible(settlement, 1.1, null, null, true)).toBe(true)
     expect(isNodeLabelVisible(poi, 0.5)).toBe(false)
     expect(isNodeLabelVisible(poi, 1.2)).toBe(true)
     expect(isNodeLabelVisible(poi, 0.5, 'p1')).toBe(true)

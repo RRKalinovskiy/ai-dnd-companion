@@ -1,6 +1,7 @@
 import {
   MapPathSchema,
   MapSummarySchema,
+  MapTravelResultSchema,
   MapViewSchema,
   type MapEdge,
   type MapMerchant,
@@ -9,6 +10,7 @@ import {
   type MapSource,
   type MapSummary,
   type MapTemplate,
+  type MapTravelResult,
   type MapView,
   type WorldMap
 } from '@shared/map'
@@ -30,6 +32,7 @@ export type MapServiceErrorCode =
   | 'out-of-range'
   | 'invalid-source'
   | 'unreachable-node'
+  | 'travel-rejected'
   | 'storage-failed'
 
 export class MapServiceError extends Error {
@@ -132,7 +135,11 @@ export class MapService {
   /** Player projection: discovered nodes, roads between them, visible merchants. */
   playerView(worldId: WorldId, mapId: string): MapView {
     const map = this.getMap(worldId, mapId)
-    const nodes = this.maps.listNodes(worldId, mapId)
+    const nodes = this.enrichCityLinks(
+      worldId,
+      map,
+      this.maps.listNodes(worldId, mapId)
+    )
     const visible = new Set(nodes.map((node) => node.id))
     const edges = this.maps
       .listEdges(worldId, mapId)
@@ -154,7 +161,11 @@ export class MapService {
     const map = this.getMap(worldId, mapId)
     return MapViewSchema.parse({
       map,
-      nodes: this.maps.listNodes(worldId, mapId, { includeHidden: true }),
+      nodes: this.enrichCityLinks(
+        worldId,
+        map,
+        this.maps.listNodes(worldId, mapId, { includeHidden: true })
+      ),
       edges: this.maps.listEdges(worldId, mapId),
       merchants: this.enrichMerchants(worldId, mapId, this.maps.listMerchants(worldId, mapId))
     })
@@ -253,6 +264,89 @@ export class MapService {
 
   travelTime(worldId: WorldId, mapId: string, fromNodeId: string, toNodeId: string): MapPath {
     return this.shortestPath(worldId, mapId, fromNodeId, toNodeId)
+  }
+
+  /**
+   * Host-owned party travel. The renderer only chooses a discovered settlement;
+   * the host computes the route and moves the region and linked city markers.
+   */
+  travelTo(worldId: WorldId, mapId: string, nodeId: string): MapTravelResult {
+    const map = this.getMap(worldId, mapId)
+    if (map.level !== 'region') {
+      throw new MapServiceError('travel-rejected', 'Travel starts from a region map.')
+    }
+    if (map.partyNodeId === null) {
+      throw new MapServiceError('party-not-in-map', 'The party has no map marker.')
+    }
+
+    const target = this.getNode(worldId, mapId, nodeId)
+    if (target.kind !== 'settlement' || target.visibility !== 'discovered') {
+      throw new MapServiceError(
+        'travel-rejected',
+        'Only discovered settlements can be travel destinations.'
+      )
+    }
+
+    const path = this.shortestPath(worldId, mapId, map.partyNodeId, nodeId)
+    try {
+      this.maps.transaction(() => {
+        this.maps.setPartyNode(worldId, mapId, nodeId)
+        const cityMapId = this.cityMapIdFor(worldId, map, target)
+        if (cityMapId !== null) {
+          const entrance = this.maps
+            .listNodes(worldId, cityMapId, { includeHidden: true })
+            .find((node) => node.templateNodeId === 'entrance')
+          if (entrance !== undefined) {
+            this.maps.setPartyNode(worldId, cityMapId, entrance.id)
+          }
+        }
+      })
+    } catch (error: unknown) {
+      if (error instanceof MapServiceError) throw error
+      throw new MapServiceError('storage-failed', 'Could not move the party.', {
+        cause: error
+      })
+    }
+
+    return MapTravelResultSchema.parse({
+      region: this.playerView(worldId, mapId),
+      path,
+      cityMapId: this.cityMapIdFor(worldId, map, target)
+    })
+  }
+
+  private enrichCityLinks(
+    worldId: WorldId,
+    map: WorldMap,
+    nodes: readonly MapNode[]
+  ): MapNode[] {
+    if (map.level !== 'region') return [...nodes]
+    return nodes.map((node) => ({
+      ...node,
+      cityMapId: this.cityMapIdFor(worldId, map, node)
+    }))
+  }
+
+  private cityMapIdFor(
+    worldId: WorldId,
+    regionMap: WorldMap,
+    node: MapNode
+  ): string | null {
+    if (regionMap.level !== 'region' || node.kind !== 'settlement') return null
+    const template = this.maps.getTemplate(regionMap.templateId, regionMap.templateVersion)
+    const templateNode = template?.data.nodes.find(
+      (entry) => entry.id === node.templateNodeId
+    )
+    if (templateNode?.cityTemplateId === undefined) return null
+    const cityMap = this.maps
+      .listWorldMaps(worldId)
+      .find(
+        (entry) =>
+          entry.level === 'city' &&
+          entry.parentMapId === regionMap.id &&
+          entry.templateId === templateNode.cityTemplateId
+      )
+    return cityMap?.id ?? null
   }
 
   /**

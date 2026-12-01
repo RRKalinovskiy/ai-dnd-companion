@@ -1,0 +1,133 @@
+{
+  "id": "ref-village",
+  "version": 1,
+  "level": "city",
+  "width": 692,
+  "height": 894,
+  "svgAsset": "src/content/maps/ref-village.png",
+  "biome": "rural-village",
+  "nameRu": "Деревня",
+  "nameEn": "Village",
+  "data": {
+    "lore": "Деревня среди полей: колодец на общем лугу, кузница у западной дороги, постоялый двор для редких путников и мельница на краю рощи.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 165,
+        "y": 252,
+        "nameRu": "Западный въезд",
+        "nameEn": "West entrance",
+        "description": "Дорога из полей входит в деревню между огородами и рощей.",
+        "rarity": "common"
+      },
+      {
+        "id": "village-square",
+        "kind": "poi",
+        "x": 350,
+        "y": 445,
+        "nameRu": "Деревенская площадь",
+        "nameEn": "Village square",
+        "description": "Луг со старым дубом и колодцем в центре деревни.",
+        "rarity": "common"
+      },
+      {
+        "id": "market",
+        "kind": "poi",
+        "x": 315,
+        "y": 385,
+        "nameRu": "Рынок",
+        "nameEn": "Market",
+        "description": "Утренний рынок на кольцевой улице: овощи, сыр и птица.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 225,
+        "y": 325,
+        "nameRu": "Кузница",
+        "nameEn": "Smithy",
+        "description": "Кузница на западной стороне, у дороги к полям.",
+        "rarity": "common"
+      },
+      {
+        "id": "inn",
+        "kind": "poi",
+        "x": 420,
+        "y": 485,
+        "nameRu": "Постоялый двор",
+        "nameEn": "Inn",
+        "description": "Дом с пристройкой для путников и небольшой конюшней.",
+        "rarity": "common"
+      },
+      {
+        "id": "shrine",
+        "kind": "poi",
+        "x": 415,
+        "y": 388,
+        "nameRu": "Часовня",
+        "nameEn": "Shrine",
+        "description": "Часовня на восточном краю площади.",
+        "rarity": "common"
+      },
+      {
+        "id": "mill",
+        "kind": "poi",
+        "x": 605,
+        "y": 650,
+        "nameRu": "Мельница",
+        "nameEn": "Mill",
+        "description": "Большой амбар с мельничным кругом у дороги на юг.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 500,
+        "y": 560,
+        "nameRu": "Погреб",
+        "nameEn": "Cellar",
+        "description": "Погреб под амбаром на южном краю деревни.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-ruin",
+        "kind": "encounter",
+        "x": 620,
+        "y": 760,
+        "nameRu": "Старый сруб",
+        "nameEn": "Old ruin",
+        "description": "Заброшенный сруб в роще, где по ночам горит огонь.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "e-village-gate-square", "fromNodeId": "entrance", "toNodeId": "village-square", "distanceKm": 0.4, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-village-square-market", "fromNodeId": "village-square", "toNodeId": "market", "distanceKm": 0.1, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-village-square-smithy", "fromNodeId": "village-square", "toNodeId": "smithy", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-village-square-inn", "fromNodeId": "village-square", "toNodeId": "inn", "distanceKm": 0.15, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-village-square-shrine", "fromNodeId": "village-square", "toNodeId": "shrine", "distanceKm": 0.1, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-village-square-mill", "fromNodeId": "village-square", "toNodeId": "mill", "distanceKm": 0.5, "travelHours": 0.15, "mode": "trail" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-ref-village-smith",
+        "nodeId": "smithy",
+        "nameRu": "Деревенский кузнец",
+        "nameEn": "Village smith",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-ref-village-inn",
+        "nodeId": "inn",
+        "nameRu": "Хозяин постоялого двора",
+        "nameEn": "Innkeeper",
+        "tier": "common",
+        "rarity": "common"
+      }
+    ]
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

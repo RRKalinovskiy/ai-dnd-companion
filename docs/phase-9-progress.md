@@ -28,21 +28,35 @@ Updated: 2026-12-01.
   encounters stay hidden.
 - M12 — end-to-end acceptance: create → region → city → reveal → merchant →
   brief → restart.
-- Two region templates are bundled: Valcaia (eastern coast, port start) and
-  Western Marches (cold west, village start). Their terrain backgrounds were
-  generated with Watabou Perilous Shores; data remains authored/Azgaar-derived.
+- Five selectable packs are bundled: Valcaia (eastern coast, port), Western
+  Marches (cold west, village), Emerald Archipelago (warm islands), Frostfang
+  Reach (fjords) and Faerûn 1560. Region backgrounds use Perilous Shores SVG;
+  city refs use MFCG/Village Generator art.
+- Region settlements carry `cityTemplateId`/`cityEntranceId`. Bootstrap copies
+  each distinct ref once per world; the read model derives `MapNode.cityMapId`.
+  Five neutral refs (`ref-port`, `ref-walled-city`, `ref-town`, `ref-village`,
+  `ref-hamlet`) keep entrances at authored gates/roads.
+- Map markers were redesigned as large gold-edged pins with glyphs and dark
+  label pills; dense maps declutter to major settlements until 45% zoom.
+- `map:travel` moves the party along the shortest path and moves the linked
+  city party marker to its entrance; the UI has a **Отправить** button and
+  shows travel distance/time.
+- The Faerûn 1560 pack holds 259 extracted settlements linked to shared refs.
+  Its atlas image is local-only (`npm run fetch:faerun`), and baked Russian
+  labels are used as-is; app marker labels are suppressed for that pack.
 
 ## Verification snapshot
 
 - `mapRepository` 7/7.
 - migrations 32/32 (v2/v3/v4).
 - content templates 6/6 + city templates 4/4.
-- `mapBootstrap` 4/4; `mapService` 5/5; `mapContextService` 3/3.
+- `mapBootstrap` 7/7; `mapService` 7/7; `mapContextService` 3/3.
 - `mapDirective` 6/6; `mapMerchantService` 4/4; `mapE2E` 1/1.
-- renderer map model 9/9; i18n 21/21.
-- node/web `tsc` green.
-- Live Electron: vector east/west regions, colored port/village, aligned
-  markers, city panel with public locations, Mirta Trade button.
+- content packs 2/2; city refs 3/3; Faerûn template 2/2.
+- renderer map model 10/10; i18n 21/21.
+- node/web `tsc` green; 187 targeted tests pass; build and native ABI green.
+- Live Electron: five packs, aligned ref entrances, travel to a new city,
+  redesigned pins, Faerûn 259-point atlas.
 
 ## Notes
 
@@ -56,3 +70,8 @@ Updated: 2026-12-01.
   authorities.
 - `map_templates` display names currently fall back to `src/content/mapCatalog.ts`
   because the v4 table has no name columns; a future migration can persist them.
+- Faerûn atlas art is unofficial fan content, downloaded locally and ignored by
+  Git. Do not publish a build containing it without permission; see
+  `src/content/maps/FAERUN-NOTICE.txt`.
+- The local database was cleaned of all test worlds created during the map
+  work after a backup; `docs/mock-data-audit.json` records what was removed.

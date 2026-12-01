@@ -25,7 +25,14 @@ import {
   type TestSessionApi
 } from '../shared/ipc'
 import type { ChatMessage, WorldRecap } from '../shared/world'
-import type { MapSummary, MapView, MapViewRequest } from '../shared/map'
+import type {
+  MapPackSummary,
+  MapSummary,
+  MapTravelRequest,
+  MapTravelResult,
+  MapView,
+  MapViewRequest
+} from '../shared/map'
 import type {
   WorldCreateRequest,
   WorldCreateResult,
@@ -144,7 +151,10 @@ const baseApi: Omit<DndApi, 'test'> = {
   map: {
     list: () => invoke<MapSummary[]>(IpcChannels.mapList),
     view: (request: MapViewRequest) =>
-      invoke<MapView>(IpcChannels.mapView, request)
+      invoke<MapView>(IpcChannels.mapView, request),
+    travel: (request: MapTravelRequest) =>
+      invoke<MapTravelResult>(IpcChannels.mapTravel, request),
+    packs: () => invoke<MapPackSummary[]>(IpcChannels.mapPacks)
   },
   heroes: {
     list: (request: HeroListRequest) =>

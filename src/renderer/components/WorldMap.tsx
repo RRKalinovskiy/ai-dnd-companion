@@ -5,10 +5,6 @@ import type {
   ReactElement
 } from 'react'
 
-import portSvg from '@content/maps/valcaia-port.svg?url'
-import eastTerrain from '@content/maps/valcaia-east-terrain.svg?url'
-import villageMap from '@content/maps/valcaia-village.png?url'
-import westTerrain from '@content/maps/valcaia-west-terrain.svg?url'
 import type { MapMerchant, MapSummary, MapView } from '@shared/map'
 import { useI18n } from '../../i18n'
 import { resolveDndApi } from '../mock/mockApi'
@@ -25,6 +21,7 @@ import {
   zoomAt
 } from './worldMapModel'
 import type { MapTransform, ViewportSize } from './worldMapModel'
+import { mapBackgroundFor } from './mapAssets'
 import './WorldMap.css'
 
 export interface WorldMapProps {
@@ -33,16 +30,29 @@ export interface WorldMapProps {
 }
 
 const FALLBACK_VIEWPORT: ViewportSize = { width: 1000, height: 640 }
-
-const MAP_ASSETS: Record<string, string> = {
-  'valcaia-region': eastTerrain,
-  'valcaia-west': westTerrain,
-  'valcaia-port': portSvg,
-  'valcaia-village': villageMap
-}
+/** The Faerûn atlas already carries its own Russian labels. */
+const MAPS_WITH_BAKED_LABELS = new Set(['faerun-1560'])
 
 function mapKindKey(kind: MapSummary['level']): 'worldMap.level.region' | 'worldMap.level.city' {
   return kind === 'city' ? 'worldMap.level.city' : 'worldMap.level.region'
+}
+
+function markerGlyph(kind: MapSummary['level'] | 'settlement' | 'poi' | 'entrance' | 'resource' | 'encounter' | 'merchant', party: boolean): string {
+  if (party) return '◆'
+  switch (kind) {
+    case 'settlement':
+      return '♜'
+    case 'entrance':
+      return '⌂'
+    case 'encounter':
+      return '☠'
+    case 'resource':
+      return '✦'
+    case 'merchant':
+      return '◈'
+    default:
+      return '◆'
+  }
 }
 
 /**
@@ -57,6 +67,9 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [travelBusy, setTravelBusy] = useState(false)
+  const [travelNote, setTravelNote] = useState<string | null>(null)
+  const [cityTitle, setCityTitle] = useState<string | null>(null)
   const [transform, setTransform] = useState<MapTransform>({ zoom: 1, x: 0, y: 0 })
   const [size, setSize] = useState<ViewportSize>(FALLBACK_VIEWPORT)
   const [dragging, setDragging] = useState(false)
@@ -90,17 +103,18 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
   const parent = current?.parentMapId
     ? summaries.find((summary) => summary.id === current.parentMapId) ?? null
     : null
-  const childCity =
-    current?.level === 'region'
-      ? summaries.find(
-          (summary) => summary.parentMapId === current.id && summary.level === 'city'
-        ) ?? null
-      : null
+  const partyNode = data?.nodes.find((node) => node.id === partyNodeId) ?? null
+  const partyCityMapId = partyNode?.cityMapId ?? null
+  const partyCityMap =
+    partyCityMapId === null
+      ? null
+      : summaries.find((summary) => summary.id === partyCityMapId) ?? null
 
   const loadMap = useCallback(
-    async (mapId: string): Promise<void> => {
+    async (mapId: string, title: string | null = null): Promise<void> => {
       setLoading(true)
       setError(null)
+      setCityTitle(title)
       try {
         const next = await resolveDndApi().map.view({ mapId })
         setData(next)
@@ -135,6 +149,9 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
     setData(null)
     setCurrentId(null)
     setSelectedId(null)
+    setTravelBusy(false)
+    setTravelNote(null)
+    setCityTitle(null)
     void (async () => {
       try {
         const list = await resolveDndApi().map.list()
@@ -258,6 +275,38 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
     [onClose, t]
   )
 
+  const travelToSelected = useCallback(async (): Promise<void> => {
+    if (current === null || current.level !== 'region') return
+    if (selected === null || selected.kind !== 'settlement') return
+    setTravelBusy(true)
+    setError(null)
+    setTravelNote(null)
+    try {
+      const result = await resolveDndApi().map.travel({
+        mapId: current.id,
+        nodeId: selected.id
+      })
+      const note = t('worldMap.travelDone', {
+        distance: formatNumber(result.path.distanceKm),
+        hours: formatNumber(result.path.travelHours)
+      })
+      const targetName = pickName(selected, locale)
+      if (result.cityMapId !== null) {
+        await loadMap(result.cityMapId)
+        setCityTitle(targetName)
+      } else {
+        setData(result.region)
+        setSelectedId(selected.id)
+        setCityTitle(null)
+      }
+      setTravelNote(note)
+    } catch {
+      setError(t('worldMap.travelError'))
+    } finally {
+      setTravelBusy(false)
+    }
+  }, [current, selected, loadMap, t, formatNumber, locale])
+
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
     if (event.button !== 0) return
     if (event.target instanceof Element && event.target.closest('[data-map-marker]') !== null) {
@@ -310,11 +359,16 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
   if (!open) return null
 
   const nodes = data?.nodes ?? []
-  const visibleNodes = nodes.filter((node) =>
-    isNodeVisible(node, transform.zoom, selectedId, partyNodeId)
-  )
   const settlements = nodes.filter((node) => node.kind === 'settlement')
-  const image = current === null ? undefined : MAP_ASSETS[current.templateId]
+  const places =
+    current?.level === 'city'
+      ? nodes.filter((node) => node.kind !== 'settlement')
+      : settlements
+  const denseSettlements = settlements.length > 24
+  const visibleNodes = nodes.filter((node) =>
+    isNodeVisible(node, transform.zoom, selectedId, partyNodeId, denseSettlements)
+  )
+  const image = current === null ? undefined : mapBackgroundFor(current.templateId)
 
   return (
     <div className="modal-backdrop world-map-backdrop" onMouseDown={handleBackdrop}>
@@ -338,7 +392,10 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                 </button>
               ) : null}
               <h2 id="world-map-title">
-                {current === null ? t('worldMap.title') : pickSummaryName(current, locale)}
+                {cityTitle ??
+                  (current === null
+                    ? t('worldMap.title')
+                    : pickSummaryName(current, locale))}
               </h2>
               {current !== null ? (
                 <span className="world-map__level">{t(mapKindKey(current.level))}</span>
@@ -387,18 +444,26 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
             ) : (
               <div className="world-map__image-fallback" aria-hidden="true" />
             )}
+            {current !== null && image === undefined ? (
+              <div className="world-map__missing" role="status">
+                {t('worldMap.mapMissing')}
+              </div>
+            ) : null}
 
             <div className="world-map__markers">
               {visibleNodes.map((node) => {
                 const point = nodeScreenPoint(node, transform)
                 const isSelected = node.id === selectedId
                 const isParty = node.id === partyNodeId
-                const showLabel = isNodeLabelVisible(
-                  node,
-                  transform.zoom,
-                  selectedId,
-                  partyNodeId
-                )
+                const showLabel =
+                  !MAPS_WITH_BAKED_LABELS.has(current?.templateId ?? '') &&
+                  isNodeLabelVisible(
+                    node,
+                    transform.zoom,
+                    selectedId,
+                    partyNodeId,
+                    denseSettlements
+                  )
                 const title = `${pickName(node, locale)} · ${t(nodeKindKey(node.kind))}`
                 return (
                   <button
@@ -423,10 +488,14 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                       setSelectedId(node.id)
                     }}
                   >
-                    <span className="world-map__marker-dot" aria-hidden="true" />
+                    <span className="world-map__marker-dot" aria-hidden="true">
+                      <span className="world-map__marker-glyph">
+                        {markerGlyph(node.kind, isParty)}
+                      </span>
+                    </span>
                     {isParty ? (
                       <span className="world-map__marker-party" aria-hidden="true">
-                        ◆
+                        отряд
                       </span>
                     ) : null}
                     {showLabel ? (
@@ -501,6 +570,11 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                 {t('worldMap.empty')}
               </div>
             ) : null}
+            {travelNote !== null ? (
+              <div className="world-map__travel-note" role="status">
+                {travelNote}
+              </div>
+            ) : null}
           </div>
 
           <aside className="world-map__panel" aria-live="polite">
@@ -515,24 +589,37 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                     <span>{t('worldMap.nodes')}</span>
                   </div>
                   <div>
-                    <strong>{formatNumber(settlements.length)}</strong>
-                    <span>{t('worldMap.type.settlement')}</span>
+                    <strong>{formatNumber(places.length)}</strong>
+                    <span>
+                      {current?.level === 'city'
+                        ? t('worldMap.places')
+                        : t('worldMap.type.settlement')}
+                    </span>
                   </div>
                 </div>
 
-                {childCity !== null ? (
+                {partyCityMap !== null ? (
                   <button
                     type="button"
                     className="btn btn--primary world-map__travel"
-                    onClick={() => void loadMap(childCity.id)}
+                    onClick={() =>
+                      void loadMap(
+                        partyCityMap.id,
+                        partyNode === null ? null : pickName(partyNode, locale)
+                      )
+                    }
                   >
                     {t('worldMap.openCity')}
                   </button>
                 ) : null}
 
-                <p className="world-map__panel-label">{t('worldMap.settlements')}</p>
+                <p className="world-map__panel-label">
+                  {current?.level === 'city'
+                    ? t('worldMap.places')
+                    : t('worldMap.settlements')}
+                </p>
                 <div className="world-map__places">
-                  {settlements.map((node) => (
+                  {places.map((node) => (
                     <button
                       key={node.id}
                       type="button"
@@ -549,7 +636,11 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                     </button>
                   ))}
                 </div>
-                <p className="world-map__panel-hint">{t('worldMap.selectNode')}</p>
+                <p className="world-map__panel-hint">
+                  {denseSettlements && transform.zoom < 0.45
+                    ? t('worldMap.zoomForAll')
+                    : t('worldMap.selectNode')}
+                </p>
               </>
             ) : (
               <>
@@ -602,16 +693,32 @@ export function WorldMap({ open, onClose }: WorldMapProps): ReactElement | null 
                     </div>
                   </>
                 ) : null}
-                {selected.kind === 'settlement' &&
-                childCity !== null &&
-                selected.id === partyNodeId ? (
-                  <button
-                    type="button"
-                    className="btn btn--primary world-map__travel"
-                    onClick={() => void loadMap(childCity.id)}
-                  >
-                    {t('worldMap.openCity')}
-                  </button>
+                {selected.kind === 'settlement' ? (
+                  selected.id === partyNodeId ? (
+                    partyCityMap !== null ? (
+                      <button
+                        type="button"
+                        className="btn btn--primary world-map__travel"
+                        onClick={() =>
+                          void loadMap(
+                            partyCityMap.id,
+                            partyNode === null ? null : pickName(partyNode, locale)
+                          )
+                        }
+                      >
+                        {t('worldMap.openCity')}
+                      </button>
+                    ) : null
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn--primary world-map__travel"
+                      disabled={travelBusy}
+                      onClick={() => void travelToSelected()}
+                    >
+                      {travelBusy ? t('worldMap.travelBusy') : t('worldMap.send')}
+                    </button>
+                  )
                 ) : null}
                 <button
                   type="button"

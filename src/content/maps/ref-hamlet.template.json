@@ -1,0 +1,133 @@
+{
+  "id": "ref-hamlet",
+  "version": 1,
+  "level": "city",
+  "width": 500,
+  "height": 500,
+  "svgAsset": "src/content/maps/ref-hamlet.png",
+  "biome": "rural-hamlet",
+  "nameRu": "Хутор",
+  "nameEn": "Hamlet",
+  "data": {
+    "lore": "Хутор у перекрёстка: несколько дворов вокруг колодца, большой амбар у северной дороги и часовня на старом тракте.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 118,
+        "y": 268,
+        "nameRu": "Въезд",
+        "nameEn": "Entrance",
+        "description": "Дорога с запада входит на хутор у первых дворов.",
+        "rarity": "common"
+      },
+      {
+        "id": "green",
+        "kind": "poi",
+        "x": 190,
+        "y": 276,
+        "nameRu": "Общий луг",
+        "nameEn": "Common green",
+        "description": "Открытый луг в центре хутора, где пасут скот и сушат сено.",
+        "rarity": "common"
+      },
+      {
+        "id": "well",
+        "kind": "poi",
+        "x": 177,
+        "y": 258,
+        "nameRu": "Колодец",
+        "nameEn": "Well",
+        "description": "Общий колодец с каменным срубом.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 300,
+        "y": 300,
+        "nameRu": "Кузница",
+        "nameEn": "Smithy",
+        "description": "Кузница на восточном дворе, у дороги на соседнюю деревню.",
+        "rarity": "common"
+      },
+      {
+        "id": "inn",
+        "kind": "poi",
+        "x": 330,
+        "y": 265,
+        "nameRu": "Постоялый двор",
+        "nameEn": "Inn",
+        "description": "Дом у восточной дороги, где пускают переночевать за умеренную плату.",
+        "rarity": "common"
+      },
+      {
+        "id": "barn",
+        "kind": "poi",
+        "x": 185,
+        "y": 128,
+        "nameRu": "Амбар",
+        "nameEn": "Barn",
+        "description": "Большой амбар у северной дороги.",
+        "rarity": "common"
+      },
+      {
+        "id": "shrine",
+        "kind": "poi",
+        "x": 250,
+        "y": 45,
+        "nameRu": "Часовня",
+        "nameEn": "Shrine",
+        "description": "Часовня на старом тракте, у самой границы хутора.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 245,
+        "y": 330,
+        "nameRu": "Погреб",
+        "nameEn": "Cellar",
+        "description": "Погреб за южными дворами, запертый на ржавый замок.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-ruin",
+        "kind": "encounter",
+        "x": 440,
+        "y": 390,
+        "nameRu": "Заброшенный двор",
+        "nameEn": "Abandoned steading",
+        "description": "Сгоревший двор в роще; местные обходят его стороной.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "e-hamlet-gate-green", "fromNodeId": "entrance", "toNodeId": "green", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-hamlet-green-well", "fromNodeId": "green", "toNodeId": "well", "distanceKm": 0.05, "travelHours": 0.05, "mode": "road" },
+      { "id": "e-hamlet-green-smithy", "fromNodeId": "green", "toNodeId": "smithy", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-hamlet-green-inn", "fromNodeId": "green", "toNodeId": "inn", "distanceKm": 0.25, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-hamlet-green-barn", "fromNodeId": "green", "toNodeId": "barn", "distanceKm": 0.3, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-hamlet-green-shrine", "fromNodeId": "green", "toNodeId": "shrine", "distanceKm": 0.4, "travelHours": 0.15, "mode": "trail" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-ref-hamlet-smith",
+        "nodeId": "smithy",
+        "nameRu": "Кузнец",
+        "nameEn": "Smith",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-ref-hamlet-inn",
+        "nodeId": "inn",
+        "nameRu": "Хозяин двора",
+        "nameEn": "Innkeeper",
+        "tier": "common",
+        "rarity": "common"
+      }
+    ]
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

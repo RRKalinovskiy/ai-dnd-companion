@@ -1,0 +1,133 @@
+{
+  "id": "ref-town",
+  "version": 1,
+  "level": "city",
+  "width": 606,
+  "height": 700,
+  "svgAsset": "src/content/maps/ref-town.svg",
+  "biome": "river-town",
+  "nameRu": "Городок",
+  "nameEn": "Town",
+  "data": {
+    "lore": "Городок на излучине реки: мост, мельница и рынок на берегу, а за последними домами сразу начинаются поля и рощи.",
+    "nodes": [
+      {
+        "id": "entrance",
+        "kind": "entrance",
+        "x": 452,
+        "y": 252,
+        "nameRu": "Северо-восточный въезд",
+        "nameEn": "North-east entrance",
+        "description": "Дорога из предместий входит в городок у рощи.",
+        "rarity": "common"
+      },
+      {
+        "id": "town-square",
+        "kind": "poi",
+        "x": 288,
+        "y": 385,
+        "nameRu": "Базарная площадь",
+        "nameEn": "Market square",
+        "description": "Площадь у моста с колодцем и доской объявлений.",
+        "rarity": "common"
+      },
+      {
+        "id": "fish-market",
+        "kind": "poi",
+        "x": 318,
+        "y": 408,
+        "nameRu": "Рыбный рынок",
+        "nameEn": "Fish market",
+        "description": "Ряды у моста, где торгуют уловом с утренних лодок.",
+        "rarity": "common"
+      },
+      {
+        "id": "tavern",
+        "kind": "poi",
+        "x": 330,
+        "y": 350,
+        "nameRu": "Постоялый двор «Мост»",
+        "nameEn": "The Bridge inn",
+        "description": "Постоялый двор у переправы, с конюшней и общей залой.",
+        "rarity": "common"
+      },
+      {
+        "id": "chapel",
+        "kind": "poi",
+        "x": 342,
+        "y": 390,
+        "nameRu": "Часовня",
+        "nameEn": "Chapel",
+        "description": "Небольшая часовня над рекой.",
+        "rarity": "common"
+      },
+      {
+        "id": "smithy",
+        "kind": "poi",
+        "x": 250,
+        "y": 470,
+        "nameRu": "Кузница",
+        "nameEn": "Smithy",
+        "description": "Кузница в южном квартале, у дороги на поля.",
+        "rarity": "common"
+      },
+      {
+        "id": "mill",
+        "kind": "poi",
+        "x": 242,
+        "y": 300,
+        "nameRu": "Мельница",
+        "nameEn": "Mill",
+        "description": "Водяная мельница на западном берегу.",
+        "rarity": "common"
+      },
+      {
+        "id": "hidden-cellar",
+        "kind": "poi",
+        "x": 270,
+        "y": 450,
+        "nameRu": "Погреб",
+        "nameEn": "Cellar",
+        "description": "Запертый погреб под рыбным складом.",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "hidden-ruin",
+        "kind": "encounter",
+        "x": 520,
+        "y": 600,
+        "nameRu": "Старая усадьба",
+        "nameEn": "Old manor",
+        "description": "Развалины усадьбы в полях за околицей.",
+        "rarity": "rare"
+      }
+    ],
+    "edges": [
+      { "id": "e-town-gate-square", "fromNodeId": "entrance", "toNodeId": "town-square", "distanceKm": 0.6, "travelHours": 0.15, "mode": "road" },
+      { "id": "e-town-square-market", "fromNodeId": "town-square", "toNodeId": "fish-market", "distanceKm": 0.15, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-town-square-chapel", "fromNodeId": "town-square", "toNodeId": "chapel", "distanceKm": 0.1, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-town-square-tavern", "fromNodeId": "town-square", "toNodeId": "tavern", "distanceKm": 0.15, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-town-square-smithy", "fromNodeId": "town-square", "toNodeId": "smithy", "distanceKm": 0.2, "travelHours": 0.1, "mode": "road" },
+      { "id": "e-town-square-mill", "fromNodeId": "town-square", "toNodeId": "mill", "distanceKm": 0.25, "travelHours": 0.1, "mode": "trail" }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-ref-town-market",
+        "nodeId": "fish-market",
+        "nameRu": "Рыботорговец",
+        "nameEn": "Fishmonger",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-ref-town-inn",
+        "nodeId": "tavern",
+        "nameRu": "Хозяин «Моста»",
+        "nameEn": "The Bridge innkeeper",
+        "tier": "common",
+        "rarity": "common"
+      }
+    ]
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

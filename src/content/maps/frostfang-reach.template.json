@@ -1,0 +1,489 @@
+{
+  "id": "frostfang-reach",
+  "version": 1,
+  "level": "region",
+  "width": 1000,
+  "height": 800,
+  "svgAsset": "src/content/maps/frostfang-reach-terrain.svg",
+  "biome": "cold-fjord-highland",
+  "nameRu": "Морозный Предел",
+  "nameEn": "Frostfang Reach",
+  "data": {
+    "nodes": [
+      {
+        "id": "n-burg-1",
+        "kind": "settlement",
+        "x": 650,
+        "y": 280,
+        "nameRu": "Вейрстранд",
+        "nameEn": "Veirstrand",
+        "description": "Столица фьорда, порт у ледяной воды.",
+        "rarity": "uncommon",
+        "cityTemplateId": "ref-walled-city",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-2",
+        "kind": "settlement",
+        "x": 640,
+        "y": 220,
+        "nameRu": "Торнвик",
+        "nameEn": "Thornvik",
+        "description": "Городок лесорубов у северного причала.",
+        "rarity": "common",
+        "cityTemplateId": "ref-town",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-3",
+        "kind": "settlement",
+        "x": 560,
+        "y": 200,
+        "nameRu": "Снежная Заводь",
+        "nameEn": "Snowmelt",
+        "description": "Деревня у горячих источников.",
+        "rarity": "common",
+        "cityTemplateId": "ref-village",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-4",
+        "kind": "settlement",
+        "x": 450,
+        "y": 220,
+        "nameRu": "Кремнегор",
+        "nameEn": "Flintfell",
+        "description": "Шахтёрский город у перевала.",
+        "rarity": "uncommon",
+        "cityTemplateId": "ref-town",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-5",
+        "kind": "settlement",
+        "x": 330,
+        "y": 380,
+        "nameRu": "Скала Ворона",
+        "nameEn": "Ravenrock",
+        "description": "Горная деревня над обрывом.",
+        "rarity": "common",
+        "cityTemplateId": "ref-village",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-6",
+        "kind": "settlement",
+        "x": 230,
+        "y": 600,
+        "nameRu": "Мшистый Дол",
+        "nameEn": "Mossdelve",
+        "description": "Лесной хутор охотников.",
+        "rarity": "common",
+        "cityTemplateId": "ref-hamlet",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-7",
+        "kind": "settlement",
+        "x": 380,
+        "y": 690,
+        "nameRu": "Пильня",
+        "nameEn": "Sawrest",
+        "description": "Посёлок лесопилок на южном тракте.",
+        "rarity": "common",
+        "cityTemplateId": "ref-village",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-8",
+        "kind": "settlement",
+        "x": 540,
+        "y": 560,
+        "nameRu": "Туманный Брод",
+        "nameEn": "Mistford",
+        "description": "Деревня у брода и паромной переправы.",
+        "rarity": "common",
+        "cityTemplateId": "ref-village",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-9",
+        "kind": "settlement",
+        "x": 920,
+        "y": 450,
+        "nameRu": "Восточный Берег",
+        "nameEn": "Eaststrand",
+        "description": "Порт на восточном берегу фьорда.",
+        "rarity": "uncommon",
+        "cityTemplateId": "ref-port",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "n-burg-10",
+        "kind": "settlement",
+        "x": 880,
+        "y": 640,
+        "nameRu": "Свеча",
+        "nameEn": "The Candle",
+        "description": "Маячный хутор на восточной скале.",
+        "rarity": "common",
+        "cityTemplateId": "ref-hamlet",
+        "cityEntranceId": "entrance"
+      },
+      {
+        "id": "poi-frost-veir-harbor",
+        "kind": "poi",
+        "x": 660,
+        "y": 290,
+        "nameRu": "Ледовый порт",
+        "nameEn": "Ice harbor",
+        "description": "Причалы, вмёрзшие в камень.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-1"
+      },
+      {
+        "id": "poi-frost-veir-warehouse",
+        "kind": "poi",
+        "x": 640,
+        "y": 290,
+        "nameRu": "Соляной склад",
+        "nameEn": "Salt warehouse",
+        "description": "Соль, ворвань и зимние припасы.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-1"
+      },
+      {
+        "id": "poi-frost-thorn-mill",
+        "kind": "resource",
+        "x": 650,
+        "y": 230,
+        "nameRu": "Пилорама",
+        "nameEn": "Sawmill",
+        "description": "Брёвна, сплавленные по холодной реке.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-2"
+      },
+      {
+        "id": "poi-frost-thorn-spring",
+        "kind": "poi",
+        "x": 630,
+        "y": 210,
+        "nameRu": "Тёплый источник",
+        "nameEn": "Warm spring",
+        "description": "Пар над водой даже в лютый мороз.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-2"
+      },
+      {
+        "id": "poi-frost-snow-furs",
+        "kind": "poi",
+        "x": 570,
+        "y": 210,
+        "nameRu": "Меховой торг",
+        "nameEn": "Fur trade",
+        "description": "Шкуры, соль и зимняя одежда.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-3"
+      },
+      {
+        "id": "poi-frost-snow-stones",
+        "kind": "encounter",
+        "x": 550,
+        "y": 190,
+        "nameRu": "Стоячие камни",
+        "nameEn": "Standing stones",
+        "description": "Круг камней, что гудит на ветру.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-3"
+      },
+      {
+        "id": "poi-frost-flint-pass",
+        "kind": "encounter",
+        "x": 460,
+        "y": 230,
+        "nameRu": "Кремнёвый перевал",
+        "nameEn": "Flint pass",
+        "description": "Узкий проход между снежными пиками.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-4"
+      },
+      {
+        "id": "poi-frost-flint-iron",
+        "kind": "resource",
+        "x": 440,
+        "y": 210,
+        "nameRu": "Железная штольня",
+        "nameEn": "Iron adit",
+        "description": "Руда, уголь и тяжёлый труд.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-4"
+      },
+      {
+        "id": "poi-frost-raven-mine",
+        "kind": "resource",
+        "x": 340,
+        "y": 390,
+        "nameRu": "Воронья шахта",
+        "nameEn": "Raven mine",
+        "description": "Старая шахта в серой скале.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-5"
+      },
+      {
+        "id": "poi-frost-raven-ravine",
+        "kind": "encounter",
+        "x": 320,
+        "y": 370,
+        "nameRu": "Вороний овраг",
+        "nameEn": "Raven ravine",
+        "description": "Глубокий овраг с волчьими следами.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-5"
+      },
+      {
+        "id": "poi-frost-moss-grove",
+        "kind": "poi",
+        "x": 240,
+        "y": 610,
+        "nameRu": "Священная роща",
+        "nameEn": "Sacred grove",
+        "description": "Ельник, где охотники оставляют дары.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-6"
+      },
+      {
+        "id": "poi-frost-moss-hunters",
+        "kind": "encounter",
+        "x": 220,
+        "y": 590,
+        "nameRu": "Охотничий стан",
+        "nameEn": "Hunters camp",
+        "description": "Дым, шкуры и кости на снегу.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-6"
+      },
+      {
+        "id": "poi-frost-saw-sawmill",
+        "kind": "resource",
+        "x": 390,
+        "y": 680,
+        "nameRu": "Южная пильня",
+        "nameEn": "South sawmill",
+        "description": "Пилы, что не смолкают до сумерек.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-7"
+      },
+      {
+        "id": "poi-frost-saw-wolves",
+        "kind": "encounter",
+        "x": 370,
+        "y": 700,
+        "nameRu": "Волчья стая",
+        "nameEn": "Wolf pack",
+        "description": "Следы стаи у южного тракта.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-7"
+      },
+      {
+        "id": "poi-frost-mist-ferry",
+        "kind": "poi",
+        "x": 550,
+        "y": 570,
+        "nameRu": "Паромная переправа",
+        "nameEn": "Ferry landing",
+        "description": "Плоскодонка и канат через фьорд.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-8"
+      },
+      {
+        "id": "poi-frost-mist-cairn",
+        "kind": "encounter",
+        "x": 530,
+        "y": 550,
+        "nameRu": "Туманный курган",
+        "nameEn": "Mist cairn",
+        "description": "Курган, что старше самого посёлка.",
+        "rarity": "rare",
+        "parentNodeId": "n-burg-8"
+      },
+      {
+        "id": "poi-frost-east-harbor",
+        "kind": "poi",
+        "x": 930,
+        "y": 460,
+        "nameRu": "Восточный причал",
+        "nameEn": "East quay",
+        "description": "Доски, сети и чужие флаги.",
+        "rarity": "common",
+        "parentNodeId": "n-burg-9"
+      },
+      {
+        "id": "poi-frost-east-whaling",
+        "kind": "resource",
+        "x": 910,
+        "y": 440,
+        "nameRu": "Ворванный завод",
+        "nameEn": "Whaling station",
+        "description": "Чаны для жира и костяные сваи.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-9"
+      },
+      {
+        "id": "poi-frost-candle-beacon",
+        "kind": "poi",
+        "x": 890,
+        "y": 650,
+        "nameRu": "Маяк «Свеча»",
+        "nameEn": "The Candle beacon",
+        "description": "Огонь, что виден с другого берега.",
+        "rarity": "uncommon",
+        "parentNodeId": "n-burg-10"
+      },
+      {
+        "id": "poi-frost-candle-cave",
+        "kind": "encounter",
+        "x": 870,
+        "y": 630,
+        "nameRu": "Ледяная пещера",
+        "nameEn": "Ice cave",
+        "description": "Пещера, где лёд не тает летом.",
+        "rarity": "rare",
+        "parentNodeId": "n-burg-10"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-frost-1-2",
+        "fromNodeId": "n-burg-1",
+        "toNodeId": "n-burg-2",
+        "distanceKm": 30,
+        "travelHours": 7,
+        "mode": "road"
+      },
+      {
+        "id": "e-frost-2-3",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-3",
+        "distanceKm": 35,
+        "travelHours": 8,
+        "mode": "road"
+      },
+      {
+        "id": "e-frost-3-4",
+        "fromNodeId": "n-burg-3",
+        "toNodeId": "n-burg-4",
+        "distanceKm": 55,
+        "travelHours": 12,
+        "mode": "trail"
+      },
+      {
+        "id": "e-frost-4-5",
+        "fromNodeId": "n-burg-4",
+        "toNodeId": "n-burg-5",
+        "distanceKm": 75,
+        "travelHours": 16,
+        "mode": "trail"
+      },
+      {
+        "id": "e-frost-5-6",
+        "fromNodeId": "n-burg-5",
+        "toNodeId": "n-burg-6",
+        "distanceKm": 90,
+        "travelHours": 20,
+        "mode": "trail"
+      },
+      {
+        "id": "e-frost-6-7",
+        "fromNodeId": "n-burg-6",
+        "toNodeId": "n-burg-7",
+        "distanceKm": 55,
+        "travelHours": 12,
+        "mode": "road"
+      },
+      {
+        "id": "e-frost-7-8",
+        "fromNodeId": "n-burg-7",
+        "toNodeId": "n-burg-8",
+        "distanceKm": 65,
+        "travelHours": 14,
+        "mode": "road"
+      },
+      {
+        "id": "e-frost-8-1",
+        "fromNodeId": "n-burg-8",
+        "toNodeId": "n-burg-1",
+        "distanceKm": 55,
+        "travelHours": 12,
+        "mode": "trail"
+      },
+      {
+        "id": "e-frost-1-9",
+        "fromNodeId": "n-burg-1",
+        "toNodeId": "n-burg-9",
+        "distanceKm": 40,
+        "travelHours": 9,
+        "mode": "sea"
+      },
+      {
+        "id": "e-frost-9-10",
+        "fromNodeId": "n-burg-9",
+        "toNodeId": "n-burg-10",
+        "distanceKm": 35,
+        "travelHours": 8,
+        "mode": "trail"
+      },
+      {
+        "id": "e-frost-2-4",
+        "fromNodeId": "n-burg-2",
+        "toNodeId": "n-burg-4",
+        "distanceKm": 60,
+        "travelHours": 13,
+        "mode": "trail"
+      }
+    ],
+    "merchants": [
+      {
+        "slotId": "slot-frost-veir-fur",
+        "nodeId": "n-burg-1",
+        "nameRu": "Меховой фактор",
+        "nameEn": "Fur factor",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      },
+      {
+        "slotId": "slot-frost-thorn-timber",
+        "nodeId": "n-burg-2",
+        "nameRu": "Лесоторговец",
+        "nameEn": "Timber trader",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-frost-flint-ore",
+        "nodeId": "n-burg-4",
+        "nameRu": "Рудный скупщик",
+        "nameEn": "Ore buyer",
+        "tier": "uncommon",
+        "rarity": "uncommon"
+      },
+      {
+        "slotId": "slot-frost-saw-tools",
+        "nodeId": "n-burg-7",
+        "nameRu": "Инструментальщик",
+        "nameEn": "Toolwright",
+        "tier": "common",
+        "rarity": "common"
+      },
+      {
+        "slotId": "slot-frost-east-import",
+        "nodeId": "n-burg-9",
+        "nameRu": "Иноземный купец",
+        "nameEn": "Foreign merchant",
+        "tier": "rare",
+        "rarity": "rare"
+      }
+    ],
+    "lore": "Морозный Предел — земля фьордов, хвойных лесов и долгой зимы. Вейрстранд держит единственный незамерзающий порт, Торнвик сплавляет лес, а рудники Кремнегора кормят восточный берег. Паром через фьорд ходит только в тихую погоду, и огонь на скале «Свеча» часто остаётся единственным ориентиром для запоздалых судов."
+  },
+  "createdAt": "2026-12-01T12:00:00.000Z"
+}

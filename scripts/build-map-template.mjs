@@ -58,7 +58,13 @@ const settlements = overrides.settlements.map((entry) => {
     nameRu: entry.nameRu,
     nameEn: entry.nameEn,
     description: entry.description,
-    rarity: sourceSettlement.capital ? 'uncommon' : 'common'
+    rarity: sourceSettlement.capital ? 'uncommon' : 'common',
+    ...(entry.cityTemplateId === undefined
+      ? {}
+      : { cityTemplateId: entry.cityTemplateId }),
+    ...(entry.cityEntranceId === undefined
+      ? {}
+      : { cityEntranceId: entry.cityEntranceId })
   }
 })
 

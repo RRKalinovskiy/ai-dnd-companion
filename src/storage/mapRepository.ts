@@ -71,6 +71,8 @@ export interface MapRepository {
   copyTemplate(input: CopyMapTemplateInput): WorldMap
   getWorldMap(campaignId: WorldId, mapId: string): WorldMap | null
   listWorldMaps(campaignId: WorldId): WorldMap[]
+  /** Moves the party marker; the node must belong to the same map/campaign. */
+  setPartyNode(campaignId: WorldId, mapId: string, nodeId: string): WorldMap
   /** Runs several repository writes atomically; nested calls use savepoints. */
   transaction<T>(fn: () => T): T
   listNodes(campaignId: WorldId, mapId: string, options?: MapNodeListOptions): MapNode[]
@@ -481,6 +483,23 @@ export class SqliteMapRepository implements MapRepository {
       .prepare('SELECT * FROM world_maps WHERE campaign_id = ? ORDER BY created_at, id')
       .all(WorldIdSchema.parse(campaignId)) as WorldMapRow[]
     return rows.map(toWorldMap)
+  }
+
+  setPartyNode(campaignId: WorldId, mapId: string, nodeId: string): WorldMap {
+    if (this.getWorldMap(campaignId, mapId) === null) {
+      throw new MapStorageError('not-found', `Unknown map ${mapId}.`)
+    }
+    if (this.getNode(campaignId, mapId, nodeId) === null) {
+      throw new MapStorageError('not-found', `Unknown map node ${nodeId}.`)
+    }
+    this.db
+      .prepare('UPDATE world_maps SET party_node_id = ?, updated_at = ? WHERE id = ?')
+      .run(nodeId, new Date().toISOString(), mapId)
+    const updated = this.getWorldMap(campaignId, mapId)
+    if (updated === null) {
+      throw new MapStorageError('corruption', 'Party node update could not be read back.')
+    }
+    return updated
   }
 
   listNodes(

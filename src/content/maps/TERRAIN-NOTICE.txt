@@ -7,6 +7,8 @@ Watabou's Perilous Shores:
   https://watabou.github.io/perilous-shores/
   east: seed=12345&tags=island,highland,woodland,chaotic&h=1000
   west: seed=67890&tags=island,difficult,civilized,evil,perilous&h=1000
+  emerald: seed=24680&tags=island,lowland,civilized,chaotic&h=1000
+  frostfang: seed=13579&tags=fjord,highland,woodland,neutral,perilous&h=1000
 
 Generator by Oleg Dolya (Watabou). The maps were exported through the
 generator's "Export as > SVG" action, then the decorative `<style>` block and
